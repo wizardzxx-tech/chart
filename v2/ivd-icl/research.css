@@ -1,0 +1,15 @@
+#research-status,.section-note{color:var(--muted);font-size:.86rem;margin:9px 0}
+.table-nav{display:flex;align-items:center;gap:9px;margin:6px 0 12px;font-size:.82rem;color:var(--muted)}
+.table-nav button{min-height:29px}
+.research-group input[type=search]{font:inherit;border:1px solid #bbcdc8;border-radius:4px;color:var(--ink);height:35px;padding:4px 8px;max-width:100%}
+.ivd-type{margin-left:9px;font-weight:500;color:var(--muted)}
+.ivd-matrix td{min-width:100px;white-space:nowrap;font-weight:620}
+.ivd-matrix th:first-child{position:sticky;left:0;background:#eaf2ef;z-index:1}
+.ivd-matrix td[data-missing]{background:#edf2f1;color:var(--muted);font-weight:400}
+.ivd-matrix td[data-direction=down]{background:#fae9e7}.ivd-matrix td[data-direction=up]{background:#e0f0e9}
+.compact-table td{vertical-align:top}.compact-table td:nth-child(2){min-width:132px}
+.research-group .series-legend{padding:0}.comparison-card{margin-top:12px}.comparison-card h3{margin-top:0}
+@media(max-width:650px){.dashboard-nav a{font-size:.83rem}.research-group input[type=search]{width:min(240px,75vw)}}
+.company-checks{display:flex;flex-wrap:wrap;gap:7px 14px;background:#fff;border:1px solid var(--line);border-radius:5px;margin:6px 0 9px;padding:8px 11px;font-size:.84rem}
+.company-checks legend{color:var(--muted);font-size:.82rem}.company-checks input{accent-color:var(--teal);margin-right:4px}
+.company-checks label:has(input:disabled){color:#74858a}.ivd-matrix td:has([data-direction=down]){background:#fae9e7}.ivd-matrix td:has([data-direction=up]){background:#e0f0e9}

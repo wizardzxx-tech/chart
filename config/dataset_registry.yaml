@@ -2081,3 +2081,108 @@ datasets:
     comparison_metadata: [version]
     min:
       revenue: 0
+
+- dataset_id: ivd.service-prices
+  topic: ivd-icl
+  label: 检验服务收费及新旧项目映射
+  source_name: 青海、新疆医疗保障局检验收费原表
+  source_url: https://ybj.qinghai.gov.cn/20261118/90601f3830ca483aa71e86fab8e1ff6c/c.html
+  source_format: XLSX
+  data_frequency: irregular
+  check_frequency: manual
+  latest_data_period: '2026-11-23'
+  local_data_path: v2/ivd-icl/public-data/service-prices.json
+  updater_script: null
+  automation_level: manual_or_ai_review
+  validation_rules:
+  - 比较保持院级、单一项目及计价单位可比。新旧映射人工确认，草案与执行分开。
+  review_required: true
+  section: pricing
+- dataset_id: ivd.reagent-vbp
+  topic: ivd-icl
+  label: 体外诊断试剂集采与省级协议量
+  source_name: 青海省医保局中选供应及首年协议量附件
+  source_url: https://ybj.qinghai.gov.cn/20260203/7d26cca7731e4c2c8b9ed12e85614049/c.html
+  source_format: XLSX
+  data_frequency: irregular
+  check_frequency: manual
+  latest_data_period: '2026-02-10'
+  local_data_path: v2/ivd-icl/public-data/reagent-vbp.json
+  updater_script: null
+  automation_level: manual_or_ai_review
+  validation_rules:
+  - 按医疗机构和产品去重。分省协议量、注册属性、品牌归属和实际执行量独立。
+  review_required: true
+  section: vbp
+- dataset_id: ivd.policy-qinghai
+  topic: ivd-icl
+  label: 青海检验收费与体外诊断集采公告
+  source_name: 青海省医疗保障局
+  source_url: https://ybj.qinghai.gov.cn/tzgg.htm
+  source_format: HTML/公告附件
+  data_frequency: irregular
+  check_frequency: weekly
+  latest_data_period: '2026-11-23'
+  local_data_path: null
+  updater_script: scripts/updaters/notices.py
+  adapter: notices
+  title_pattern: 检验类|体外诊断|检测试剂
+  allow_empty_index: true
+  review_since: '2026-11-29'
+  automation_level: rule_based
+  validation_rules:
+  - 发现官方公告并进入审核，逐项复核计价单位、院级、执行及附件。
+  review_required: true
+  section: pricing
+- dataset_id: ivd.policy-xinjiang
+  topic: ivd-icl
+  label: 新疆检验收费与体外诊断集采公告
+  source_name: 新疆维吾尔自治区医疗保障局
+  source_url: https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/list.shtml
+  source_format: HTML/公告附件
+  data_frequency: irregular
+  check_frequency: weekly
+  latest_data_period: '2026-11-23'
+  local_data_path: null
+  updater_script: scripts/updaters/notices.py
+  adapter: notices
+  title_pattern: 检验类|体外诊断|检测试剂
+  allow_empty_index: true
+  review_since: '2026-11-29'
+  automation_level: rule_based
+  validation_rules:
+  - 发现官方公告并进入审核。旧价、新价、方法及报告期保留附件依据。
+  review_required: true
+  section: pricing
+- dataset_id: ivd.industry-context
+  topic: ivd-icl
+  label: IVD 与 ICL 行业规模、历史实验室与试剂产出参考
+  source_name: 国家医保局及上市公司报表
+  source_url: https://www.nhsa.gov.cn/art/2026/8/14/art_14_21764.html
+  source_format: HTML/PDF/派生数据
+  data_frequency: irregular
+  check_frequency: manual
+  latest_data_period: '2025-12-31'
+  local_data_path: v2/ivd-icl/public-data/industry-context.json
+  updater_script: null
+  automation_level: manual_or_ai_review
+  validation_rules:
+  - 全国在业实验室与机构网络单列；试剂产出保留累计台数下限代理；页码可追溯。
+  review_required: true
+  section: industry
+- dataset_id: ivd.company-scope
+  topic: ivd-icl
+  label: IVD 与 ICL 上市研究样本
+  source_name: 交易所及上市公司正式披露
+  source_url: https://www.cninfo.com.cn/
+  source_format: JSON
+  data_frequency: irregular
+  check_frequency: manual
+  latest_data_period: '2026-11-30'
+  local_data_path: v2/ivd-icl/companies.json
+  updater_script: null
+  automation_level: manual_or_ai_review
+  validation_rules:
+  - 统一公司注册表使用相同证券代码；混合业务样本及固定景气样本明确区分。
+  review_required: true
+  section: ivd

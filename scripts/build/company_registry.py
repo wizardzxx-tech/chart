@@ -58,6 +58,9 @@ EXTRA={
 for topic, entries in EXTRA.items():
     for code,name in entries.items():
         add(topic,code,name)
+for topic, entries in json.loads((WEB/"ivd-icl/companies.json").read_text()).items():
+    for code, name in entries.items():
+        add(topic,code,name)
 CIK={"SVA":1084201,"PHG":313216,"GEHC":1932393,"AMGN":318154,"ABBV":1551152,"JNJ":200406,
      "PFE":78003,"MRK":310158,"REGN":872589,"BMY":14272,"BIIB":875045,"VTRS":1792044,
      "NVS":1114448,"GSK":1131399,"SNY":1121404,"NVO":353278,"LLY":59478}
@@ -66,5 +69,9 @@ for key,row in issuer.items():
     if row["market"]=="US" and key.split(".")[0] in CIK:
         row["cik"]=CIK[key.split(".")[0]]
         row["disclosure_url"]=f'https://www.sec.gov/edgar/browse/?CIK={row["cik"]}'
+statement_sources = json.loads((ROOT/"config/ivd_statement_sources.json").read_text())
+for ticker, documents in statement_sources.items():
+    if ticker in issuer:
+        issuer[ticker]["statement_sources"] = documents
 out=ROOT/"config/company_registry.json"
 out.write_text(json.dumps({"companies":[issuer[key] for key in sorted(issuer)]},ensure_ascii=False,indent=2)+"\n")

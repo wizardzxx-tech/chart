@@ -120,6 +120,7 @@ jobs:
           cp "$RUNNER_TEMP/chart-site/v2/update-center/financial-coverage.json" v2/update-center/
           cp "$RUNNER_TEMP/chart-site/v2/update-center/operating-review.json" v2/update-center/
           cp "$RUNNER_TEMP/chart-site/v2/dashboard/dashboard.json" v2/dashboard/
+          cp "$RUNNER_TEMP/chart-site/v2/ivd-icl/public-data/industry-context.json" v2/ivd-icl/public-data/
           git add -- v2 logs
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'

@@ -34,6 +34,9 @@
           <label class="field root-range">历史范围
             <select id="history-range"><option value="3">近 3 年</option><option value="1">近 1 年</option><option value="5">近 5 年</option><option value="0">全部</option></select>
           </label>
+          <label class="field">时间基准
+            <select id="range-basis"><option value="series">各序列最新期</option><option value="calendar">统一日历</option></select>
+          </label>
           <button type="button" id="reset-dashboard" class="control-button">恢复默认设置</button>
         </div>
       </header>
@@ -71,7 +74,7 @@
       </section>
 
       <section id="fundamentals" class="research-group">
-        <header><div><h2>上市公司基本面</h2><p>合并财报，保留原币和披露频率。绝对额比较限同币种。</p></div></header>
+        <header><div><h2>上市公司基本面</h2><p>合并财报。A 股与港股可选实际半年报或年报。绝对额比较限同币种。</p></div></header>
         <div id="company-tools" class="controls chart-options"></div>
         <fieldset id="company-picks"><legend>比较公司</legend></fieldset>
         <div id="company-content"></div>

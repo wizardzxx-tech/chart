@@ -46,6 +46,22 @@
       ]
     },
     {
+      "ticker": "002030.SZ",
+      "name": "达安基因",
+      "market": "SZ",
+      "disclosure_url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=002030",
+      "topics": [
+        "icl",
+        "ivd"
+      ],
+      "statement_sources": {
+        "2026-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202608280006758490_1.pdf",
+        "2025-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202604271821644353_1.pdf",
+        "2025-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202508291736532042_1.pdf",
+        "2024-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202503281648774538_1.pdf"
+      }
+    },
+    {
       "ticker": "002252.SZ",
       "name": "上海莱士",
       "market": "SZ",
@@ -263,6 +279,36 @@
       ]
     },
     {
+      "ticker": "300244.SZ",
+      "name": "迪安诊断",
+      "market": "SZ",
+      "disclosure_url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300244",
+      "topics": [
+        "icl"
+      ],
+      "statement_sources": {
+        "2026-06-30": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485120.PDF",
+        "2025-12-31": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225139658.PDF",
+        "2025-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202508201731148173_1.pdf",
+        "2024-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202504221660632231_1.pdf",
+        "2024-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202408231639428173_1.pdf",
+        "2023-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202404191630725230_1.pdf",
+        "2023-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202308301596826068_1.pdf",
+        "2022-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202304121585383532_1.pdf",
+        "2022-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202208261577688951_1.pdf",
+        "2021-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202204151559470868_1.pdf"
+      }
+    },
+    {
+      "ticker": "300289.SZ",
+      "name": "利德曼",
+      "market": "SZ",
+      "disclosure_url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300289",
+      "topics": [
+        "ivd"
+      ]
+    },
+    {
       "ticker": "300294.SZ",
       "name": "博雅生物",
       "market": "SZ",
@@ -278,6 +324,39 @@
       "disclosure_url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300318",
       "topics": [
         "blood-products"
+      ]
+    },
+    {
+      "ticker": "300406.SZ",
+      "name": "九强生物",
+      "market": "SZ",
+      "disclosure_url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300406",
+      "topics": [
+        "ivd"
+      ]
+    },
+    {
+      "ticker": "300463.SZ",
+      "name": "迈克生物",
+      "market": "SZ",
+      "disclosure_url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300463",
+      "topics": [
+        "ivd"
+      ],
+      "statement_sources": {
+        "2026-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202607301827494971_1.pdf",
+        "2025-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202604281821683128_1.pdf",
+        "2025-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202507311719025377_1.pdf",
+        "2024-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202504281663946756_1.pdf"
+      }
+    },
+    {
+      "ticker": "300482.SZ",
+      "name": "万孚生物",
+      "market": "SZ",
+      "disclosure_url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300482",
+      "topics": [
+        "ivd"
       ]
     },
     {
@@ -308,6 +387,15 @@
       ]
     },
     {
+      "ticker": "300685.SZ",
+      "name": "艾德生物",
+      "market": "SZ",
+      "disclosure_url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300685",
+      "topics": [
+        "ivd"
+      ]
+    },
+    {
       "ticker": "300702.SZ",
       "name": "天宇股份",
       "market": "SZ",
@@ -322,8 +410,36 @@
       "market": "SZ",
       "disclosure_url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300760",
       "topics": [
+        "ivd",
         "medical-devices"
-      ]
+      ],
+      "statement_sources": {
+        "2026-06-30": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225529856.PDF",
+        "2025-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202603301820872272_1.pdf",
+        "2025-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202508271735508232_1.pdf",
+        "2024-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202504281664022602_1.pdf"
+      }
+    },
+    {
+      "ticker": "300832.SZ",
+      "name": "新产业",
+      "market": "SZ",
+      "disclosure_url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300832",
+      "topics": [
+        "ivd"
+      ],
+      "statement_sources": {
+        "2026-06-30": "https://static.cninfo.com.cn/finalpage/2026-08-14/1225471103.PDF",
+        "2025-12-31": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225208420.PDF",
+        "2025-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202508251734219886_1.pdf",
+        "2024-12-31": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223301179.PDF",
+        "2024-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202408221639398131_1.pdf",
+        "2023-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202404111630158853_1.pdf",
+        "2023-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202308241595694557_1.pdf",
+        "2022-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202304061585189477_1.pdf",
+        "2022-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202208251577629773_1.pdf",
+        "2021-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202204211560683859_1.pdf"
+      }
     },
     {
       "ticker": "300841.SZ",
@@ -342,6 +458,21 @@
       "topics": [
         "pharmacy"
       ]
+    },
+    {
+      "ticker": "301060.SZ",
+      "name": "兰卫医学",
+      "market": "SZ",
+      "disclosure_url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=301060",
+      "topics": [
+        "icl"
+      ],
+      "statement_sources": {
+        "2026-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202608211828262759_1.pdf",
+        "2025-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202604281821695691_1.pdf",
+        "2025-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202508251734237324_1.pdf",
+        "2024-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202504271663301912_1.pdf"
+      }
     },
     {
       "ticker": "301103.SZ",
@@ -560,6 +691,15 @@
       ]
     },
     {
+      "ticker": "603387.SH",
+      "name": "基蛋生物",
+      "market": "SH",
+      "disclosure_url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603387",
+      "topics": [
+        "ivd"
+      ]
+    },
+    {
       "ticker": "603392.SH",
       "name": "万泰生物",
       "market": "SH",
@@ -578,6 +718,18 @@
       ]
     },
     {
+      "ticker": "603658.SH",
+      "name": "安图生物",
+      "market": "SH",
+      "disclosure_url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603658",
+      "topics": [
+        "ivd"
+      ],
+      "statement_sources": {
+        "2026-06-30": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225497024.PDF"
+      }
+    },
+    {
       "ticker": "603707.SH",
       "name": "健友股份",
       "market": "SH",
@@ -585,6 +737,19 @@
       "topics": [
         "api"
       ]
+    },
+    {
+      "ticker": "603882.SH",
+      "name": "金域医学",
+      "market": "SH",
+      "disclosure_url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603882",
+      "topics": [
+        "icl"
+      ],
+      "statement_sources": {
+        "2025-12-31": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225196146.PDF",
+        "2026-06-30": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498939.PDF"
+      }
     },
     {
       "ticker": "603883.SH",
@@ -600,9 +765,6 @@
       "name": "益丰药房",
       "market": "SH",
       "disclosure_url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603939",
-      "statement_sources": {
-        "2026-09-30": "https://pdf.dfcfw.com/pdf/H2_AN202610291831172123_1.pdf"
-      },
       "topics": [
         "pharmacy"
       ]
@@ -671,6 +833,24 @@
       ]
     },
     {
+      "ticker": "688289.SH",
+      "name": "圣湘生物",
+      "market": "SH",
+      "disclosure_url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688289",
+      "topics": [
+        "ivd"
+      ]
+    },
+    {
+      "ticker": "688298.SH",
+      "name": "东方生物",
+      "market": "SH",
+      "disclosure_url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688298",
+      "topics": [
+        "ivd"
+      ]
+    },
+    {
       "ticker": "688319.SH",
       "name": "欧林生物",
       "market": "SH",
@@ -687,6 +867,57 @@
       "topics": [
         "biosimilars"
       ]
+    },
+    {
+      "ticker": "688338.SH",
+      "name": "赛科希德",
+      "market": "SH",
+      "disclosure_url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688338",
+      "topics": [
+        "ivd"
+      ]
+    },
+    {
+      "ticker": "688389.SH",
+      "name": "普门科技",
+      "market": "SH",
+      "disclosure_url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688389",
+      "topics": [
+        "ivd"
+      ]
+    },
+    {
+      "ticker": "688399.SH",
+      "name": "硕世生物",
+      "market": "SH",
+      "disclosure_url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688399",
+      "topics": [
+        "ivd"
+      ]
+    },
+    {
+      "ticker": "688468.SH",
+      "name": "科美诊断",
+      "market": "SH",
+      "disclosure_url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688468",
+      "topics": [
+        "ivd"
+      ]
+    },
+    {
+      "ticker": "688575.SH",
+      "name": "亚辉龙",
+      "market": "SH",
+      "disclosure_url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688575",
+      "topics": [
+        "ivd"
+      ],
+      "statement_sources": {
+        "2026-06-30": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225515269.PDF",
+        "2025-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202604281821691427_1.pdf",
+        "2025-06-30": "https://pdf.dfcfw.com/pdf/H2_AN202508251734235777_1.pdf",
+        "2024-12-31": "https://pdf.dfcfw.com/pdf/H2_AN202504241661727547_1.pdf"
+      }
     },
     {
       "ticker": "688670.SH",

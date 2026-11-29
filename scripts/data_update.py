@@ -32,7 +32,7 @@ FIELDS = "dataset_id topic source_name source_url source_format data_frequency c
 LABELS = {"pharmacy": "零售药房", "blood-products": "血制品", "vaccines": "疫苗",
           "ophthalmology": "眼科医院", "medical-insurance": "医保基金", "medical-services": "医疗服务量",
           "api": "原料药", "medical-devices": "医疗器械", "biosimilars": "生物类似药", "insulin": "胰岛素",
-          "dashboard": "行业总览"}
+          "dashboard": "行业总览", "ivd-icl": "体外诊断与第三方医学检验"}
 
 
 def read_json(path, fallback):

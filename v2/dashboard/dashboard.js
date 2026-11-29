@@ -30,13 +30,13 @@ const latest = (items) => items.at(-1);
 const displayPeriod = (p) => p?.includes('Q') ? p : p?.slice(0, 10) || '—';
 const sections = {
   pharmacy: '零售药房', 'blood-products': '血制品', vaccines: '疫苗', ophthalmology: '眼科医院',
-  api: '原料药', 'medical-devices': '医疗器械', biosimilars: '生物类似药', insulin: '胰岛素',
+  api: '原料药', 'medical-devices': '医疗器械', ivd: 'IVD · 体外诊断', icl: 'ICL · 第三方医学检验', biosimilars: '生物类似药', insulin: '胰岛素',
 };
 const renderers = [];
 const modeSelectors = new Map();
 const preferencesKey = 'china-healthcare-dashboard-display';
 const savedMode = (value) => ['growth', 'absolute'].includes(value) ? value : null;
-const defaults = () => ({mode: 'growth', overrides: {}, range: '3'});
+const defaults = () => ({mode: 'growth', overrides: {}, range: '3', rangeBasis: 'series'});
 let preferences = defaults();
 let data;
 let reports;
@@ -47,7 +47,8 @@ function loadPreferences() {
     const saved = JSON.parse(localStorage.getItem(preferencesKey));
     if (!saved) return;
     preferences = {mode: savedMode(saved.mode) || 'growth', overrides: saved.overrides || {},
-      range: ['0', '1', '3', '5'].includes(saved.range) ? saved.range : '3'};
+      range: ['0', '1', '3', '5'].includes(saved.range) ? saved.range : '3',
+      rangeBasis: saved.rangeBasis === 'calendar' ? 'calendar' : 'series'};
   } catch { preferences = defaults(); }
 }
 
@@ -70,6 +71,8 @@ function localMode(place, key, label, render) {
 function preferenceControls() {
   const display = $('#display-mode');
   const history = $('#history-range');
+  const basis = $('#range-basis');
+  basis.value = preferences.rangeBasis;
   display.value = preferences.mode;
   history.value = preferences.range;
   const refresh = () => renderers.forEach((render) => render());
@@ -82,6 +85,11 @@ function preferenceControls() {
   });
   history.addEventListener('change', () => {
     preferences.range = history.value;
+    savePreferences();
+    refresh();
+  });
+  basis.addEventListener('change', () => {
+    preferences.rangeBasis = basis.value;
     savePreferences();
     refresh();
   });
@@ -131,16 +139,23 @@ function grid(parent, headings, rows, cls) {
   parent.replaceChildren(table);
 }
 
+const [calendarYear, calendarMonth] = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit'})
+  .format(new Date()).split('-').map(Number);
+const calendarEnd = calendarYear * 12 + calendarMonth;
+const topicLink = (topic) => ['ivd', 'icl'].includes(topic) ? `../ivd-icl/#${topic}` : `../${topic}/`;
+
 function range(items, get = (x) => x.p) {
   const years = Number($('#history-range').value);
   if (!years || !items.length) return items;
-  const month = (p) => {
-    const token = axisPeriod(p);
-    if (/^\d{4}H[12]$/.test(p)) return Number(p.slice(0, 4)) * 12 + (p.endsWith('1') ? 6 : 12);
-    return Number(token.slice(0, 4)) * 12 + (Number(token.slice(5, 7)) || 12);
-  };
-  const newest = Math.max(...items.map((p) => month(get(p))));
-  return items.filter((p) => month(get(p)) > newest - years * 12);
+  const end = preferences.rangeBasis === 'calendar' ? calendarEnd : Math.max(...items.map((p) => periodIndex(get(p))));
+  return items.filter((p) => {
+    const stamp = periodIndex(get(p));
+    return stamp > end - years * 12 && stamp <= end;
+  });
+}
+
+function freshness(period, threshold = 12) {
+  return period && calendarEnd - periodIndex(period) > threshold ? ' · 较久未更新' : '';
 }
 
 function axisPeriod(p) {
@@ -249,7 +264,7 @@ function macroCard(title, list, defaultMode, notice) {
       const change = published ? p?.v : p?.yoy;
       const secondary = growing && !published && p ? '绝对值 ' + absolute(p.v, s.unit) : null;
       return summaryValue(s.title, growing ? comparison(change, unitFor(s), p?.yoy_status || s.latest_status) : absolute(p?.v, s.unit),
-        secondary, p ? `${p.p} · Tier ${p.tier}` : '', growing ? change : null);
+        secondary, p ? `${p.p} · Tier ${p.tier}${freshness(p.p, s.period_type === '年度' ? 24 : 12)}` : '', growing ? change : null);
     }));
     details(caption, chosen.map((s) => {
       const p = latest(s.points);
@@ -469,7 +484,7 @@ function operating() {
           changeCell(previous?.yoy, unit, previous?.yoy_status || '缺少相邻可比期'),
           changeCell(s.acceleration, '百分点', '缺少相邻可比同比'), spark(s, growing)];
         return [sections[s.topic] || s.topic, view, ...(growing ? [...stats, raw] : [raw, ...stats]),
-          p ? displayPeriod(p.p) + ' · ' + s.kind : '无可比数据', scope(s), link('../' + s.topic + '/', '查看专题')];
+          p ? displayPeriod(p.p) + ' · ' + s.kind + freshness(p.p, s.kind === '年度' ? 24 : 12) : '无可比数据', scope(s), link(topicLink(s.topic), '查看专题')];
       }));
   }
   renderers.push(render);
@@ -577,7 +592,7 @@ function exportsPanel() {
     const reason = growing ? unavailable + '或完整计算窗口' : '数据未披露或计算窗口未覆盖';
     const primary = growing ? comparison(newest?.[field], unit, reason) : valid(newest?.[field]) ? absolute(newest[field], unit) : `N/A · ${reason}`;
     summary.replaceChildren(summaryValue(`${g.label} · ${label}`, primary, growing && newest ? '同期绝对值 ' + absolute(newest[m], rawUnit) : null,
-      `${newest?.p || p.p} · ${basis(g)}`, growing ? newest?.[field] : null));
+      `${newest?.p || p.p} · ${basis(g)}${freshness(newest?.p || p.p, 6)}`, growing ? newest?.[field] : null));
     axis.textContent = `${label}（${unit}）${growing && newest && newest.p !== p.p ? ` · ${p.p} 缺少可比值` : ''}`;
     line(plot, [trace(selected, field, g.label)], unit, label, `N/A · ${reason}。`, {growth: growing});
     details(note, [{text: `${basis(g)} · ${productLabel(g)} · 全国出口 · 最新绝对统计期 ${p.p} · 最近更新 ${g.updated?.slice(0, 10) || '来源未提供'} · ${g.status || '按可用统计期'}`, url: (newest || p).source},
@@ -678,7 +693,7 @@ function companyPanel() {
   const root = $('#company-tools');
   const group = selector(root, '公司专题', data.sectors.map((s) => [s.id, s.label]), 'pharmacy', chooseTopic);
   const metric = selector(root, '财务指标', Object.entries(measures).map(([key, m]) => [key, m[0]]), 'revenue', render);
-  const mode = selector(root, '财务期间', [['quarter', '单季度'], ['ytd', '年初至今累计'], ['ttm', 'TTM'], ['native', '半年／年度原披露']], 'quarter', render);
+  const mode = selector(root, '财务期间', [['quarter', '单季度'], ['ytd', '年初至今累计'], ['ttm', 'TTM'], ['native', '共同可比半年／全年']], 'quarter', render);
   const frequency = selector(root, '原报披露频率', [['半年', '半年'], ['年度', '年度']], '半年', render);
   const display = localMode(root, 'company', '财务图表显示', render);
   const fieldset = $('#company-picks');
@@ -703,15 +718,10 @@ function companyPanel() {
       box.checked = defaults.includes(c.ticker);
       box.disabled = !yes;
       label.append(box, c.name + (yes ? '' : '（待接入）'));
-      box.addEventListener('change', () => {
-        if (box.checked && !reports.group.has(box.value) && ['quarter', 'ytd'].includes(mode.value)) mode.value = 'native';
-        if (box.checked && !reports.native.has(box.value) && mode.value === 'native') mode.value = 'quarter';
-        render();
-      });
+      box.addEventListener('change', render);
       fieldset.append(label);
     }
     if (!defaults.some((k) => reports.group.has(k))) mode.value = 'native';
-    else if (!defaults.some((k) => reports.native.has(k)) && mode.value === 'native') mode.value = 'quarter';
     render();
   }
   function render() {
@@ -726,7 +736,10 @@ function companyPanel() {
       const main = reports.group.get(ticker) || [];
       const overseas = reports.native.get(ticker) || [];
       const native = chosen === 'native' || (chosen === 'ttm' && !main.length);
-      const rows = chosen === 'native' ? overseas.filter((r) => r.classification === frequency.value) : native ? overseas : main;
+      const dateEnd = frequency.value === '半年' ? '-06-30' : '-12-31';
+      const available = main.length ? main.filter((r) => r.period.endsWith(dateEnd)).map((r) => ({...r, native: r.ytd, classification: frequency.value})) :
+        overseas.filter((r) => r.classification === frequency.value);
+      const rows = chosen === 'native' ? available : native ? overseas : main;
       const records = new Map(rows.map((r) => [r.period, r]));
       const points = rows.map((r) => {
         const current = financialValue(r, m, chosen);
@@ -744,15 +757,17 @@ function companyPanel() {
     const label = name + (growing ? changeLabel(type) : '');
     const raw = (value, currency) => absolute(monetary && valid(value) ? value / 1e6 : value, monetary ? currency + ' 百万' : absUnit);
     const missing = mixed ? 'N/A · 当前公司涉及多个币种，请选择同币种公司或切换同比。' :
-      growing ? 'N/A · 当前指标缺少同口径上年同期或当期披露。' : 'N/A · 当前口径无披露记录。';
-    axis.textContent = `${label}（${unit}） · ${chosen === 'native' ? frequency.value + '原披露' : mode.selectedOptions[0].textContent}`;
+      growing ? 'N/A · 当前指标缺少同口径上年同期或当期披露。' : 'N/A · 当前口径无披露记录。可选共同可比半年／全年。';
+    const missingNative = ['quarter', 'ytd'].includes(chosen) && selected.some((ticker) => !reports.group.has(ticker) && reports.native.has(ticker));
+    axis.textContent = `${label}（${unit}） · ${chosen === 'native' ? frequency.value + '实际披露' : mode.selectedOptions[0].textContent}` +
+      (missingNative ? ' · 半年报或年报披露公司可用共同可比半年／全年。' : '');
     line(plot, mixed ? [] : series.map((s) => trace(timeGaps(range(s.points), s.step), growing ? 'change' : 'v', s.name)), unit, label, missing, {growth: growing});
     const summaries = series.map((s) => {
       const p = latest(s.points);
       const primary = growing ? comparison(p?.change, unit, p?.state || '当前口径无记录') :
         valid(p?.current) ? raw(p.current, p.currency) : 'N/A · 当前口径无披露';
       const secondary = growing && valid(p?.current) ? '绝对值 ' + raw(p.current, p.currency) : null;
-      return summaryValue(s.name, primary, secondary, p ? `${p.p} · ${p.label || mode.selectedOptions[0].textContent}` : null, growing ? p?.change : null);
+      return summaryValue(s.name, primary, secondary, p ? `${p.p} · ${p.label || mode.selectedOptions[0].textContent}${freshness(p.p)}` : null, growing ? p?.change : null);
     });
     info.replaceChildren(...summaries);
     const sources = series.map((s) => {

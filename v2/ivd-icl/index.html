@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="中国体外诊断及第三方医学检验专题，追踪检验收费、试剂集采、化学发光装机及公司经营。">
+  <title>IVD &amp; ICL · 体外诊断与第三方医学检验</title>
+  <link rel="canonical" href="https://wizardzxx-tech.github.io/chart/v2/ivd-icl/">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../dashboard/dashboard.css">
+  <link rel="stylesheet" href="research.css">
+  <script defer src="../dashboard/vendor/plotly-basic-2.35.2.min.js"></script>
+  <script type="module" src="research.js"></script>
+</head>
+<body class="dashboard-page">
+<div class="dashboard-shell">
+  <nav class="site-nav dashboard-nav" aria-label="主导航">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">h</span>医药公开数据</a>
+    <div class="dashboard-nav-links"><a href="../dashboard/">行业总览</a><a href="../#topics">行业专题</a><a href="../update-center/">数据更新中心</a></div>
+  </nav>
+  <main>
+    <header class="dashboard-heading"><div><p class="dashboard-english">IVD &amp; ICL</p><h1>体外诊断与第三方医学检验</h1></div></header>
+    <nav class="dashboard-sections" aria-label="专题目录"><a href="#pricing">检验收费</a><a href="#vbp">试剂集采</a><a href="#ivd">IVD 装机与经营</a><a href="#icl">ICL 经营</a><a href="#industry">行业需求与供给</a><a href="#registration">产品注册</a></nav>
+    <p id="research-status" role="status">正在读取公开数据…</p>
+    <section class="research-group" id="pricing">
+      <header><div><h2>检验服务收费</h2><p>按医院等级比较政府指导价。草案和正式公布分别标识。</p></div></header>
+      <div class="controls chart-options" id="price-controls"></div>
+      <div class="chart-card" id="price-summary"></div>
+      <h3 class="minor-heading">同项目新旧收费变化</h3>
+      <div class="scroll-table" id="price-heat"></div>
+      <p class="section-note" id="price-heat-note"></p>
+      <h3 class="minor-heading">收费项目原表</h3>
+      <div class="scroll-table" id="price-table"></div>
+      <div class="table-nav" id="price-pages"></div>
+    </section>
+    <section class="research-group" id="vbp">
+      <header><div><h2>试剂集采</h2><p>安徽牵头二十八省联盟 · 2024 轮次 · 青海首年协议量与供应价格。</p></div></header>
+      <div class="controls chart-options" id="vbp-controls"></div>
+      <div class="chart-card">
+        <h3>首年协议量结构</h3><div class="plot" id="vbp-chart"></div><p class="chart-note" id="vbp-caption"></p>
+      </div>
+      <details class="data-caption"><summary>历次集采、落地与续约</summary><div class="scroll-table" id="vbp-history"></div></details>
+      <h3 class="minor-heading">中选供应价格</h3>
+      <div class="scroll-table" id="vbp-table"></div><div class="table-nav" id="vbp-pages"></div>
+      <details class="data-caption"><summary>按企业、注册证和包装查看首年需求量及协议量</summary><div class="scroll-table" id="vbp-contracts"></div></details>
+      <div class="chart-card comparison-card"><h3>收费与试剂价格对照</h3><p class="section-note">收费按政府指导价列示。试剂按中选主试剂价与包装标示测试数换算。两端样本及单位见下表。</p><div class="scroll-table" id="price-cost"></div></div>
+    </section>
+    <section class="research-group" id="ivd">
+      <header><div><h2>IVD 装机、试剂与分部收入</h2><p>新增装机、当期销售、累计装机及活跃装机分别列示。试剂产出按匹配口径计算。</p></div></header>
+      <div class="controls chart-options" id="ivd-controls"></div>
+      <div class="chart-card"><div class="series-legend" id="ivd-summary"></div><div class="plot tall" id="ivd-plot"></div><p class="chart-note" id="ivd-scope"></p></div>
+      <details class="data-caption" open><summary>原值、同比和原文</summary><div class="scroll-table" id="ivd-table"></div></details>
+    </section>
+    <section class="research-group" id="icl">
+      <header><div><h2>ICL 经营、应收与现金流</h2><p>诊断服务、独立实验室业务与剔除新冠后的收入分别展示。集团现金流及 DSO 单列。</p></div></header>
+      <div class="controls chart-options" id="icl-controls"></div>
+      <div class="chart-card"><div class="series-legend" id="icl-summary"></div><div class="plot tall" id="icl-plot"></div><p class="chart-note" id="icl-scope"></p></div>
+      <details class="data-caption" open><summary>原值、同比和原文</summary><div class="scroll-table" id="icl-table"></div></details>
+    </section>
+    <section class="research-group" id="industry">
+      <header><div><h2>全国需求与实验室网络</h2><p>分列公司转引的历史 ICL 数量与卫健委医疗服务代理指标。</p></div></header>
+      <div class="scroll-table" id="industry-table"></div>
+      <p class="section-note"><a href="../medical-services/">查看全国诊疗量、出院量及其历史序列</a></p>
+    </section>
+    <section class="research-group" id="registration">
+      <header><div><h2>化学发光相关注册证与菜单</h2><p>按集采中选附件中的注册证去重。注册有效期、注销及未中选产品以药监局为准。</p></div></header>
+      <div class="controls chart-options" id="reg-controls"></div>
+      <div class="scroll-table" id="reg-table"></div><div class="table-nav" id="reg-pages"></div>
+      <p class="section-note"><a href="https://www.nmpa.gov.cn/datasearch/home-index.html">国家药监局医疗器械数据查询</a></p>
+    </section>
+    <footer class="dashboard-footer"><span>来源按统计口径附在各表。未能核实的值留空。</span><a href="../update-center/">数据更新与审核</a></footer>
+  </main>
+</div>
+</body>
+</html>

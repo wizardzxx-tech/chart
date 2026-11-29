@@ -15,9 +15,11 @@ SECTORS = {
     "vaccines": ("疫苗", ["300122.SZ", "300142.SZ", "300601.SZ", "300841.SZ", "301207.SZ", "688185.SH", "688276.SH", "688319.SH", "688670.SH", "688739.SH"]),
     "ophthalmology": ("眼科医院", ["300015.SZ", "301103.SZ", "301239.SZ", "301267.SZ"]),
     "api": ("原料药", ["300702.SZ", "301301.SZ", "603235.SH", "603538.SH", "603707.SH"]),
-    "medical-devices": ("医疗器械", ["300633.SZ", "300760.SZ", "688271.SH"]),
+    "medical-devices": ("影像设备", ["300633.SZ", "300760.SZ", "688271.SH"]),
     "biosimilars": ("生物类似药", []),
     "insulin": ("胰岛素", ["600867.SH", "603087.SH"]),
+    "ivd": ("IVD · 体外诊断", ["300832.SZ", "603658.SH", "688575.SH", "300463.SZ", "688468.SH"]),
+    "icl": ("ICL · 第三方医学检验", ["603882.SH", "300244.SZ", "301060.SZ"]),
 }
 METRICS = {
     "revenue": ("营业收入同比", "%"), "gross_profit": ("毛利润同比", "%"),
@@ -218,11 +220,20 @@ def new_topic_indicators(root):
     groups = defaultdict(list)
     records = read(root, "update-center/operating-metrics.json", {}).get("records", [])
     for r in records:
-        if r["topic"] not in SECTORS and (root / r["topic"] / "index.html").exists():
+        topic_path = "ivd-icl" if r["topic"] in ("ivd", "icl") else r["topic"]
+        if (r["topic"] not in SECTORS or r["topic"] in ("ivd", "icl")) and (root / topic_path / "index.html").exists():
             identity = (r["topic"], r["ticker"], r["metric"], r["label"], r["unit"], r["period_kind"], r["scope"])
-            groups[identity].append(point(r["period"], r["value"], r["source"], updated=r.get("published")))
-    return [series(f"operating/{topic}/{ticker}/{metric}/{period}", f"{ticker} · {label}", unit, period, scope, topic,
-                   points, comparable=True)
+            suffix = {"half": "H1", "annual": "FY"}.get(r["period_kind"])
+            period = r["period"][:4] + suffix if suffix else r["period"]
+            qualifier = "下限 " if r["metric"] in ("ivd_total_domestic_lower", "ivd_total_overseas_sales") else r.get("qualifier")
+            reported = r["value"] if r["metric"].endswith("_yoy") else None
+            groups[identity].append(point(period, r["value"], r["source"], updated=r.get("published"),
+                                          qualifier=qualifier, yoy=reported, yoy_kind="公司公布同比" if reported is not None else None))
+    names = {r["ticker"]: r["name"] for r in read(root.parent, "config/company_registry.json")["companies"]}
+    return [series(f"operating/{topic}/{ticker}/{metric}/{period}", f"{names.get(ticker, ticker)} · {label}", unit,
+                   {"half": "上半年", "annual": "年度", "point": "期末", "quarter": "季度"}.get(period, period),
+                   scope, topic, points, comparable=True, change_type="percent" if metric.endswith("_yoy") else None,
+                   cadence="半年度" if period == "point" else None)
             for (topic, ticker, metric, label, unit, period, scope), points in groups.items()]
 
 

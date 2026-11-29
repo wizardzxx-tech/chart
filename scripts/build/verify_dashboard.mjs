@@ -19,7 +19,7 @@ export async function verifyDashboard(page, base, check) {
   const url = (path) => new URL('v2/' + path, base.endsWith('/') ? base : base + '/');
   await check('dashboard/navigation', async () => {
     await page.goto(url('').href, {waitUntil: 'domcontentloaded'});
-    assert.equal(await page.locator('.topic-grid > a[id^="topic-"]').count(), 10);
+    assert.equal(await page.locator('.topic-grid > a[id^="topic-"]').count(), 11);
     assert.equal(await page.locator('main [data-update-center]').count(), 0);
     assert.equal(await page.locator('#data-updates').getAttribute('href'), 'update-center/');
     assert.equal(await page.locator('a[href^="mailto:"]').count(), 0);
@@ -34,7 +34,7 @@ export async function verifyDashboard(page, base, check) {
     assert.equal(await page.locator('#company-content .plot').getAttribute('data-display'), 'growth');
     assert.equal(await page.locator('#export-content .plot').getAttribute('data-display'), 'growth');
     assert.equal(await page.locator('#operating-table tbody tr').count(), (await json(page, url('dashboard/dashboard.json'))).operating.length);
-    return '10 specialist links, independent Update Center, default growth and quarterly revenue';
+    return '11 specialist links, independent Update Center, default growth and quarterly revenue';
   }, true);
 
   const [insurance, financial, overview, nbs, ct, nhc] = await Promise.all([
@@ -279,6 +279,37 @@ export async function verifyDashboard(page, base, check) {
     await page.getByRole('combobox', {name: '原报披露频率'}).selectOption('年度');
     assert.match(await euro.textContent(), /HKD.*2025-12-31.*年度/);
     return 'Reported quarterly/TTM and native Hong Kong half-year without quarter interpolation';
+  }, true);
+
+  await check('dashboard/ivd-icl-and-shared-reporting', async () => {
+    const section = page.getByRole('combobox', {name: '经营指标专题'});
+    await page.getByRole('combobox', {name: '经营指标统计周期'}).selectOption('all');
+    for (const id of ['ivd', 'icl']) {
+      assert.ok(overview.sectors.some((s) => s.id === id && s.cohort.length >= 3));
+      await section.selectOption(id);
+      assert.ok(await page.locator('#operating-table tbody a[href="../ivd-icl/#' + id + '"]').count() > 0);
+    }
+    await page.getByRole('combobox', {name: '公司专题'}).selectOption('ophthalmology');
+    const mode = page.getByRole('combobox', {name: '财务期间'});
+    await mode.selectOption('quarter');
+    await page.getByRole('checkbox', {name: '爱尔眼科', exact: true}).check();
+    await page.getByRole('checkbox', {name: '德视佳', exact: true}).check();
+    assert.equal(await mode.inputValue(), 'quarter');
+    await mode.selectOption('native');
+    await page.getByRole('combobox', {name: '原报披露频率'}).selectOption('半年');
+    await page.getByRole('combobox', {name: '财务图表显示'}).selectOption('growth');
+    const reports = page.locator('#company-content .series-value');
+    assert.match(await reports.filter({hasText: '爱尔眼科'}).textContent(), /CNY.*|2026-06-30.*半年/);
+    assert.match(await reports.filter({hasText: '德视佳'}).textContent(), /2026-06-30.*半年/);
+    const aier = financial.records.find((r) => r.ticker === '300015.SZ' && r.period === '2026-06-30');
+    const before = financial.records.find((r) => r.ticker === '300015.SZ' && r.period === '2025-06-30');
+    near(await shown(page.locator('#company-content .plot'), '爱尔眼科'), (aier.revenue / before.revenue - 1) * 100);
+    await page.locator('#history-range').selectOption('1');
+    await page.locator('#range-basis').selectOption('calendar');
+    const output = page.locator('#export-content .series-legend');
+    assert.match(await output.textContent(), /较久未更新|N\/A/);
+    await page.locator('#range-basis').selectOption('series');
+    return 'New distinct subsector cohorts and matched actual A/H half-year disclosures';
   }, true);
 
   await check('dashboard/mobile-and-time-range', async () => {

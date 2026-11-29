@@ -1,0 +1,177 @@
+{
+  "prices": [
+    {
+      "id": "qh-202611",
+      "province": "青海",
+      "published": "2026-11-18",
+      "effective": "2026-12-01",
+      "status": "正式公布",
+      "source": "https://ybj.qinghai.gov.cn/20261118/90601f3830ca483aa71e86fab8e1ff6c/c.html",
+      "attachment": "2.检验类医疗服务价格项目及医保支付类别调整明细表",
+      "retired": "4.藏医修订及停用、检验停用医疗服务价格项目及医保支付类别调整明细表",
+      "first_row": 6,
+      "payment_col": 10,
+      "comparable": {
+        "012201000030000": "CAAR1000",
+        "012201000040000": "CAAD1000",
+        "012201000320000": "CAGR1000",
+        "012201000820000": "CAJY1000",
+        "012205000020000": "CEJB8000",
+        "012205001130000": "CEBD1000",
+        "012205001360000": "CECA1000",
+        "012205001740000": "CEQD1000",
+        "012205001760000": "CERV1000",
+        "012205001930000": "CEQH1000",
+        "012205001950000": "CEQL1000",
+        "012205002090000": "CERH1000",
+        "012205002120000": "CERL1000",
+        "012206001770000": "CGRA1000",
+        "012206001780000": "CGRB8000",
+        "012206001790000": "CGSL1000",
+        "012206001840000": "CGRH1000",
+        "012206001980000": "CGRW1000"
+      }
+    },
+    {
+      "id": "xj-202611",
+      "province": "新疆",
+      "published": "2026-11-23",
+      "effective": null,
+      "status": "征求意见稿",
+      "source": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202611/0e53565f3e8842038a25169308287f64.shtml",
+      "attachment": "附件1.检验类医疗服务价格项目（征求意见稿）",
+      "first_row": 7,
+      "payment_col": 11
+    }
+  ],
+  "vbp": {
+    "round": "安徽牵头 2024 年二十八省联盟 IVDLM-2024-01",
+    "region": "青海省",
+    "published": "2026-02-03",
+    "effective": "2026-02-10",
+    "source": "https://ybj.qinghai.gov.cn/20260203/7d26cca7731e4c2c8b9ed12e85614049/c.html",
+    "quantity_basis": "青海省首年协议量，沿用附件数量口径。仅汇总同一项目组，不计作实际采购。",
+    "brands": [
+      {
+        "pattern": "新产业生物医学",
+        "region": "境内品牌",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-08-14/1225471103.PDF"
+      },
+      {
+        "pattern": "郑州安图生物",
+        "region": "境内品牌",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225497024.PDF"
+      },
+      {
+        "pattern": "深圳迈瑞生物",
+        "region": "境内品牌",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225529856.PDF"
+      },
+      {
+        "pattern": "亚辉龙生物",
+        "region": "境内品牌",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225515269.PDF"
+      },
+      {
+        "pattern": "迈克生物",
+        "region": "境内品牌",
+        "source": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300463"
+      },
+      {
+        "pattern": "科美博阳",
+        "region": "境内品牌",
+        "source": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688468"
+      },
+      {
+        "pattern": "普门科技",
+        "region": "境内品牌",
+        "source": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688389"
+      },
+      {
+        "pattern": "基蛋生物",
+        "region": "境内品牌",
+        "source": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603387"
+      },
+      {
+        "pattern": "热景生物",
+        "region": "境内品牌",
+        "source": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688068"
+      },
+      {
+        "pattern": "roche|罗氏诊断",
+        "region": "境外品牌",
+        "source": "https://www.sipac.gov.cn/xzspj/ywtbggdt/202506/1dcb65221bdc41efbafd21d227b74ce9.shtml"
+      },
+      {
+        "pattern": "abbott|雅培",
+        "region": "境外品牌",
+        "source": "https://www.abbott.com/about-abbott.html"
+      },
+      {
+        "pattern": "贝克曼库尔特|beckman coulter",
+        "region": "境外品牌",
+        "source": "https://www.beckmancoulter.cn/about/"
+      },
+      {
+        "pattern": "西门子医学诊断|siemens healthcare",
+        "region": "境外品牌",
+        "source": "https://www.siemens-healthineers.com/about"
+      },
+      {
+        "pattern": "diasorin|索灵诊断",
+        "region": "境外品牌",
+        "source": "https://diasoringroup.com/en/group/overview"
+      }
+    ],
+    "events": [
+      {
+        "period": "2021",
+        "round": "安徽临床检验试剂省级集采",
+        "region": "安徽",
+        "status": "议价结果",
+        "detail": "88 个产品谈判成功，官方披露平均降幅 47.02%。",
+        "source": "https://ybj.wuhu.gov.cn/sjdt/8298825.html"
+      },
+      {
+        "period": "2023-07-26",
+        "round": "江西牵头肝功生化试剂",
+        "region": "福建",
+        "status": "落地执行",
+        "detail": "JX-HC2022-01。另有河北、新疆各自执行公告。",
+        "source": "https://ybj.fujian.gov.cn/zfxxgkzl/fdzdgknr/zcwj/202307/P020230712394646516627.pdf"
+      },
+      {
+        "period": "2024-11-26",
+        "round": "安徽牵头二十五省体外诊断试剂",
+        "region": "福建",
+        "status": "落地执行",
+        "detail": "官方公布执行通知与中选附件。",
+        "source": "https://ybj.fj.gov.cn/zfxxgkzl/fdzdgknr/qtyzdgkzfxx/202411/t20241106_6562892.htm"
+      },
+      {
+        "period": "2025-01-23",
+        "round": "江西肾功和心肌酶生化类检测试剂",
+        "region": "吉林",
+        "status": "执行通知发布",
+        "detail": "吉医保办〔2025〕2 号。",
+        "source": "https://xxgk.jl.gov.cn/PDFfile/202501/9045649.pdf"
+      },
+      {
+        "period": "2026-02-06",
+        "round": "安徽二十五省联盟（传染病八项等）",
+        "region": "宁夏",
+        "status": "第二年度续签",
+        "detail": "第二年度协议期至 2027 年 1 月 3 日。",
+        "source": "https://nxyp.ylbz.nx.gov.cn/cms/detail.html?CatalogId=2&infoId=24264"
+      },
+      {
+        "period": "2026-02-10",
+        "round": "安徽牵头二十八省（肿标、甲功）",
+        "region": "青海",
+        "status": "落地执行",
+        "detail": "覆盖中选供应及首年协议量明细。",
+        "source": "https://ybj.qinghai.gov.cn/20260203/7d26cca7731e4c2c8b9ed12e85614049/c.html"
+      }
+    ]
+  }
+}

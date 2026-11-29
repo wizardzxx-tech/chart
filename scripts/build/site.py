@@ -8,6 +8,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from build.financial_coverage import build as financial_coverage
 from build.operating_coverage import build as operating_coverage
 from build.dashboard import build as dashboard
+from build.diagnostics import build as diagnostics
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -26,6 +27,7 @@ def build(destination):
     financial_coverage(ROOT,destination)
     operating_coverage(ROOT,destination)
     dashboard(ROOT, destination)
+    diagnostics(ROOT, destination)
 
 
 if __name__ == "__main__":
