@@ -331,6 +331,7 @@ function exportsPanel() {
   const group = selector(tools, '产品专题', topics.map((x) => [x, sections[x]]), 'medical-devices', changeTopic);
   const source = selector(tools, '出口数据来源', [], null, changeSource);
   const product = selector(tools, '出口商品', [], null, render);
+  const heatSource = selector($('#export-heat-controls'), '出口热力图来源', [], null, renderHeat);
   const metrics = {amount: '月度金额', qty: '月度数量', asp: '单位出口金额', r3: '滚动三个月金额', ytd: '年内累计金额'};
   const measure = selector(tools, '出口指标', Object.entries(metrics).flatMap(([m, label]) => [[m, label], [m + '_yoy', label + '同比']]), 'amount', render);
   const panel = tag('article', null, 'chart-card');
@@ -342,6 +343,10 @@ function exportsPanel() {
   function changeTopic() {
     const options = [...new Set(values.filter((g) => g.topic === group.value).map((g) => g.origin))];
     fill(source, options.map((x) => [x, x]), '国贸通公开月报');
+    const paired = values.filter((g) => g.topic === group.value && g.points.some((r) => valid(r.amount_yoy)));
+    const comparable = [...new Set(paired.map((g) => g.origin))];
+    const heatOptions = [...new Set([...comparable, ...options])];
+    fill(heatSource, heatOptions.map((x) => [x, x]), comparable.includes('UN Comtrade 标准 HS6') ? 'UN Comtrade 标准 HS6' : comparable[0]);
     changeSource();
   }
   function changeSource() {
@@ -365,9 +370,20 @@ function exportsPanel() {
       'ASP同比', '滚动三月（美元）', '同比', '年内累计（美元）', '同比', '来源'], select.slice().reverse().map((r) =>
         [r.p, print(r.amount), signed(r.amount_yoy), print(r.qty), signed(r.qty_yoy), print(r.asp), signed(r.asp_yoy),
          print(r.r3), signed(r.r3_yoy), print(r.ytd), signed(r.ytd_yoy), link(r.source)]));
-    const peers = values.filter((s) => s.topic === group.value && s.origin === source.value && s.code.length === g.code.length);
-    const months = [...new Set(peers.flatMap((s) => s.points.filter((r) => valid(r.amount)).map((r) => r.p)))].sort().slice(-12);
-    grid($('#export-matrix'), ['产品', ...months], peers.slice(0, 24).map((s) => [s.label + ' · ' + s.code,
+    renderHeat();
+  }
+  function renderHeat() {
+    const peers = values.filter((s) => s.topic === group.value && s.origin === heatSource.value);
+    const months = range([...new Set(peers.flatMap((s) => s.points.filter((r) => valid(r.amount_yoy)).map((r) => r.p)))].sort(), (p) => p).slice(-12);
+    const label = $('#export-heat-coverage');
+    const matrix = $('#export-matrix');
+    if (!months.length) {
+      label.textContent = heatSource.value + ' · 当前缺少同口径上年同期金额，暂无可比同比。';
+      matrix.replaceChildren();
+      return;
+    }
+    label.textContent = `${heatSource.value} · Tier ${peers[0].tier} · ${months[0]} 至 ${months.at(-1)}`;
+    grid(matrix, ['产品／申报码', ...months], peers.slice(0, 24).map((s) => [s.label + ' · HS ' + s.code,
       ...months.map((p) => {
         const row = s.points.find((r) => r.p === p);
         return matrixButton(row?.amount_yoy, '%', '', '—', () => drill(s.label + ' · ' + p, [

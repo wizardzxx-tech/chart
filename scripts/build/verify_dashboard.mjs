@@ -115,6 +115,31 @@ export async function verifyDashboard(page, base, check) {
     return 'China CT monthly amount, 551 units, ASP and blank comparable periods';
   }, true);
 
+  if (overview.trade.some((s) => s.origin === 'UN Comtrade 标准 HS6' && s.code === '902212' && s.rows.length > 12)) {
+    await check('dashboard/export-comparable-history', async () => {
+      const raw = await json(page, url('medical-devices/public-data/devices.trade-hs6.json'));
+      const values = new Map(raw.records.filter((r) => r.code === '902212' && r.flow === 'X')
+        .map((r) => [r.period.slice(0, 7), r.amount]));
+      const latest = [...values.keys()].sort().at(-1);
+      const earlier = String(Number(latest.slice(0, 4)) - 1) + latest.slice(4);
+      const expected = (values.get(latest) / values.get(earlier) - 1) * 100;
+      assert.ok(Number.isFinite(expected), 'The official comparison period is absent');
+      await page.getByRole('combobox', {name: '出口热力图来源'}).selectOption('UN Comtrade 标准 HS6');
+      const cell = page.locator('#export-matrix tbody tr').filter({hasText: 'HS 902212'}).getByRole('button', {name: new RegExp(latest)});
+      assert.equal((await cell.textContent()).trim(), percent(expected));
+      assert.match(await page.locator('#export-heat-coverage').textContent(), /Tier 2/);
+      await page.getByRole('combobox', {name: '出口数据来源', exact: true}).selectOption('UN Comtrade 标准 HS6');
+      await page.getByRole('combobox', {name: '出口商品'}).selectOption(overview.trade.find((r) =>
+        r.origin === 'UN Comtrade 标准 HS6' && r.code === '902212').id);
+      await page.locator('#export-history summary').click();
+      const month = (lag) => {const d = new Date(latest + '-01'); d.setUTCMonth(d.getUTCMonth() - lag); return d.toISOString().slice(0, 7);};
+      const total = Array.from({length: 3}, (_, i) => values.get(month(i))).reduce((a, b) => a + b, 0);
+      assert.equal(await page.locator('#export-history tbody tr').first().locator('td').nth(7).textContent(), formatted(total));
+      await page.locator('#export-history summary').click();
+      return `Official CT ${latest} YoY ${percent(expected)} and 3-month amount ${formatted(total)} USD`;
+    }, true);
+  }
+
   await check('dashboard/company-turnover-and-native-periods', async () => {
     const metric = page.getByRole('combobox', {name: '财务指标'});
     const mode = page.getByRole('combobox', {name: '财务期间'});

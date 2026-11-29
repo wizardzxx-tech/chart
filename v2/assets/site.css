@@ -16,4 +16,4 @@
 .dashboard-entry p{font-size:.9rem;color:var(--muted)}
 .dashboard-entry a{background:var(--teal);color:#fff;text-decoration:none;padding:6px 13px;border-radius:3px;font-size:.9rem;font-weight:640}
 .dashboard-entry a:focus-visible{outline:3px solid #81b7a5;outline-offset:3px}
-@media(max-width:460px){.site-nav{gap:8px;flex-wrap:wrap;padding:11px 0}.site-nav .brand{min-width:100%}}
+@media(max-width:460px){.healthcare-home .site-nav{gap:8px;flex-wrap:wrap;padding:11px 0}.healthcare-home .site-nav .brand{min-width:100%}}

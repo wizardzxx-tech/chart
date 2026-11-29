@@ -27,6 +27,9 @@ METRICS = {
 CASH_FIELDS = ("dso", "dio", "dpo", "ccc")
 FINANCE = "pharmacy/public-data/financials.standard.json"
 END_DAYS = ("03-31", "06-30", "09-30", "12-31")
+HS_LABELS = {"902212": "CT", "901813": "MRI 及相关装置", "901812": "超声扫描装置",
+             "382219": "其他诊断或实验用试剂", "382213": "血型鉴定试剂", "902750": "光学分析仪器",
+             "902789": "其他理化分析仪器", "300241": "人用疫苗"}
 
 
 def quarter(period):
@@ -166,7 +169,8 @@ def trade_exports(root, conflict, status):
                 asp = number(r.get("asp")) if quantity is not None else None
                 code = r["code"]
                 key = f"{dataset}/{r['product']}/{code}/{unit or '-'}"
-                group = groups.setdefault(key, {"id": key, "label": r.get("product_label") or names.get(r["product"]) or code,
+                label = r.get("product_label") or names.get(r["product"]) or HS_LABELS.get(code, code)
+                group = groups.setdefault(key, {"id": key, "label": label,
                                                 "topic": topic, "origin": origin, "code": code, "tier": confidence,
                                                 "unit": unit, "updated": payload.get("updated_at"),
                                                 "status": status.get(dataset, {}).get("status"), "rows": [], "excluded": []})
