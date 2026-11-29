@@ -7,6 +7,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from build.financial_coverage import build as financial_coverage
 from build.operating_coverage import build as operating_coverage
+from build.dashboard import build as dashboard
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -24,6 +25,7 @@ def build(destination):
     copytree(ROOT / "v2", destination / "v2", dirs_exist_ok=True)
     financial_coverage(ROOT,destination)
     operating_coverage(ROOT,destination)
+    dashboard(ROOT, destination)
 
 
 if __name__ == "__main__":

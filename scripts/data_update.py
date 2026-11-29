@@ -31,7 +31,8 @@ SCHEDULES = {"daily", "weekly", "monthly", "manual"}
 FIELDS = "dataset_id topic source_name source_url source_format data_frequency check_frequency latest_data_period local_data_path updater_script automation_level validation_rules review_required".split()
 LABELS = {"pharmacy": "零售药房", "blood-products": "血制品", "vaccines": "疫苗",
           "ophthalmology": "眼科医院", "medical-insurance": "医保基金", "medical-services": "医疗服务量",
-          "api": "原料药", "medical-devices": "医疗器械", "biosimilars": "生物类似药", "insulin": "胰岛素"}
+          "api": "原料药", "medical-devices": "医疗器械", "biosimilars": "生物类似药", "insulin": "胰岛素",
+          "dashboard": "行业总览"}
 
 
 def read_json(path, fallback):

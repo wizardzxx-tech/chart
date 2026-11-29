@@ -9,3 +9,11 @@
 .home-footer a:focus-visible{outline:3px solid #81b7a5;outline-offset:3px}
 .home-visitor-count{display:inline-flex;align-items:center;gap:7px}
 .home-visitor-count img{vertical-align:middle}
+
+.dashboard-entry{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;background:#e6f0ec;border:1px solid #c4d9d2;border-left:4px solid var(--teal);padding:17px 20px;margin:0 0 29px}
+.dashboard-entry h2,.dashboard-entry p{margin:0;line-height:1.5}
+.dashboard-entry h2{font-size:1.3rem}
+.dashboard-entry p{font-size:.9rem;color:var(--muted)}
+.dashboard-entry a{background:var(--teal);color:#fff;text-decoration:none;padding:6px 13px;border-radius:3px;font-size:.9rem;font-weight:640}
+.dashboard-entry a:focus-visible{outline:3px solid #81b7a5;outline-offset:3px}
+@media(max-width:460px){.site-nav{gap:8px;flex-wrap:wrap;padding:11px 0}.site-nav .brand{min-width:100%}}

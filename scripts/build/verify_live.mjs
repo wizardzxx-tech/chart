@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {readFile,writeFile,appendFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
+import {verifyDashboard} from './verify_dashboard.mjs';
 
 const [base,manifestName,reportName]=process.argv.slice(2);
 const manifest=JSON.parse(await readFile(manifestName,'utf8'));
@@ -165,6 +166,7 @@ try {
     }
     return 'Dataset filters, SEC combined SG&A, and operating approval accessible';
   });
+  if (manifest.dashboard) await verifyDashboard(page, base, check);
 } finally {
   await browser.close();
 }

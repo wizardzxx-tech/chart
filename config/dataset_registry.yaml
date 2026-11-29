@@ -2054,3 +2054,29 @@ datasets:
   review_required: true
   section: company-stores
   incremental_start: '2025-01-01'
+
+- dataset_id: nbs.pharma-manufacturing
+  topic: dashboard
+  label: 规上医药制造业月度经营与工业增加值
+  source_name: 国家统计局 · 数据发布
+  source_url: https://www.stats.gov.cn/sj/zxfb/
+  source_format: HTML
+  data_frequency: monthly
+  check_frequency: monthly
+  latest_data_period: —
+  local_data_path: v2/dashboard/public-data/nbs.pharma-manufacturing.json
+  updater_script: scripts/updaters/nbs_pharma.py
+  adapter: nbs_pharma
+  automation_level: fully_automated
+  chart_binding: true
+  section: macro
+  review_required: false
+  incremental_start: '2025-01-01'
+  view: records
+  validation_rules:
+  - 核对规上医药制造业原表、同稿重复表、发布日和统计期
+  - 分开官方累计财务同比和单月工业增加值同比，保留1–2月合并期
+  contract:
+    comparison_metadata: [version]
+    min:
+      revenue: 0

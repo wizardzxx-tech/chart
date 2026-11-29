@@ -9,7 +9,8 @@ site=Path(sys.argv[1])
 output=Path(sys.argv[2])
 files=["update-center/status.json","biosimilars/data/medicare.json","medical-insurance/trends.json",
        "vaccines/center-updates.json","blood-products/center-updates.json",
-       "update-center/financial-coverage.json","update-center/operating-review.json","update-center/operating-metrics.json"]
+       "update-center/financial-coverage.json","update-center/operating-review.json","update-center/operating-metrics.json",
+       "dashboard/dashboard.json"]
 files.extend(str(x.relative_to(site/"v2")) for x in (site/"v2").glob("*/public-data/*.json"))
 hashes={f"v2/{x}":sha256((site/"v2"/x).read_bytes()).hexdigest() for x in files if (site/"v2"/x).exists()}
 
@@ -55,11 +56,13 @@ item=next((r["item"] for r in rows("biosimilars/public-data/cms.partb-values.jso
 cms_full=next((r["item"] for r in rows("biosimilars/public-data/cms.partb-values.json")
                if r["item"]["period"]=="2025FY" and r["item"]["code"]=="J0178" and r.get("approved_revision")),None)
 approved_op=rows("update-center/operating-metrics.json")
+dash = json.loads((site/"v2/dashboard/dashboard.json").read_text()) if (site/"v2/dashboard/dashboard.json").exists() else None
 data={"commit":known,"hashes":hashes,
       "finance":{**{k:finance[-1][k] for k in ("ticker","period")},
                  "quarter_revenue":finance[-1]["quarter"]["revenue"]} if finance else None,
       "cms":max(cms,default=None),"cms_value":item,"cms_full_year":cms_full,"monthly":monthly,
       "fresh_trade":fresh_trade,"reference_trade":reference_trade,
       "operating":next((r for r in reversed(approved_op) if r["metric"]=="plasma_collection"),None),
-      "agency":{"period":agency[-1]["period"],"total":agency[-1]["registered_agencies"]} if agency else None}
+      "agency":{"period":agency[-1]["period"],"total":agency[-1]["registered_agencies"]} if agency else None,
+      "dashboard": bool(dash)}
 output.write_text(json.dumps(data,indent=2)+"\n")

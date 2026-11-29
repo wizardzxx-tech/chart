@@ -42,6 +42,7 @@ jobs:
     outputs:
       ran: ${{ steps.check.outputs.ran }}
       incidents: ${{ steps.check.outputs.incidents }}
+      snapshot: ${{ steps.snapshot.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -118,12 +119,17 @@ jobs:
         run: |
           cp "$RUNNER_TEMP/chart-site/v2/update-center/financial-coverage.json" v2/update-center/
           cp "$RUNNER_TEMP/chart-site/v2/update-center/operating-review.json" v2/update-center/
+          cp "$RUNNER_TEMP/chart-site/v2/dashboard/dashboard.json" v2/dashboard/
           git add -- v2 logs
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Refresh and audit healthcare data'
           git push origin HEAD:main
+      - name: Record production snapshot
+        id: snapshot
+        if: inputs.apply && steps.check.outputs.ran == 'true'
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: steps.check.outputs.ran == 'true'
         with:
@@ -148,19 +154,47 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+      url: ${{ steps.pages.outputs.page_url || steps.pages_retry.outputs.page_url }}
     steps:
+      - name: Confirm staged snapshot is the current production commit
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SNAPSHOT: ${{ needs.update.outputs.snapshot }}
+        run: |
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ -z "$SNAPSHOT" || "$current" != "$SNAPSHOT" ]]; then
+            echo "A newer production commit is present. This snapshot was not deployed."
+            exit 1
+          fi
       - name: Check Pages configuration
         uses: actions/configure-pages@v5
       - name: Publish verified snapshot
         id: pages
+        continue-on-error: true
         uses: actions/deploy-pages@v4
         with:
-          timeout: 600000
+          timeout: 330000
+      - name: Wait for a concurrent publisher and recheck the commit
+        if: steps.pages.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SNAPSHOT: ${{ needs.update.outputs.snapshot }}
+        run: |
+          sleep 40
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          [[ "$current" == "$SNAPSHOT" ]]
+      - name: Retry Pages delivery
+        id: pages_retry
+        if: steps.pages.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 360000
   verify:
     needs: [update, deploy]
     if: ${{ !cancelled() && needs.update.result == 'success' && needs.update.outputs.ran == 'true' && inputs.apply && github.ref == 'refs/heads/main' }}

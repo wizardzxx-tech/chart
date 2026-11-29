@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="跟踪中国医药行业需求、产业景气、产品出口和上市公司基本面。">
+  <title>China Healthcare Dashboard · 中国医药行业基本面总览</title>
+  <link rel="canonical" href="https://wizardzxx-tech.github.io/chart/v2/dashboard/">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script defer src="vendor/plotly-basic-2.35.2.min.js"></script>
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-shell">
+    <nav class="site-nav dashboard-nav" aria-label="主导航">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">h</span><span>医药公开数据</span></a>
+      <div class="dashboard-nav-links">
+        <a href="./" aria-current="page">Healthcare Dashboard</a>
+        <a href="../#topics">行业专题</a>
+        <a href="../update-center/">数据更新中心</a>
+      </div>
+    </nav>
+    <main>
+      <header class="dashboard-heading">
+        <div>
+          <p class="dashboard-english">China Healthcare Dashboard</p>
+          <h1>中国医药行业基本面总览</h1>
+        </div>
+        <label class="field root-range">历史范围
+          <select id="history-range"><option value="3">近 3 年</option><option value="1">近 1 年</option><option value="5">近 5 年</option><option value="0">全部</option></select>
+        </label>
+      </header>
+      <nav class="dashboard-sections" aria-label="看板目录">
+        <a href="#macro">宏观与需求</a><a href="#momentum">行业景气</a><a href="#operating">行业经营</a><a href="#exports">出口追踪</a><a href="#fundamentals">公司基本面</a>
+      </nav>
+      <p id="dashboard-status" role="status">正在读取研究数据…</p>
+
+      <section id="macro" class="research-group">
+        <header><h2>宏观与需求</h2></header>
+        <div id="macro-grid" class="macro-grid"></div>
+      </section>
+
+      <section id="momentum" class="research-group">
+        <header><div><h2>行业景气矩阵</h2><p>固定样本的合并财报。点击单元格查看样本及当期、同期值。</p></div><div id="momentum-controls" class="controls"></div></header>
+        <div id="momentum-matrix" class="scroll-table"></div>
+      </section>
+
+      <section id="operating" class="research-group">
+        <header><div><h2>行业经营指标</h2><p>按指标保留统计期间、同比口径及原表证据。</p></div><div id="operating-controls" class="controls"></div></header>
+        <div id="operating-table" class="scroll-table"></div>
+      </section>
+
+      <section id="exports" class="research-group">
+        <header><div><h2>中国医药出口追踪</h2><p>各发布来源和税号独立计算。主要品类热力图仅显示可比同比。</p></div></header>
+        <div id="export-tools" class="controls chart-options"></div>
+        <div id="export-content"></div>
+        <details id="export-history"><summary>查看选中序列明细</summary><div class="scroll-table"></div></details>
+        <h3 class="minor-heading">同来源品类月度金额同比</h3>
+        <div id="export-matrix" class="scroll-table"></div>
+      </section>
+
+      <section id="fundamentals" class="research-group">
+        <header><div><h2>上市公司基本面</h2><p>合并财报，保留原币和披露频率。绝对额比较限同币种。</p></div></header>
+        <div id="company-tools" class="controls chart-options"></div>
+        <fieldset id="company-picks"><legend>比较公司</legend></fieldset>
+        <div id="company-content"></div>
+        <details id="company-evidence"><summary>查看公司数值和财报</summary><div class="scroll-table"></div></details>
+      </section>
+
+      <footer class="dashboard-footer">
+        <details id="sources"><summary>来源等级与数据状态</summary>
+          <p>Tier 1 监管、政府统计及公司原件。Tier 2 官方国际数据库和权威转引。Tier 3 已核验第三方公开数据。Tier 4 待核或冲突，仅在相关专题或更新中心追溯。</p>
+          <p>空白表示缺少可比值。已读取但无新一期、覆盖不完整、真实零值按各系列显示。</p>
+        </details>
+        <a href="../update-center/">数据更新与审核</a>
+      </footer>
+    </main>
+  </div>
+  <dialog id="evidence-dialog">
+    <div class="evidence-heading">
+      <h2 id="evidence-title">样本与来源</h2>
+      <form method="dialog"><button type="submit" class="control-button">关闭</button></form>
+    </div>
+    <div id="evidence-body"></div>
+  </dialog>
+</body>
+</html>
