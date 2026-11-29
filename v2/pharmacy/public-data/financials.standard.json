@@ -1,6 +1,6 @@
 {
   "dataset_id": "financials.standard",
-  "updated_at": "2026-11-30T00:20:00+08:00",
+  "updated_at": "2026-11-29T17:39:54+00:00",
   "source_files": [
     {
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22000028.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
@@ -76,6 +76,21 @@
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22002007.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
       "sha256": "bd523c731dfef9691b1a4714187ed9f26e6479c46536af9e5936f37359a7f74a",
       "bytes": 1922
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22002030.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "cc38b851b58e5bf784478c8bdd3f834a36995c069e4909c2632b9dd138b18fc5",
+      "bytes": 3644
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22002030.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "a0ca25c17620926b8f5afb654bc7ff834d0f99b79c844314645edcf76388c957",
+      "bytes": 3491
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22002030.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "6bed8da21937f0b8de5aac1e8cf56c49add4d2ef153de9abdbcf00c4f95dbe82",
+      "bytes": 1916
     },
     {
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22002252.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
@@ -243,6 +258,36 @@
       "bytes": 1925
     },
     {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22300244.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "83f1facb3aac2ab0073654ad29cbb070c9462169a07d2aa65bbb9f27288e1b71",
+      "bytes": 3746
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22300244.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "5b8b4be916b1bce18086f8695586af902d074103e7bbb616d04f35c7146f890f",
+      "bytes": 3515
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22300244.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "ae44424be42cf73046daddb5108615f27bfc64c0828d0b58536414127a039bac",
+      "bytes": 1929
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22300289.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "e3b6f5b031623075f62f70d8bd537f36db6042e70c32fec8fc59275c6b29aded",
+      "bytes": 3570
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22300289.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "14a727894fa4075e3dffd2328ec5f655b1e94bdb9fd2bfdc86b81e8d1f02abdd",
+      "bytes": 3440
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22300289.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "4e53e91d0f0244ef9126d4d7e7d3f958af7f5103800676d7b0b558a955ccffeb",
+      "bytes": 1888
+    },
+    {
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22300294.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
       "sha256": "279ad67d0e5e624f69292f7cddbf2e69920544a76b7264439c8a73336cc09dc6",
       "bytes": 3755
@@ -271,6 +316,51 @@
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22300318.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
       "sha256": "6f993f6809c4bd0f59d354ccc75ad24857cea0d48081730b48aa803cca3138cb",
       "bytes": 1921
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22300406.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "d969b9c2d15b32660c0fafcef933ec031e8d617189c55b81c65850f04569dbdf",
+      "bytes": 3645
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22300406.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "5352f4b6679f59e6ee8c363f55ddc188a4aca5eea4d062eb49d4c686f7e505b4",
+      "bytes": 3482
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22300406.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "83414b74db58662deeb70ea040886f18e892e328ad0011ca6bfb1c52befbfa1d",
+      "bytes": 1914
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22300463.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "be5762589c8e0b40d907eeb7e198319f9ad31693ae5a766dbc2c71a858ab2d50",
+      "bytes": 3776
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22300463.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "ffd625bcd5499196d0ac2d761c98947b8fb3fd9e8b20365f0abf5c77a4c1e384",
+      "bytes": 3480
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22300463.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "6f4ce356116dcfe7250289d0184c6d54f754ffbbe9202986cd6a17d2565bc4b8",
+      "bytes": 1925
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22300482.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "99b29d8cda97dfb5e7276ebca92f18ebbe54c35cb07914a89051d04b3addeaf5",
+      "bytes": 3658
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22300482.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "914cfc9c4d52789de801f1af90670f2fd3a065042deb8e6866833b1652628790",
+      "bytes": 3493
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22300482.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "10bcc08c70c2661e37b243b3d0897538d8a8b36363fbc84feb40ebefdcd83792",
+      "bytes": 1925
     },
     {
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22300583.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
@@ -318,6 +408,21 @@
       "bytes": 1925
     },
     {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22300685.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "7943541c3d1adf37fccf51b26e02a61d0b8b1b0f4a5edad5984c1cf523396aef",
+      "bytes": 3586
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22300685.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "0e5bdd9d838db08f75800c3fc77ef9431e92d9c89ed90994a94346b24ffa9137",
+      "bytes": 3479
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22300685.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "8afa17d206f316b59fdb351c170586ee70f20a98d1951a093bb3b7608f3f3424",
+      "bytes": 1915
+    },
+    {
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22300702.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
       "sha256": "c7d785c2ffb3a60fd3caaca005bb7b8cf4bd1106c3627d698cbd1e8f8f345892",
       "bytes": 3713
@@ -348,6 +453,21 @@
       "bytes": 1885
     },
     {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22300832.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "b633f22e5029f70073db113d16406fc1cb38f7f66565122d5c131c05dc336f76",
+      "bytes": 3618
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22300832.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "ace80d794432a74d5bc3efda4fa06887a0ab4b0d963aa053813fd8abfab72a7a",
+      "bytes": 3504
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22300832.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "dbcdc576b8514c78c33c118a1765786377334302c48b64db10b73e3d6b7efc94",
+      "bytes": 1929
+    },
+    {
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22300841.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
       "sha256": "57d7de95d1ff8ae94298c09c15a19f22117a5db8963f5cb201c459e9e3df820b",
       "bytes": 3550
@@ -376,6 +496,21 @@
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22301017.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
       "sha256": "9d1e3a602dff3c70b97ca80f1b6a17aa3eb39f24ec9d4eb053aec519e845c376",
       "bytes": 1909
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22301060.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "381ecfdb99ddcee237c0962bfdb6f71150a4cc3cfaa47a1edea293caca823fb8",
+      "bytes": 3668
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22301060.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "23192302b215f57bfc8f1ed023f59d58f7d4503ad6326fd26f02cb8e53017b32",
+      "bytes": 3445
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22301060.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "3ae9f34b6d7e3e9c7976e0e977b4c52b12dec7cef20c718d3a1ae652989bf885",
+      "bytes": 1911
     },
     {
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22301103.SZ%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
@@ -738,6 +873,21 @@
       "bytes": 1926
     },
     {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22603387.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "812ccd95a8f6d7f3899735c38a0e324da32041c47d2005d57451a6ff2cd38c80",
+      "bytes": 3589
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22603387.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "3f8f16f4980e66921c30cf459f498c1797b5499cda8c31d220d758db9fcf57cd",
+      "bytes": 3479
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22603387.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "62218c6b2d474705491dd090f5763d735cc09c968f044b549f1603b6338a7b4b",
+      "bytes": 1918
+    },
+    {
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22603392.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
       "sha256": "ae12714847f21fb3851f66997603e51ba3968ba26c17b3762d2889777558b51e",
       "bytes": 3779
@@ -768,6 +918,21 @@
       "bytes": 1912
     },
     {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22603658.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "864d34cfa1aa82934a22b360b9d039b65c8e5f64c05dd82c3e8ef0f78489d05e",
+      "bytes": 3786
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22603658.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "6dffd322a655eb2833ca9690dc734e9b227cc3598909fdf1238c4725918dd788",
+      "bytes": 3497
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22603658.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "6cfcafc73b857808e448af0ec75458f6b45709ce9b2a8b4cb6802c1f050731da",
+      "bytes": 1929
+    },
+    {
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22603707.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
       "sha256": "89855673c9eb807c309eda4db2a6e7c856a8a768483b2fc3fb4d67618df542c9",
       "bytes": 3647
@@ -781,6 +946,21 @@
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22603707.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
       "sha256": "0a0c3c823fda7236bd3fb6a05d532f5c1deb4b49515e4102b87087875c51d19f",
       "bytes": 1931
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22603882.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "2213de03f30704a4bca513cdebb49f723e3ac4f183b4ace872679fb170e37565",
+      "bytes": 3608
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22603882.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "f82f03d07119fca6b20775c957c139de3fdacfb5a48a32a8e199efcf78d807b9",
+      "bytes": 3500
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22603882.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "4a945af5eba11e47031a705cbb07dd33bdc87593163bccaf570f9dfe5fd2822b",
+      "bytes": 1923
     },
     {
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22603883.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
@@ -918,6 +1098,36 @@
       "bytes": 1915
     },
     {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22688289.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "28b22c6da640f5e599245039a26725cc1a04c42e6fdcff30183be19d7c3bf15a",
+      "bytes": 3686
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22688289.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "68aa3a100aa03a6139a6c774315a35f2912c53fea8cfb389178ccac03e68e1d1",
+      "bytes": 3503
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22688289.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "c7594f7c73e0c09e3c99ca9eb88fd9fa56e0ed074da237cbaaa74fcdf7b3c77c",
+      "bytes": 1922
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22688298.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "75d3edb8c22337001a2cc9970f0127e877d6ac65c1ce8f610fdc4dfab2947263",
+      "bytes": 3608
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22688298.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "2bc54156d2c9a72b1ff4015938ea8d88f89714a28d868e738a91475eb7ecad58",
+      "bytes": 3500
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22688298.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "6446ac47723abcf69559fdb1a0c6e7eb180fd3f5e434c887c5a9586315692b6c",
+      "bytes": 1936
+    },
+    {
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22688319.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
       "sha256": "3fffc8821e9314fc1b2582a6724b5efbf97752082de42a2a2c9fa7a795f2d2ad",
       "bytes": 3553
@@ -946,6 +1156,81 @@
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22688336.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
       "sha256": "cd881972a5d0c4b7b6ccb748508fb067d735f47b1ad73b597a3cdecfa6328645",
       "bytes": 1874
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22688338.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "23c994c82df9acacf1f06e2ea3015c3685fd80bdaf3c4e3883ba39bb42d2bb86",
+      "bytes": 3601
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22688338.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "a4bc4730889d5bdd1ec47b20b72b2a0e769ca285b78f5508fc488407465b7d46",
+      "bytes": 3434
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22688338.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "c947f9c4fac11142261e9790462f9aed748b7952f345c532474227ce24087f73",
+      "bytes": 1899
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22688389.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "cf2f08de60a638cc9996c48be99405469c57456977ae6d1c800cd0335d6a079b",
+      "bytes": 3539
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22688389.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "e97116ccf2a83cf0fba0dfa25cdfc41343bf4c2818b150b1ef3abd02629b7c3b",
+      "bytes": 3474
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22688389.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "2dfbce4d5070f4531624ffe6afa3eb87ed892241e22e57831df9b83369b9ede6",
+      "bytes": 1913
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22688399.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "ac8635612f51718a271874ff57ebea01ce3b95f60ad88570c4d0f931e923e9f9",
+      "bytes": 3555
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22688399.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "4151755072d0cfb4713eee9c42ee7726f09b3746d74c7bcb2f8bd78c7866ea45",
+      "bytes": 3434
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22688399.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "ed0e90b8fdf814a7a8ed5ab1273d0bdbac63e59f7904737fd79b5ac57b870caa",
+      "bytes": 1906
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22688468.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "f25ac56d1743feac4c5930c5eb4b2f71210a3533ed54a623b47f21021b8f13cf",
+      "bytes": 3492
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22688468.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "1c05898020099db998f6c6d9bfa7b1a5a7587a899eba622c7415a018dce1c379",
+      "bytes": 3439
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22688468.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "7b294c5d85afdd4caeee12fef305b7c9a2bda8375b18c2424509fa4b6124d7e3",
+      "bytes": 1910
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22688575.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "0e1167bc2c177a58b48f4668a609a85adbf8d8aea00c490094308067edba3d6d",
+      "bytes": 3681
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22688575.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "cdbc4e2a3169a680223dd9194a9619ad850219ffcfdd8fe880c24b9c003459cd",
+      "bytes": 3470
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22688575.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "dcee77921989ce2e66e67195efac67529cc763d949eb20b3c9f796fd8f304953",
+      "bytes": 1918
     },
     {
       "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22688670.SH%22%29%28REPORT_DATE%3E%3D%272024-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
@@ -9985,6 +10270,7 @@
         "fiscal_year_end": "12-31",
         "document_url": null,
         "topics": [
+          "ivd",
           "medical-devices"
         ]
       },
@@ -17156,6 +17442,7 @@
         "fiscal_year_end": "12-31",
         "document_url": null,
         "topics": [
+          "ivd",
           "medical-devices"
         ]
       },
@@ -24407,6 +24694,7 @@
         "fiscal_year_end": "12-31",
         "document_url": null,
         "topics": [
+          "ivd",
           "medical-devices"
         ]
       },
@@ -31576,6 +31864,7 @@
         "fiscal_year_end": "12-31",
         "document_url": "https://pdf.dfcfw.com/pdf/H2_AN202504281664022602_1.pdf",
         "topics": [
+          "ivd",
           "medical-devices"
         ]
       },
@@ -38827,6 +39116,7 @@
         "fiscal_year_end": "12-31",
         "document_url": null,
         "topics": [
+          "ivd",
           "medical-devices"
         ]
       },
@@ -46078,6 +46368,7 @@
         "fiscal_year_end": "12-31",
         "document_url": "https://pdf.dfcfw.com/pdf/H2_AN202508271735508232_1.pdf",
         "topics": [
+          "ivd",
           "medical-devices"
         ]
       },
@@ -53329,6 +53620,7 @@
         "fiscal_year_end": "12-31",
         "document_url": null,
         "topics": [
+          "ivd",
           "medical-devices"
         ]
       },
@@ -60580,6 +60872,7 @@
         "fiscal_year_end": "12-31",
         "document_url": "https://pdf.dfcfw.com/pdf/H2_AN202603301820872272_1.pdf",
         "topics": [
+          "ivd",
           "medical-devices"
         ]
       },
@@ -67831,6 +68124,7 @@
         "fiscal_year_end": "12-31",
         "document_url": null,
         "topics": [
+          "ivd",
           "medical-devices"
         ]
       },
@@ -75082,6 +75376,7 @@
         "fiscal_year_end": "12-31",
         "document_url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225529856.PDF",
         "topics": [
+          "ivd",
           "medical-devices"
         ]
       },
@@ -82333,6 +82628,7 @@
         "fiscal_year_end": "12-31",
         "document_url": null,
         "topics": [
+          "ivd",
           "medical-devices"
         ]
       },
@@ -85283,7 +85579,7 @@
         },
         "accounting": "中国企业会计准则",
         "fiscal_year_end": "12-31",
-        "document_url": "https://pdf.dfcfw.com/pdf/H2_AN202610291831172123_1.pdf",
+        "document_url": null,
         "topics": [
           "pharmacy"
         ]
