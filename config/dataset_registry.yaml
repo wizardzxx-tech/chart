@@ -2065,6 +2065,7 @@ datasets:
   check_frequency: monthly
   latest_data_period: —
   local_data_path: v2/dashboard/public-data/nbs.pharma-manufacturing.json
+  related_paths: [v2/dashboard/dashboard.json]
   updater_script: scripts/updaters/nbs_pharma.py
   adapter: nbs_pharma
   automation_level: fully_automated
