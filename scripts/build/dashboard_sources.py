@@ -50,17 +50,36 @@ def previous_year(period):
     return str(int(period[:4]) - 1) + period[4:]
 
 
-def series(identifier, title, unit, period_type, scope, topic, points, *, comparable=False, latest_status=None):
+def series(identifier, title, unit, period_type, scope, topic, points, *, comparable=False, latest_status=None,
+           change_type=None, signed_flow=False, cadence=None):
+    change_type = change_type or {"%": "points", "天": "days"}.get(unit, "percent")
     clean = sorted((p for p in points if p["tier"] < 4 and p["v"] is not None), key=lambda p: p["p"])
-    if comparable:
-        known = {p["p"]: p for p in clean}
-        for p in clean:
-            baseline = known.get(previous_year(p["p"]))
-            if p["yoy"] is None and baseline and not (p["qualifier"] or baseline["qualifier"]):
+    known = {p["p"]: p for p in clean}
+    for p in clean:
+        if change_type == "published":
+            continue
+        baseline = known.get(previous_year(p["p"]))
+        if signed_flow and baseline:
+            before, after = baseline["v"], p["v"]
+            if before <= 0 or after < 0:
+                p["yoy_status"] = "转盈" if before < 0 < after else "转亏" if after < 0 < before else "基期非正"
+                p["yoy"] = None
+                continue
+        if p["yoy"] is not None:
+            continue
+        if comparable and baseline and not (p["qualifier"] or baseline["qualifier"]):
+            if change_type in ("points", "days", "amount"):
+                p["yoy"] = p["v"] - baseline["v"]
+                p["yoy_kind"] = "可比同期差值"
+            else:
                 p["yoy"] = growth(p["v"], baseline["v"])
                 p["yoy_kind"] = "同比" if p["yoy"] is not None else None
+        if p["yoy"] is None:
+            p["yoy_status"] = ("估计值或下限" if p["qualifier"] or (baseline and baseline["qualifier"]) else
+                               "基期非正" if comparable and baseline and baseline["v"] <= 0 else "缺少可比同比")
     return {"id": identifier, "title": title, "unit": unit, "period_type": period_type,
-            "scope": scope, "topic": topic, "points": clean, "latest_status": latest_status}
+            "scope": scope, "topic": topic, "points": clean, "latest_status": latest_status,
+            "change_type": change_type, "cadence": cadence}
 
 
 def pooled(root):
@@ -96,7 +115,8 @@ def pooled(root):
             if kind == "单月" and key == "balance":
                 continue
             result.append(series(f"fund/{kind}/{key}", title, "亿元", kind, scope, "medical-insurance",
-                                 group[key], comparable=True, latest_status="相邻累计期未核准" if not group[key] else None))
+                                 group[key], comparable=True, change_type="amount" if key == "balance" else "percent",
+                                 latest_status="相邻累计期未核准" if not group[key] else None))
     return result
 
 
@@ -143,7 +163,7 @@ def pharmacy(root):
     last_row = store_rows[-1]
     pending = last_row["季度"] + " 暂缺可比披露" if not last_row["门店总数（家）"] else None
     sales.append(series("stores/cn", "全国药店数", "家", "期末", "中康 CMH 及核验转引，排除反推值",
-                        "pharmacy", national, comparable=True, latest_status=pending))
+                        "pharmacy", national, comparable=True, latest_status=pending, cadence="季度"))
     roster = read(root, "pharmacy/company-stores.json")
     wanted = {"603939", "603233", "603883", "002727", "301017", "605266"}
     for company in roster["companies"]:
@@ -181,10 +201,12 @@ def manufacture(root):
                         note="1–2月合并" if row["period"][5:7] == "02" else
                              "利润总额÷营业收入" if field == "profit_margin" else None)
                   for row in records if row.get(field) is not None]
-        result.append(series("nbs/" + field, title, unit, kind, population, "dashboard", points))
+        rule = {"change_type": "published" if "value_added" in field else "points" if field == "profit_margin" else "percent",
+                "comparable": field == "profit_margin", "signed_flow": field == "profit"}
+        result.append(series("nbs/" + field, title, unit, kind, population, "dashboard", points, **rule))
         if kind == "累计":
             annual = [{**p, "p": p["p"][:4]} for p in points if p["p"].endswith("-12")]
-            result.append(series("nbs/annual/" + field, title, unit, "年度", population, "dashboard", annual))
+            result.append(series("nbs/annual/" + field, title, unit, "年度", population, "dashboard", annual, **rule))
     return result
 
 
@@ -248,7 +270,7 @@ def eyes(root):
     values = [point(r["end"], r["hospitals"], r["url"], note=r["detail"]) for c in net if c["code"] == "300015"
               for r in c["records"] if "中国内地" in r["detail"]]
     result.append(series("eyes/hospitals", "爱尔眼科境内眼科医院", "家", "期末", "中国内地上市公司网络，剔除并购基金",
-                         "ophthalmology", values, comparable=True))
+                         "ophthalmology", values, comparable=True, cadence="半年度"))
     return result
 
 

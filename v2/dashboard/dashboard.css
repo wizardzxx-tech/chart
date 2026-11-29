@@ -6,6 +6,8 @@
 .dashboard-nav-links a[aria-current],.dashboard-sections a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
 .dashboard-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:27px 0 18px}
 .dashboard-heading h1{margin:2px 0 0;font-size:clamp(1.6rem,3vw,2.45rem);letter-spacing:-.035em;line-height:1.2}
+.dashboard-preferences{justify-content:flex-end;align-items:end;gap:7px 12px}
+.dashboard-preferences .control-button{font-size:.85rem}
 .dashboard-english{font-size:.91rem;color:var(--teal);font-weight:650;margin:0}
 .dashboard-sections{gap:10px 23px;border-bottom:1px solid var(--line);padding:0 0 14px}
 #dashboard-status{margin:12px 0;color:var(--muted);font-size:.88rem}
@@ -25,11 +27,23 @@
 .plot.tall{height:275px}
 .series-legend{align-items:flex-start;gap:4px 12px;font-size:.84rem;padding:1px 0 4px}
 .series-legend span{font-variant-numeric:tabular-nums}
+.series-value{display:grid;align-content:start;gap:1px;padding:4px 11px 4px 0;line-height:1.36}
+.series-name,.series-value small{color:var(--muted);font-size:.78rem}
+.series-primary{font-size:1.04rem;font-variant-numeric:tabular-nums;font-weight:690}
+[data-direction=up]{color:#117457}
+[data-direction=down]{color:#a33f42}
+[data-direction=flat]{color:#526a73}
+.chart-notice{background:#f7f3e8;border-left:3px solid #ac812e;color:#6e561f;margin:4px 0;padding:4px 7px;font-size:.78rem}
+.chart-axis{padding:3px 0 0;min-height:21px}
+.snapshot-heading{display:flex;align-items:end;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.snapshot-heading h3{align-self:center}
+.snapshot-heading .field{min-width:min(320px,100%)}
 .data-caption{border-top:1px solid var(--line);margin-top:4px;padding-top:7px;color:var(--muted);font-size:.8rem}
 .data-caption summary{cursor:pointer}
 .data-caption p{margin:3px 0}
 .data-caption a,.data-link{color:var(--teal);text-underline-offset:2px}
 .field{display:inline-grid;gap:3px;font-size:.82rem;font-weight:610;color:var(--muted);max-width:100%}
+.field[hidden]{display:none}
 .field select,.control-button{background:#fff;border:1px solid #bbcdc8;border-radius:4px;color:var(--ink);min-height:35px;padding:4px 28px 4px 9px;font:500 .875rem/1.35 inherit}
 .field select{font:inherit;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg width='12' height='8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%234f666d' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center;max-width:100%}
 .control-button{padding:5px 10px;cursor:pointer;font:inherit}
@@ -48,8 +62,10 @@
 .matrix button{display:block;border:0;border-radius:3px;width:100%;padding:5px 7px;font:inherit;cursor:pointer;color:#203746;background:var(--cell,#f1f5f4);white-space:nowrap}
 .matrix button small{display:block;color:#3c5861;font-size:.71rem;margin-top:2px}
 #operating-table td:nth-child(2){min-width:180px}
-#operating-table td:nth-child(7){min-width:174px}
 #operating-table td:nth-child(8){white-space:nowrap}
+#operating-table td:nth-child(9){min-width:190px}
+.change-cell{font-variant-numeric:tabular-nums}
+.change-cell:not([data-direction]){color:var(--muted)}
 .sparkline{width:90px;height:22px;display:block}
 #company-picks{padding:5px 10px 9px;margin:0 0 8px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px}
 #company-picks legend{font-size:.82rem;color:var(--muted)}
@@ -68,3 +84,4 @@ dialog::backdrop{background:#102f43a6}
 tr[data-state=partial] td:first-child{border-left:3px solid #ae812c}
 @media(max-width:850px){.dashboard-shell{width:calc(100% - 36px)}.plot{height:200px}.dashboard-nav-links{gap:11px}}
 @media(max-width:650px){.dashboard-shell{width:calc(100% - 24px)}.dashboard-nav{min-height:0;align-items:start;padding:10px 0;flex-wrap:wrap;gap:7px}.dashboard-nav-links{width:100%}.dashboard-heading{gap:8px;padding:20px 0 12px;align-items:start}.dashboard-heading h1{font-size:1.6rem}.macro-grid{grid-template-columns:1fr}.dashboard-sections{gap:8px 14px}.chart-card{padding:9px 9px 7px}.plot{height:200px}.research-group{margin:20px 0}.dashboard-footer{flex-wrap:wrap}.field select{max-width:calc(100vw - 54px)}}
+@media(max-width:650px){.dashboard-heading{flex-wrap:wrap}.dashboard-preferences{justify-content:flex-start;margin-top:3px}.snapshot-heading .field{min-width:0}}

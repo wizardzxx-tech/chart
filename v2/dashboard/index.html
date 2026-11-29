@@ -27,9 +27,15 @@
           <p class="dashboard-english">China Healthcare Dashboard</p>
           <h1>中国医药行业基本面总览</h1>
         </div>
-        <label class="field root-range">历史范围
-          <select id="history-range"><option value="3">近 3 年</option><option value="1">近 1 年</option><option value="5">近 5 年</option><option value="0">全部</option></select>
-        </label>
+        <div class="controls dashboard-preferences">
+          <label class="field">全局显示
+            <select id="display-mode"><option value="growth">YoY Growth / 同比变化</option><option value="absolute">Absolute Value / 绝对值</option></select>
+          </label>
+          <label class="field root-range">历史范围
+            <select id="history-range"><option value="3">近 3 年</option><option value="1">近 1 年</option><option value="5">近 5 年</option><option value="0">全部</option></select>
+          </label>
+          <button type="button" id="reset-dashboard" class="control-button">恢复默认设置</button>
+        </div>
       </header>
       <nav class="dashboard-sections" aria-label="看板目录">
         <a href="#macro">宏观与需求</a><a href="#momentum">行业景气</a><a href="#operating">行业经营</a><a href="#exports">出口追踪</a><a href="#fundamentals">公司基本面</a>
@@ -47,12 +53,14 @@
       </section>
 
       <section id="operating" class="research-group">
-        <header><div><h2>行业经营指标</h2><p>按指标保留统计期间、同比口径及原表证据。</p></div><div id="operating-controls" class="controls"></div></header>
+        <header><div><h2>行业经营指标</h2><p>增速变化为相邻可比期同比之差。筛选和排序区分周期与单位。</p></div><div id="operating-controls" class="controls"></div></header>
         <div id="operating-table" class="scroll-table"></div>
       </section>
 
       <section id="exports" class="research-group">
         <header><div><h2>中国医药出口追踪</h2><p>各发布来源和税号独立计算。主要品类热力图仅显示可比同比。</p></div></header>
+        <div id="export-snapshot"></div>
+        <h3 class="minor-heading">Historical Momentum / 历史趋势</h3>
         <div id="export-tools" class="controls chart-options"></div>
         <div id="export-content"></div>
         <details id="export-history"><summary>查看选中序列明细</summary><div class="scroll-table"></div></details>
@@ -73,7 +81,7 @@
       <footer class="dashboard-footer">
         <details id="sources"><summary>来源等级与数据状态</summary>
           <p>Tier 1 监管、政府统计及公司原件。Tier 2 官方国际数据库和权威转引。Tier 3 已核验第三方公开数据。Tier 4 待核或冲突，仅在相关专题或更新中心追溯。</p>
-          <p>空白表示缺少可比值。已读取但无新一期、覆盖不完整、真实零值按各系列显示。</p>
+          <p>N/A 表示当前口径缺少可比数值。绿色表示数值上升，红色表示数值下降。周转天数或费用率的经济含义需要结合具体科目判断。</p>
         </details>
         <a href="../update-center/">数据更新与审核</a>
       </footer>
