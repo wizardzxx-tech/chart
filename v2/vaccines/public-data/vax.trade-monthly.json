@@ -1,34 +1,90 @@
 {
   "dataset_id": "vax.trade-monthly",
-  "updated_at": "2026-11-27T19:03:17+00:00",
+  "updated_at": "2026-11-29T05:57:06+00:00",
   "source_files": [
     {
       "url": "https://comtradeapi.un.org/public/v1/getDATariffline/C/M/HS?reporterCode=156&period=202401%2C202402%2C202403%2C202404%2C202405%2C202406%2C202407%2C202408%2C202409%2C202410%2C202411%2C202412",
-      "sha256": "f187c358c55cc4cc4d1bb113ef01ba1dc8ce1fc73506de44adadd4a0e75047d4",
+      "sha256": "3ff6e37ddb775ba88adcf3e4e14c0c73759558bb9ad42605f94840b88a0e281f",
       "bytes": 6044
     },
     {
       "url": "https://comtradeapi.un.org/public/v1/getDATariffline/C/M/HS?reporterCode=156&period=202501%2C202502%2C202503%2C202504%2C202505%2C202506%2C202507%2C202508%2C202509%2C202510%2C202511%2C202512",
-      "sha256": "521c3442c33af89e73ffef06a0e06631bf52944cd98740a2e527c04641939e08",
+      "sha256": "c3e776ec66c37dfeb575ddb3f01ab6f629514979350bc0b302892f98ee740cbb",
       "bytes": 58
     },
     {
       "url": "https://comtradeapi.un.org/public/v1/getDATariffline/C/M/HS?reporterCode=156&period=202601%2C202602%2C202603%2C202604%2C202605%2C202606%2C202607%2C202608%2C202609%2C202610",
-      "sha256": "13944f0913a7ae5d580a502d0adfc321de13c11098628b0a072530a743ec7bd6",
+      "sha256": "521c3442c33af89e73ffef06a0e06631bf52944cd98740a2e527c04641939e08",
       "bytes": 58
     },
     {
-      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202409&cmdCode=30024100&flowCode=X&maxRecords=500",
-      "sha256": "668a013b43b80ce89c84fd1982b74dcc02818394588d66a8e299e0a3ec7ab71c",
-      "bytes": 13375
+      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202408&cmdCode=30024100&flowCode=X&maxRecords=500",
+      "sha256": "c9b7fca68bec1e0fc0339b3c15dc1b21f25c91dfce1a93ed60edcf8aa4dd1d89",
+      "bytes": 16369
     },
     {
-      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202409&cmdCode=30024100&flowCode=M&maxRecords=500",
-      "sha256": "4308a9fd004d319d71c617d88b78f0b95fb9d66af44a8fa9abad9763aa5bebdd",
-      "bytes": 2516
+      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202408&cmdCode=30024100&flowCode=M&maxRecords=500",
+      "sha256": "cd2bf9a906ac23bb1a0cde6feec6927b6c592eeba18788df6e27150c6e540074",
+      "bytes": 3114
     }
   ],
   "records": [
+    {
+      "id": "30024100/202408/M",
+      "period": "2024-08-01",
+      "year": 2024,
+      "flow": "M",
+      "code": "30024100",
+      "product": "30024100",
+      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202408&cmdCode=30024100&flowCode=M&maxRecords=500",
+      "source": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202408&cmdCode=30024100&flowCode=M&maxRecords=500",
+      "unit": "kg",
+      "basis": "monthly original HS",
+      "method": "UN Comtrade 官方公开预览",
+      "amount": 294784014.0,
+      "qty": 73339.0,
+      "provenance": {
+        "sha256": "cd2bf9a906ac23bb1a0cde6feec6927b6c592eeba18788df6e27150c6e540074",
+        "revision": "2025-06-12T12:46:48.9133333",
+        "checksum": -1107957674
+      },
+      "world": [
+        294784014.0,
+        73339.0,
+        "估算状态未提供",
+        "逐伙伴合计",
+        1.0
+      ],
+      "asp": null
+    },
+    {
+      "id": "30024100/202408/X",
+      "period": "2024-08-01",
+      "year": 2024,
+      "flow": "X",
+      "code": "30024100",
+      "product": "30024100",
+      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202408&cmdCode=30024100&flowCode=X&maxRecords=500",
+      "source": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202408&cmdCode=30024100&flowCode=X&maxRecords=500",
+      "unit": "kg",
+      "basis": "monthly original HS",
+      "method": "UN Comtrade 官方公开预览",
+      "amount": 24868551.0,
+      "qty": 23457.0,
+      "provenance": {
+        "sha256": "c9b7fca68bec1e0fc0339b3c15dc1b21f25c91dfce1a93ed60edcf8aa4dd1d89",
+        "revision": "2025-06-12T12:46:48.9133333",
+        "checksum": -1107957674
+      },
+      "world": [
+        24868551.0,
+        23457.0,
+        "估算状态未提供",
+        "逐伙伴合计",
+        0.99918
+      ],
+      "asp": null
+    },
     {
       "id": "30024100/202409/M",
       "period": "2024-09-01",
