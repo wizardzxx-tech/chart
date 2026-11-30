@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T04:21:33+00:00",
+  "generated_at": "2026-11-30T04:30:24+00:00",
   "datasets": [
     {
       "dataset_id": "pharmacy.stores",
@@ -771,15 +771,9 @@
       "monitoring_enabled": true,
       "chart_binding": false,
       "latest_data_period": "2025",
-      "last_checked": "2026-11-30T00:19:23+00:00",
-      "last_source_success": "2026-11-30T00:19:23+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
+      "last_source_success": "2026-11-30T04:30:24+00:00",
       "recent_log": [
-        {
-          "time": "2026-11-27T13:01:41+00:00",
-          "status": "No new data",
-          "detail": "已检查官方目录。",
-          "period": "2025"
-        },
         {
           "time": "2026-11-27T13:48:40+00:00",
           "status": "No new data",
@@ -842,6 +836,12 @@
         },
         {
           "time": "2026-11-30T00:19:23+00:00",
+          "status": "No new data",
+          "detail": "已检查官方目录。",
+          "period": "2025"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
           "status": "No new data",
           "detail": "已检查官方目录。",
           "period": "2025"
@@ -868,16 +868,10 @@
       "monitoring_enabled": true,
       "chart_binding": true,
       "latest_data_period": "2026-10",
-      "last_checked": "2026-11-30T00:19:23+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
       "last_success": "2026-11-27T07:59:08+00:00",
-      "last_source_success": "2026-11-30T00:19:23+00:00",
+      "last_source_success": "2026-11-30T04:30:24+00:00",
       "recent_log": [
-        {
-          "time": "2026-11-27T13:01:41+00:00",
-          "status": "No new data",
-          "detail": "已检查官方目录。",
-          "period": "2026-10"
-        },
         {
           "time": "2026-11-27T13:48:40+00:00",
           "status": "No new data",
@@ -940,6 +934,12 @@
         },
         {
           "time": "2026-11-30T00:19:23+00:00",
+          "status": "No new data",
+          "detail": "已检查官方目录。",
+          "period": "2026-10"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
           "status": "No new data",
           "detail": "已检查官方目录。",
           "period": "2026-10"
@@ -1063,14 +1063,8 @@
       "monitoring_enabled": true,
       "chart_binding": false,
       "latest_data_period": "2026-03",
-      "last_checked": "2026-11-30T00:19:23+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
       "recent_log": [
-        {
-          "time": "2026-11-27T13:01:41+00:00",
-          "status": "Source unavailable",
-          "detail": "HTTP 412 · www.nhc.gov.cn",
-          "period": "2026-03"
-        },
         {
           "time": "2026-11-27T13:48:40+00:00",
           "status": "Source unavailable",
@@ -1133,6 +1127,12 @@
         },
         {
           "time": "2026-11-30T00:19:23+00:00",
+          "status": "Source unavailable",
+          "detail": "HTTP 412 · www.nhc.gov.cn",
+          "period": "2026-03"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
           "status": "Source unavailable",
           "detail": "HTTP 412 · www.nhc.gov.cn",
           "period": "2026-03"
@@ -1735,16 +1735,10 @@
       "chart_binding": false,
       "data_url": "../biosimilars/public-data/fda.drugsfda.json",
       "latest_data_period": "2026-10-16",
-      "last_checked": "2026-11-30T00:19:23+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
       "last_success": "2026-11-27T05:53:01+00:00",
-      "last_source_success": "2026-11-29T17:39:54+00:00",
+      "last_source_success": "2026-11-30T04:30:24+00:00",
       "recent_log": [
-        {
-          "time": "2026-11-27T13:01:41+00:00",
-          "status": "No new data",
-          "detail": "已核对来源与已发布记录。",
-          "period": "2026-10-16"
-        },
         {
           "time": "2026-11-27T13:48:40+00:00",
           "status": "No new data",
@@ -1810,12 +1804,18 @@
           "status": "Source unavailable",
           "detail": "HTTP 500 · api.fda.gov",
           "period": "2026-10-16"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
+          "status": "No new data",
+          "detail": "已核对来源与已发布记录。",
+          "period": "2026-10-16"
         }
       ],
-      "status": "Source unavailable",
-      "detail": "HTTP 500 · api.fda.gov",
+      "status": "No new data",
+      "detail": "已核对来源与已发布记录。",
       "eligible_cloud_check": true,
-      "last_extracted": "2026-11-29T17:39:54+00:00",
+      "last_extracted": "2026-11-30T04:30:24+00:00",
       "quality_notes": [],
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125514"
     },
@@ -1835,16 +1835,10 @@
       "chart_binding": false,
       "data_url": "../insulin/public-data/fda.insulins.json",
       "latest_data_period": "2026-10-23",
-      "last_checked": "2026-11-30T00:19:23+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
       "last_success": "2026-11-27T05:53:01+00:00",
-      "last_source_success": "2026-11-30T00:19:23+00:00",
+      "last_source_success": "2026-11-30T04:30:24+00:00",
       "recent_log": [
-        {
-          "time": "2026-11-27T13:01:41+00:00",
-          "status": "No new data",
-          "detail": "已核对来源与已发布记录。",
-          "period": "2026-10-23"
-        },
         {
           "time": "2026-11-27T13:48:40+00:00",
           "status": "No new data",
@@ -1910,12 +1904,18 @@
           "status": "No new data",
           "detail": "已核对来源与已发布记录。",
           "period": "2026-10-23"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
+          "status": "No new data",
+          "detail": "已核对来源与已发布记录。",
+          "period": "2026-10-23"
         }
       ],
       "status": "No new data",
       "detail": "已核对来源与已发布记录。",
       "eligible_cloud_check": true,
-      "last_extracted": "2026-11-30T00:19:23+00:00",
+      "last_extracted": "2026-11-30T04:30:24+00:00",
       "quality_notes": [],
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761326"
     },
@@ -1935,16 +1935,10 @@
       "chart_binding": false,
       "data_url": "../biosimilars/public-data/nih.clinical-trials.json",
       "latest_data_period": "2025-05-25",
-      "last_checked": "2026-11-30T00:19:23+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
       "last_success": "2026-11-27T07:54:37+00:00",
-      "last_source_success": "2026-11-30T00:19:23+00:00",
+      "last_source_success": "2026-11-30T04:30:24+00:00",
       "recent_log": [
-        {
-          "time": "2026-11-27T13:01:41+00:00",
-          "status": "No new data",
-          "detail": "已核对来源与已发布记录。",
-          "period": "2025-05-25"
-        },
         {
           "time": "2026-11-27T13:48:40+00:00",
           "status": "No new data",
@@ -2010,12 +2004,18 @@
           "status": "No new data",
           "detail": "已核对来源与已发布记录。",
           "period": "2025-05-25"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
+          "status": "No new data",
+          "detail": "已核对来源与已发布记录。",
+          "period": "2025-05-25"
         }
       ],
       "status": "No new data",
       "detail": "已核对来源与已发布记录。",
       "eligible_cloud_check": true,
-      "last_extracted": "2026-11-30T00:19:23+00:00",
+      "last_extracted": "2026-11-30T04:30:24+00:00",
       "quality_notes": [],
       "source": "https://clinicaltrials.gov/study/NCT04967508"
     },
@@ -2134,14 +2134,8 @@
       "monitoring_enabled": true,
       "chart_binding": false,
       "latest_data_period": "—",
-      "last_checked": "2026-11-30T00:19:23+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
       "recent_log": [
-        {
-          "time": "2026-11-27T13:01:41+00:00",
-          "status": "Source unavailable",
-          "detail": "HTTP 412 · www.nmpa.gov.cn",
-          "period": "—"
-        },
         {
           "time": "2026-11-27T13:48:40+00:00",
           "status": "Source unavailable",
@@ -2207,6 +2201,12 @@
           "status": "Source unavailable",
           "detail": "HTTP 412 · www.nmpa.gov.cn",
           "period": "—"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
+          "status": "Source unavailable",
+          "detail": "HTTP 412 · www.nmpa.gov.cn",
+          "period": "—"
         }
       ],
       "status": "Source unavailable",
@@ -2229,15 +2229,9 @@
       "monitoring_enabled": true,
       "chart_binding": false,
       "latest_data_period": "—",
-      "last_checked": "2026-11-30T00:19:23+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
       "last_source_success": "2026-11-30T00:19:23+00:00",
       "recent_log": [
-        {
-          "time": "2026-11-27T13:01:41+00:00",
-          "status": "No new data",
-          "detail": "已检查官方目录。",
-          "period": "—"
-        },
         {
           "time": "2026-11-27T13:48:40+00:00",
           "status": "No new data",
@@ -2303,13 +2297,20 @@
           "status": "No new data",
           "detail": "已检查官方目录。",
           "period": "—"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
+          "status": "Validation failed",
+          "detail": "ValueError: day is out of range for month",
+          "period": "—"
         }
       ],
-      "status": "No new data",
-      "detail": "已检查官方目录。",
+      "status": "Validation failed",
+      "detail": "ValueError: day is out of range for month",
       "eligible_cloud_check": true,
       "quality_notes": [],
-      "source": "https://www.nhsa.gov.cn/col/col104/index.html"
+      "source": "https://www.nhsa.gov.cn/col/col104/index.html",
+      "subtasks": []
     },
     {
       "dataset_id": "filings.exchange-notices",
@@ -2326,15 +2327,9 @@
       "monitoring_enabled": true,
       "chart_binding": false,
       "latest_data_period": "—",
-      "last_checked": "2026-11-30T00:19:23+00:00",
-      "last_source_success": "2026-11-30T00:19:23+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
+      "last_source_success": "2026-11-30T04:30:24+00:00",
       "recent_log": [
-        {
-          "time": "2026-11-27T13:01:41+00:00",
-          "status": "Pending review",
-          "detail": "28 份来源文件待审核。",
-          "period": "—"
-        },
         {
           "time": "2026-11-27T13:48:40+00:00",
           "status": "Pending review",
@@ -2400,6 +2395,12 @@
           "status": "Pending review",
           "detail": "30 份来源文件待审核。",
           "period": "—"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
+          "status": "Pending review",
+          "detail": "30 份来源文件待审核。",
+          "period": "—"
         }
       ],
       "status": "Pending review",
@@ -2414,9 +2415,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "000403.SZ",
@@ -2425,9 +2426,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "000739.SZ",
@@ -2436,9 +2437,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "002001.SZ",
@@ -2447,9 +2448,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "002007.SZ",
@@ -2458,9 +2459,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "002030.SZ",
@@ -2469,9 +2470,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "002252.SZ",
@@ -2480,9 +2481,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "002332.SZ",
@@ -2491,9 +2492,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "002399.SZ",
@@ -2502,9 +2503,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "002524.SZ",
@@ -2513,9 +2514,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "002550.SZ",
@@ -2524,9 +2525,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "002562.SZ",
@@ -2535,9 +2536,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "002727.SZ",
@@ -2546,9 +2547,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "002880.SZ",
@@ -2557,9 +2558,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "01093.HK",
@@ -2568,9 +2569,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "01801.HK",
@@ -2579,9 +2580,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "01846.HK",
@@ -2590,9 +2591,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "02179.HK",
@@ -2601,9 +2602,9 @@
           "status": "records",
           "attempted": true,
           "count": 1,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "02197.HK",
@@ -2612,9 +2613,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "02219.HK",
@@ -2623,9 +2624,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "02480.HK",
@@ -2634,9 +2635,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "02627.HK",
@@ -2645,9 +2646,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "02696.HK",
@@ -2656,9 +2657,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "03309.HK",
@@ -2667,9 +2668,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "03933.HK",
@@ -2678,9 +2679,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "06660.HK",
@@ -2689,9 +2690,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "06955.HK",
@@ -2700,9 +2701,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300015.SZ",
@@ -2711,9 +2712,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300122.SZ",
@@ -2722,9 +2723,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300142.SZ",
@@ -2733,9 +2734,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300244.SZ",
@@ -2744,9 +2745,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300289.SZ",
@@ -2755,9 +2756,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300294.SZ",
@@ -2766,9 +2767,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300318.SZ",
@@ -2777,9 +2778,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300406.SZ",
@@ -2788,9 +2789,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300463.SZ",
@@ -2799,9 +2800,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300482.SZ",
@@ -2810,9 +2811,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300583.SZ",
@@ -2821,9 +2822,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300601.SZ",
@@ -2832,9 +2833,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300633.SZ",
@@ -2843,9 +2844,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300685.SZ",
@@ -2854,9 +2855,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300702.SZ",
@@ -2865,9 +2866,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300760.SZ",
@@ -2876,9 +2877,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300832.SZ",
@@ -2887,9 +2888,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300841.SZ",
@@ -2898,9 +2899,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "301017.SZ",
@@ -2909,9 +2910,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "301060.SZ",
@@ -2920,9 +2921,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "301103.SZ",
@@ -2931,9 +2932,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "301126.SZ",
@@ -2942,9 +2943,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "301207.SZ",
@@ -2953,9 +2954,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "301239.SZ",
@@ -2964,9 +2965,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "301267.SZ",
@@ -2975,9 +2976,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "301301.SZ",
@@ -2986,9 +2987,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "301408.SZ",
@@ -2997,9 +2998,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "600085.SH",
@@ -3008,9 +3009,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "600161.SH",
@@ -3019,9 +3020,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "600216.SH",
@@ -3030,9 +3031,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "600267.SH",
@@ -3041,9 +3042,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "600276.SH",
@@ -3052,9 +3053,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "600488.SH",
@@ -3063,9 +3064,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "600521.SH",
@@ -3074,9 +3075,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "600789.SH",
@@ -3085,9 +3086,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "600829.SH",
@@ -3096,9 +3097,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "600833.SH",
@@ -3107,9 +3108,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "600867.SH",
@@ -3118,9 +3119,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "600998.SH",
@@ -3129,9 +3130,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603079.SH",
@@ -3140,9 +3141,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603087.SH",
@@ -3151,9 +3152,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603233.SH",
@@ -3162,9 +3163,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603235.SH",
@@ -3173,9 +3174,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603368.SH",
@@ -3184,9 +3185,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603387.SH",
@@ -3195,9 +3196,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603392.SH",
@@ -3206,9 +3207,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603538.SH",
@@ -3217,9 +3218,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603658.SH",
@@ -3228,9 +3229,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603707.SH",
@@ -3239,9 +3240,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603882.SH",
@@ -3250,9 +3251,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603883.SH",
@@ -3261,9 +3262,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603939.SH",
@@ -3272,9 +3273,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "605266.SH",
@@ -3283,9 +3284,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "605507.SH",
@@ -3294,9 +3295,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688062.SH",
@@ -3305,9 +3306,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688177.SH",
@@ -3316,9 +3317,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688185.SH",
@@ -3327,9 +3328,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688271.SH",
@@ -3338,9 +3339,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688276.SH",
@@ -3349,9 +3350,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688289.SH",
@@ -3360,9 +3361,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688298.SH",
@@ -3371,9 +3372,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688319.SH",
@@ -3382,9 +3383,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688336.SH",
@@ -3393,9 +3394,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688338.SH",
@@ -3404,9 +3405,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688389.SH",
@@ -3415,9 +3416,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688399.SH",
@@ -3426,9 +3427,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688468.SH",
@@ -3437,9 +3438,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688575.SH",
@@ -3448,9 +3449,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688670.SH",
@@ -3459,9 +3460,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688739.SH",
@@ -3470,9 +3471,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688765.SH",
@@ -3481,9 +3482,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "920575.BJ",
@@ -3492,9 +3493,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "ABBV.US",
@@ -3503,9 +3504,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "AMGN.US",
@@ -3514,9 +3515,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "BIIB.US",
@@ -3525,9 +3526,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "BMY.US",
@@ -3536,9 +3537,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "GEHC.US",
@@ -3547,9 +3548,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "GSK.US",
@@ -3558,9 +3559,9 @@
           "status": "records",
           "attempted": true,
           "count": 9,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "JNJ.US",
@@ -3569,9 +3570,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "LLY.US",
@@ -3580,9 +3581,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "MRK.US",
@@ -3591,9 +3592,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "NVO.US",
@@ -3602,9 +3603,9 @@
           "status": "records",
           "attempted": true,
           "count": 3,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "NVS.US",
@@ -3613,9 +3614,9 @@
           "status": "records",
           "attempted": true,
           "count": 2,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "PFE.US",
@@ -3624,9 +3625,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "PHG.US",
@@ -3635,9 +3636,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "REGN.US",
@@ -3646,9 +3647,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "SNY.US",
@@ -3657,9 +3658,9 @@
           "status": "records",
           "attempted": true,
           "count": 2,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "SVA.US",
@@ -3668,9 +3669,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "VTRS.US",
@@ -3679,9 +3680,9 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "window_start": "2026-11-08",
+          "window_start": "2026-11-09",
           "pages": 1,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         }
       ],
       "coverage": {
@@ -3714,16 +3715,10 @@
       "chart_binding": true,
       "data_url": "../pharmacy/public-data/financials.standard.json",
       "latest_data_period": "2026-09-30",
-      "last_checked": "2026-11-30T00:19:23+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
       "last_success": "2026-11-29T17:39:54+00:00",
-      "last_source_success": "2026-11-30T00:19:23+00:00",
+      "last_source_success": "2026-11-30T04:30:24+00:00",
       "recent_log": [
-        {
-          "time": "2026-11-27T13:01:41+00:00",
-          "status": "No new data",
-          "detail": "已核对来源与已发布记录。",
-          "period": "2026-09-30"
-        },
         {
           "time": "2026-11-27T13:48:40+00:00",
           "status": "No new data",
@@ -3789,977 +3784,1076 @@
           "status": "Partial success",
           "detail": "已核对来源与已发布记录。 成功 69/88，失败 0，未覆盖 0，修订待审 19。",
           "period": "2026-09-30"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
+          "status": "Partial success",
+          "detail": "已核对来源与已发布记录。 成功 22/88，失败 0，未覆盖 0，修订待审 66。",
+          "period": "2026-09-30"
         }
       ],
       "status": "Partial success",
-      "detail": "已核对来源与已发布记录。 成功 69/88，失败 0，未覆盖 0，修订待审 19。",
+      "detail": "已核对来源与已发布记录。 成功 22/88，失败 0，未覆盖 0，修订待审 66。",
       "eligible_cloud_check": true,
       "chart_applied_at": "2026-11-29T17:39:54+00:00",
-      "last_extracted": "2026-11-30T00:19:23+00:00",
+      "last_extracted": "2026-11-30T04:30:24+00:00",
       "quality_notes": [
-        "002030.SZ: 来源值有变，保留上次通过校验的数据",
-        "300244.SZ: 来源值有变，保留上次通过校验的数据",
-        "300289.SZ: 来源值有变，保留上次通过校验的数据",
-        "300406.SZ: 来源值有变，保留上次通过校验的数据",
-        "300463.SZ: 来源值有变，保留上次通过校验的数据",
-        "300482.SZ: 来源值有变，保留上次通过校验的数据",
-        "300685.SZ: 来源值有变，保留上次通过校验的数据",
-        "300832.SZ: 来源值有变，保留上次通过校验的数据",
-        "301060.SZ: 来源值有变，保留上次通过校验的数据",
-        "603387.SH: 来源值有变，保留上次通过校验的数据",
-        "603658.SH: 来源值有变，保留上次通过校验的数据",
-        "603882.SH: 来源值有变，保留上次通过校验的数据",
-        "688289.SH: 来源值有变，保留上次通过校验的数据",
-        "688298.SH: 来源值有变，保留上次通过校验的数据",
-        "688338.SH: 来源值有变，保留上次通过校验的数据",
-        "688389.SH: 来源值有变，保留上次通过校验的数据",
-        "688399.SH: 来源值有变，保留上次通过校验的数据",
-        "688468.SH: 来源值有变，保留上次通过校验的数据",
-        "688575.SH: 来源值有变，保留上次通过校验的数据"
+        "000028.SZ: 来源值有变，保留上次通过校验的数据",
+        "000403.SZ: 来源值有变，保留上次通过校验的数据",
+        "000739.SZ: 来源值有变，保留上次通过校验的数据",
+        "002001.SZ: 来源值有变，保留上次通过校验的数据",
+        "002007.SZ: 来源值有变，保留上次通过校验的数据",
+        "002252.SZ: 来源值有变，保留上次通过校验的数据",
+        "002332.SZ: 来源值有变，保留上次通过校验的数据",
+        "002399.SZ: 来源值有变，保留上次通过校验的数据",
+        "002524.SZ: 来源值有变，保留上次通过校验的数据",
+        "002550.SZ: 来源值有变，保留上次通过校验的数据",
+        "002562.SZ: 来源值有变，保留上次通过校验的数据",
+        "002727.SZ: 来源值有变，保留上次通过校验的数据",
+        "002880.SZ: 来源值有变，保留上次通过校验的数据",
+        "300015.SZ: 来源值有变，保留上次通过校验的数据",
+        "300122.SZ: 来源值有变，保留上次通过校验的数据",
+        "300142.SZ: 来源值有变，保留上次通过校验的数据",
+        "300294.SZ: 来源值有变，保留上次通过校验的数据",
+        "300318.SZ: 来源值有变，保留上次通过校验的数据",
+        "300583.SZ: 来源值有变，保留上次通过校验的数据",
+        "300601.SZ: 来源值有变，保留上次通过校验的数据",
+        "300633.SZ: 来源值有变，保留上次通过校验的数据",
+        "300702.SZ: 来源值有变，保留上次通过校验的数据",
+        "300760.SZ: 来源值有变，保留上次通过校验的数据",
+        "300841.SZ: 来源值有变，保留上次通过校验的数据",
+        "301017.SZ: 来源值有变，保留上次通过校验的数据",
+        "301103.SZ: 来源值有变，保留上次通过校验的数据",
+        "301126.SZ: 来源值有变，保留上次通过校验的数据",
+        "301207.SZ: 来源值有变，保留上次通过校验的数据",
+        "301239.SZ: 来源值有变，保留上次通过校验的数据",
+        "301267.SZ: 来源值有变，保留上次通过校验的数据",
+        "301301.SZ: 来源值有变，保留上次通过校验的数据",
+        "301408.SZ: 来源值有变，保留上次通过校验的数据",
+        "600085.SH: 来源值有变，保留上次通过校验的数据",
+        "600161.SH: 来源值有变，保留上次通过校验的数据",
+        "600216.SH: 来源值有变，保留上次通过校验的数据",
+        "600267.SH: 来源值有变，保留上次通过校验的数据",
+        "600276.SH: 来源值有变，保留上次通过校验的数据",
+        "600488.SH: 来源值有变，保留上次通过校验的数据",
+        "600521.SH: 来源值有变，保留上次通过校验的数据",
+        "600789.SH: 来源值有变，保留上次通过校验的数据",
+        "600829.SH: 来源值有变，保留上次通过校验的数据",
+        "600833.SH: 来源值有变，保留上次通过校验的数据",
+        "600867.SH: 来源值有变，保留上次通过校验的数据",
+        "600998.SH: 来源值有变，保留上次通过校验的数据",
+        "603079.SH: 来源值有变，保留上次通过校验的数据",
+        "603087.SH: 来源值有变，保留上次通过校验的数据",
+        "603233.SH: 来源值有变，保留上次通过校验的数据",
+        "603235.SH: 来源值有变，保留上次通过校验的数据",
+        "603368.SH: 来源值有变，保留上次通过校验的数据",
+        "603392.SH: 来源值有变，保留上次通过校验的数据",
+        "603538.SH: 来源值有变，保留上次通过校验的数据",
+        "603707.SH: 来源值有变，保留上次通过校验的数据",
+        "603883.SH: 来源值有变，保留上次通过校验的数据",
+        "603939.SH: 来源值有变，保留上次通过校验的数据",
+        "605266.SH: 来源值有变，保留上次通过校验的数据",
+        "605507.SH: 来源值有变，保留上次通过校验的数据",
+        "688062.SH: 来源值有变，保留上次通过校验的数据",
+        "688177.SH: 来源值有变，保留上次通过校验的数据",
+        "688185.SH: 来源值有变，保留上次通过校验的数据",
+        "688271.SH: 来源值有变，保留上次通过校验的数据",
+        "688276.SH: 来源值有变，保留上次通过校验的数据",
+        "688319.SH: 来源值有变，保留上次通过校验的数据",
+        "688336.SH: 来源值有变，保留上次通过校验的数据",
+        "688670.SH: 来源值有变，保留上次通过校验的数据",
+        "688739.SH: 来源值有变，保留上次通过校验的数据",
+        "920575.BJ: 来源值有变，保留上次通过校验的数据"
       ],
       "subtasks": [
         {
           "id": "000028.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "000403.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "000739.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "002001.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "002007.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "002030.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "002252.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "002332.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "002399.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "002524.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "002550.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "002562.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "002727.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "002880.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "300015.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "300122.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "300142.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "300244.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300289.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300294.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "300318.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "300406.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300463.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300482.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300583.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "300601.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "300633.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "300685.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300702.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "300760.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "300832.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300841.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "301017.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "301060.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "301103.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "301126.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "301207.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "301239.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "301267.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "301301.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "301408.SZ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "600085.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "600161.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "600216.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "600267.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "600276.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "600488.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "600521.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "600789.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "600829.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "600833.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "600867.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "600998.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "603079.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "603087.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "603233.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "603235.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "603368.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "603387.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603392.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "603538.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "603658.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603707.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "603882.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603883.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "603939.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "605266.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "605507.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "688062.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "688177.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "688185.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "688271.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "688276.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "688289.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688298.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688319.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "688336.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "688338.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688389.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688399.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688468.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688575.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "pending_revision",
+          "status": "unchanged",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00",
-          "detail": "来源值有变，保留上次通过校验的数据"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "688670.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "688739.SH",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "688765.SH",
@@ -4770,18 +4864,19 @@
           "count": 9,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "920575.BJ",
           "kind": "company",
           "period": "2026-09-30",
-          "status": "unchanged",
+          "status": "pending_revision",
           "attempted": true,
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00",
+          "detail": "来源值有变，保留上次通过校验的数据"
         },
         {
           "id": "AMGN.US",
@@ -4792,7 +4887,7 @@
           "count": 11,
           "latest_period": "2026-09-30",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "LLY.US",
@@ -4804,20 +4899,20 @@
           "latest_period": "2026-09-30",
           "detail": "缺项 capex",
           "observed_period": "2026-09-30",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         }
       ],
       "coverage": {
         "configured": 88,
         "checked": 88,
-        "successful": 69,
+        "successful": 22,
         "previously_verified": 0,
         "failed": 0,
         "uncovered": 0,
-        "pending_revision": 19,
-        "no_new": 69,
-        "actual_data": 69,
-        "latest": 69
+        "pending_revision": 66,
+        "no_new": 22,
+        "actual_data": 22,
+        "latest": 22
       },
       "source": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=000028"
     },
@@ -13438,15 +13533,9 @@
       "monitoring_enabled": true,
       "chart_binding": false,
       "latest_data_period": "—",
-      "last_checked": "2026-11-30T00:19:23+00:00",
-      "last_source_success": "2026-11-30T00:19:23+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
+      "last_source_success": "2026-11-30T04:30:24+00:00",
       "recent_log": [
-        {
-          "time": "2026-11-27T13:01:41+00:00",
-          "status": "Pending review",
-          "detail": "1 份来源文件待审核。",
-          "period": "—"
-        },
         {
           "time": "2026-11-27T13:48:40+00:00",
           "status": "Pending review",
@@ -13512,6 +13601,12 @@
           "status": "Pending review",
           "detail": "1 份来源文件待审核。",
           "period": "—"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
+          "status": "Pending review",
+          "detail": "1 份来源文件待审核。",
+          "period": "—"
         }
       ],
       "status": "Pending review",
@@ -13536,16 +13631,10 @@
       "chart_binding": false,
       "data_url": "../biosimilars/public-data/fda.research-actions.json",
       "latest_data_period": "2026-11-24",
-      "last_checked": "2026-11-30T00:19:23+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
       "last_success": "2026-11-28T12:43:17+00:00",
-      "last_source_success": "2026-11-30T00:19:23+00:00",
+      "last_source_success": "2026-11-30T04:30:24+00:00",
       "recent_log": [
-        {
-          "time": "2026-11-27T13:01:41+00:00",
-          "status": "No new data",
-          "detail": "已核对来源与已发布记录。",
-          "period": "2026-11-20"
-        },
         {
           "time": "2026-11-27T13:48:40+00:00",
           "status": "No new data",
@@ -13611,12 +13700,18 @@
           "status": "No new data",
           "detail": "已核对来源与已发布记录。",
           "period": "2026-11-24"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
+          "status": "No new data",
+          "detail": "已核对来源与已发布记录。",
+          "period": "2026-11-24"
         }
       ],
       "status": "No new data",
       "detail": "已核对来源与已发布记录。",
       "eligible_cloud_check": true,
-      "last_extracted": "2026-11-30T00:19:23+00:00",
+      "last_extracted": "2026-11-30T04:30:24+00:00",
       "quality_notes": [],
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761202"
     },
@@ -15785,16 +15880,10 @@
       "monitoring_enabled": true,
       "chart_binding": false,
       "latest_data_period": "2026-09-30",
-      "last_checked": "2026-11-30T00:19:23+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
       "last_success": "2026-11-30T02:08:55+00:00",
-      "last_source_success": "2026-11-30T00:19:23+00:00",
+      "last_source_success": "2026-11-30T04:30:24+00:00",
       "recent_log": [
-        {
-          "time": "2026-11-27T18:43:42+00:00",
-          "status": "Pending review",
-          "detail": "3 份来源文件待审核。",
-          "period": "2026-09-30"
-        },
         {
           "time": "2026-11-27T19:03:17+00:00",
           "status": "Pending review",
@@ -15860,17 +15949,25 @@
           "status": "Updated",
           "detail": "核对后回填 44 条 IVD／ICL 披露指标。",
           "period": "2026-09-30"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
+          "status": "Partial success",
+          "detail": "19 份来源文件待审核。 成功 9/14，失败 5，未覆盖 0，修订待审 0。",
+          "period": "2026-09-30"
         }
       ],
       "status": "Partial success",
-      "detail": "17 份来源文件待审核。 成功 9/12，失败 3，未覆盖 0，修订待审 0。",
+      "detail": "19 份来源文件待审核。 成功 9/14，失败 5，未覆盖 0，修订待审 0。",
       "eligible_cloud_check": true,
       "chart_applied_at": "2026-11-30T02:08:55+00:00",
-      "last_extracted": "2026-11-30T00:19:23+00:00",
+      "last_extracted": "2026-11-30T04:30:24+00:00",
       "quality_notes": [
         "002030.SZ: 2026年三季度报告: 现有规则无可确认字段",
         "300463.SZ: 2026年三季度报告: 现有规则无可确认字段",
-        "301060.SZ: 2026年三季度报告: 现有规则无可确认字段"
+        "301060.SZ: 2026年三季度报告: 现有规则无可确认字段",
+        "603658.SH: 安图生物2026年第三季度报告: 现有规则无可确认字段",
+        "688389.SH: 深圳普门科技股份有限公司2026年第三季度报告: 现有规则无可确认字段"
       ],
       "subtasks": [
         {
@@ -15890,7 +15987,7 @@
           "attempted": true,
           "count": 3,
           "detail": "2026年三季度报告: 现有规则无可确认字段",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300244.SZ",
@@ -15898,9 +15995,9 @@
           "period": "2026-11-30",
           "status": "records",
           "attempted": true,
-          "count": 8,
+          "count": 25,
           "detail": "2026年第三季度报告披露提示性公告: 现有规则无可确认字段",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300463.SZ",
@@ -15917,9 +16014,9 @@
           "period": "2026-11-30",
           "status": "records",
           "attempted": true,
-          "count": 1,
+          "count": 2,
           "detail": "2026年三季度报告: 现有规则无可确认字段",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "300832.SZ",
@@ -15927,9 +16024,9 @@
           "period": "2026-11-30",
           "status": "records",
           "attempted": true,
-          "count": 7,
+          "count": 11,
           "detail": "2026年第三季度报告披露提示性公告: 现有规则无可确认字段",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "301060.SZ",
@@ -15948,7 +16045,7 @@
           "attempted": true,
           "count": 3,
           "detail": "天坛生物2026年第三季度报告: 现有规则无可确认字段",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603087.SH",
@@ -15958,7 +16055,16 @@
           "attempted": true,
           "count": 4,
           "detail": "2026年第三季度报告: 现有规则无可确认字段",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
+        },
+        {
+          "id": "603658.SH",
+          "kind": "issuer PDF",
+          "period": "2026-11-30",
+          "status": "failed",
+          "attempted": true,
+          "count": 0,
+          "detail": "安图生物2026年第三季度报告: 现有规则无可确认字段"
         },
         {
           "id": "603882.SH",
@@ -15966,9 +16072,9 @@
           "period": "2026-11-30",
           "status": "records",
           "attempted": true,
-          "count": 1,
+          "count": 14,
           "detail": "广州金域医学检验集团股份有限公司2026年第三季度报告: 现有规则无可确认字段",
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "603939.SH",
@@ -15977,7 +16083,16 @@
           "status": "records",
           "attempted": true,
           "count": 4,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
+        },
+        {
+          "id": "688389.SH",
+          "kind": "issuer PDF",
+          "period": "2026-11-30",
+          "status": "failed",
+          "attempted": true,
+          "count": 0,
+          "detail": "深圳普门科技股份有限公司2026年第三季度报告: 现有规则无可确认字段"
         },
         {
           "id": "688575.SH",
@@ -15985,16 +16100,16 @@
           "period": "2026-11-30",
           "status": "records",
           "attempted": true,
-          "count": 8,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "count": 10,
+          "last_ok": "2026-11-30T04:30:24+00:00"
         }
       ],
       "coverage": {
-        "configured": 12,
-        "checked": 12,
+        "configured": 14,
+        "checked": 14,
         "successful": 9,
         "previously_verified": 0,
-        "failed": 3,
+        "failed": 5,
         "uncovered": 0,
         "pending_revision": 0,
         "no_new": 0,
@@ -16284,8 +16399,8 @@
       "monitoring_enabled": true,
       "chart_binding": false,
       "latest_data_period": "2026-11-23",
-      "last_checked": "2026-11-30T02:29:44+00:00",
-      "last_source_success": "2026-11-30T02:29:44+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
+      "last_source_success": "2026-11-30T04:30:24+00:00",
       "recent_log": [
         {
           "time": "2026-11-29T17:39:54+00:00",
@@ -16304,6 +16419,12 @@
           "status": "No new data",
           "detail": "已检查官方目录。",
           "period": "2026-11-23"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
+          "status": "No new data",
+          "detail": "已检查官方目录。",
+          "period": "2026-11-23"
         }
       ],
       "status": "No new data",
@@ -16318,7 +16439,7 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "检验收费",
@@ -16327,7 +16448,7 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "旧项目价格",
@@ -16336,7 +16457,7 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "集采中选",
@@ -16345,7 +16466,7 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "首年协议量",
@@ -16354,7 +16475,7 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         }
       ],
       "coverage": {
@@ -16386,8 +16507,8 @@
       "monitoring_enabled": true,
       "chart_binding": false,
       "latest_data_period": "2026-11-23",
-      "last_checked": "2026-11-30T02:29:44+00:00",
-      "last_source_success": "2026-11-30T02:29:44+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
+      "last_source_success": "2026-11-30T04:30:24+00:00",
       "recent_log": [
         {
           "time": "2026-11-29T17:39:54+00:00",
@@ -16406,6 +16527,12 @@
           "status": "No new data",
           "detail": "已检查官方目录。",
           "period": "2026-11-23"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
+          "status": "No new data",
+          "detail": "已检查官方目录。",
+          "period": "2026-11-23"
         }
       ],
       "status": "No new data",
@@ -16420,7 +16547,7 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "检验收费",
@@ -16429,7 +16556,7 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         }
       ],
       "coverage": {
@@ -16499,8 +16626,8 @@
       "monitoring_enabled": true,
       "chart_binding": false,
       "latest_data_period": "2026-11-23",
-      "last_checked": "2026-11-30T02:29:44+00:00",
-      "last_source_success": "2026-11-30T02:29:44+00:00",
+      "last_checked": "2026-11-30T04:30:24+00:00",
+      "last_source_success": "2026-11-30T04:30:24+00:00",
       "recent_log": [
         {
           "time": "2026-11-30T01:43:18+00:00",
@@ -16510,6 +16637,12 @@
         },
         {
           "time": "2026-11-30T02:29:44+00:00",
+          "status": "Partial success",
+          "detail": "部分公告或原始附件检查失败。",
+          "period": "2026-11-23"
+        },
+        {
+          "time": "2026-11-30T04:30:24+00:00",
           "status": "Partial success",
           "detail": "部分公告或原始附件检查失败。",
           "period": "2026-11-23"
@@ -16575,7 +16708,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ybj.beijing.gov.cn/",
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "天津",
@@ -16654,7 +16787,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ybj.ln.gov.cn/ybj/zxzx/tzgg/index.shtml",
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "吉林",
@@ -16664,7 +16797,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ybj.jl.gov.cn/",
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "黑龙江",
@@ -16683,7 +16816,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ybj.sh.gov.cn/",
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "江苏",
@@ -16693,7 +16826,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ybj.jiangsu.gov.cn/",
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "浙江",
@@ -16723,7 +16856,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ybj.fujian.gov.cn/zwgk/zcwjzw/",
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "江西",
@@ -16779,7 +16912,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://hsa.gd.gov.cn/",
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "广西",
@@ -16846,7 +16979,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ylbzj.xizang.gov.cn/",
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "陕西",
@@ -16875,7 +17008,7 @@
           "attempted": true,
           "count": 1,
           "detail": "https://ybj.qinghai.gov.cn/tzgg.htm",
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "青海/https://ybj.qinghai.gov.cn/20261118/90601f3830ca483aa71e86fab8e1ff6c/c.html",
@@ -16884,7 +17017,7 @@
           "status": "records",
           "attempted": true,
           "count": 4,
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "宁夏",
@@ -16894,7 +17027,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ylbz.nx.gov.cn/",
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "新疆",
@@ -16904,7 +17037,7 @@
           "attempted": true,
           "count": 1,
           "detail": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/list.shtml",
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         },
         {
           "id": "新疆/https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202611/0e53565f3e8842038a25169308287f64.shtml",
@@ -16913,7 +17046,7 @@
           "status": "records",
           "attempted": true,
           "count": 2,
-          "last_ok": "2026-11-30T02:29:44+00:00"
+          "last_ok": "2026-11-30T04:30:24+00:00"
         }
       ],
       "coverage": {
