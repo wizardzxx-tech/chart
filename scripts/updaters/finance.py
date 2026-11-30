@@ -7,12 +7,11 @@ from pathlib import Path
 
 from research.financial_periods import extended, index, quarter_end, quarterly
 from research.checks import unit
-from updaters.http import HTTP, SourceUnavailable
+from updaters.http import HTTP, SourceUnavailable, sec_user_agent
 
 ROOT = Path(__file__).resolve().parents[2]
 EAST = "https://datacenter-web.eastmoney.com/api/data/v1/get"
 SEC = "https://data.sec.gov/api/xbrl/companyfacts/"
-CONTACT = "HealthcareDataLibrary wizardzxx-tech/chart wizardzxx@qq.com"
 TABLES = {
  "RPT_F10_FINANCE_GBALANCE": ("ACCOUNTS_RECE","NOTE_RECE","NOTE_ACCOUNTS_RECE","FINANCE_RECE","INVENTORY",
                              "ACCOUNTS_PAYABLE","NOTE_PAYABLE","NOTE_ACCOUNTS_PAYABLE"),
@@ -81,7 +80,7 @@ SEC_TAGS={
 
 def sec(company,http,start,end):
     ticker=company["ticker"]
-    http.session.headers["User-Agent"]=CONTACT
+    http.session.headers["User-Agent"]=sec_user_agent()
     resp=json.loads(http.get(f'{SEC}CIK{int(company["cik"]):010}.json',limit=24_000_000))
     if int(resp["cik"])!=int(company["cik"]):
         raise ValueError(f"SEC identity mismatch for {ticker}")

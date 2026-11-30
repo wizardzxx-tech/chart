@@ -232,8 +232,11 @@ def issuing(root, topic):
     for category, label in categories:
         rows = []
         for r in reports:
-            found = [p["batches"] for p in r["aggregates"] if category in p["category"] or category in p["product"]]
-            if found or r["total"] == 0:
+            if topic == "blood-products":
+                found = [p["batches"] for p in r["aggregates"] if category in p["product"]]
+            else:
+                found = [p["batches"] for p in r["aggregates"] if p["category"] == category]
+            if found or r.get("basis") == "center-issued certificates":
                 rows.append(point(r["period"], sum(found), r["source"], note=r["start"] + "至" + r["period"]))
         result.append(series(f"lots/{topic}/{category}", label + "批签发（中检院）", "批", "公告周",
                              "中检院自身签发，机构覆盖不等同全国", topic, rows, latest_status="全国完整周待核"))

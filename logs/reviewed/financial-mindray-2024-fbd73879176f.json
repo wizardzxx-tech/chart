@@ -1,0 +1,962 @@
+{
+  "receipt_version": 2,
+  "dataset_id": "financials.standard",
+  "verified_at": "2026-11-30T05:44:21+00:00",
+  "changed_file": "v2/pharmacy/public-data/financials.standard.json",
+  "reason": "Mindray 2024 missing warmup derivations. Independently recalculated from prior-year comparable cumulative flows, quarter-end filed balances, and all four reported quarters. Raw values preserved. FY2023 and 2023Q3 comparative costs and selling expenses were restated for warranty reclassification. TTM 2024Q1/H1 COGS, gross margin, selling and cost-based cycle days withheld. Original 2024 yearly accounting policy note and restated comparative were checked. The published 2023Q3 TTM also mixes original 2022 and reclassified 2023 warranty costs; audited 7 TTM dependencies are additionally withheld.",
+  "original_filed_periods": {
+    "2023-03-31": {
+      "url": "https://static.cninfo.com.cn/finalpage/2023-04-28/1216645576.PDF",
+      "sha256": "599d739f11e9fd6b61277b7aa48bc14fca7b0a61b24f38b3dff24453a603cb24",
+      "balance_components": {
+        "应收账款": {
+          "value": "2,680,167,070.00",
+          "page": 5
+        },
+        "应收票据": {
+          "value": "2,383,802.00",
+          "page": 5
+        },
+        "应收款项融资": {
+          "value": null,
+          "page": 5
+        },
+        "应付账款": {
+          "value": "2,913,263,344.00",
+          "page": 6
+        },
+        "应付票据": {
+          "value": null,
+          "page": 6
+        },
+        "存货": {
+          "value": "4,869,637,489.00",
+          "page": 5
+        }
+      },
+      "cash_and_profit_flow_samples": {
+        "revenue": {
+          "value": 8364281841,
+          "page": 1
+        },
+        "cost": {
+          "value": 2810679041,
+          "page": 7
+        },
+        "net_profit": {
+          "value": 2571117273,
+          "page": 1
+        },
+        "operating_cash_flow": {
+          "value": 1333357505,
+          "page": 1
+        },
+        "capex": {
+          "value": 525175123,
+          "page": 10
+        },
+        "selling": {
+          "value": 1373819628,
+          "page": 7
+        },
+        "admin": {
+          "value": 457084878,
+          "page": 7
+        },
+        "rd": {
+          "value": 852300844,
+          "page": 7
+        },
+        "finance": {
+          "value": -5876311,
+          "page": 7
+        }
+      }
+    },
+    "2023-06-30": {
+      "url": "https://static.cninfo.com.cn/finalpage/2023-08-30/1217691094.PDF",
+      "sha256": "3002166bdfd612a7168dd564cf11b7548b7af7b21248b2125af639fc07e5f314",
+      "balance_components": {
+        "应收账款": {
+          "value": "3,705,173,872.00",
+          "page": 137
+        },
+        "应收票据": {
+          "value": "1,417,371.00",
+          "page": 137
+        },
+        "应收款项融资": {
+          "value": null,
+          "page": 137
+        },
+        "应付账款": {
+          "value": "3,002,451,153.00",
+          "page": 139
+        },
+        "应付票据": {
+          "value": null,
+          "page": 139
+        },
+        "存货": {
+          "value": "4,425,821,099.00",
+          "page": 138
+        }
+      },
+      "cash_and_profit_flow_samples": {
+        "revenue": {
+          "value": 18475773496,
+          "page": 15
+        },
+        "cost": {
+          "value": 6356227937,
+          "page": 144
+        },
+        "net_profit": {
+          "value": 6441990849,
+          "page": 15
+        },
+        "operating_cash_flow": {
+          "value": 4483129148,
+          "page": 15
+        },
+        "capex": {
+          "value": 1063099901,
+          "page": 148
+        },
+        "selling": {
+          "value": 2834582023,
+          "page": 144
+        },
+        "admin": {
+          "value": 795641115,
+          "page": 144
+        },
+        "rd": {
+          "value": 1851429618,
+          "page": 144
+        },
+        "finance": {
+          "value": -571557352,
+          "page": 144
+        }
+      }
+    },
+    "2023-09-30": {
+      "url": "https://static.cninfo.com.cn/finalpage/2023-10-28/1218180876.PDF",
+      "sha256": "3e2a0d4337e9617002b4482ce879b57190e764b29785af7e785d54e601902e2b",
+      "balance_components": {
+        "应收账款": {
+          "value": "3,620,851,174.00",
+          "page": 6
+        },
+        "应收票据": {
+          "value": "51,117,371.00",
+          "page": 6
+        },
+        "应收款项融资": {
+          "value": null,
+          "page": 6
+        },
+        "应付账款": {
+          "value": "2,572,377,197.00",
+          "page": 7
+        },
+        "应付票据": {
+          "value": null,
+          "page": 7
+        },
+        "存货": {
+          "value": "4,026,803,973.00",
+          "page": 7
+        }
+      },
+      "cash_and_profit_flow_samples": {
+        "revenue": {
+          "value": 27303797964,
+          "page": 1
+        },
+        "cost": {
+          "value": 9786534857,
+          "page": 9,
+          "comparison_document": "https://static.cninfo.com.cn/finalpage/2024-10-30/1221556280.PDF"
+        },
+        "operating_cash_flow": {
+          "value": 7770665653,
+          "page": 11
+        },
+        "capex": {
+          "value": 1982947634,
+          "page": 11
+        },
+        "selling": {
+          "value": 3453925831,
+          "page": 9,
+          "comparison_document": "https://static.cninfo.com.cn/finalpage/2024-10-30/1221556280.PDF"
+        },
+        "admin": {
+          "value": 1115793687,
+          "page": 9
+        },
+        "rd": {
+          "value": 2508923742,
+          "page": 9
+        },
+        "finance": {
+          "value": -604993756,
+          "page": 9
+        }
+      }
+    },
+    "2023-12-31": {
+      "url": "https://static.cninfo.com.cn/finalpage/2024-04-27/1219856065.PDF",
+      "sha256": "9659c94de7c62249e711711daf13ebf8ec978476fa42edfb8178ea9ccf2afa88",
+      "balance_components": {
+        "应收账款": {
+          "value": "3,295,124,769.00",
+          "page": 224
+        },
+        "应收票据": {
+          "value": "1,704,912.00",
+          "page": 224
+        },
+        "应收款项融资": {
+          "value": null,
+          "page": 224
+        },
+        "应付账款": {
+          "value": "2,690,406,796.00",
+          "page": 225
+        },
+        "应付票据": {
+          "value": null,
+          "page": 225
+        },
+        "存货": {
+          "value": "3,978,631,580.00",
+          "page": 224
+        }
+      },
+      "cash_and_profit_flow_samples": {
+        "revenue": {
+          "value": 34931900884,
+          "page": 19
+        },
+        "cost": {
+          "value": 12513136101,
+          "page": 200,
+          "comparison_document": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223371173.PDF"
+        },
+        "net_profit": {
+          "value": 11582226085,
+          "page": 231
+        },
+        "operating_cash_flow": {
+          "value": 11062025295,
+          "page": 129
+        },
+        "capex": {
+          "value": 2688667990,
+          "page": 235
+        },
+        "selling": {
+          "value": 5010496358,
+          "page": 84,
+          "comparison_document": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223371173.PDF"
+        },
+        "admin": {
+          "value": 1523748134,
+          "page": 230
+        },
+        "rd": {
+          "value": 3432658732,
+          "page": 230
+        },
+        "finance": {
+          "value": -854911713,
+          "page": 230
+        }
+      }
+    },
+    "2024-03-31": {
+      "url": "https://static.cninfo.com.cn/finalpage/2024-04-27/1219856069.PDF",
+      "sha256": "b1158a48efc865498c40e1ac622d33411f7736fb378d0ba11e994d8a1b96eeba",
+      "balance_components": {
+        "应收账款": {
+          "value": "3,649,845,513.00",
+          "page": 6
+        },
+        "应收票据": {
+          "value": "48,210,171.00",
+          "page": 6
+        },
+        "应收款项融资": {
+          "value": null,
+          "page": 6
+        },
+        "应付账款": {
+          "value": "2,832,391,732.00",
+          "page": 7
+        },
+        "应付票据": {
+          "value": null,
+          "page": 7
+        },
+        "存货": {
+          "value": "3,958,314,314.00",
+          "page": 7
+        }
+      },
+      "cash_and_profit_flow_samples": {
+        "revenue": {
+          "value": 9372811209,
+          "page": 1
+        },
+        "cost": {
+          "value": 3356967999,
+          "page": 8,
+          "comparison_document": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223371145.PDF"
+        },
+        "net_profit": {
+          "value": 3159898674,
+          "page": 9
+        },
+        "operating_cash_flow": {
+          "value": 2864694162,
+          "page": 11
+        },
+        "capex": {
+          "value": 402111624,
+          "page": 11
+        },
+        "selling": {
+          "value": 1318648132,
+          "page": 8,
+          "comparison_document": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223371145.PDF"
+        },
+        "admin": {
+          "value": 473351126,
+          "page": 9
+        },
+        "rd": {
+          "value": 947431880,
+          "page": 9
+        },
+        "finance": {
+          "value": -123736173,
+          "page": 9
+        }
+      }
+    },
+    "2024-06-30": {
+      "url": "https://static.cninfo.com.cn/finalpage/2024-08-30/1221058201.PDF",
+      "sha256": "ea598a38672f16410cf7defde0d49d9066514fd0ba517f6b1cf2168f5721436a",
+      "balance_components": {
+        "应收账款": {
+          "value": "3,955,741,319.00",
+          "page": 209
+        },
+        "应收票据": {
+          "value": "68,768,452.00",
+          "page": 209
+        },
+        "应收款项融资": {
+          "value": null,
+          "page": 209
+        },
+        "应付账款": {
+          "value": "3,879,780,865.00",
+          "page": 211
+        },
+        "应付票据": {
+          "value": null,
+          "page": 211
+        },
+        "存货": {
+          "value": "4,519,609,607.00",
+          "page": 210
+        }
+      },
+      "cash_and_profit_flow_samples": {
+        "revenue": {
+          "value": 20530596799,
+          "page": 15
+        },
+        "cost": {
+          "value": 7285651604,
+          "page": 75,
+          "comparison_document": "https://pdf.dfcfw.com/pdf/H2_AN202508271735508232_1.pdf"
+        },
+        "net_profit": {
+          "value": 7560737744,
+          "page": 15
+        },
+        "operating_cash_flow": {
+          "value": 8495794956,
+          "page": 15
+        },
+        "capex": {
+          "value": 910971335,
+          "page": 220
+        },
+        "selling": {
+          "value": 2577708329,
+          "page": 75,
+          "comparison_document": "https://pdf.dfcfw.com/pdf/H2_AN202508271735508232_1.pdf"
+        },
+        "admin": {
+          "value": 822534756,
+          "page": 216
+        },
+        "rd": {
+          "value": 1775300575,
+          "page": 216
+        },
+        "finance": {
+          "value": -292748890,
+          "page": 216
+        }
+      }
+    },
+    "2024-09-30": {
+      "url": "https://static.cninfo.com.cn/finalpage/2024-10-30/1221556280.PDF",
+      "sha256": "134cf39578e49db54b168e7cce7a71cc2341771de43330c22835b042cbac059b",
+      "balance_components": {
+        "应收账款": {
+          "value": "3,603,524,298.00",
+          "page": 7
+        },
+        "应收票据": {
+          "value": "2,187,848.00",
+          "page": 7
+        },
+        "应收款项融资": {
+          "value": null,
+          "page": 7
+        },
+        "应付账款": {
+          "value": "3,809,474,845.00",
+          "page": 8
+        },
+        "应付票据": {
+          "value": null,
+          "page": 8
+        },
+        "存货": {
+          "value": "4,857,126,378.00",
+          "page": 7
+        }
+      },
+      "cash_and_profit_flow_samples": {
+        "revenue": {
+          "value": 29484805493,
+          "page": 1
+        },
+        "cost": {
+          "value": 10358523254,
+          "page": 9
+        },
+        "net_profit": {
+          "value": 10637075305,
+          "page": 1
+        },
+        "operating_cash_flow": {
+          "value": 11072880996,
+          "page": 1
+        },
+        "capex": {
+          "value": 1417824137,
+          "page": 11
+        },
+        "selling": {
+          "value": 3664616797,
+          "page": 9
+        },
+        "admin": {
+          "value": 1119339140,
+          "page": 9
+        },
+        "rd": {
+          "value": 2592345180,
+          "page": 9
+        },
+        "finance": {
+          "value": -182371253,
+          "page": 9
+        }
+      }
+    },
+    "2024-12-31": {
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223371173.PDF",
+      "sha256": "4bb8bfaa68fbbe2c9a07198a32e3228ecfcf067e1ddd42fa44fa52fdca63622b",
+      "balance_components": {
+        "应收账款": {
+          "value": "3,219,300,494.00",
+          "page": 194
+        },
+        "应收票据": {
+          "value": "6,315,499.00",
+          "page": 194
+        },
+        "应收款项融资": {
+          "value": null,
+          "page": 194
+        },
+        "应付账款": {
+          "value": "2,792,514,816.00",
+          "page": 195
+        },
+        "应付票据": {
+          "value": null,
+          "page": 195
+        },
+        "存货": {
+          "value": "4,757,425,283.00",
+          "page": 194
+        }
+      },
+      "cash_and_profit_flow_samples": {
+        "revenue": {
+          "value": 36725749548,
+          "page": 21
+        },
+        "cost": {
+          "value": 13547519384,
+          "page": 200
+        },
+        "net_profit": {
+          "value": 11668487164,
+          "page": 201
+        },
+        "operating_cash_flow": {
+          "value": 12432041281,
+          "page": 94
+        },
+        "capex": {
+          "value": 1959448254,
+          "page": 205
+        },
+        "selling": {
+          "value": 5282806736,
+          "page": 200
+        },
+        "admin": {
+          "value": 1599747932,
+          "page": 200
+        },
+        "rd": {
+          "value": 3665860585,
+          "page": 200
+        },
+        "finance": {
+          "value": -400027875,
+          "page": 200
+        }
+      }
+    }
+  },
+  "structured_replay_sources": [
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GBALANCE&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CACCOUNTS_RECE%2CNOTE_RECE%2CNOTE_ACCOUNTS_RECE%2CFINANCE_RECE%2CINVENTORY%2CACCOUNTS_PAYABLE%2CNOTE_PAYABLE%2CNOTE_ACCOUNTS_PAYABLE&filter=%28SECUCODE%3D%22300760.SZ%22%29%28REPORT_DATE%3E%3D%272023-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "c88e6abcda037ade3264d57a39db89de1c71fbf05b4c4593de74fa321939710e",
+      "bytes": 4687
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GINCOME&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2COPERATE_INCOME%2COPERATE_COST%2CPARENT_NETPROFIT%2CSALE_EXPENSE%2CMANAGE_EXPENSE%2CRESEARCH_EXPENSE%2CFINANCE_EXPENSE&filter=%28SECUCODE%3D%22300760.SZ%22%29%28REPORT_DATE%3E%3D%272023-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "6d5a495492e2e861e7b0fa692e3b087dac0832cdfbfe398fbbd554a469546306",
+      "bytes": 4538
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_F10_FINANCE_GCASHFLOW&columns=SECUCODE%2CREPORT_DATE%2CNOTICE_DATE%2CNETCASH_OPERATE%2CCONSTRUCT_LONG_ASSET&filter=%28SECUCODE%3D%22300760.SZ%22%29%28REPORT_DATE%3E%3D%272023-01-01%27%29&pageSize=100&sortColumns=REPORT_DATE&sortTypes=-1&pageNumber=1",
+      "sha256": "3233aab5b0e2068ce5b38d837d623ee1cd0379fe94befebd415a030ecb16ddd8",
+      "bytes": 2525
+    }
+  ],
+  "accepted": {
+    "c31149af8be2d9b42bc34750": {
+      "row_id": "300760.SZ/2024-03-31",
+      "unit_id": "300760.SZ",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-04-27/1219856069.PDF",
+      "before_material_sha256": "e63c1f90511f85d1883d290b419763287d288db3d365f807714e27643a77a740",
+      "after_material_sha256": "5ba705754b5fef8f2d5f966737f9b12807dfe2bc70511a5f8a73e52b7aa2222d",
+      "deliberately_truncated_sha256": "e63c1f90511f85d1883d290b419763287d288db3d365f807714e27643a77a740",
+      "warmup_confirmation_sha256": "5ba705754b5fef8f2d5f966737f9b12807dfe2bc70511a5f8a73e52b7aa2222d",
+      "unfiltered_provider_sha256": "85943f1241e69551bb657b0ff922e2afae4d66a4307e426c27b2dcd4ab0e7841",
+      "withheld_mixed_basis_fields": [
+        "ttm.ccc",
+        "ttm.cost",
+        "ttm.dio",
+        "ttm.dpo",
+        "ttm.expenses.selling",
+        "ttm.gross_margin",
+        "ttm.selling"
+      ],
+      "reported_source_fields_changed": false,
+      "values_before_and_after": {
+        "quarter.dso": [
+          null,
+          33.956438149729514
+        ],
+        "quarter.dio": [
+          null,
+          107.57655071021725
+        ],
+        "quarter.dpo": [
+          null,
+          74.8554448832564
+        ],
+        "quarter.ccc": [
+          null,
+          66.67754397669036
+        ],
+        "ttm.revenue": [
+          null,
+          35940430252
+        ],
+        "ttm.net_profit": [
+          null,
+          12171007486
+        ],
+        "ttm.operating_cash_flow": [
+          null,
+          12593361952
+        ],
+        "ttm.capex": [
+          null,
+          2565604491
+        ],
+        "ttm.admin": [
+          null,
+          1540014382
+        ],
+        "ttm.rd": [
+          null,
+          3527789768
+        ],
+        "ttm.finance": [
+          null,
+          -972771575
+        ],
+        "ttm.dso": [
+          null,
+          35.20393201451288
+        ],
+        "ttm.expenses.admin": [
+          null,
+          0.04284908030321373
+        ],
+        "ttm.expenses.rd": [
+          null,
+          0.09815658141164536
+        ],
+        "ttm.expenses.finance": [
+          null,
+          -0.027066219524343828
+        ]
+      },
+      "allow_manual_review_registration": true
+    },
+    "d9cb02aa8db885a75cae4f2b": {
+      "row_id": "300760.SZ/2024-06-30",
+      "unit_id": "300760.SZ",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-08-30/1221058201.PDF",
+      "before_material_sha256": "f1d1461dfc17329d1c672018b516fde78c69803395a43a350da2d95ef1ccd2ce",
+      "after_material_sha256": "b4645cc60435157bda8cb843de77300fd9dda3d0b56a84d87ef65558fe8d7f21",
+      "deliberately_truncated_sha256": "f1d1461dfc17329d1c672018b516fde78c69803395a43a350da2d95ef1ccd2ce",
+      "warmup_confirmation_sha256": "b4645cc60435157bda8cb843de77300fd9dda3d0b56a84d87ef65558fe8d7f21",
+      "unfiltered_provider_sha256": "3cba4139be11a6c6ae7971ee11bf4f38547d51c5e00c8499a526bcfd0304c295",
+      "withheld_mixed_basis_fields": [
+        "ttm.ccc",
+        "ttm.cost",
+        "ttm.dio",
+        "ttm.dpo",
+        "ttm.expenses.selling",
+        "ttm.gross_margin",
+        "ttm.selling"
+      ],
+      "reported_source_fields_changed": false,
+      "values_before_and_after": {
+        "ttm.revenue": [
+          null,
+          36986724187
+        ],
+        "ttm.net_profit": [
+          null,
+          12700972980
+        ],
+        "ttm.operating_cash_flow": [
+          null,
+          15074691103
+        ],
+        "ttm.capex": [
+          null,
+          2536539424
+        ],
+        "ttm.admin": [
+          null,
+          1550641775
+        ],
+        "ttm.rd": [
+          null,
+          3356529689
+        ],
+        "ttm.finance": [
+          null,
+          -576103251
+        ],
+        "ttm.dso": [
+          null,
+          35.85291566635517
+        ],
+        "ttm.expenses.admin": [
+          null,
+          0.04192427983511488
+        ],
+        "ttm.expenses.rd": [
+          null,
+          0.09074958009338238
+        ],
+        "ttm.expenses.finance": [
+          null,
+          -0.015575946874540657
+        ]
+      },
+      "allow_manual_review_registration": true
+    },
+    "31b82e9678aec58ac33dea34": {
+      "row_id": "300760.SZ/2024-09-30",
+      "unit_id": "300760.SZ",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-10-30/1221556280.PDF",
+      "before_material_sha256": "8abc344cedc5dbaa32a5cd33944545a47042f3433e0e83775518d3368ae80247",
+      "after_material_sha256": "8588b03a5c8a3c8aa4b3c99ce7c2850d71374b0576edf38afc5b743835915bf9",
+      "deliberately_truncated_sha256": "8abc344cedc5dbaa32a5cd33944545a47042f3433e0e83775518d3368ae80247",
+      "warmup_confirmation_sha256": "8588b03a5c8a3c8aa4b3c99ce7c2850d71374b0576edf38afc5b743835915bf9",
+      "unfiltered_provider_sha256": "8588b03a5c8a3c8aa4b3c99ce7c2850d71374b0576edf38afc5b743835915bf9",
+      "withheld_mixed_basis_fields": [],
+      "reported_source_fields_changed": false,
+      "values_before_and_after": {
+        "ttm.revenue": [
+          null,
+          37112908413
+        ],
+        "ttm.cost": [
+          null,
+          13085124498
+        ],
+        "ttm.net_profit": [
+          null,
+          12384997450
+        ],
+        "ttm.operating_cash_flow": [
+          null,
+          14364240638
+        ],
+        "ttm.capex": [
+          null,
+          2123544493
+        ],
+        "ttm.selling": [
+          null,
+          5221187324
+        ],
+        "ttm.admin": [
+          null,
+          1527293587
+        ],
+        "ttm.rd": [
+          null,
+          3516080170
+        ],
+        "ttm.finance": [
+          null,
+          -432289210
+        ],
+        "ttm.dso": [
+          null,
+          36.0403979338453
+        ],
+        "ttm.dio": [
+          null,
+          117.84297596605298
+        ],
+        "ttm.dpo": [
+          null,
+          87.82166109333872
+        ],
+        "ttm.ccc": [
+          null,
+          66.06171280655957
+        ],
+        "ttm.gross_margin": [
+          null,
+          0.6474239002670965
+        ],
+        "ttm.expenses.selling": [
+          null,
+          0.14068386303486552
+        ],
+        "ttm.expenses.admin": [
+          null,
+          0.04115262458021252
+        ],
+        "ttm.expenses.rd": [
+          null,
+          0.09474008694959565
+        ],
+        "ttm.expenses.finance": [
+          null,
+          -0.011647947533224765
+        ]
+      },
+      "allow_manual_review_registration": true
+    },
+    "93010308b7ea8e23253a8cb2": {
+      "row_id": "300760.SZ/2024-12-31",
+      "unit_id": "300760.SZ",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223371173.PDF",
+      "before_material_sha256": "7956158cdf642d8a3c2e754799644cd018cf432e93628d6341a2d773b25a5bfb",
+      "after_material_sha256": "6ae15124570a48b0da4b107adb35d2d1b6077b669863142227b7d3eeefcfc67a",
+      "deliberately_truncated_sha256": "7956158cdf642d8a3c2e754799644cd018cf432e93628d6341a2d773b25a5bfb",
+      "warmup_confirmation_sha256": "6ae15124570a48b0da4b107adb35d2d1b6077b669863142227b7d3eeefcfc67a",
+      "unfiltered_provider_sha256": "6ae15124570a48b0da4b107adb35d2d1b6077b669863142227b7d3eeefcfc67a",
+      "withheld_mixed_basis_fields": [],
+      "reported_source_fields_changed": false,
+      "values_before_and_after": {
+        "ttm.dso": [
+          null,
+          36.249550556552194
+        ],
+        "ttm.dio": [
+          null,
+          119.23997953942511
+        ],
+        "ttm.dpo": [
+          null,
+          89.33433445087736
+        ],
+        "ttm.ccc": [
+          null,
+          66.15519564509994
+        ]
+      },
+      "allow_manual_review_registration": true
+    },
+    "2937e0e681e52524e7656674": {
+      "row_id": "300760.SZ/2023-09-30",
+      "unit_id": "300760.SZ",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-10-28/1218180876.PDF",
+      "before_material_sha256": "d3cfc75f11803a79038c042f3ad837aab85d0b189d1ce0d73020d7b5e52f6748",
+      "after_material_sha256": "1c1d76cdec79f294b0d3244919dcc5e2d79753bde923cb305cdfc1464b5b2118",
+      "deliberately_truncated_sha256": "d3cfc75f11803a79038c042f3ad837aab85d0b189d1ce0d73020d7b5e52f6748",
+      "warmup_confirmation_sha256": "1c1d76cdec79f294b0d3244919dcc5e2d79753bde923cb305cdfc1464b5b2118",
+      "reported_source_fields_changed": false,
+      "values_before_and_after": {
+        "quarter.cost": [
+          3430306920,
+          null
+        ],
+        "quarter.selling": [
+          619343808,
+          null
+        ],
+        "quarter.gross_margin": [
+          0.6114298354706372,
+          null
+        ],
+        "quarter.dio": [
+          113.34867764893761,
+          null
+        ],
+        "quarter.dpo": [
+          74.75777243279444,
+          null
+        ],
+        "quarter.ccc": [
+          77.03821032707867,
+          null
+        ],
+        "quarter.expenses.selling": [
+          0.07015655770382262,
+          null
+        ],
+        "ttm.cost": [
+          12355469778,
+          null
+        ],
+        "ttm.selling": [
+          4925015037,
+          null
+        ],
+        "ttm.gross_margin": [
+          0.6405536287735762,
+          null
+        ],
+        "ttm.dio": [
+          128.5768952119746,
+          null
+        ],
+        "ttm.dpo": [
+          80.22425589210971,
+          null
+        ],
+        "ttm.ccc": [
+          81.37195007241291,
+          null
+        ],
+        "ttm.expenses.selling": [
+          0.14327895378266867,
+          null
+        ]
+      },
+      "allow_manual_review_registration": true,
+      "allow_withhold_mixed_basis": true,
+      "mixed_basis_detail": {
+        "original_2023_q3_ytd_cost": 9251094921,
+        "revised_2023_q3_ytd_cost": 9786534857,
+        "original_2023_h1_cost": 6356227937,
+        "original_2023_q3_ytd_selling": 3989365767,
+        "revised_2023_q3_ytd_selling": 3453925831,
+        "original_2023_h1_selling": 2834582023,
+        "original_same_basis_quarter_cost": 2894866984,
+        "original_same_basis_quarter_selling": 1154783744,
+        "source_original_ytd": "https://static.cninfo.com.cn/finalpage/2023-10-28/1218180876.PDF",
+        "source_original_h1": "https://static.cninfo.com.cn/finalpage/2023-08-30/1217691094.PDF",
+        "source_restated_ytd": "https://static.cninfo.com.cn/finalpage/2024-10-30/1221556280.PDF",
+        "reason": "Original standalone quarter and 2024 comparator have divergent accounting definitions. Preserve observations, withhold mixed-basis derivations until like-for-like restated 2023H1 becomes available."
+      },
+      "withheld_mixed_basis_fields": [
+        "quarter.cost",
+        "quarter.selling",
+        "quarter.gross_margin",
+        "quarter.dio",
+        "quarter.dpo",
+        "quarter.ccc",
+        "quarter.expenses.selling",
+        "ttm.cost",
+        "ttm.selling",
+        "ttm.gross_margin",
+        "ttm.dio",
+        "ttm.dpo",
+        "ttm.ccc",
+        "ttm.expenses.selling"
+      ],
+      "ttm_evidence": {
+        "published_mixed_calc_cogs": 12355469778,
+        "2023_9m_original_cogs": 9251094921,
+        "2023_9m_reclassified_cogs": 9786534857,
+        "2022_9m_original_cogs": 8316354537,
+        "2022_fy_original_cogs": 10885289458,
+        "diagnostic_original_basis_ttm_cogs": 11820029842,
+        "publication_decision": "Periods affected by the warranty reclassification are withheld in the normalized series until all years have the same basis. The original-basis diagnostic comparison is retained here.",
+        "FY2022_report": "https://static.cninfo.com.cn/finalpage/2024-04-27/1219856065.PDF",
+        "9M2023_original_and_9M2022_comparative": "https://static.cninfo.com.cn/finalpage/2023-10-28/1218180876.PDF#page=9",
+        "9M2023_reclassified_comparative": "https://static.cninfo.com.cn/finalpage/2024-10-30/1221556280.PDF"
+      }
+    }
+  },
+  "summary": {
+    "accepted": 5,
+    "filled_missing": 48,
+    "suppressed_mixed_basis": 14,
+    "unresolved": {}
+  }
+}

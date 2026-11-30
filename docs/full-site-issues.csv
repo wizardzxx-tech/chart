@@ -1,0 +1,14 @@
+﻿ID,级别,页面或模块,数据集,复现,修订前,修订后或预期,原件或证据,根因,处理,状态,回归,限制
+QA-001,P0,行业总览批签发,疫苗,筛选疫苗的中检院流感批签发，2026-11-22,16批,14批,https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611231746182297600.html,按产品名称子串匹配，含两批Hib,改用标准品种,已修复,audit/vaccine-category-and-real-zero,中检院单机构
+QA-002,P0,财务与CCC,financials.standard,检查2024各期派生指标和2023窗,65家260条共3996项派生为空,按公告字段及完整期开头余额复算后展示,../logs/reviewed/financial-2024-derived-1d8cb4fda8dc.json,增量查询缺少历史输入,双回放确认后应用收执,已修复,audit/financial-warmup-2024,报表原值保持
+QA-003,P0,迈瑞营业成本与现金周转,financials.standard,核对2023和2024期内成本及保修费用追溯,十四个派生值混用披露版本，2024首两个TTM另有缺项,可比字段恢复，已知不可比字段留空,../logs/reviewed/financial-mindray-2024-fbd73879176f.json,原报与重分类可比值混杂,按字段级证据应用收执,已修复已知误值,finance_checks.py,2条完整窗口候选继续待审
+QA-004,P0,SEC数据采集,SEC与财务公告,静态检查访问标识,含个人联系字段,公开项目入口或部署配置,scripts/updaters/http.py,联系信息写入版本库,共用可配置标识,已修复当前版本,实际探测SEC有HTTP403,已存在历史提交仍可审计
+QA-005,P1,行业总览批签发,疫苗,检查2026-11-15中检院肺炎球菌,无点,0批,vaccines/center-updates.json,完整公告无该品种时被视为缺失,仅对完整中检院记录填实测零,已修复,audit/vaccine-category-and-real-zero,全国覆盖不足仍未知
+QA-006,P1,何氏眼科机构,ophthalmology.network,机构图选何氏，查看2025H1→FY和最新同比,127连至121，同比−6,同比口径不同，图断线,https://www.cnpharm.com/upload/resources/file/2025/08/28/176963.pdf#page=12,原值范围跨期有变化,更新图、表和下载证据,已修复,audit/ophthalmology-scope-and-insulin-revenue,数量未改
+QA-007,P1,甘李国际收入,insulin.operating,核对2026年前三季度分地区,只有国际产品4.74亿元,新增含许可国际收入5.72亿元，+60.38%,https://epaper.cs.com.cn/zgzqb/html/2026-10/28/nw.D110000zgzqb_20261028_1-B151.htm,遗漏总合同收入线,原值追加独立数据行,已修复,audit/ophthalmology-scope-and-insulin-revenue,观察为9M累计
+QA-008,P1,医保外数据访问,financials.standard,最新LLY三季报回对研发与资本开支,YTD字段缺失,研发115.76亿及Capex84.37亿美元待入库,https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm,标准标签覆盖不完整，SEC接口访问被限,保留已核对原表线索,未解决,待核定XBRL标签与财季,不可将费用当零
+QA-009,P1,国家医疗服务,services.activity,查已发布统计的主管部门入口,当前月度到2026-03,更新至可取得的真实统计期,https://www.nhc.gov.cn/,较新同口径表尚未取得,保留缺口,未解决,需新公告与人群范围核对,年度公报和月度人群范围有别
+QA-010,P1,海关第三方历史修订,*.trade-reference-history,核对当前审核队列,312条候选待核对,按来源及版本独立核验并保留修订依据,logs/review.json,上游历史表发生较大变化,继续保留待审版本,未解决,检查历史排除与同源后才算增速,无法用HS6直接替换HS8/HS10
+QA-011,P1,全国批签发,vax.agency-coverage,查看最新周覆盖,机构资料不齐,达到完整范围后发布全国值,https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs,机构范围和跨周精确签发日期不齐,保留单机构与全国口径,未解决,原始证书、公告、覆盖脚本,完整全国最新期仍未知
+QA-012,P2,总览、原料药和更新中心,交互样式,1024或390像素打开长下拉菜单,页面实际1246／420／585像素,分别约束至1024／390／390像素,本地Chromium截图与视口,长选项使原生下拉内在最小宽度过大,约束选框宽度且保留完整选项,已修复,audit/mobile-controls-and-route-isolation,表内滚动照常
+QA-013,P2,检验服务价格和注册,ivd.policy-provinces,核对云端检查成功和实际数据,多个省级官方入口失败,可访问原件后补,https://www.nmpa.gov.cn/datasearch/home-index.html,官方站点访问限制或附件未公开,以栏目和附件记录部分成功,未解决,Phase 4B定向检查,NMPA有效证全集未知

@@ -3,6 +3,7 @@ import {readFile,writeFile,appendFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
 import {verifyDashboard} from './verify_dashboard.mjs';
 import {verifyIVD} from './verify_ivd.mjs';
+import {verifyAuditRepairs} from './verify_audit.mjs';
 
 const [base,manifestName,reportName]=process.argv.slice(2);
 const manifest=JSON.parse(await readFile(manifestName,'utf8'));
@@ -169,6 +170,7 @@ try {
   });
   if (manifest.dashboard) await verifyDashboard(page, base, check);
   if (manifest.ivd) await verifyIVD(page, url, check);
+  if (manifest.audit) await verifyAuditRepairs(page, url, check);
 } finally {
   await browser.close();
 }

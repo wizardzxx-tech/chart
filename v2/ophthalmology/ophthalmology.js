@@ -10,7 +10,7 @@ const number = new Intl.NumberFormat('zh-CN');
 const scopeNote = {
   hospitals: '中国内地眼科医院。爱尔为上市公司网络，排除并购基金机构。何氏各级机构与德视佳全球诊所可分别选择。',
   clinics: '中国内地诊所、视光中心或门诊等机构。机构类型沿用各公司原始披露。',
-  heshi: '何氏各级眼保健／直营机构单列。2025 年起披露使用直营机构表述，跨期需核对范围。',
+  heshi: '何氏眼科 2025 年中报及以前沿用各级眼科服务机构披露。2025 年报起单列直营机构，口径变化处断线且不计算同比。',
   euro: '德视佳全球诊所、卫星诊所及早期咨询中心。保留 2026-03-31 等实际披露日期。'
 };
 
@@ -68,8 +68,9 @@ async function start() {
         const record = company.records.get(date);
         const count = record ? valueFor(company, record) : null;
         if (count == null) return null;
-        const breakBefore = previous != null && monthDistance(previous, date) > 6;
-        previous = date;
+        const breakBefore = previous != null && (monthDistance(previous.end, date) > 6 ||
+          previous.comparisonBasis !== record.comparisonBasis);
+        previous = record;
         return { count, detail: record.detail, breakBefore };
       });
     },
@@ -89,8 +90,10 @@ async function start() {
       const yearAgo = String(Number(row.end.slice(0, 4)) - 1) + row.end.slice(4);
       const prior = company.records.get(yearAgo);
       const value = valueFor(company, row);
-      const priorValue = prior ? valueFor(company, prior) : null;
-      const delta = priorValue == null ? null : new Intl.NumberFormat('zh-CN', { signDisplay: 'exceptZero' }).format(value - priorValue);
+      const basisChanged = prior && prior.comparisonBasis !== row.comparisonBasis;
+      const priorValue = prior && !basisChanged ? valueFor(company, prior) : null;
+      const delta = basisChanged ? '口径不同' : priorValue == null ? null :
+        new Intl.NumberFormat('zh-CN', { signDisplay: 'exceptZero' }).format(value - priorValue);
       const tr = document.createElement('tr');
       appendCell(tr, company.name, true);
       appendCell(tr, row.end);

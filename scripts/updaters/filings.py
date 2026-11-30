@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 from urllib.parse import quote
 
-from updaters.http import HTTP, SourceUnavailable
+from updaters.http import HTTP, SourceUnavailable, sec_user_agent
 from research.checks import unit
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -61,7 +61,7 @@ def china(company,http,lower,end):
 
 def usa(company,http,lower,end):
     cik=int(company["cik"])
-    http.session.headers["User-Agent"]="HealthcareDataLibrary wizardzxx-tech/chart wizardzxx@qq.com"
+    http.session.headers["User-Agent"]=sec_user_agent()
     raw=json.loads(http.get(f"{SEC}CIK{cik:010}.json"))
     if int(raw["cik"])!=cik:
         raise ValueError("SEC issuer identity mismatch")

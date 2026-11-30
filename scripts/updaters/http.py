@@ -1,9 +1,15 @@
 """Bounded, auditable HTTP for public sources."""
 from hashlib import sha256
+import os
 import time
 from urllib.parse import urlsplit
 
 import requests
+
+
+def sec_user_agent():
+    contact = os.environ.get("SEC_CONTACT_EMAIL") or "https://github.com/wizardzxx-tech/chart/issues"
+    return f"HealthcareDataLibrary {contact}"
 
 
 class SourceUnavailable(Exception):

@@ -65,5 +65,6 @@ data={"commit":known,"hashes":hashes,
       "fresh_trade":fresh_trade,"reference_trade":reference_trade,
       "operating":next((r for r in reversed(approved_op) if r["metric"]=="plasma_collection"),None),
       "agency":{"period":agency[-1]["period"],"total":agency[-1]["registered_agencies"]} if agency else None,
-      "dashboard": bool(dash), "ivd": (site/"v2/ivd-icl/index.html").exists()}
+      "dashboard": bool(dash), "ivd": (site/"v2/ivd-icl/index.html").exists(),
+      "audit": 'id="site-audit"' in (site/"v2/update-center/index.html").read_text()}
 output.write_text(json.dumps(data,indent=2)+"\n")

@@ -56,6 +56,11 @@ jobs:
       - run: pip install -r requirements-updates.txt
       - name: Validate pipeline
         run: python -m unittest discover -s scripts/validators -p 'test_*.py'
+      - name: Apply source-verified quarterly calculation repairs
+        if: inputs.apply && contains(github.event.head_commit.message, '[refresh:qa]')
+        run: |
+          python scripts/audit/apply_finance_receipt.py logs/reviewed/financial-2024-derived-1d8cb4fda8dc.json --sha256 1d8cb4fda8dcba87ab5af9e270b626fb0a06e3c6dbe1ab5d0c980a8ce9ffccd4
+          python scripts/audit/apply_finance_receipt.py logs/reviewed/financial-mindray-2024-fbd73879176f.json --sha256 fbd73879176f8f19d1e01bb4217394d6e864fe45d4da4e037932bd33a02a5324
       - name: Ensure filing text extraction is available
         run: |
           if ! command -v pdftotext >/dev/null; then
