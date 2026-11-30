@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T02:08:55+00:00",
+  "generated_at": "2026-11-30T02:29:44+00:00",
   "datasets": [
     {
       "dataset_id": "pharmacy.stores",
@@ -16284,8 +16284,8 @@
       "monitoring_enabled": true,
       "chart_binding": false,
       "latest_data_period": "2026-11-23",
-      "last_checked": "2026-11-30T00:19:23+00:00",
-      "last_source_success": "2026-11-30T00:19:23+00:00",
+      "last_checked": "2026-11-30T02:29:44+00:00",
+      "last_source_success": "2026-11-30T02:29:44+00:00",
       "recent_log": [
         {
           "time": "2026-11-29T17:39:54+00:00",
@@ -16295,6 +16295,12 @@
         },
         {
           "time": "2026-11-30T00:19:23+00:00",
+          "status": "No new data",
+          "detail": "已检查官方目录。",
+          "period": "2026-11-23"
+        },
+        {
+          "time": "2026-11-30T02:29:44+00:00",
           "status": "No new data",
           "detail": "已检查官方目录。",
           "period": "2026-11-23"
@@ -16312,7 +16318,7 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "检验收费",
@@ -16321,7 +16327,7 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "旧项目价格",
@@ -16330,7 +16336,7 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "集采中选",
@@ -16339,7 +16345,7 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "首年协议量",
@@ -16348,7 +16354,7 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         }
       ],
       "coverage": {
@@ -16380,8 +16386,8 @@
       "monitoring_enabled": true,
       "chart_binding": false,
       "latest_data_period": "2026-11-23",
-      "last_checked": "2026-11-30T00:19:23+00:00",
-      "last_source_success": "2026-11-30T00:19:23+00:00",
+      "last_checked": "2026-11-30T02:29:44+00:00",
+      "last_source_success": "2026-11-30T02:29:44+00:00",
       "recent_log": [
         {
           "time": "2026-11-29T17:39:54+00:00",
@@ -16391,6 +16397,12 @@
         },
         {
           "time": "2026-11-30T00:19:23+00:00",
+          "status": "No new data",
+          "detail": "已检查官方目录。",
+          "period": "2026-11-23"
+        },
+        {
+          "time": "2026-11-30T02:29:44+00:00",
           "status": "No new data",
           "detail": "已检查官方目录。",
           "period": "2026-11-23"
@@ -16408,7 +16420,7 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "检验收费",
@@ -16417,7 +16429,7 @@
           "status": "no_new",
           "attempted": true,
           "count": 0,
-          "last_ok": "2026-11-30T00:19:23+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         }
       ],
       "coverage": {
@@ -16487,39 +16499,72 @@
       "monitoring_enabled": true,
       "chart_binding": false,
       "latest_data_period": "2026-11-23",
+      "last_checked": "2026-11-30T02:29:44+00:00",
+      "last_source_success": "2026-11-30T02:29:44+00:00",
       "recent_log": [
         {
           "time": "2026-11-30T01:43:18+00:00",
           "status": "Partial success",
           "detail": "部分公告或原始附件检查失败。",
           "period": "2026-11-23"
+        },
+        {
+          "time": "2026-11-30T02:29:44+00:00",
+          "status": "Partial success",
+          "detail": "部分公告或原始附件检查失败。",
+          "period": "2026-11-23"
         }
       ],
       "status": "Partial success",
-      "source": "https://www.nhsa.gov.cn/",
+      "detail": "部分公告或原始附件检查失败。",
       "quality_notes": [
-        "天津 · ReadTimeout · ybj.tj.gov.cn",
-        "黑龙江 · ReadTimeout · ylbzj.hlj.gov.cn",
-        "江西 · 省级栏目未返回可识别公告索引；省级栏目未返回可识别公告索引",
+        "天津 · ConnectTimeout · ybj.tj.gov.cn",
+        "河北 · ConnectionError · ylbzj.hebei.gov.cn；ConnectionError · ylbzj.hebei.gov.cn",
+        "河北 · ConnectionError · ylbzj.hebei.gov.cn",
+        "河北 · ConnectionError · ylbzj.hebei.gov.cn",
+        "河北 · ConnectionError · ylbzj.hebei.gov.cn",
+        "山西 · ConnectionError · ybj.shanxi.gov.cn",
+        "内蒙古 · HTTP 403 · ylbzj.nmg.gov.cn",
+        "黑龙江 · ConnectTimeout · ylbzj.hlj.gov.cn",
+        "浙江 · ReadTimeout · ybj.zj.gov.cn",
+        "安徽 · HTTP 403 · ybj.ah.gov.cn",
+        "江西 · ConnectionError · ybj.jiangxi.gov.cn；ConnectionError · ybj.jiangxi.gov.cn",
         "山东 · Official sources must use HTTPS",
+        "河南 · HTTP 403 · ylbz.henan.gov.cn",
         "湖北 · HTTP 412 · ybj.hubei.gov.cn",
         "湖南 · SSLError · ybj.hunan.gov.cn",
-        "广西 · SSLError · ybj.gxzf.gov.cn",
-        "贵州 · SSLError · ybj.guizhou.gov.cn",
-        "云南 · SSLError · ybj.yn.gov.cn",
+        "广西 · ConnectionError · ybj.gxzf.gov.cn",
+        "海南 · HTTP 403 · ybj.hainan.gov.cn；HTTP 403 · ybj.hainan.gov.cn",
+        "重庆 · ConnectionError · ylbzj.cq.gov.cn；ConnectionError · ylbzj.cq.gov.cn",
+        "四川 · ConnectionError · ylbzj.sc.gov.cn",
+        "贵州 · ConnectionError · ybj.guizhou.gov.cn",
+        "云南 · ConnectionError · ybj.yn.gov.cn",
+        "陕西 · ConnectionError · ybj.shaanxi.gov.cn",
         "甘肃 · HTTP 412 · ylbz.gansu.gov.cn",
-        "天津: ReadTimeout · ybj.tj.gov.cn",
-        "黑龙江: ReadTimeout · ylbzj.hlj.gov.cn",
-        "江西: 省级栏目未返回可识别公告索引；省级栏目未返回可识别公告索引",
+        "天津: ConnectTimeout · ybj.tj.gov.cn",
+        "河北: ConnectionError · ylbzj.hebei.gov.cn；ConnectionError · ylbzj.hebei.gov.cn",
+        "河北/https://ylbzj.hebei.gov.cn/cms/upload/1067175a-63ef-42a5-b9fc-0d8b3eaea017.xlsx: ConnectionError · ylbzj.hebei.gov.cn",
+        "河北/https://ylbzj.hebei.gov.cn/cms/upload/281aff9a-87f1-4da1-855b-3c8ac771424c.xlsx: ConnectionError · ylbzj.hebei.gov.cn",
+        "河北/https://ylbzj.hebei.gov.cn/cms/upload/9399bc3b-2ddd-4d79-a34f-2b635ddf118a.xlsx: ConnectionError · ylbzj.hebei.gov.cn",
+        "山西: ConnectionError · ybj.shanxi.gov.cn",
+        "内蒙古: HTTP 403 · ylbzj.nmg.gov.cn",
+        "黑龙江: ConnectTimeout · ylbzj.hlj.gov.cn",
+        "浙江: ReadTimeout · ybj.zj.gov.cn",
+        "安徽: HTTP 403 · ybj.ah.gov.cn",
+        "江西: ConnectionError · ybj.jiangxi.gov.cn；ConnectionError · ybj.jiangxi.gov.cn",
         "山东: Official sources must use HTTPS",
+        "河南: HTTP 403 · ylbz.henan.gov.cn",
         "湖北: HTTP 412 · ybj.hubei.gov.cn",
         "湖南: SSLError · ybj.hunan.gov.cn",
-        "广西: SSLError · ybj.gxzf.gov.cn",
-        "贵州: SSLError · ybj.guizhou.gov.cn",
-        "云南: SSLError · ybj.yn.gov.cn",
+        "广西: ConnectionError · ybj.gxzf.gov.cn",
+        "海南: HTTP 403 · ybj.hainan.gov.cn；HTTP 403 · ybj.hainan.gov.cn",
+        "重庆: ConnectionError · ylbzj.cq.gov.cn；ConnectionError · ylbzj.cq.gov.cn",
+        "四川: ConnectionError · ylbzj.sc.gov.cn",
+        "贵州: ConnectionError · ybj.guizhou.gov.cn",
+        "云南: ConnectionError · ybj.yn.gov.cn",
+        "陕西: ConnectionError · ybj.shaanxi.gov.cn",
         "甘肃: HTTP 412 · ylbz.gansu.gov.cn"
       ],
-      "last_source_success": "2026-11-30T01:43:18+00:00",
       "subtasks": [
         {
           "id": "北京",
@@ -16529,7 +16574,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ybj.beijing.gov.cn/",
-          "last_ok": "2026-11-30T01:43:18+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "天津",
@@ -16538,63 +16583,66 @@
           "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "ReadTimeout · ybj.tj.gov.cn"
+          "detail": "ConnectTimeout · ybj.tj.gov.cn"
         },
         {
           "id": "河北",
           "kind": "provincial policy catalog",
           "period": "2026-11-30",
-          "status": "no_new",
+          "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "https://ylbzj.hebei.gov.cn/category/31",
+          "detail": "ConnectionError · ylbzj.hebei.gov.cn；ConnectionError · ylbzj.hebei.gov.cn",
           "last_ok": "2026-11-30T01:43:18+00:00"
         },
         {
           "id": "河北/https://ylbzj.hebei.gov.cn/cms/upload/1067175a-63ef-42a5-b9fc-0d8b3eaea017.xlsx",
           "kind": "approved price attachment",
           "period": "2026-11-30",
-          "status": "no_new",
+          "status": "failed",
           "attempted": true,
           "count": 0,
+          "detail": "ConnectionError · ylbzj.hebei.gov.cn",
           "last_ok": "2026-11-30T01:43:18+00:00"
         },
         {
           "id": "河北/https://ylbzj.hebei.gov.cn/cms/upload/281aff9a-87f1-4da1-855b-3c8ac771424c.xlsx",
           "kind": "approved price attachment",
           "period": "2026-11-30",
-          "status": "no_new",
+          "status": "failed",
           "attempted": true,
           "count": 0,
+          "detail": "ConnectionError · ylbzj.hebei.gov.cn",
           "last_ok": "2026-11-30T01:43:18+00:00"
         },
         {
           "id": "河北/https://ylbzj.hebei.gov.cn/cms/upload/9399bc3b-2ddd-4d79-a34f-2b635ddf118a.xlsx",
           "kind": "approved price attachment",
           "period": "2026-11-30",
-          "status": "no_new",
+          "status": "failed",
           "attempted": true,
           "count": 0,
+          "detail": "ConnectionError · ylbzj.hebei.gov.cn",
           "last_ok": "2026-11-30T01:43:18+00:00"
         },
         {
           "id": "山西",
           "kind": "provincial policy catalog",
           "period": "2026-11-30",
-          "status": "no_new",
+          "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "https://ybj.shanxi.gov.cn/xxfb/fdzdgknr/tzgg/",
+          "detail": "ConnectionError · ybj.shanxi.gov.cn",
           "last_ok": "2026-11-30T01:43:18+00:00"
         },
         {
           "id": "内蒙古",
           "kind": "provincial policy catalog",
           "period": "2026-11-30",
-          "status": "no_new",
+          "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "https://ylbzj.nmg.gov.cn/xwzx/tzgg/",
+          "detail": "HTTP 403 · ylbzj.nmg.gov.cn",
           "last_ok": "2026-11-30T01:43:18+00:00"
         },
         {
@@ -16605,7 +16653,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ybj.ln.gov.cn/ybj/zxzx/tzgg/index.shtml",
-          "last_ok": "2026-11-30T01:43:18+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "吉林",
@@ -16615,7 +16663,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ybj.jl.gov.cn/",
-          "last_ok": "2026-11-30T01:43:18+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "黑龙江",
@@ -16624,7 +16672,7 @@
           "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "ReadTimeout · ylbzj.hlj.gov.cn"
+          "detail": "ConnectTimeout · ylbzj.hlj.gov.cn"
         },
         {
           "id": "上海",
@@ -16634,7 +16682,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ybj.sh.gov.cn/",
-          "last_ok": "2026-11-30T01:43:18+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "江苏",
@@ -16644,26 +16692,26 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ybj.jiangsu.gov.cn/",
-          "last_ok": "2026-11-30T01:43:18+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "浙江",
           "kind": "provincial policy catalog",
           "period": "2026-11-30",
-          "status": "no_new",
+          "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "https://ybj.zj.gov.cn/col/col1229228999/index.html",
+          "detail": "ReadTimeout · ybj.zj.gov.cn",
           "last_ok": "2026-11-30T01:43:18+00:00"
         },
         {
           "id": "安徽",
           "kind": "provincial policy catalog",
           "period": "2026-11-30",
-          "status": "no_new",
+          "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "https://ybj.ah.gov.cn/",
+          "detail": "HTTP 403 · ybj.ah.gov.cn",
           "last_ok": "2026-11-30T01:43:18+00:00"
         },
         {
@@ -16674,7 +16722,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ybj.fujian.gov.cn/zwgk/zcwjzw/",
-          "last_ok": "2026-11-30T01:43:18+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "江西",
@@ -16683,7 +16731,7 @@
           "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "省级栏目未返回可识别公告索引；省级栏目未返回可识别公告索引"
+          "detail": "ConnectionError · ybj.jiangxi.gov.cn；ConnectionError · ybj.jiangxi.gov.cn"
         },
         {
           "id": "山东",
@@ -16698,10 +16746,10 @@
           "id": "河南",
           "kind": "provincial policy catalog",
           "period": "2026-11-30",
-          "status": "no_new",
+          "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "https://ylbz.henan.gov.cn/",
+          "detail": "HTTP 403 · ylbz.henan.gov.cn",
           "last_ok": "2026-11-30T01:43:18+00:00"
         },
         {
@@ -16730,7 +16778,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://hsa.gd.gov.cn/",
-          "last_ok": "2026-11-30T01:43:18+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "广西",
@@ -16739,36 +16787,36 @@
           "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "SSLError · ybj.gxzf.gov.cn"
+          "detail": "ConnectionError · ybj.gxzf.gov.cn"
         },
         {
           "id": "海南",
           "kind": "provincial policy catalog",
           "period": "2026-11-30",
-          "status": "no_new",
+          "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "https://ybj.hainan.gov.cn/xxgk/zcwj/",
+          "detail": "HTTP 403 · ybj.hainan.gov.cn；HTTP 403 · ybj.hainan.gov.cn",
           "last_ok": "2026-11-30T01:43:18+00:00"
         },
         {
           "id": "重庆",
           "kind": "provincial policy catalog",
           "period": "2026-11-30",
-          "status": "no_new",
+          "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "https://ylbzj.cq.gov.cn/igixmj/gkyjzj/",
+          "detail": "ConnectionError · ylbzj.cq.gov.cn；ConnectionError · ylbzj.cq.gov.cn",
           "last_ok": "2026-11-30T01:43:18+00:00"
         },
         {
           "id": "四川",
           "kind": "provincial policy catalog",
           "period": "2026-11-30",
-          "status": "no_new",
+          "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "https://ylbzj.sc.gov.cn/",
+          "detail": "ConnectionError · ylbzj.sc.gov.cn",
           "last_ok": "2026-11-30T01:43:18+00:00"
         },
         {
@@ -16778,7 +16826,7 @@
           "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "SSLError · ybj.guizhou.gov.cn"
+          "detail": "ConnectionError · ybj.guizhou.gov.cn"
         },
         {
           "id": "云南",
@@ -16787,7 +16835,7 @@
           "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "SSLError · ybj.yn.gov.cn"
+          "detail": "ConnectionError · ybj.yn.gov.cn"
         },
         {
           "id": "西藏",
@@ -16797,16 +16845,16 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ylbzj.xizang.gov.cn/",
-          "last_ok": "2026-11-30T01:43:18+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "陕西",
           "kind": "provincial policy catalog",
           "period": "2026-11-30",
-          "status": "no_new",
+          "status": "failed",
           "attempted": true,
           "count": 0,
-          "detail": "https://ybj.shaanxi.gov.cn/zfxxgk/fdzdgknr/zcwj/",
+          "detail": "ConnectionError · ybj.shaanxi.gov.cn",
           "last_ok": "2026-11-30T01:43:18+00:00"
         },
         {
@@ -16826,7 +16874,7 @@
           "attempted": true,
           "count": 1,
           "detail": "https://ybj.qinghai.gov.cn/tzgg.htm",
-          "last_ok": "2026-11-30T01:43:18+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "青海/https://ybj.qinghai.gov.cn/20261118/90601f3830ca483aa71e86fab8e1ff6c/c.html",
@@ -16835,7 +16883,7 @@
           "status": "records",
           "attempted": true,
           "count": 4,
-          "last_ok": "2026-11-30T01:43:18+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "宁夏",
@@ -16845,7 +16893,7 @@
           "attempted": true,
           "count": 0,
           "detail": "https://ylbz.nx.gov.cn/",
-          "last_ok": "2026-11-30T01:43:18+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "新疆",
@@ -16855,7 +16903,7 @@
           "attempted": true,
           "count": 1,
           "detail": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/list.shtml",
-          "last_ok": "2026-11-30T01:43:18+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         },
         {
           "id": "新疆/https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202611/0e53565f3e8842038a25169308287f64.shtml",
@@ -16864,23 +16912,23 @@
           "status": "records",
           "attempted": true,
           "count": 2,
-          "last_ok": "2026-11-30T01:43:18+00:00"
+          "last_ok": "2026-11-30T02:29:44+00:00"
         }
       ],
       "coverage": {
         "configured": 36,
         "checked": 36,
-        "successful": 26,
+        "successful": 13,
         "previously_verified": 0,
-        "failed": 10,
+        "failed": 23,
         "uncovered": 0,
         "pending_revision": 0,
-        "no_new": 22,
+        "no_new": 9,
         "actual_data": 0,
         "latest": 0
       },
-      "detail": "部分公告或原始附件检查失败。",
-      "last_checked": "2026-11-30T01:43:18+00:00"
+      "source": "https://www.nhsa.gov.cn/",
+      "eligible_cloud_check": true
     }
   ]
 }
