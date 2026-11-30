@@ -154,6 +154,13 @@ function range(items, get = (x) => x.p) {
   });
 }
 
+function commonCalendarWindow() {
+  const years = Number($('#history-range').value);
+  if (!years || preferences.rangeBasis !== 'calendar') return null;
+  const edge = (year, month, day) => new Date(Date.UTC(year, month, day)).toISOString().slice(0, 10);
+  return [edge(calendarYear - years, calendarMonth, 1), edge(calendarYear, calendarMonth, 0)];
+}
+
 function freshness(period, threshold = 12) {
   return period && calendarEnd - periodIndex(period) > threshold ? ' · 较久未更新' : '';
 }
@@ -183,6 +190,7 @@ function line(node, traces, unit, label, empty = 'N/A · 该口径暂无可比�
   }
   const yAxis = {gridcolor: '#e5eeeb', zeroline: growth, zerolinecolor: '#637c83', zerolinewidth: 1.5,
     rangemode: growth ? 'tozero' : 'normal', automargin: true, tickformat: ',~s'};
+  const calendarWindow = commonCalendarWindow();
   plotting.react(node, traces.map(({unit: ownUnit, ...t}, i) => ({
     ...t, x: t.x.map(axisPeriod), type: 'scatter', mode: 'lines+markers', connectgaps: false,
     line: {color: colors[i % colors.length], width: 2},
@@ -193,7 +201,7 @@ function line(node, traces, unit, label, empty = 'N/A · 该口径暂无可比�
     paper_bgcolor: '#fff', plot_bgcolor: '#fff',
     height: node.clientHeight,
     font: {family: '-apple-system, BlinkMacSystemFont, Segoe UI, Microsoft YaHei, sans-serif', size: 11, color: '#36505b'},
-    xaxis: {type: 'date', showgrid: false, automargin: true},
+    xaxis: {type: 'date', showgrid: false, automargin: true, ...(calendarWindow ? {range: calendarWindow} : {})},
     yaxis: {...yAxis, title: {text: unit, standoff: 5, font: {size: 11}}},
     ...(secondUnit ? {yaxis2: {...yAxis, title: {text: secondUnit, standoff: 5, font: {size: 11}},
       overlaying: 'y', side: 'right', showgrid: false}} : {}),
@@ -264,7 +272,7 @@ function macroCard(title, list, defaultMode, notice) {
       const change = published ? p?.v : p?.yoy;
       const secondary = growing && !published && p ? '绝对值 ' + absolute(p.v, s.unit) : null;
       return summaryValue(s.title, growing ? comparison(change, unitFor(s), p?.yoy_status || s.latest_status) : absolute(p?.v, s.unit),
-        secondary, p ? `${p.p} · Tier ${p.tier}${freshness(p.p, s.period_type === '年度' ? 24 : 12)}` : '', growing ? change : null);
+        secondary, p ? `${p.p} · Tier ${p.tier}${freshness(p.p, s.period_type === '年度' ? 24 : 6)}` : '', growing ? change : null);
     }));
     details(caption, chosen.map((s) => {
       const p = latest(s.points);

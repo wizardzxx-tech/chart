@@ -30,10 +30,11 @@ def notices_from_html(body, source, title_pattern):
         matches = dates.search(anchor.parent.get_text(" ", strip=True))
         if not matches:
             likely = re.search(r"/(20\d\d)/(\d{1,2})/(\d{1,2})/", parsed.path)
-            if likely:
-                published = date(*map(int, likely.groups())).isoformat()
-            else:
+            if not likely:
+                likely = re.search(r"/(20\d\d)(\d{2})(\d{2})/", parsed.path)
+            if not likely:
                 continue
+            published = date(*map(int, likely.groups())).isoformat()
         else:
             published = date(*map(int, re.split(r"[-/]", matches[0]))).isoformat()
         results[target] = {"title": title, "url": target, "published": published}

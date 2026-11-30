@@ -26,7 +26,7 @@ async function verifyHash(path,expected){
     }catch(error){if(retry===5)throw error;}
     if(retry<5)await delay(2500);
   }
-  throw new Error('Online JSON SHA-256 differs from deployed commit');
+  throw new Error('Online asset SHA-256 differs from deployed commit');
 }
 await Promise.all(Object.entries(manifest.hashes).map(([path,hash])=>check(path,()=>verifyHash(path,hash))));
 const {chromium}=await import(process.env.CHART_PLAYWRIGHT||'playwright');

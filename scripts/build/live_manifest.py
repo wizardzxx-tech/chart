@@ -10,7 +10,8 @@ output=Path(sys.argv[2])
 files=["update-center/status.json","biosimilars/data/medicare.json","medical-insurance/trends.json",
        "vaccines/center-updates.json","blood-products/center-updates.json",
        "update-center/financial-coverage.json","update-center/operating-review.json","update-center/operating-metrics.json",
-       "dashboard/dashboard.json"]
+       "dashboard/dashboard.json", "index.html", "dashboard/index.html", "dashboard/dashboard.js",
+       "ivd-icl/index.html", "ivd-icl/research.js", "ivd-icl/research.css"]
 files.extend(str(x.relative_to(site/"v2")) for x in (site/"v2").glob("*/public-data/*.json"))
 hashes={f"v2/{x}":sha256((site/"v2"/x).read_bytes()).hexdigest() for x in files if (site/"v2"/x).exists()}
 

@@ -2124,8 +2124,9 @@ datasets:
   check_frequency: weekly
   latest_data_period: '2026-11-23'
   local_data_path: null
-  updater_script: scripts/updaters/notices.py
-  adapter: notices
+  updater_script: scripts/updaters/ivd_policy.py
+  adapter: ivd_policy
+  province: 青海
   title_pattern: 检验类|体外诊断|检测试剂
   allow_empty_index: true
   review_since: '2026-11-29'
@@ -2144,8 +2145,9 @@ datasets:
   check_frequency: weekly
   latest_data_period: '2026-11-23'
   local_data_path: null
-  updater_script: scripts/updaters/notices.py
-  adapter: notices
+  updater_script: scripts/updaters/ivd_policy.py
+  adapter: ivd_policy
+  province: 新疆
   title_pattern: 检验类|体外诊断|检测试剂
   allow_empty_index: true
   review_since: '2026-11-29'

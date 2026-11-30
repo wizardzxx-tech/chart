@@ -308,6 +308,11 @@ export async function verifyDashboard(page, base, check) {
     await page.locator('#range-basis').selectOption('calendar');
     const output = page.locator('#export-content .series-legend');
     assert.match(await output.textContent(), /较久未更新|N\/A/);
+    const windowFor = (node) => node.evaluate((n) => n.layout.xaxis.range);
+    const fundWindow = await windowFor(chart(page, '医保统筹基金').locator('.plot'));
+    const companyWindow = await windowFor(page.locator('#company-content .plot'));
+    assert.deepEqual(fundWindow, companyWindow);
+    assert.equal(fundWindow.length, 2);
     await page.locator('#range-basis').selectOption('series');
     return 'New distinct subsector cohorts and matched actual A/H half-year disclosures';
   }, true);

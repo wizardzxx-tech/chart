@@ -74,10 +74,12 @@ def extract(ticker,title,published,url,raw):
         value,page,text=observations[0]
         topic,label,unit_name,declared,scope=config["metrics"][metric]
         basis=mode if declared=="reported" else declared
+        qualifier = "超过 " if metric in ("ivd_total_domestic_lower", "ivd_total_overseas_sales") else None
         output.append({"id":f"{ticker}/{stamp}/{metric}/{basis}","period":stamp,"topic":topic,
             "ticker":ticker,"metric":metric,"label":label,"unit":unit_name,"period_kind":basis,"scope":scope,
             "value":float(value),"page":page,"excerpt":text,"source":url,
-            "published":published,"pdf_sha256":digest,"extraction":"rule"})
+            "published":published,"pdf_sha256":digest,"extraction":"rule",
+            **({"qualifier":qualifier} if qualifier else {})})
     return sorted(output,key=lambda row:row["id"])
 
 
