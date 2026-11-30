@@ -166,9 +166,19 @@ class Report:
             if statement:
                 hit=re.search(r'\s*'.join(map(re.escape,expr))+r'\s*(?:(?:七|六|五)[、.]\s*\d+\s+)?('+CASH+r')',statement[1],re.M)
                 if hit:
-                    page=doc[:statement.start(1)+hit.start()].count('\f')+1
-                    self.add('icl_filing_'+code,'集团'+label,'元','报告期合并现金流量表原值，时期为半年或全年。',
-                             (number(hit[1]),page,' '.join(hit[0].split())))
+                    value, offset, proof=number(hit[1]),hit.start(),' '.join(hit[0].split())
+                elif code=='capex':
+                    # PDF layout may put the current/prior amounts before the second half of the wrapped row label.
+                    wrapped=re.search(r'购建固定资产[、，,]无形资产和(?:其他(?:长)?)?[^\f]{0,230}?期资产支付的现金',statement[1],re.S)
+                    amounts=re.findall(CASH,wrapped[0]) if wrapped else []
+                    if len(amounts)!=2 or any(number(s)<0 for s in amounts):
+                        continue
+                    value, offset, proof=number(amounts[0]),wrapped.start(),' '.join(wrapped[0].split())
+                else:
+                    continue
+                page=doc[:statement.start(1)+offset].count('\f')+1
+                self.add('icl_filing_'+code,'集团'+label,'元','报告期合并现金流量表原值，时期为半年或全年。',
+                         (value,page,proof))
 
     def ivd(self):
         text = ' '.join(' '.join(p.split()) for p in self.pages[:60])
@@ -186,6 +196,17 @@ class Report:
             self.products('ivd_reagent','试剂类', '财报试剂类产品，包括公司其他体外诊断平台。',r'试剂类')
             self.scan('ivd_reagent_revenue','试剂收入','元','财报试剂类产品，包括公司其他体外诊断平台。',
                       r'^\s*试剂类\s+('+NUM+r')\s+\d{1,3}\.\d{1,2}%\s+'+NUM, before=43)
+        if self.name.startswith('snibe') and self.kind=='annual':
+            for page,body in enumerate(self.pages[:75],1):
+                if not re.search(r'注[:：]上表中列示的为全自动化学发光免疫分析仪器与(?:化学发光免疫诊断)?试剂',
+                                 body+' '+self.pages[page][:425]):
+                    continue
+                for metric,label,unit in [('ivd_clia_sales_global','全球化学发光当期仪器销量','台'),
+                                          ('ivd_clia_reagent_volume_global','全球化学发光试剂销量','盒')]:
+                    line=re.search(r'销售量\s+'+unit+r'\s+('+INT+r')\s+'+INT,body)
+                    if line:
+                        self.add(metric,label,unit,'新产业年报产销表，化学发光平台，当期全球销量。',
+                                 (number(line[1]),page,' '.join(line[0].split())+'；产销量附注限定化学发光。'))
         if self.name.startswith(('snibe','yhlo')):
             self.scan('ivd_new_domestic','境内化学发光新增装机','台',INSTR,
                       r'(?:国内市场完成化学发光免疫分析仪装机|其中国内新增装机)\s*(' + INT+r')\s*台')
@@ -316,6 +337,96 @@ def augment_verified(report):
                     break
 
 
+KING_PROSPECTUS = 'https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF'
+
+
+def king_prospectus(evidence):
+    path=evidence/'ipo-1203881909.pdf'
+    if not path.exists():
+        return []
+    report=Report.__new__(Report)
+    report.ticker,report.published,report.url='603882.SH','2017-08-28',KING_PROSPECTUS
+    report.title='广州金域医学检验集团股份有限公司招股说明书'
+    report.digest=sha256(path.read_bytes()).hexdigest()
+    report.topic,report.kind,report.period,report.records='icl','annual','2016-12-31',[]
+    pages=path.with_suffix('.txt').read_text().split('\f')
+    if not all(text in ' '.join(pages[0].split()) for text in ('广州金域医学检验集团股份有限公司','招股说明书')):
+        raise ValueError('KingMed prospectus identity changed')
+    periods=('2017-06-30','2016-12-31','2015-12-31','2014-12-31')
+    def values(page, pattern, percentage_layout=False):
+        m=re.search(pattern,pages[page-1],re.M)
+        if not m:
+            raise ValueError(f'KingMed IPO table changed at PDF page {page}')
+        a=re.findall(NUM,m[1])
+        a=a[::2] if percentage_layout else a
+        if len(a)!=4:
+            raise ValueError(f'KingMed IPO period columns changed at PDF page {page}')
+        return [number(x) for x in a], ' '.join(m[0].split())
+    def append(metric,label,unit,scope,page,result,scale=1):
+        amounts, proof=result
+        for stamp,val in zip(periods,amounts):
+            report.add(metric,label,unit,scope,(val,page,proof),scale,
+                       period=stamp,kind='half' if stamp.endswith('06-30') else 'annual')
+    revenue=values(203,r'^医学诊断服务\s+([^\n]+)',True)
+    append('icl_services_revenue','医学诊断服务收入','元','金域招股书分业务表，医学诊断服务。',203,revenue,1e4)
+    append('icl_king_ipo_main_margin','主营业务毛利率','%','金域招股书主营业务口径。',432,
+           values(432,r'^主营业务毛利率\s+([^\n]+)'))
+    for metric,label,pattern in [('gross','原值','账面余额'),('allowance','坏账准备','坏账准备'),('net','净值','账面净额')]:
+        data=values(395,r'^'+pattern+r'\s+([^\n]+)')
+        append('icl_ar_'+metric,'应收账款'+label,'元','金域招股书合并应收余额，原表单位万元。',395,data,1e4)
+    for metric,label,pattern in [('1_2','一至两年',r'1\s*年\s*2\s*年'),('2_3','两至三年',r'2\s*至\s*3\s*年'),('gt3','三年以上',r'3\s*年以上')]:
+        data=values(396,r'^\s*'+pattern+r'\s+([^\n]+)',True)
+        append('icl_ar_'+metric,'应收账款'+label+'原值','元','金域招股书应收账龄，原表单位万元。',396,data,1e4)
+    cash=values(343,r'^经营活动产生的现金流量净额\s+([^\n]+)')
+    capex=values(344,r'购建固定资产、无形资产和其他长\s*([^\n]+)\s*期资产支付的现金')
+    append('icl_filing_cfo','集团经营现金流','元','招股书合并现金流量表。',343,cash)
+    append('icl_filing_capex','集团购建长期资产支付的现金','元','招股书合并现金流量表。',344,capex)
+    append('icl_filing_fcf','集团自由现金流（披露期）','元','招股书合并经营现金流减购建长期资产。',343,
+           ([a-b for a,b in zip(cash[0],capex[0])],cash[1]+'；合并Capex见PDF第344页 '+capex[1]))
+    return report.records
+
+
+PUMEN_REPLY = 'https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF'
+
+
+def pumen_reply(evidence):
+    file=evidence/'pumen_reply.pdf'
+    if not file.exists():
+        return []
+    report=Report.__new__(Report)
+    report.ticker,report.published,report.url='688389.SH','2026-06-25',PUMEN_REPLY
+    report.title='关于2025年年度报告的信息披露监管问询函的回复公告'
+    report.digest=sha256(file.read_bytes()).hexdigest()
+    report.topic,report.kind,report.period,report.records='ivd','annual','2025-12-31',[]
+    pages=file.with_suffix('.txt').read_text().split('\f')
+    for page,body in enumerate(pages,1):
+        if '实际销售出货数量统计' in body and '2,370.52' in body:
+            pattern=r'境内\s+(370\.00)\s+(413\.00)\s+-10\.41%\s+(2,370\.52)\s+(2,376\.35).{0,70}?境外\s+(457\.00)\s+(312\.00)\s+46\.47%\s+(838\.40)\s+(577\.25)'
+            matched=re.search(pattern,body,re.S)
+            if matched:
+                p=' '.join(matched[0].split())
+                for offset,metrics in [(0,('ivd_new_domestic','境内化学发光新增装机','台','实际装机数。')),
+                   (2,('ivd_pumen_reagent_volume_domestic','境内电化学发光试剂销量','人份','试剂销量（原文万人份）。')),
+                   (4,('ivd_sales_overseas','境外化学发光仪器销量','台','公司明确以实际出货量统计。')),
+                   (6,('ivd_pumen_reagent_volume_overseas','境外电化学发光试剂销量','人份','试剂销量（原文万人份）。'))]:
+                    metric,label,unit,scope=metrics
+                    for i,year in enumerate((2025,2024)):
+                        report.add(metric,label,unit,'普门电化学发光平台，交易所问询回复。'+scope,
+                            (number(matched[offset+i+1]),page,p),10000 if unit=='人份' else 1,period=f'{year}-12-31')
+        match_sales=re.search(r'试剂\s+(22,672\.24)\s+(-17\.07)%',body)
+        if match_sales and '全自动化学发' in body:
+            report.add('ivd_pumen_clia_reagent_revenue','电化学发光试剂收入','元',
+                       '普门电化学发光试剂全球收入，含境内与境外。',(number(match_sales[1]),page,match_sales[0]),1e4)
+            report.add('ivd_pumen_clia_reagent_yoy','电化学发光试剂收入同比','%',
+                       '普门电化学发光试剂全球收入，公司公布同比。',(number(match_sales[2]),page,match_sales[0]))
+        abroad=re.search(r'体外诊断业务实现收入(40,230\.60)\s*万元，同比增加(5,241\.32)\s*万元',body)
+        if abroad:
+            for year,val in [(2025,number(abroad[1])),(2024,number(abroad[1])-number(abroad[2]))]:
+                scope='普门体外诊断业务境外收入。' + ('2024年按本期与披露增量相减。' if year==2024 else '2025年公司公开披露。')
+                report.add('ivd_pumen_overseas_segment','境外 IVD 收入','元',scope,(val,page,abroad[0]),1e4,period=f'{year}-12-31')
+    return report.records
+
+
 def build(evidence, ledger, output):
     documents = json.loads((evidence / 'issuers.json').read_text())
     old = json.loads(ledger.read_text())
@@ -338,6 +449,9 @@ def build(evidence, ledger, output):
         for row in lanwei_prospectus(documents['lanweiIPO'], evidence):
             if row['id'] not in reviewed:
                 candidates[row['id']].append(row)
+    for row in pumen_reply(evidence)+king_prospectus(evidence):
+        if row['id'] not in reviewed:
+            candidates[row['id']].append(row)
     result = []
     for identifier, rows in candidates.items():
         distinct = {r['value'] for r in rows}

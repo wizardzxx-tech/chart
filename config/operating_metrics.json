@@ -594,6 +594,62 @@
       "元",
       "reported",
       "亚辉龙自产化学发光，包含仪器和试剂；区域按报告。"
+    ],
+    "ivd_clia_reagent_volume_global": [
+      "ivd",
+      "全球化学发光试剂销量",
+      "盒",
+      "reported",
+      "新产业年报产销表，化学发光平台，当期全球销量。"
+    ],
+    "ivd_clia_sales_global": [
+      "ivd",
+      "全球化学发光当期仪器销量",
+      "台",
+      "reported",
+      "新产业年报产销表，化学发光平台，当期全球销量。"
+    ],
+    "ivd_pumen_overseas_segment": [
+      "ivd",
+      "境外 IVD 收入",
+      "元",
+      "reported",
+      "普门体外诊断业务境外收入。2024年按本期与披露增量相减。"
+    ],
+    "ivd_pumen_reagent_volume_domestic": [
+      "ivd",
+      "境内电化学发光试剂销量",
+      "人份",
+      "reported",
+      "普门电化学发光平台，交易所问询回复。试剂销量（原文万人份）。"
+    ],
+    "ivd_pumen_reagent_volume_overseas": [
+      "ivd",
+      "境外电化学发光试剂销量",
+      "人份",
+      "reported",
+      "普门电化学发光平台，交易所问询回复。试剂销量（原文万人份）。"
+    ],
+    "ivd_pumen_clia_reagent_revenue": [
+      "ivd",
+      "电化学发光试剂收入",
+      "元",
+      "reported",
+      "普门电化学发光试剂全球收入，含境内与境外。"
+    ],
+    "ivd_pumen_clia_reagent_yoy": [
+      "ivd",
+      "电化学发光试剂收入同比",
+      "%",
+      "reported",
+      "普门电化学发光试剂全球收入，公司公布同比。"
+    ],
+    "icl_king_ipo_main_margin": [
+      "icl",
+      "主营业务毛利率",
+      "%",
+      "reported",
+      "金域招股书主营业务口径。"
     ]
   },
   "issuers": {

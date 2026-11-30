@@ -1,6 +1,358 @@
 {
   "records": [
     {
+      "id": "603882.SH/2014-12-31/icl_ar_1_2/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2014-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_1_2",
+      "label": "应收账款一至两年原值",
+      "unit": "元",
+      "scope": "金域招股书应收账龄，原表单位万元。",
+      "value": 5011100.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 396,
+      "excerpt": "1 年2 年 2,442.66 2.29% 1,895.03 2.31% 835.41 1.38% 501.11 1.16%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2014-12-31/icl_ar_2_3/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2014-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_2_3",
+      "label": "应收账款两至三年原值",
+      "unit": "元",
+      "scope": "金域招股书应收账龄，原表单位万元。",
+      "value": 1194200.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 396,
+      "excerpt": "2 至3 年 501.02 0.47% 297.35 0.36% 110.36 0.18% 119.42 0.28%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2014-12-31/icl_ar_allowance/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2014-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_allowance",
+      "label": "应收账款坏账准备",
+      "unit": "元",
+      "scope": "金域招股书合并应收余额，原表单位万元。",
+      "value": 9004700.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 395,
+      "excerpt": "坏账准备 2,534.52 1,882.32 1,190.70 900.47",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2014-12-31/icl_ar_gross/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2014-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_gross",
+      "label": "应收账款原值",
+      "unit": "元",
+      "scope": "金域招股书合并应收余额，原表单位万元。",
+      "value": 433008200.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 395,
+      "excerpt": "账面余额 106,804.22 82,042.03 60,697.53 43,300.82",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2014-12-31/icl_ar_gt3/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2014-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_gt3",
+      "label": "应收账款三年以上原值",
+      "unit": "元",
+      "scope": "金域招股书应收账龄，原表单位万元。",
+      "value": 1428500.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 396,
+      "excerpt": "3 年以上 160.71 0.15% 144.28 0.18% 99.25 0.16% 142.85 0.33%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2014-12-31/icl_ar_net/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2014-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_net",
+      "label": "应收账款净值",
+      "unit": "元",
+      "scope": "金域招股书合并应收余额，原表单位万元。",
+      "value": 424003500.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 395,
+      "excerpt": "账面净额 104,269.70 80,159.71 59,506.83 42,400.35",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2014-12-31/icl_filing_capex/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2014-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "招股书合并现金流量表。",
+      "value": 447868675.19,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 344,
+      "excerpt": "购建固定资产、无形资产和其他长 203,831,253.71 429,705,664.65 335,888,819.08 447,868,675.19 期资产支付的现金",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2014-12-31/icl_filing_cfo/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2014-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_cfo",
+      "label": "集团经营现金流",
+      "unit": "元",
+      "scope": "招股书合并现金流量表。",
+      "value": 225966983.77,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 343,
+      "excerpt": "经营活动产生的现金流量净额 58,839,069.19 292,141,284.76 220,388,055.36 225,966,983.77",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2014-12-31/icl_filing_fcf/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2014-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "招股书合并经营现金流减购建长期资产。",
+      "value": -221901691.42,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 343,
+      "excerpt": "经营活动产生的现金流量净额 58,839,069.19 292,141,284.76 220,388,055.36 225,966,983.77；合并Capex见PDF第344页 购建固定资产、无形资产和其他长 203,831,253.71 429,705,664.65 335,888,819.08 447,868,675.19 期资产支付的现金",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2014-12-31/icl_king_ipo_main_margin/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2014-12-31",
+      "period_kind": "annual",
+      "metric": "icl_king_ipo_main_margin",
+      "label": "主营业务毛利率",
+      "unit": "%",
+      "scope": "金域招股书主营业务口径。",
+      "value": 45.99,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 432,
+      "excerpt": "主营业务毛利率 41.68% 42.25% 45.75% 45.99%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2014-12-31/icl_services_revenue/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2014-12-31",
+      "period_kind": "annual",
+      "metric": "icl_services_revenue",
+      "label": "医学诊断服务收入",
+      "unit": "元",
+      "scope": "金域招股书分业务表，医学诊断服务。",
+      "value": 1744980200.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 203,
+      "excerpt": "医学诊断服务 171,836.77 95.52% 305,484.41 94.83% 226,048.92 94.61% 174,498.02 94.95%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
       "id": "300244.SZ/2015-12-31/icl_diagnostic_products_margin/annual",
       "topic": "icl",
       "ticker": "300244.SZ",
@@ -65,6 +417,38 @@
       }
     },
     {
+      "id": "300244.SZ/2015-12-31/icl_filing_capex/annual",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2015-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "报告期合并现金流量表原值，时期为半年或全年。",
+      "value": 154880468.43,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2016-03-15/1202043659.PDF",
+      "page": 114,
+      "excerpt": "购建固定资产、无形资产和其他 154,880,468.43 125,442,474.63 长期资产支付的现金",
+      "published": "2016-03-15",
+      "pdf_sha256": "5e9f03d4bd44771cfbd08ac4bac0ecb5e081bab94cbca9c076ffb2501a3224cf",
+      "tier": 1,
+      "document_title": "2015年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2016-03-15/1202043659.PDF",
+        "source_sha256": [
+          "5e9f03d4bd44771cfbd08ac4bac0ecb5e081bab94cbca9c076ffb2501a3224cf"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
       "id": "300244.SZ/2015-12-31/icl_filing_cfo/annual",
       "topic": "icl",
       "ticker": "300244.SZ",
@@ -94,6 +478,38 @@
           "5e9f03d4bd44771cfbd08ac4bac0ecb5e081bab94cbca9c076ffb2501a3224cf"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "300244.SZ/2015-12-31/icl_filing_fcf/annual",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2015-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "合并现金流净额减购建长期资产支付的现金；半年和全年分别取原值。",
+      "value": -23593873.28,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2016-03-15/1202043659.PDF",
+      "page": 114,
+      "excerpt": "经营活动产生的现金流量净额 131,286,595.15；第114页 购建固定资产、无形资产和其他 154,880,468.43 125,442,474.63 长期资产支付的现金",
+      "published": "2016-03-15",
+      "pdf_sha256": "5e9f03d4bd44771cfbd08ac4bac0ecb5e081bab94cbca9c076ffb2501a3224cf",
+      "tier": 1,
+      "document_title": "2015年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2016-03-15/1202043659.PDF",
+        "source_sha256": [
+          "5e9f03d4bd44771cfbd08ac4bac0ecb5e081bab94cbca9c076ffb2501a3224cf"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -161,6 +577,358 @@
       }
     },
     {
+      "id": "603882.SH/2015-12-31/icl_ar_1_2/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2015-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_1_2",
+      "label": "应收账款一至两年原值",
+      "unit": "元",
+      "scope": "金域招股书应收账龄，原表单位万元。",
+      "value": 8354100.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 396,
+      "excerpt": "1 年2 年 2,442.66 2.29% 1,895.03 2.31% 835.41 1.38% 501.11 1.16%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2015-12-31/icl_ar_2_3/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2015-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_2_3",
+      "label": "应收账款两至三年原值",
+      "unit": "元",
+      "scope": "金域招股书应收账龄，原表单位万元。",
+      "value": 1103600.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 396,
+      "excerpt": "2 至3 年 501.02 0.47% 297.35 0.36% 110.36 0.18% 119.42 0.28%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2015-12-31/icl_ar_allowance/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2015-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_allowance",
+      "label": "应收账款坏账准备",
+      "unit": "元",
+      "scope": "金域招股书合并应收余额，原表单位万元。",
+      "value": 11907000.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 395,
+      "excerpt": "坏账准备 2,534.52 1,882.32 1,190.70 900.47",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2015-12-31/icl_ar_gross/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2015-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_gross",
+      "label": "应收账款原值",
+      "unit": "元",
+      "scope": "金域招股书合并应收余额，原表单位万元。",
+      "value": 606975300.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 395,
+      "excerpt": "账面余额 106,804.22 82,042.03 60,697.53 43,300.82",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2015-12-31/icl_ar_gt3/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2015-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_gt3",
+      "label": "应收账款三年以上原值",
+      "unit": "元",
+      "scope": "金域招股书应收账龄，原表单位万元。",
+      "value": 992500.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 396,
+      "excerpt": "3 年以上 160.71 0.15% 144.28 0.18% 99.25 0.16% 142.85 0.33%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2015-12-31/icl_ar_net/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2015-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_net",
+      "label": "应收账款净值",
+      "unit": "元",
+      "scope": "金域招股书合并应收余额，原表单位万元。",
+      "value": 595068300.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 395,
+      "excerpt": "账面净额 104,269.70 80,159.71 59,506.83 42,400.35",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2015-12-31/icl_filing_capex/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2015-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "招股书合并现金流量表。",
+      "value": 335888819.08,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 344,
+      "excerpt": "购建固定资产、无形资产和其他长 203,831,253.71 429,705,664.65 335,888,819.08 447,868,675.19 期资产支付的现金",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2015-12-31/icl_filing_cfo/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2015-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_cfo",
+      "label": "集团经营现金流",
+      "unit": "元",
+      "scope": "招股书合并现金流量表。",
+      "value": 220388055.36,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 343,
+      "excerpt": "经营活动产生的现金流量净额 58,839,069.19 292,141,284.76 220,388,055.36 225,966,983.77",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2015-12-31/icl_filing_fcf/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2015-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "招股书合并经营现金流减购建长期资产。",
+      "value": -115500763.72,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 343,
+      "excerpt": "经营活动产生的现金流量净额 58,839,069.19 292,141,284.76 220,388,055.36 225,966,983.77；合并Capex见PDF第344页 购建固定资产、无形资产和其他长 203,831,253.71 429,705,664.65 335,888,819.08 447,868,675.19 期资产支付的现金",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2015-12-31/icl_king_ipo_main_margin/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2015-12-31",
+      "period_kind": "annual",
+      "metric": "icl_king_ipo_main_margin",
+      "label": "主营业务毛利率",
+      "unit": "%",
+      "scope": "金域招股书主营业务口径。",
+      "value": 45.75,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 432,
+      "excerpt": "主营业务毛利率 41.68% 42.25% 45.75% 45.99%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2015-12-31/icl_services_revenue/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2015-12-31",
+      "period_kind": "annual",
+      "metric": "icl_services_revenue",
+      "label": "医学诊断服务收入",
+      "unit": "元",
+      "scope": "金域招股书分业务表，医学诊断服务。",
+      "value": 2260489200.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 203,
+      "excerpt": "医学诊断服务 171,836.77 95.52% 305,484.41 94.83% 226,048.92 94.61% 174,498.02 94.95%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
       "id": "300244.SZ/2016-12-31/icl_diagnostic_products_margin/annual",
       "topic": "icl",
       "ticker": "300244.SZ",
@@ -225,6 +993,38 @@
       }
     },
     {
+      "id": "300244.SZ/2016-12-31/icl_filing_capex/annual",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2016-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "报告期合并现金流量表原值，时期为半年或全年。",
+      "value": 317458829.86,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-03-28/1203210414.PDF",
+      "page": 126,
+      "excerpt": "购建固定资产、无形资产和其他 317,458,829.86 154,880,468.43 长期资产支付的现金",
+      "published": "2017-03-28",
+      "pdf_sha256": "bf19e9719f8c4d2d1f61cda4cc0832c121b4c82cd030dec281e202f11cd2b99a",
+      "tier": 1,
+      "document_title": "2016年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-03-28/1203210414.PDF",
+        "source_sha256": [
+          "bf19e9719f8c4d2d1f61cda4cc0832c121b4c82cd030dec281e202f11cd2b99a"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
       "id": "300244.SZ/2016-12-31/icl_filing_cfo/annual",
       "topic": "icl",
       "ticker": "300244.SZ",
@@ -254,6 +1054,38 @@
           "bf19e9719f8c4d2d1f61cda4cc0832c121b4c82cd030dec281e202f11cd2b99a"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "300244.SZ/2016-12-31/icl_filing_fcf/annual",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2016-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "合并现金流净额减购建长期资产支付的现金；半年和全年分别取原值。",
+      "value": -185211735.46,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-03-28/1203210414.PDF",
+      "page": 126,
+      "excerpt": "经营活动产生的现金流量净额 132,247,094.40；第126页 购建固定资产、无形资产和其他 317,458,829.86 154,880,468.43 长期资产支付的现金",
+      "published": "2017-03-28",
+      "pdf_sha256": "bf19e9719f8c4d2d1f61cda4cc0832c121b4c82cd030dec281e202f11cd2b99a",
+      "tier": 1,
+      "document_title": "2016年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-03-28/1203210414.PDF",
+        "source_sha256": [
+          "bf19e9719f8c4d2d1f61cda4cc0832c121b4c82cd030dec281e202f11cd2b99a"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -449,6 +1281,710 @@
       }
     },
     {
+      "id": "603882.SH/2016-12-31/icl_ar_1_2/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2016-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_1_2",
+      "label": "应收账款一至两年原值",
+      "unit": "元",
+      "scope": "金域招股书应收账龄，原表单位万元。",
+      "value": 18950300.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 396,
+      "excerpt": "1 年2 年 2,442.66 2.29% 1,895.03 2.31% 835.41 1.38% 501.11 1.16%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2016-12-31/icl_ar_2_3/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2016-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_2_3",
+      "label": "应收账款两至三年原值",
+      "unit": "元",
+      "scope": "金域招股书应收账龄，原表单位万元。",
+      "value": 2973500.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 396,
+      "excerpt": "2 至3 年 501.02 0.47% 297.35 0.36% 110.36 0.18% 119.42 0.28%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2016-12-31/icl_ar_allowance/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2016-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_allowance",
+      "label": "应收账款坏账准备",
+      "unit": "元",
+      "scope": "金域招股书合并应收余额，原表单位万元。",
+      "value": 18823200.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 395,
+      "excerpt": "坏账准备 2,534.52 1,882.32 1,190.70 900.47",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2016-12-31/icl_ar_gross/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2016-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_gross",
+      "label": "应收账款原值",
+      "unit": "元",
+      "scope": "金域招股书合并应收余额，原表单位万元。",
+      "value": 820420300.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 395,
+      "excerpt": "账面余额 106,804.22 82,042.03 60,697.53 43,300.82",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2016-12-31/icl_ar_gt3/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2016-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_gt3",
+      "label": "应收账款三年以上原值",
+      "unit": "元",
+      "scope": "金域招股书应收账龄，原表单位万元。",
+      "value": 1442800.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 396,
+      "excerpt": "3 年以上 160.71 0.15% 144.28 0.18% 99.25 0.16% 142.85 0.33%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2016-12-31/icl_ar_net/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2016-12-31",
+      "period_kind": "annual",
+      "metric": "icl_ar_net",
+      "label": "应收账款净值",
+      "unit": "元",
+      "scope": "金域招股书合并应收余额，原表单位万元。",
+      "value": 801597100.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 395,
+      "excerpt": "账面净额 104,269.70 80,159.71 59,506.83 42,400.35",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2016-12-31/icl_filing_capex/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2016-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "招股书合并现金流量表。",
+      "value": 429705664.65,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 344,
+      "excerpt": "购建固定资产、无形资产和其他长 203,831,253.71 429,705,664.65 335,888,819.08 447,868,675.19 期资产支付的现金",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2016-12-31/icl_filing_cfo/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2016-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_cfo",
+      "label": "集团经营现金流",
+      "unit": "元",
+      "scope": "招股书合并现金流量表。",
+      "value": 292141284.76,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 343,
+      "excerpt": "经营活动产生的现金流量净额 58,839,069.19 292,141,284.76 220,388,055.36 225,966,983.77",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2016-12-31/icl_filing_fcf/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2016-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "招股书合并经营现金流减购建长期资产。",
+      "value": -137564379.89,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 343,
+      "excerpt": "经营活动产生的现金流量净额 58,839,069.19 292,141,284.76 220,388,055.36 225,966,983.77；合并Capex见PDF第344页 购建固定资产、无形资产和其他长 203,831,253.71 429,705,664.65 335,888,819.08 447,868,675.19 期资产支付的现金",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2016-12-31/icl_king_ipo_main_margin/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2016-12-31",
+      "period_kind": "annual",
+      "metric": "icl_king_ipo_main_margin",
+      "label": "主营业务毛利率",
+      "unit": "%",
+      "scope": "金域招股书主营业务口径。",
+      "value": 42.25,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 432,
+      "excerpt": "主营业务毛利率 41.68% 42.25% 45.75% 45.99%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2016-12-31/icl_services_revenue/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2016-12-31",
+      "period_kind": "annual",
+      "metric": "icl_services_revenue",
+      "label": "医学诊断服务收入",
+      "unit": "元",
+      "scope": "金域招股书分业务表，医学诊断服务。",
+      "value": 3054844100.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 203,
+      "excerpt": "医学诊断服务 171,836.77 95.52% 305,484.41 94.83% 226,048.92 94.61% 174,498.02 94.95%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2017-06-30/icl_ar_1_2/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2017-06-30",
+      "period_kind": "half",
+      "metric": "icl_ar_1_2",
+      "label": "应收账款一至两年原值",
+      "unit": "元",
+      "scope": "金域招股书应收账龄，原表单位万元。",
+      "value": 24426600.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 396,
+      "excerpt": "1 年2 年 2,442.66 2.29% 1,895.03 2.31% 835.41 1.38% 501.11 1.16%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2017-06-30/icl_ar_2_3/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2017-06-30",
+      "period_kind": "half",
+      "metric": "icl_ar_2_3",
+      "label": "应收账款两至三年原值",
+      "unit": "元",
+      "scope": "金域招股书应收账龄，原表单位万元。",
+      "value": 5010200.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 396,
+      "excerpt": "2 至3 年 501.02 0.47% 297.35 0.36% 110.36 0.18% 119.42 0.28%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2017-06-30/icl_ar_allowance/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2017-06-30",
+      "period_kind": "half",
+      "metric": "icl_ar_allowance",
+      "label": "应收账款坏账准备",
+      "unit": "元",
+      "scope": "金域招股书合并应收余额，原表单位万元。",
+      "value": 25345200.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 395,
+      "excerpt": "坏账准备 2,534.52 1,882.32 1,190.70 900.47",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2017-06-30/icl_ar_gross/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2017-06-30",
+      "period_kind": "half",
+      "metric": "icl_ar_gross",
+      "label": "应收账款原值",
+      "unit": "元",
+      "scope": "金域招股书合并应收余额，原表单位万元。",
+      "value": 1068042200.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 395,
+      "excerpt": "账面余额 106,804.22 82,042.03 60,697.53 43,300.82",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2017-06-30/icl_ar_gt3/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2017-06-30",
+      "period_kind": "half",
+      "metric": "icl_ar_gt3",
+      "label": "应收账款三年以上原值",
+      "unit": "元",
+      "scope": "金域招股书应收账龄，原表单位万元。",
+      "value": 1607100.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 396,
+      "excerpt": "3 年以上 160.71 0.15% 144.28 0.18% 99.25 0.16% 142.85 0.33%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2017-06-30/icl_ar_net/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2017-06-30",
+      "period_kind": "half",
+      "metric": "icl_ar_net",
+      "label": "应收账款净值",
+      "unit": "元",
+      "scope": "金域招股书合并应收余额，原表单位万元。",
+      "value": 1042697000.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 395,
+      "excerpt": "账面净额 104,269.70 80,159.71 59,506.83 42,400.35",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2017-06-30/icl_filing_capex/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2017-06-30",
+      "period_kind": "half",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "招股书合并现金流量表。",
+      "value": 203831253.71,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 344,
+      "excerpt": "购建固定资产、无形资产和其他长 203,831,253.71 429,705,664.65 335,888,819.08 447,868,675.19 期资产支付的现金",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2017-06-30/icl_filing_cfo/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2017-06-30",
+      "period_kind": "half",
+      "metric": "icl_filing_cfo",
+      "label": "集团经营现金流",
+      "unit": "元",
+      "scope": "招股书合并现金流量表。",
+      "value": 58839069.19,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 343,
+      "excerpt": "经营活动产生的现金流量净额 58,839,069.19 292,141,284.76 220,388,055.36 225,966,983.77",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2017-06-30/icl_filing_fcf/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2017-06-30",
+      "period_kind": "half",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "招股书合并经营现金流减购建长期资产。",
+      "value": -144992184.52,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 343,
+      "excerpt": "经营活动产生的现金流量净额 58,839,069.19 292,141,284.76 220,388,055.36 225,966,983.77；合并Capex见PDF第344页 购建固定资产、无形资产和其他长 203,831,253.71 429,705,664.65 335,888,819.08 447,868,675.19 期资产支付的现金",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2017-06-30/icl_king_ipo_main_margin/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2017-06-30",
+      "period_kind": "half",
+      "metric": "icl_king_ipo_main_margin",
+      "label": "主营业务毛利率",
+      "unit": "%",
+      "scope": "金域招股书主营业务口径。",
+      "value": 41.68,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 432,
+      "excerpt": "主营业务毛利率 41.68% 42.25% 45.75% 45.99%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
+      "id": "603882.SH/2017-06-30/icl_services_revenue/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2017-06-30",
+      "period_kind": "half",
+      "metric": "icl_services_revenue",
+      "label": "医学诊断服务收入",
+      "unit": "元",
+      "scope": "金域招股书分业务表，医学诊断服务。",
+      "value": 1718367700.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+      "page": 203,
+      "excerpt": "医学诊断服务 171,836.77 95.52% 305,484.41 94.83% 226,048.92 94.61% 174,498.02 94.95%",
+      "published": "2017-08-28",
+      "pdf_sha256": "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57",
+      "tier": 1,
+      "document_title": "广州金域医学检验集团股份有限公司招股说明书",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-0aed7a6b72a9",
+        "receipt_sha256": "0aed7a6b72a9e1fa575fe7a1b980a9dcab860ba0a75272a4aca0cfed1b68672f",
+        "reviewed_at": "2026-11-30T02:08:55+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2017-08-28/1203881909.PDF",
+        "source_sha256": [
+          "e59dcfde8eeabba5a965daf7c879705ebcae6858a4c0dd9a0e514cc69df41e57"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-0aed7a6b72a9.json"
+      }
+    },
+    {
       "id": "300244.SZ/2017-12-31/icl_diagnostic_products_margin/annual",
       "topic": "icl",
       "ticker": "300244.SZ",
@@ -513,6 +2049,38 @@
       }
     },
     {
+      "id": "300244.SZ/2017-12-31/icl_filing_capex/annual",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2017-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "报告期合并现金流量表原值，时期为半年或全年。",
+      "value": 382038263.13,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2018-03-31/1204555731.PDF",
+      "page": 112,
+      "excerpt": "购建固定资产、无形资产和其他 382,038,263.13 317,458,829.86 长期资产支付的现金",
+      "published": "2018-03-31",
+      "pdf_sha256": "7cb4bdf53baf25be8d1cb61184e0ad0ade33cf4bcb130201c3cc972aa92e7134",
+      "tier": 1,
+      "document_title": "2017年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2018-03-31/1204555731.PDF",
+        "source_sha256": [
+          "7cb4bdf53baf25be8d1cb61184e0ad0ade33cf4bcb130201c3cc972aa92e7134"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
       "id": "300244.SZ/2017-12-31/icl_filing_cfo/annual",
       "topic": "icl",
       "ticker": "300244.SZ",
@@ -542,6 +2110,38 @@
           "7cb4bdf53baf25be8d1cb61184e0ad0ade33cf4bcb130201c3cc972aa92e7134"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "300244.SZ/2017-12-31/icl_filing_fcf/annual",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2017-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "合并现金流净额减购建长期资产支付的现金；半年和全年分别取原值。",
+      "value": -343527464.29,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2018-03-31/1204555731.PDF",
+      "page": 112,
+      "excerpt": "经营活动产生的现金流量净额 38,510,798.84；第112页 购建固定资产、无形资产和其他 382,038,263.13 317,458,829.86 长期资产支付的现金",
+      "published": "2018-03-31",
+      "pdf_sha256": "7cb4bdf53baf25be8d1cb61184e0ad0ade33cf4bcb130201c3cc972aa92e7134",
+      "tier": 1,
+      "document_title": "2017年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2018-03-31/1204555731.PDF",
+        "source_sha256": [
+          "7cb4bdf53baf25be8d1cb61184e0ad0ade33cf4bcb130201c3cc972aa92e7134"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -1313,6 +2913,38 @@
       }
     },
     {
+      "id": "300244.SZ/2019-12-31/icl_filing_capex/annual",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2019-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "报告期合并现金流量表原值，时期为半年或全年。",
+      "value": 411496857.79,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2020-04-11/1207482893.PDF",
+      "page": 112,
+      "excerpt": "购建固定资产、无形资产和其他 411,496,857.79 456,676,152.11 长期资产支付的现金",
+      "published": "2020-04-11",
+      "pdf_sha256": "4c98f9697ecffa2acd2dcc4cda8efe0a585e729d4074b445d4d5b91d7de1ea28",
+      "tier": 1,
+      "document_title": "2019年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2020-04-11/1207482893.PDF",
+        "source_sha256": [
+          "4c98f9697ecffa2acd2dcc4cda8efe0a585e729d4074b445d4d5b91d7de1ea28"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
       "id": "300244.SZ/2019-12-31/icl_filing_cfo/annual",
       "topic": "icl",
       "ticker": "300244.SZ",
@@ -1342,6 +2974,38 @@
           "4c98f9697ecffa2acd2dcc4cda8efe0a585e729d4074b445d4d5b91d7de1ea28"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "300244.SZ/2019-12-31/icl_filing_fcf/annual",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2019-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "合并现金流净额减购建长期资产支付的现金；半年和全年分别取原值。",
+      "value": 71688769.96,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2020-04-11/1207482893.PDF",
+      "page": 111,
+      "excerpt": "经营活动产生的现金流量净额 483,185,627.75；第112页 购建固定资产、无形资产和其他 411,496,857.79 456,676,152.11 长期资产支付的现金",
+      "published": "2020-04-11",
+      "pdf_sha256": "4c98f9697ecffa2acd2dcc4cda8efe0a585e729d4074b445d4d5b91d7de1ea28",
+      "tier": 1,
+      "document_title": "2019年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2020-04-11/1207482893.PDF",
+        "source_sha256": [
+          "4c98f9697ecffa2acd2dcc4cda8efe0a585e729d4074b445d4d5b91d7de1ea28"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -2278,6 +3942,70 @@
           "4713e195d75eb35e171eebc5c10508f23c9ac4c3cc8a7407f686c618e4cb8a43"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "300832.SZ/2021-12-31/ivd_clia_reagent_volume_global/annual",
+      "topic": "ivd",
+      "ticker": "300832.SZ",
+      "period": "2021-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_clia_reagent_volume_global",
+      "label": "全球化学发光试剂销量",
+      "unit": "盒",
+      "scope": "新产业年报产销表，化学发光平台，当期全球销量。",
+      "value": 2796063.0,
+      "qualifier": "",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202204211560683859_1.pdf",
+      "page": 18,
+      "excerpt": "销售量 盒 2,796,063 2,177,570；产销量附注限定化学发光。",
+      "published": "2022-04-22",
+      "pdf_sha256": "cd2299d5012773690332e64242a3d166b7d320e714c73c25e4dce79bce77288b",
+      "tier": 2,
+      "document_title": "2021年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://pdf.dfcfw.com/pdf/H2_AN202204211560683859_1.pdf",
+        "source_sha256": [
+          "cd2299d5012773690332e64242a3d166b7d320e714c73c25e4dce79bce77288b"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
+      "id": "300832.SZ/2021-12-31/ivd_clia_sales_global/annual",
+      "topic": "ivd",
+      "ticker": "300832.SZ",
+      "period": "2021-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_clia_sales_global",
+      "label": "全球化学发光当期仪器销量",
+      "unit": "台",
+      "scope": "新产业年报产销表，化学发光平台，当期全球销量。",
+      "value": 4421.0,
+      "qualifier": "",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202204211560683859_1.pdf",
+      "page": 18,
+      "excerpt": "销售量 台 4,421 2,947；产销量附注限定化学发光。",
+      "published": "2022-04-22",
+      "pdf_sha256": "cd2299d5012773690332e64242a3d166b7d320e714c73c25e4dce79bce77288b",
+      "tier": 2,
+      "document_title": "2021年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://pdf.dfcfw.com/pdf/H2_AN202204211560683859_1.pdf",
+        "source_sha256": [
+          "cd2299d5012773690332e64242a3d166b7d320e714c73c25e4dce79bce77288b"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -3661,6 +5389,38 @@
       }
     },
     {
+      "id": "603882.SH/2022-06-30/icl_filing_capex/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2022-06-30",
+      "period_kind": "half",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "报告期合并现金流量表原值，时期为半年或全年。",
+      "value": 411343113.74,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-08-18/1214320031.PDF",
+      "page": 52,
+      "excerpt": "购建固定资产、无形资产和其他长 411,343,113.74 386,911,171.43 期资产支付的现金",
+      "published": "2022-08-18",
+      "pdf_sha256": "f74d3ec60d51b0cc21ada6548ba9148b36bddee150c3f2c14ef73a08ae536319",
+      "tier": 1,
+      "document_title": "2022年半年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2022-08-18/1214320031.PDF",
+        "source_sha256": [
+          "f74d3ec60d51b0cc21ada6548ba9148b36bddee150c3f2c14ef73a08ae536319"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
       "id": "603882.SH/2022-06-30/icl_filing_cfo/half",
       "topic": "icl",
       "ticker": "603882.SH",
@@ -3690,6 +5450,38 @@
           "f74d3ec60d51b0cc21ada6548ba9148b36bddee150c3f2c14ef73a08ae536319"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "603882.SH/2022-06-30/icl_filing_fcf/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2022-06-30",
+      "period_kind": "half",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "合并现金流净额减购建长期资产支付的现金；半年和全年分别取原值。",
+      "value": 441955749.51,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-08-18/1214320031.PDF",
+      "page": 52,
+      "excerpt": "经营活动产生的现金流量净额 853,298,863.25；第52页 购建固定资产、无形资产和其他长 411,343,113.74 386,911,171.43 期资产支付的现金",
+      "published": "2022-08-18",
+      "pdf_sha256": "f74d3ec60d51b0cc21ada6548ba9148b36bddee150c3f2c14ef73a08ae536319",
+      "tier": 1,
+      "document_title": "2022年半年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2022-08-18/1214320031.PDF",
+        "source_sha256": [
+          "f74d3ec60d51b0cc21ada6548ba9148b36bddee150c3f2c14ef73a08ae536319"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -3807,6 +5599,38 @@
       }
     },
     {
+      "id": "300244.SZ/2022-12-31/icl_filing_capex/annual",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2022-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "报告期合并现金流量表原值，时期为半年或全年。",
+      "value": 947720665.61,
+      "qualifier": "",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202304121585383532_1.pdf",
+      "page": 92,
+      "excerpt": "购建固定资产、无形资产和其他长 947,720,665.61 589,499,126.47 期资产支付的现金",
+      "published": "2023-04-13",
+      "pdf_sha256": "779e261a42d13013983673c6b2e64e550e3f3114050a6d7121d28199f73e1021",
+      "tier": 2,
+      "document_title": "2022年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://pdf.dfcfw.com/pdf/H2_AN202304121585383532_1.pdf",
+        "source_sha256": [
+          "779e261a42d13013983673c6b2e64e550e3f3114050a6d7121d28199f73e1021"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
       "id": "300244.SZ/2022-12-31/icl_filing_cfo/annual",
       "topic": "icl",
       "ticker": "300244.SZ",
@@ -3836,6 +5660,38 @@
           "779e261a42d13013983673c6b2e64e550e3f3114050a6d7121d28199f73e1021"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "300244.SZ/2022-12-31/icl_filing_fcf/annual",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2022-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "合并现金流净额减购建长期资产支付的现金；半年和全年分别取原值。",
+      "value": 691644326.46,
+      "qualifier": "",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202304121585383532_1.pdf",
+      "page": 92,
+      "excerpt": "经营活动产生的现金流量净额 1,639,364,992.07；第92页 购建固定资产、无形资产和其他长 947,720,665.61 589,499,126.47 期资产支付的现金",
+      "published": "2023-04-13",
+      "pdf_sha256": "779e261a42d13013983673c6b2e64e550e3f3114050a6d7121d28199f73e1021",
+      "tier": 2,
+      "document_title": "2022年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://pdf.dfcfw.com/pdf/H2_AN202304121585383532_1.pdf",
+        "source_sha256": [
+          "779e261a42d13013983673c6b2e64e550e3f3114050a6d7121d28199f73e1021"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -3922,6 +5778,70 @@
           "71f358f99b963479727886a996f4dc138ab2fc69d48fe753c8e5e4d02df2a71a"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "300832.SZ/2022-12-31/ivd_clia_reagent_volume_global/annual",
+      "topic": "ivd",
+      "ticker": "300832.SZ",
+      "period": "2022-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_clia_reagent_volume_global",
+      "label": "全球化学发光试剂销量",
+      "unit": "盒",
+      "scope": "新产业年报产销表，化学发光平台，当期全球销量。",
+      "value": 3479123.0,
+      "qualifier": "",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202304061585189477_1.pdf",
+      "page": 18,
+      "excerpt": "销售量 盒 3,479,123 2,796,063；产销量附注限定化学发光。",
+      "published": "2023-04-07",
+      "pdf_sha256": "c953a8eaa78a4d18ce83f29b167fdff7eda13fa0045e7b0daf61ede3aa634cb3",
+      "tier": 2,
+      "document_title": "2022年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://pdf.dfcfw.com/pdf/H2_AN202304061585189477_1.pdf",
+        "source_sha256": [
+          "c953a8eaa78a4d18ce83f29b167fdff7eda13fa0045e7b0daf61ede3aa634cb3"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
+      "id": "300832.SZ/2022-12-31/ivd_clia_sales_global/annual",
+      "topic": "ivd",
+      "ticker": "300832.SZ",
+      "period": "2022-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_clia_sales_global",
+      "label": "全球化学发光当期仪器销量",
+      "unit": "台",
+      "scope": "新产业年报产销表，化学发光平台，当期全球销量。",
+      "value": 5579.0,
+      "qualifier": "",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202304061585189477_1.pdf",
+      "page": 18,
+      "excerpt": "销售量 台 5,579 4,421；产销量附注限定化学发光。",
+      "published": "2023-04-07",
+      "pdf_sha256": "c953a8eaa78a4d18ce83f29b167fdff7eda13fa0045e7b0daf61ede3aa634cb3",
+      "tier": 2,
+      "document_title": "2022年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://pdf.dfcfw.com/pdf/H2_AN202304061585189477_1.pdf",
+        "source_sha256": [
+          "c953a8eaa78a4d18ce83f29b167fdff7eda13fa0045e7b0daf61ede3aa634cb3"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -4633,6 +6553,38 @@
       }
     },
     {
+      "id": "300244.SZ/2023-06-30/icl_filing_capex/half",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2023-06-30",
+      "period_kind": "half",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "报告期合并现金流量表原值，时期为半年或全年。",
+      "value": 284970887.48,
+      "qualifier": "",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202308301596826068_1.pdf",
+      "page": 56,
+      "excerpt": "购建固定资产、无形资产和其他长 284,970,887.48 370,270,040.95 期资产支付的现金",
+      "published": "2023-08-31",
+      "pdf_sha256": "6151139394786ef34c14a8cb41f1fb1ad7991aad5d3a7fcec990e0a8e6826ffc",
+      "tier": 2,
+      "document_title": "2023年半年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://pdf.dfcfw.com/pdf/H2_AN202308301596826068_1.pdf",
+        "source_sha256": [
+          "6151139394786ef34c14a8cb41f1fb1ad7991aad5d3a7fcec990e0a8e6826ffc"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
       "id": "300244.SZ/2023-06-30/icl_filing_cfo/half",
       "topic": "icl",
       "ticker": "300244.SZ",
@@ -4662,6 +6614,38 @@
           "6151139394786ef34c14a8cb41f1fb1ad7991aad5d3a7fcec990e0a8e6826ffc"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "300244.SZ/2023-06-30/icl_filing_fcf/half",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2023-06-30",
+      "period_kind": "half",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "合并现金流净额减购建长期资产支付的现金；半年和全年分别取原值。",
+      "value": -257118675.18,
+      "qualifier": "",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202308301596826068_1.pdf",
+      "page": 56,
+      "excerpt": "经营活动产生的现金流量净额 27,852,212.30；第56页 购建固定资产、无形资产和其他长 284,970,887.48 370,270,040.95 期资产支付的现金",
+      "published": "2023-08-31",
+      "pdf_sha256": "6151139394786ef34c14a8cb41f1fb1ad7991aad5d3a7fcec990e0a8e6826ffc",
+      "tier": 2,
+      "document_title": "2023年半年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://pdf.dfcfw.com/pdf/H2_AN202308301596826068_1.pdf",
+        "source_sha256": [
+          "6151139394786ef34c14a8cb41f1fb1ad7991aad5d3a7fcec990e0a8e6826ffc"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -5175,6 +7159,38 @@
       }
     },
     {
+      "id": "603882.SH/2023-06-30/icl_filing_capex/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2023-06-30",
+      "period_kind": "half",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "报告期合并现金流量表原值，时期为半年或全年。",
+      "value": 290396637.61,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-08-29/1217676798.PDF",
+      "page": 52,
+      "excerpt": "购建固定资产、无形资产和其他长 290,396,637.61 411,343,113.74 期资产支付的现金",
+      "published": "2023-08-29",
+      "pdf_sha256": "5aaa44a87f63b3dfe7288ca83ef4bd36b1c0dc772a5fb14a62801a98061b794a",
+      "tier": 1,
+      "document_title": "2023年半年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2023-08-29/1217676798.PDF",
+        "source_sha256": [
+          "5aaa44a87f63b3dfe7288ca83ef4bd36b1c0dc772a5fb14a62801a98061b794a"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
       "id": "603882.SH/2023-06-30/icl_filing_cfo/half",
       "topic": "icl",
       "ticker": "603882.SH",
@@ -5204,6 +7220,38 @@
           "5aaa44a87f63b3dfe7288ca83ef4bd36b1c0dc772a5fb14a62801a98061b794a"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "603882.SH/2023-06-30/icl_filing_fcf/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2023-06-30",
+      "period_kind": "half",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "合并现金流净额减购建长期资产支付的现金；半年和全年分别取原值。",
+      "value": 63234168.72,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-08-29/1217676798.PDF",
+      "page": 52,
+      "excerpt": "经营活动产生的现金流量净额 353,630,806.33；第52页 购建固定资产、无形资产和其他长 290,396,637.61 411,343,113.74 期资产支付的现金",
+      "published": "2023-08-29",
+      "pdf_sha256": "5aaa44a87f63b3dfe7288ca83ef4bd36b1c0dc772a5fb14a62801a98061b794a",
+      "tier": 1,
+      "document_title": "2023年半年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2023-08-29/1217676798.PDF",
+        "source_sha256": [
+          "5aaa44a87f63b3dfe7288ca83ef4bd36b1c0dc772a5fb14a62801a98061b794a"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -5770,6 +7818,70 @@
           "9659c94de7c62249e711711daf13ebf8ec978476fa42edfb8178ea9ccf2afa88"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "300832.SZ/2023-12-31/ivd_clia_reagent_volume_global/annual",
+      "topic": "ivd",
+      "ticker": "300832.SZ",
+      "period": "2023-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_clia_reagent_volume_global",
+      "label": "全球化学发光试剂销量",
+      "unit": "盒",
+      "scope": "新产业年报产销表，化学发光平台，当期全球销量。",
+      "value": 4794215.0,
+      "qualifier": "",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202404111630158853_1.pdf",
+      "page": 21,
+      "excerpt": "销售量 盒 4,794,215 3,479,123；产销量附注限定化学发光。",
+      "published": "2024-04-12",
+      "pdf_sha256": "a3369edab8b482ee4741c7a618c5caca5be00866f8b309e69172b2496779d7ad",
+      "tier": 2,
+      "document_title": "2023年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://pdf.dfcfw.com/pdf/H2_AN202404111630158853_1.pdf",
+        "source_sha256": [
+          "a3369edab8b482ee4741c7a618c5caca5be00866f8b309e69172b2496779d7ad"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
+      "id": "300832.SZ/2023-12-31/ivd_clia_sales_global/annual",
+      "topic": "ivd",
+      "ticker": "300832.SZ",
+      "period": "2023-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_clia_sales_global",
+      "label": "全球化学发光当期仪器销量",
+      "unit": "台",
+      "scope": "新产业年报产销表，化学发光平台，当期全球销量。",
+      "value": 4921.0,
+      "qualifier": "",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202404111630158853_1.pdf",
+      "page": 21,
+      "excerpt": "销售量 台 4,921 5,579；产销量附注限定化学发光。",
+      "published": "2024-04-12",
+      "pdf_sha256": "a3369edab8b482ee4741c7a618c5caca5be00866f8b309e69172b2496779d7ad",
+      "tier": 2,
+      "document_title": "2023年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://pdf.dfcfw.com/pdf/H2_AN202404111630158853_1.pdf",
+        "source_sha256": [
+          "a3369edab8b482ee4741c7a618c5caca5be00866f8b309e69172b2496779d7ad"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -8109,6 +10221,38 @@
       }
     },
     {
+      "id": "603882.SH/2024-06-30/icl_filing_capex/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2024-06-30",
+      "period_kind": "half",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "报告期合并现金流量表原值，时期为半年或全年。",
+      "value": 207753663.17,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-08-31/1221082103.PDF",
+      "page": 55,
+      "excerpt": "购建固定资产、无形资产和其他长 207,753,663.17 290,396,637.61 期资产支付的现金",
+      "published": "2024-08-31",
+      "pdf_sha256": "c8ec7fb1fbe8387d9623d11eb02ff46cd6743e9f05142a3a6806bd54923021d7",
+      "tier": 1,
+      "document_title": "2024年半年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2024-08-31/1221082103.PDF",
+        "source_sha256": [
+          "c8ec7fb1fbe8387d9623d11eb02ff46cd6743e9f05142a3a6806bd54923021d7"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
       "id": "603882.SH/2024-06-30/icl_filing_cfo/half",
       "topic": "icl",
       "ticker": "603882.SH",
@@ -8138,6 +10282,38 @@
           "c8ec7fb1fbe8387d9623d11eb02ff46cd6743e9f05142a3a6806bd54923021d7"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "603882.SH/2024-06-30/icl_filing_fcf/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2024-06-30",
+      "period_kind": "half",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "合并现金流净额减购建长期资产支付的现金；半年和全年分别取原值。",
+      "value": -173471051.71,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-08-31/1221082103.PDF",
+      "page": 55,
+      "excerpt": "经营活动产生的现金流量净额 34,282,611.46；第55页 购建固定资产、无形资产和其他长 207,753,663.17 290,396,637.61 期资产支付的现金",
+      "published": "2024-08-31",
+      "pdf_sha256": "c8ec7fb1fbe8387d9623d11eb02ff46cd6743e9f05142a3a6806bd54923021d7",
+      "tier": 1,
+      "document_title": "2024年半年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2024-08-31/1221082103.PDF",
+        "source_sha256": [
+          "c8ec7fb1fbe8387d9623d11eb02ff46cd6743e9f05142a3a6806bd54923021d7"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -8575,6 +10751,38 @@
       "extraction": "verified_source_replay"
     },
     {
+      "id": "300244.SZ/2024-12-31/icl_filing_capex/annual",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2024-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "报告期合并现金流量表原值，时期为半年或全年。",
+      "value": 363194958.82,
+      "qualifier": "",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202504221660632231_1.pdf",
+      "page": 98,
+      "excerpt": "购建固定资产、无形资产和其他长 363,194,958.82 701,774,356.81 期资产支付的现金",
+      "published": "2025-04-23",
+      "pdf_sha256": "59e88c42ba71e9a018331f1531dc67fd4465e293d427e1eff61eabf7f70a135c",
+      "tier": 2,
+      "document_title": "2024年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://pdf.dfcfw.com/pdf/H2_AN202504221660632231_1.pdf",
+        "source_sha256": [
+          "59e88c42ba71e9a018331f1531dc67fd4465e293d427e1eff61eabf7f70a135c"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
       "id": "300244.SZ/2024-12-31/icl_filing_cfo/annual",
       "topic": "icl",
       "ticker": "300244.SZ",
@@ -8604,6 +10812,38 @@
           "59e88c42ba71e9a018331f1531dc67fd4465e293d427e1eff61eabf7f70a135c"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "300244.SZ/2024-12-31/icl_filing_fcf/annual",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2024-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "合并现金流净额减购建长期资产支付的现金；半年和全年分别取原值。",
+      "value": 844200689.52,
+      "qualifier": "",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202504221660632231_1.pdf",
+      "page": 98,
+      "excerpt": "经营活动产生的现金流量净额 1,207,395,648.34；第98页 购建固定资产、无形资产和其他长 363,194,958.82 701,774,356.81 期资产支付的现金",
+      "published": "2025-04-23",
+      "pdf_sha256": "59e88c42ba71e9a018331f1531dc67fd4465e293d427e1eff61eabf7f70a135c",
+      "tier": 2,
+      "document_title": "2024年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://pdf.dfcfw.com/pdf/H2_AN202504221660632231_1.pdf",
+        "source_sha256": [
+          "59e88c42ba71e9a018331f1531dc67fd4465e293d427e1eff61eabf7f70a135c"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -8759,6 +10999,70 @@
       "published": "2025-04-29",
       "pdf_sha256": "4bb8bfaa68fbbe2c9a07198a32e3228ecfcf067e1ddd42fa44fa52fdca63622b",
       "extraction": "verified_source_replay"
+    },
+    {
+      "id": "300832.SZ/2024-12-31/ivd_clia_reagent_volume_global/annual",
+      "topic": "ivd",
+      "ticker": "300832.SZ",
+      "period": "2024-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_clia_reagent_volume_global",
+      "label": "全球化学发光试剂销量",
+      "unit": "盒",
+      "scope": "新产业年报产销表，化学发光平台，当期全球销量。",
+      "value": 5796158.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223301179.PDF",
+      "page": 22,
+      "excerpt": "销售量 盒 5,796,158 4,794,215；产销量附注限定化学发光。",
+      "published": "2025-04-26",
+      "pdf_sha256": "24dff9b36c7a6c6b688f4c23676a8e9c7f921a4a5756ce12187cd8b72b08b360",
+      "tier": 1,
+      "document_title": "2024年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223301179.PDF",
+        "source_sha256": [
+          "24dff9b36c7a6c6b688f4c23676a8e9c7f921a4a5756ce12187cd8b72b08b360"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
+      "id": "300832.SZ/2024-12-31/ivd_clia_sales_global/annual",
+      "topic": "ivd",
+      "ticker": "300832.SZ",
+      "period": "2024-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_clia_sales_global",
+      "label": "全球化学发光当期仪器销量",
+      "unit": "台",
+      "scope": "新产业年报产销表，化学发光平台，当期全球销量。",
+      "value": 5431.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223301179.PDF",
+      "page": 22,
+      "excerpt": "销售量 台 5,431 4,921；产销量附注限定化学发光。",
+      "published": "2025-04-26",
+      "pdf_sha256": "24dff9b36c7a6c6b688f4c23676a8e9c7f921a4a5756ce12187cd8b72b08b360",
+      "tier": 1,
+      "document_title": "2024年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223301179.PDF",
+        "source_sha256": [
+          "24dff9b36c7a6c6b688f4c23676a8e9c7f921a4a5756ce12187cd8b72b08b360"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
     },
     {
       "id": "300832.SZ/2024-12-31/ivd_domestic_reagent_yoy/annual",
@@ -9862,6 +12166,166 @@
           "90f627c22de10207e4e415cc4bb68f6d3aad2c23c32dbeb25082d2ba2d92897e"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "688389.SH/2024-12-31/ivd_new_domestic/annual",
+      "topic": "ivd",
+      "ticker": "688389.SH",
+      "period": "2024-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_new_domestic",
+      "label": "境内化学发光新增装机",
+      "unit": "台",
+      "scope": "普门电化学发光平台，交易所问询回复。实际装机数。",
+      "value": 413.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+      "page": 7,
+      "excerpt": "境内 370.00 413.00 -10.41% 2,370.52 2,376.35 -0.25% 全自动化学发光 测定仪品类 境外 457.00 312.00 46.47% 838.40 577.25",
+      "published": "2026-06-25",
+      "pdf_sha256": "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657",
+      "tier": 1,
+      "document_title": "关于2025年年度报告的信息披露监管问询函的回复公告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+        "source_sha256": [
+          "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
+      "id": "688389.SH/2024-12-31/ivd_pumen_overseas_segment/annual",
+      "topic": "ivd",
+      "ticker": "688389.SH",
+      "period": "2024-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_pumen_overseas_segment",
+      "label": "境外 IVD 收入",
+      "unit": "元",
+      "scope": "普门体外诊断业务境外收入。2024年按本期与披露增量相减。",
+      "value": 349892800.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+      "page": 9,
+      "excerpt": "体外诊断业务实现收入40,230.60 万元，同比增加5,241.32 万元",
+      "published": "2026-06-25",
+      "pdf_sha256": "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657",
+      "tier": 1,
+      "document_title": "关于2025年年度报告的信息披露监管问询函的回复公告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+        "source_sha256": [
+          "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
+      "id": "688389.SH/2024-12-31/ivd_pumen_reagent_volume_domestic/annual",
+      "topic": "ivd",
+      "ticker": "688389.SH",
+      "period": "2024-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_pumen_reagent_volume_domestic",
+      "label": "境内电化学发光试剂销量",
+      "unit": "人份",
+      "scope": "普门电化学发光平台，交易所问询回复。试剂销量（原文万人份）。",
+      "value": 23763500.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+      "page": 7,
+      "excerpt": "境内 370.00 413.00 -10.41% 2,370.52 2,376.35 -0.25% 全自动化学发光 测定仪品类 境外 457.00 312.00 46.47% 838.40 577.25",
+      "published": "2026-06-25",
+      "pdf_sha256": "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657",
+      "tier": 1,
+      "document_title": "关于2025年年度报告的信息披露监管问询函的回复公告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+        "source_sha256": [
+          "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
+      "id": "688389.SH/2024-12-31/ivd_pumen_reagent_volume_overseas/annual",
+      "topic": "ivd",
+      "ticker": "688389.SH",
+      "period": "2024-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_pumen_reagent_volume_overseas",
+      "label": "境外电化学发光试剂销量",
+      "unit": "人份",
+      "scope": "普门电化学发光平台，交易所问询回复。试剂销量（原文万人份）。",
+      "value": 5772500.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+      "page": 7,
+      "excerpt": "境内 370.00 413.00 -10.41% 2,370.52 2,376.35 -0.25% 全自动化学发光 测定仪品类 境外 457.00 312.00 46.47% 838.40 577.25",
+      "published": "2026-06-25",
+      "pdf_sha256": "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657",
+      "tier": 1,
+      "document_title": "关于2025年年度报告的信息披露监管问询函的回复公告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+        "source_sha256": [
+          "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
+      "id": "688389.SH/2024-12-31/ivd_sales_overseas/annual",
+      "topic": "ivd",
+      "ticker": "688389.SH",
+      "period": "2024-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_sales_overseas",
+      "label": "境外化学发光仪器销量",
+      "unit": "台",
+      "scope": "普门电化学发光平台，交易所问询回复。公司明确以实际出货量统计。",
+      "value": 312.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+      "page": 7,
+      "excerpt": "境内 370.00 413.00 -10.41% 2,370.52 2,376.35 -0.25% 全自动化学发光 测定仪品类 境外 457.00 312.00 46.47% 838.40 577.25",
+      "published": "2026-06-25",
+      "pdf_sha256": "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657",
+      "tier": 1,
+      "document_title": "关于2025年年度报告的信息披露监管问询函的回复公告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+        "source_sha256": [
+          "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -12291,6 +14755,38 @@
       "extraction": "verified_source_replay"
     },
     {
+      "id": "300244.SZ/2025-12-31/icl_filing_capex/annual",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2025-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "报告期合并现金流量表原值，时期为半年或全年。",
+      "value": 285316928.87,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225139658.PDF",
+      "page": 92,
+      "excerpt": "购建固定资产、无形资产和其他长 285,316,928.87 363,194,958.82 期资产支付的现金",
+      "published": "2026-04-22",
+      "pdf_sha256": "ee099f606025ec39623930251bb3e85d7b9a7dcf5b8441fe0b1c05e0f4a22194",
+      "tier": 1,
+      "document_title": "2025年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225139658.PDF",
+        "source_sha256": [
+          "ee099f606025ec39623930251bb3e85d7b9a7dcf5b8441fe0b1c05e0f4a22194"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
       "id": "300244.SZ/2025-12-31/icl_filing_cfo/annual",
       "topic": "icl",
       "ticker": "300244.SZ",
@@ -12320,6 +14816,38 @@
           "ee099f606025ec39623930251bb3e85d7b9a7dcf5b8441fe0b1c05e0f4a22194"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "300244.SZ/2025-12-31/icl_filing_fcf/annual",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2025-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "合并现金流净额减购建长期资产支付的现金；半年和全年分别取原值。",
+      "value": 1743015942.65,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225139658.PDF",
+      "page": 92,
+      "excerpt": "经营活动产生的现金流量净额 2,028,332,871.52；第92页 购建固定资产、无形资产和其他长 285,316,928.87 363,194,958.82 期资产支付的现金",
+      "published": "2026-04-22",
+      "pdf_sha256": "ee099f606025ec39623930251bb3e85d7b9a7dcf5b8441fe0b1c05e0f4a22194",
+      "tier": 1,
+      "document_title": "2025年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225139658.PDF",
+        "source_sha256": [
+          "ee099f606025ec39623930251bb3e85d7b9a7dcf5b8441fe0b1c05e0f4a22194"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -12461,6 +14989,70 @@
       "published": "2026-03-31",
       "pdf_sha256": "b740bc7c4c8839639cf1f86ad0ebac0405924c9b2b595958509e6d8659ba41c3",
       "extraction": "verified_source_replay"
+    },
+    {
+      "id": "300832.SZ/2025-12-31/ivd_clia_reagent_volume_global/annual",
+      "topic": "ivd",
+      "ticker": "300832.SZ",
+      "period": "2025-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_clia_reagent_volume_global",
+      "label": "全球化学发光试剂销量",
+      "unit": "盒",
+      "scope": "新产业年报产销表，化学发光平台，当期全球销量。",
+      "value": 6800118.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225208420.PDF",
+      "page": 23,
+      "excerpt": "销售量 盒 6,800,118 5,796,158；产销量附注限定化学发光。",
+      "published": "2026-04-28",
+      "pdf_sha256": "f3335eda72e85f285ab755d9cdc7cae1af6bde61a4a99fc41c0ac077de2c6ac1",
+      "tier": 1,
+      "document_title": "2025年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225208420.PDF",
+        "source_sha256": [
+          "f3335eda72e85f285ab755d9cdc7cae1af6bde61a4a99fc41c0ac077de2c6ac1"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
+      "id": "300832.SZ/2025-12-31/ivd_clia_sales_global/annual",
+      "topic": "ivd",
+      "ticker": "300832.SZ",
+      "period": "2025-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_clia_sales_global",
+      "label": "全球化学发光当期仪器销量",
+      "unit": "台",
+      "scope": "新产业年报产销表，化学发光平台，当期全球销量。",
+      "value": 4893.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225208420.PDF",
+      "page": 23,
+      "excerpt": "销售量 台 4,893 5,431；产销量附注限定化学发光。",
+      "published": "2026-04-28",
+      "pdf_sha256": "f3335eda72e85f285ab755d9cdc7cae1af6bde61a4a99fc41c0ac077de2c6ac1",
+      "tier": 1,
+      "document_title": "2025年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225208420.PDF",
+        "source_sha256": [
+          "f3335eda72e85f285ab755d9cdc7cae1af6bde61a4a99fc41c0ac077de2c6ac1"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
     },
     {
       "id": "300832.SZ/2025-12-31/ivd_domestic_reagent_yoy/annual",
@@ -14085,6 +16677,38 @@
       }
     },
     {
+      "id": "603882.SH/2025-12-31/icl_filing_capex/annual",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2025-12-31",
+      "period_kind": "annual",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "报告期合并现金流量表原值，时期为半年或全年。",
+      "value": 423455734.18,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225196146.PDF",
+      "page": 92,
+      "excerpt": "购建固定资产、无形资产和 423,455,734.18 446,361,442.37其他长期资产支付的现金",
+      "published": "2026-04-25",
+      "pdf_sha256": "80b6e6d4b83b317fee6589c68457e7aedf0db2bdce0c192216e2640d1376350d",
+      "tier": 1,
+      "document_title": "2025年年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225196146.PDF",
+        "source_sha256": [
+          "80b6e6d4b83b317fee6589c68457e7aedf0db2bdce0c192216e2640d1376350d"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
       "id": "603882.SH/2025-12-31/icl_services_margin/annual",
       "period": "2025-12-31",
       "topic": "icl",
@@ -14121,6 +16745,102 @@
       "extraction": "manual_verified_source"
     },
     {
+      "id": "688389.SH/2025-12-31/ivd_new_domestic/annual",
+      "topic": "ivd",
+      "ticker": "688389.SH",
+      "period": "2025-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_new_domestic",
+      "label": "境内化学发光新增装机",
+      "unit": "台",
+      "scope": "普门电化学发光平台，交易所问询回复。实际装机数。",
+      "value": 370.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+      "page": 7,
+      "excerpt": "境内 370.00 413.00 -10.41% 2,370.52 2,376.35 -0.25% 全自动化学发光 测定仪品类 境外 457.00 312.00 46.47% 838.40 577.25",
+      "published": "2026-06-25",
+      "pdf_sha256": "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657",
+      "tier": 1,
+      "document_title": "关于2025年年度报告的信息披露监管问询函的回复公告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+        "source_sha256": [
+          "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
+      "id": "688389.SH/2025-12-31/ivd_pumen_clia_reagent_revenue/annual",
+      "topic": "ivd",
+      "ticker": "688389.SH",
+      "period": "2025-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_pumen_clia_reagent_revenue",
+      "label": "电化学发光试剂收入",
+      "unit": "元",
+      "scope": "普门电化学发光试剂全球收入，含境内与境外。",
+      "value": 226722400.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+      "page": 5,
+      "excerpt": "试剂            22,672.24        -17.07%",
+      "published": "2026-06-25",
+      "pdf_sha256": "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657",
+      "tier": 1,
+      "document_title": "关于2025年年度报告的信息披露监管问询函的回复公告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+        "source_sha256": [
+          "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
+      "id": "688389.SH/2025-12-31/ivd_pumen_clia_reagent_yoy/annual",
+      "topic": "ivd",
+      "ticker": "688389.SH",
+      "period": "2025-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_pumen_clia_reagent_yoy",
+      "label": "电化学发光试剂收入同比",
+      "unit": "%",
+      "scope": "普门电化学发光试剂全球收入，公司公布同比。",
+      "value": -17.07,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+      "page": 5,
+      "excerpt": "试剂            22,672.24        -17.07%",
+      "published": "2026-06-25",
+      "pdf_sha256": "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657",
+      "tier": 1,
+      "document_title": "关于2025年年度报告的信息披露监管问询函的回复公告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+        "source_sha256": [
+          "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
       "id": "688389.SH/2025-12-31/ivd_pumen_menu/annual",
       "topic": "ivd",
       "ticker": "688389.SH",
@@ -14150,6 +16870,134 @@
           "55020a8bb091819ccd676171874fd6e865d406609ac6a58017ca1d7efd0fa486"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "688389.SH/2025-12-31/ivd_pumen_overseas_segment/annual",
+      "topic": "ivd",
+      "ticker": "688389.SH",
+      "period": "2025-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_pumen_overseas_segment",
+      "label": "境外 IVD 收入",
+      "unit": "元",
+      "scope": "普门体外诊断业务境外收入。2025年公司公开披露。",
+      "value": 402306000.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+      "page": 9,
+      "excerpt": "体外诊断业务实现收入40,230.60 万元，同比增加5,241.32 万元",
+      "published": "2026-06-25",
+      "pdf_sha256": "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657",
+      "tier": 1,
+      "document_title": "关于2025年年度报告的信息披露监管问询函的回复公告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+        "source_sha256": [
+          "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
+      "id": "688389.SH/2025-12-31/ivd_pumen_reagent_volume_domestic/annual",
+      "topic": "ivd",
+      "ticker": "688389.SH",
+      "period": "2025-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_pumen_reagent_volume_domestic",
+      "label": "境内电化学发光试剂销量",
+      "unit": "人份",
+      "scope": "普门电化学发光平台，交易所问询回复。试剂销量（原文万人份）。",
+      "value": 23705200.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+      "page": 7,
+      "excerpt": "境内 370.00 413.00 -10.41% 2,370.52 2,376.35 -0.25% 全自动化学发光 测定仪品类 境外 457.00 312.00 46.47% 838.40 577.25",
+      "published": "2026-06-25",
+      "pdf_sha256": "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657",
+      "tier": 1,
+      "document_title": "关于2025年年度报告的信息披露监管问询函的回复公告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+        "source_sha256": [
+          "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
+      "id": "688389.SH/2025-12-31/ivd_pumen_reagent_volume_overseas/annual",
+      "topic": "ivd",
+      "ticker": "688389.SH",
+      "period": "2025-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_pumen_reagent_volume_overseas",
+      "label": "境外电化学发光试剂销量",
+      "unit": "人份",
+      "scope": "普门电化学发光平台，交易所问询回复。试剂销量（原文万人份）。",
+      "value": 8384000.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+      "page": 7,
+      "excerpt": "境内 370.00 413.00 -10.41% 2,370.52 2,376.35 -0.25% 全自动化学发光 测定仪品类 境外 457.00 312.00 46.47% 838.40 577.25",
+      "published": "2026-06-25",
+      "pdf_sha256": "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657",
+      "tier": 1,
+      "document_title": "关于2025年年度报告的信息披露监管问询函的回复公告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+        "source_sha256": [
+          "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
+      "id": "688389.SH/2025-12-31/ivd_sales_overseas/annual",
+      "topic": "ivd",
+      "ticker": "688389.SH",
+      "period": "2025-12-31",
+      "period_kind": "annual",
+      "metric": "ivd_sales_overseas",
+      "label": "境外化学发光仪器销量",
+      "unit": "台",
+      "scope": "普门电化学发光平台，交易所问询回复。公司明确以实际出货量统计。",
+      "value": 457.0,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+      "page": 7,
+      "excerpt": "境内 370.00 413.00 -10.41% 2,370.52 2,376.35 -0.25% 全自动化学发光 测定仪品类 境外 457.00 312.00 46.47% 838.40 577.25",
+      "published": "2026-06-25",
+      "pdf_sha256": "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657",
+      "tier": 1,
+      "document_title": "关于2025年年度报告的信息披露监管问询函的回复公告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+        "source_sha256": [
+          "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -14917,6 +17765,38 @@
       "extraction": "verified_source_replay"
     },
     {
+      "id": "300244.SZ/2026-06-30/icl_filing_capex/half",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2026-06-30",
+      "period_kind": "half",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "报告期合并现金流量表原值，时期为半年或全年。",
+      "value": 119395291.85,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485120.PDF",
+      "page": 51,
+      "excerpt": "购建固定资产、无形资产和其他长 119,395,291.85 151,484,601.11 期资产支付的现金",
+      "published": "2026-08-21",
+      "pdf_sha256": "608c41c198236d4ce0610f1be11fc0961b0ad0adf65ad0c3d92a51b3fe96ca75",
+      "tier": 1,
+      "document_title": "2026年半年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485120.PDF",
+        "source_sha256": [
+          "608c41c198236d4ce0610f1be11fc0961b0ad0adf65ad0c3d92a51b3fe96ca75"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
       "id": "300244.SZ/2026-06-30/icl_filing_cfo/half",
       "topic": "icl",
       "ticker": "300244.SZ",
@@ -14946,6 +17826,38 @@
           "608c41c198236d4ce0610f1be11fc0961b0ad0adf65ad0c3d92a51b3fe96ca75"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "300244.SZ/2026-06-30/icl_filing_fcf/half",
+      "topic": "icl",
+      "ticker": "300244.SZ",
+      "period": "2026-06-30",
+      "period_kind": "half",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "合并现金流净额减购建长期资产支付的现金；半年和全年分别取原值。",
+      "value": 140006544.13,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485120.PDF",
+      "page": 51,
+      "excerpt": "经营活动产生的现金流量净额 259,401,835.98；第51页 购建固定资产、无形资产和其他长 119,395,291.85 151,484,601.11 期资产支付的现金",
+      "published": "2026-08-21",
+      "pdf_sha256": "608c41c198236d4ce0610f1be11fc0961b0ad0adf65ad0c3d92a51b3fe96ca75",
+      "tier": 1,
+      "document_title": "2026年半年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485120.PDF",
+        "source_sha256": [
+          "608c41c198236d4ce0610f1be11fc0961b0ad0adf65ad0c3d92a51b3fe96ca75"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -16291,6 +19203,38 @@
       }
     },
     {
+      "id": "603882.SH/2026-06-30/icl_filing_capex/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2026-06-30",
+      "period_kind": "half",
+      "metric": "icl_filing_capex",
+      "label": "集团购建长期资产支付的现金",
+      "unit": "元",
+      "scope": "报告期合并现金流量表原值，时期为半年或全年。",
+      "value": 202324254.83,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498939.PDF",
+      "page": 56,
+      "excerpt": "购建固定资产、无形资产和其他长 202,324,254.83 174,236,937.49 期资产支付的现金",
+      "published": "2026-08-25",
+      "pdf_sha256": "0d5fa01d3765bc23779ebb1b87aeadae1339ce1d4a723fde7bab2e3e7031ef51",
+      "tier": 1,
+      "document_title": "2026年半年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498939.PDF",
+        "source_sha256": [
+          "0d5fa01d3765bc23779ebb1b87aeadae1339ce1d4a723fde7bab2e3e7031ef51"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
+      }
+    },
+    {
       "id": "603882.SH/2026-06-30/icl_filing_cfo/half",
       "topic": "icl",
       "ticker": "603882.SH",
@@ -16320,6 +19264,38 @@
           "0d5fa01d3765bc23779ebb1b87aeadae1339ce1d4a723fde7bab2e3e7031ef51"
         ],
         "receipt_path": "logs/reviewed/ivd-historical-3e91e6d457ed.json"
+      }
+    },
+    {
+      "id": "603882.SH/2026-06-30/icl_filing_fcf/half",
+      "topic": "icl",
+      "ticker": "603882.SH",
+      "period": "2026-06-30",
+      "period_kind": "half",
+      "metric": "icl_filing_fcf",
+      "label": "集团自由现金流（披露期）",
+      "unit": "元",
+      "scope": "合并现金流净额减购建长期资产支付的现金；半年和全年分别取原值。",
+      "value": 40296213.97,
+      "qualifier": "",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498939.PDF",
+      "page": 55,
+      "excerpt": "经营活动产生的现金流量净额 242,620,468.80；第56页 购建固定资产、无形资产和其他长 202,324,254.83 174,236,937.49 期资产支付的现金",
+      "published": "2026-08-25",
+      "pdf_sha256": "0d5fa01d3765bc23779ebb1b87aeadae1339ce1d4a723fde7bab2e3e7031ef51",
+      "tier": 1,
+      "document_title": "2026年半年度报告",
+      "extraction": "historical_rule_replay",
+      "approval": {
+        "task_id": "ivd-historical-1e18733cca6f",
+        "receipt_sha256": "1e18733cca6fc82b2c504b917051c1543d9522aca3494c678d33896bebe5a925",
+        "reviewed_at": "2026-11-30T01:58:09+00:00",
+        "reviewed_by": "repository-research-review",
+        "source": "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498939.PDF",
+        "source_sha256": [
+          "0d5fa01d3765bc23779ebb1b87aeadae1339ce1d4a723fde7bab2e3e7031ef51"
+        ],
+        "receipt_path": "logs/reviewed/ivd-historical-1e18733cca6f.json"
       }
     },
     {
@@ -16789,5 +19765,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-30T01:51:11+00:00"
+  "updated_at": "2026-11-30T02:08:55+00:00"
 }

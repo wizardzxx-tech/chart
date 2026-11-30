@@ -158,6 +158,8 @@ def build(evidence_dir, qh28, output):
     ]
     biochem_rows=rounds[-1].pop('supply')
     rounds[-1]['supply_parts']=[]
+    for r in rounds:
+        r['contract_count']=len(r.get('contracts',[]))
     for r in rounds[:2]:
         for field in ('supply','contracts'):
             if field in r:

@@ -3,7 +3,19 @@ import assert from 'node:assert/strict';
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-7, `${a} differs from ${b}`);
 
 export async function verifyIVD(page, url, check) {
-  const data = async (path) => (await page.request.get(url(path).href)).json();
+  const data = async (path) => {
+    const endpoint = url(path);
+    let failure;
+    for (let i=0; i<3; i++) {
+      if (i) endpoint.searchParams.set('verify-retry',i);
+      try {
+        const response = await page.request.get(endpoint.href,{timeout:12000});
+        if (!response.ok()) throw new Error(`HTTP ${response.status()} loading ${path}`);
+        return await response.json();
+      } catch (error) { failure = error; }
+    }
+    throw failure;
+  };
   await check('ivd-icl/research-and-source-prices', async () => {
     await page.goto(url('').href, {waitUntil: 'domcontentloaded'});
     await page.locator('#topic-ivd-icl').click();
@@ -32,7 +44,7 @@ export async function verifyIVD(page, url, check) {
     const history = await data('ivd-icl/public-data/reagent-vbp-history.json');
     await page.getByRole('combobox', {name: '集采轮次'}).selectOption('ah25');
     const local = history.rounds.find((r) => r.id === 'ah25');
-    assert.equal((await data('ivd-icl/public-data/'+local.contracts_parts[0])).length, 1777);
+    assert.equal(local.contract_count, 1777);
     await page.waitForFunction(() => document.querySelector('#vbp-caption').textContent.includes('1,777'));
     const item = local.totals.find((r) => r.item === 'C-肽测定');
     await page.getByRole('combobox', {name: '集采项目组'}).selectOption(item.group);
@@ -42,6 +54,8 @@ export async function verifyIVD(page, url, check) {
     close(await plot.evaluate((node) => node.data.reduce((sum,t) => sum+t.y[0],0)), 100);
     await page.getByRole('combobox', {name: '协议量分类'}).selectOption('registration');
     assert.ok(await plot.evaluate((node) => node.data.some((trace) => trace.name === '境内注册')));
+    await page.locator('#vbp details').filter({hasText:'按机构、企业、注册证和包装查看'}).locator('summary').click();
+    await page.locator('#vbp-contracts tbody tr a').first().waitFor();
     await page.getByRole('combobox', {name: '集采轮次'}).selectOption('jxbiochem');
     await page.waitForFunction(() => document.querySelector('#vbp-caption').textContent.includes('陕西公布'));
     assert.ok(await page.locator('#vbp-table a').count() > 0);
@@ -50,6 +64,9 @@ export async function verifyIVD(page, url, check) {
     return 'Verified a 55→40 yuan tariff, draft status, Qinghai contract mix and registration lookup';
   }, true);
   await check('ivd-icl/operating-evidence-and-mobile', async () => {
+    await page.goto(url('ivd-icl/').href,{waitUntil:'domcontentloaded'});
+    await page.locator('body[data-ready=true]').waitFor();
+    await page.waitForFunction(() => document.querySelector('#ivd-plot').data?.length);
     const original = await data('update-center/operating-metrics.json');
     const row = original.records.find((r) => r.ticker === '300832.SZ' && r.period === '2026-06-30' && r.metric === 'ivd_new_domestic');
     assert.equal(row.value, 672);
@@ -65,7 +82,18 @@ export async function verifyIVD(page, url, check) {
     assert.match(await page.locator('#icl-table').textContent(), /2022FY.*4,635,000,000/);
     await page.getByRole('combobox', {name: 'ICL 研究指标'}).selectOption('icl_ar_gt3');
     assert.match(await page.locator('#icl-table').textContent(), /1,415,435,154\.98/);
-    assert.match(await page.locator('#icl-coverage').textContent(), /2018FY/);
+    assert.match(await page.locator('#icl-coverage').textContent(), /2014FY/);
+    await page.getByRole('combobox', {name: 'ICL 研究指标'}).selectOption('icl_ar_gross');
+    await page.getByRole('combobox', {name: 'ICL 报告期'}).selectOption('annual');
+    const audited = original.records.find((r) => r.ticker === '603882.SH' && r.period === '2015-12-31' && r.metric === 'icl_ar_gross');
+    assert.equal(audited.value, 606975300);
+    assert.match(audited.source, /1203881909\.PDF$/);
+    await page.getByRole('combobox', {name: 'IVD 研究指标'}).selectOption('ivd_new_domestic');
+    await page.getByRole('combobox', {name: 'IVD 报告期'}).selectOption('annual');
+    await page.getByRole('checkbox', {name: '普门科技'}).check();
+    const pumen = page.locator('#ivd-table tbody tr').filter({hasText: '普门科技'}).first();
+    assert.match(await pumen.textContent(), /2025FY370 台-10.41%/);
+    assert.match(await pumen.locator('a').getAttribute('href'), /1225386580\.PDF#page=7$/);
     await page.setViewportSize({width: 390, height: 844});
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true);
     await page.setViewportSize({width: 1440, height: 900});

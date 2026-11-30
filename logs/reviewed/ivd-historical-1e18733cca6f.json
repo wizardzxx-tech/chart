@@ -1,0 +1,149 @@
+{
+  "receipt_version": 2,
+  "dataset_id": "operating.metrics",
+  "write_targets": [
+    "v2/update-center/operating-metrics.json"
+  ],
+  "path": "historical PDF replay",
+  "reviewed_at": "2026-11-30T01:58:09+00:00",
+  "reviewed_by": "repository-research-review",
+  "candidate_manifest_sha256": "e5c39576456ce12899bfd6c4a47b8375a055a70dd723661b6258457288ef75be",
+  "validation": {
+    "passed": true,
+    "unique_ids": 49,
+    "existing_records_replaced": 0
+  },
+  "files": [
+    [
+      "https://pdf.dfcfw.com/pdf/H2_AN202204211560683859_1.pdf",
+      "cd2299d5012773690332e64242a3d166b7d320e714c73c25e4dce79bce77288b"
+    ],
+    [
+      "https://pdf.dfcfw.com/pdf/H2_AN202304061585189477_1.pdf",
+      "c953a8eaa78a4d18ce83f29b167fdff7eda13fa0045e7b0daf61ede3aa634cb3"
+    ],
+    [
+      "https://pdf.dfcfw.com/pdf/H2_AN202304121585383532_1.pdf",
+      "779e261a42d13013983673c6b2e64e550e3f3114050a6d7121d28199f73e1021"
+    ],
+    [
+      "https://pdf.dfcfw.com/pdf/H2_AN202308301596826068_1.pdf",
+      "6151139394786ef34c14a8cb41f1fb1ad7991aad5d3a7fcec990e0a8e6826ffc"
+    ],
+    [
+      "https://pdf.dfcfw.com/pdf/H2_AN202404111630158853_1.pdf",
+      "a3369edab8b482ee4741c7a618c5caca5be00866f8b309e69172b2496779d7ad"
+    ],
+    [
+      "https://pdf.dfcfw.com/pdf/H2_AN202504221660632231_1.pdf",
+      "59e88c42ba71e9a018331f1531dc67fd4465e293d427e1eff61eabf7f70a135c"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2016-03-15/1202043659.PDF",
+      "5e9f03d4bd44771cfbd08ac4bac0ecb5e081bab94cbca9c076ffb2501a3224cf"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2017-03-28/1203210414.PDF",
+      "bf19e9719f8c4d2d1f61cda4cc0832c121b4c82cd030dec281e202f11cd2b99a"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2018-03-31/1204555731.PDF",
+      "7cb4bdf53baf25be8d1cb61184e0ad0ade33cf4bcb130201c3cc972aa92e7134"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2020-04-11/1207482893.PDF",
+      "4c98f9697ecffa2acd2dcc4cda8efe0a585e729d4074b445d4d5b91d7de1ea28"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2022-08-18/1214320031.PDF",
+      "f74d3ec60d51b0cc21ada6548ba9148b36bddee150c3f2c14ef73a08ae536319"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2023-08-29/1217676798.PDF",
+      "5aaa44a87f63b3dfe7288ca83ef4bd36b1c0dc772a5fb14a62801a98061b794a"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2024-08-31/1221082103.PDF",
+      "c8ec7fb1fbe8387d9623d11eb02ff46cd6743e9f05142a3a6806bd54923021d7"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2025-04-26/1223301179.PDF",
+      "24dff9b36c7a6c6b688f4c23676a8e9c7f921a4a5756ce12187cd8b72b08b360"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2026-04-22/1225139658.PDF",
+      "ee099f606025ec39623930251bb3e85d7b9a7dcf5b8441fe0b1c05e0f4a22194"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2026-04-25/1225196146.PDF",
+      "80b6e6d4b83b317fee6589c68457e7aedf0db2bdce0c192216e2640d1376350d"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2026-04-28/1225208420.PDF",
+      "f3335eda72e85f285ab755d9cdc7cae1af6bde61a4a99fc41c0ac077de2c6ac1"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2026-06-25/1225386580.PDF",
+      "4b35c5c29b5c5ab7e5a840ea22d39d5fed8171d1657435abe0824d216bb88657"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2026-08-21/1225485120.PDF",
+      "608c41c198236d4ce0610f1be11fc0961b0ad0adf65ad0c3d92a51b3fe96ca75"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2026-08-25/1225498939.PDF",
+      "0d5fa01d3765bc23779ebb1b87aeadae1339ce1d4a723fde7bab2e3e7031ef51"
+    ]
+  ],
+  "added": [
+    "300244.SZ/2015-12-31/icl_filing_capex/annual",
+    "300244.SZ/2015-12-31/icl_filing_fcf/annual",
+    "300244.SZ/2016-12-31/icl_filing_capex/annual",
+    "300244.SZ/2016-12-31/icl_filing_fcf/annual",
+    "300244.SZ/2017-12-31/icl_filing_capex/annual",
+    "300244.SZ/2017-12-31/icl_filing_fcf/annual",
+    "300244.SZ/2019-12-31/icl_filing_capex/annual",
+    "300244.SZ/2019-12-31/icl_filing_fcf/annual",
+    "300244.SZ/2022-12-31/icl_filing_capex/annual",
+    "300244.SZ/2022-12-31/icl_filing_fcf/annual",
+    "300244.SZ/2023-06-30/icl_filing_capex/half",
+    "300244.SZ/2023-06-30/icl_filing_fcf/half",
+    "300244.SZ/2024-12-31/icl_filing_capex/annual",
+    "300244.SZ/2024-12-31/icl_filing_fcf/annual",
+    "300244.SZ/2025-12-31/icl_filing_capex/annual",
+    "300244.SZ/2025-12-31/icl_filing_fcf/annual",
+    "300244.SZ/2026-06-30/icl_filing_capex/half",
+    "300244.SZ/2026-06-30/icl_filing_fcf/half",
+    "300832.SZ/2021-12-31/ivd_clia_reagent_volume_global/annual",
+    "300832.SZ/2021-12-31/ivd_clia_sales_global/annual",
+    "300832.SZ/2022-12-31/ivd_clia_reagent_volume_global/annual",
+    "300832.SZ/2022-12-31/ivd_clia_sales_global/annual",
+    "300832.SZ/2023-12-31/ivd_clia_reagent_volume_global/annual",
+    "300832.SZ/2023-12-31/ivd_clia_sales_global/annual",
+    "300832.SZ/2024-12-31/ivd_clia_reagent_volume_global/annual",
+    "300832.SZ/2024-12-31/ivd_clia_sales_global/annual",
+    "300832.SZ/2025-12-31/ivd_clia_reagent_volume_global/annual",
+    "300832.SZ/2025-12-31/ivd_clia_sales_global/annual",
+    "603882.SH/2022-06-30/icl_filing_capex/half",
+    "603882.SH/2022-06-30/icl_filing_fcf/half",
+    "603882.SH/2023-06-30/icl_filing_capex/half",
+    "603882.SH/2023-06-30/icl_filing_fcf/half",
+    "603882.SH/2024-06-30/icl_filing_capex/half",
+    "603882.SH/2024-06-30/icl_filing_fcf/half",
+    "603882.SH/2025-12-31/icl_filing_capex/annual",
+    "603882.SH/2026-06-30/icl_filing_capex/half",
+    "603882.SH/2026-06-30/icl_filing_fcf/half",
+    "688389.SH/2024-12-31/ivd_new_domestic/annual",
+    "688389.SH/2024-12-31/ivd_pumen_overseas_segment/annual",
+    "688389.SH/2024-12-31/ivd_pumen_reagent_volume_domestic/annual",
+    "688389.SH/2024-12-31/ivd_pumen_reagent_volume_overseas/annual",
+    "688389.SH/2024-12-31/ivd_sales_overseas/annual",
+    "688389.SH/2025-12-31/ivd_new_domestic/annual",
+    "688389.SH/2025-12-31/ivd_pumen_clia_reagent_revenue/annual",
+    "688389.SH/2025-12-31/ivd_pumen_clia_reagent_yoy/annual",
+    "688389.SH/2025-12-31/ivd_pumen_overseas_segment/annual",
+    "688389.SH/2025-12-31/ivd_pumen_reagent_volume_domestic/annual",
+    "688389.SH/2025-12-31/ivd_pumen_reagent_volume_overseas/annual",
+    "688389.SH/2025-12-31/ivd_sales_overseas/annual"
+  ]
+}

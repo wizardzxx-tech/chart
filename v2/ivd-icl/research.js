@@ -227,29 +227,34 @@ function procurement(vbp, prices, history) {
   const controls = $('vbp-controls');
   const round = select(controls, '集采轮次', history.rounds.map((r) => [r.id,r.name]), 'ah28', render);
   const loading = new Map();
+  const detail = $('vbp-contracts').closest('details');
+  detail.addEventListener('toggle', render);
   const group = select(controls, '集采项目组', [], '', render);
   const test = select(controls, '协议量比较项目', [], '', render);
   const basis = select(controls, '协议量分类', [['brand','按企业集团'],['registration','按注册属性']], 'brand', render);
   const needle = search(controls, '搜索注册证、企业或产品', render);
   function render() {
     const report = history.rounds.find((r) => r.id === round.value);
-    const external = ['supply','contracts'].filter((k) => !report[k] && report[k+'_parts']);
-    if (external.length && !loading.has(report.id)) {
+    const external = (detail.open ? ['supply','contracts'] : ['supply']).filter((k) => !report[k] && report[k+'_parts']);
+    for (const field of external) {
+      const resource = report.id+'/'+field;
+      if (loading.has(resource)) continue;
       $('vbp-caption').textContent = '正在加载该轮次原始清单…';
-      loading.set(report.id, Promise.all(external.map(async (field) => {
-        const chunks = await Promise.all(report[field+'_parts'].map((name) => json('public-data/'+name)));
+      const load = Promise.all(report[field+'_parts'].map((name) => json('public-data/'+name)));
+      loading.set(resource, load);
+      load.then((chunks) => {
         report[field] = chunks.flat();
-      })));
-      loading.get(report.id).then(() => {
         if (round.value === report.id) render();
       }).catch(() => {
-        loading.delete(report.id);
-        if (round.value === report.id) $('vbp-caption').textContent = '当前轮次附件读取失败，可重新选择轮次。';
+        loading.delete(resource);
+        if (round.value === report.id) {
+          (field === 'contracts' ? $('vbp-contracts') : $('vbp-caption')).textContent = '当前轮次附件读取失败，可重新选择轮次。';
+        }
       });
     }
-    if (external.length) return;
     const supply = report.existing_supply ? vbp.supply : report.supply;
     if (!supply) return;
+    const contractCount = report.contracts?.length ?? report.contract_count ?? (report.existing_supply ? vbp.quantity_rows : 0);
     options(group, choices(supply.map((r) => r[1])), group.value || (report.existing_supply ? '甲状腺功能检测' : ''));
     const candidates = (report.totals || []).filter((r) => r.group === group.value);
     options(test, candidates.length ? choices(candidates.map((r) => r.item)) : [['','暂无经复核的可加总单位']]);
@@ -263,7 +268,7 @@ function procurement(vbp, prices, history) {
     const sum = [...totals.values()].reduce((a,b) => a+b,0);
     figure($('vbp-chart'), [...totals].map(([name,n]) => ({name,x:[compare.item],y:[sum ? n/sum*100 : null]})), '%', {bars:true});
     const cap = $('vbp-caption');
-    cap.replaceChildren(`${report.scope} · ${(report.contracts?.length||0).toLocaleString('zh-CN')} 条原始协议明细 · ${report.basis ? '同一检测项目按人份汇总' : '原件未确认可加总协议量单位'} · `,link(report.file.file,'原始附件'), ' · ',link(report.file.source,'执行通知'));
+    cap.replaceChildren(`${report.scope} · ${contractCount.toLocaleString('zh-CN')} 条原始协议明细 · ${report.basis ? '同一检测项目按人份汇总' : '原件未确认可加总协议量单位'} · `,link(report.file.file,'原始附件'), ' · ',link(report.file.source,'执行通知'));
     const query = needle.value.trim().toLowerCase();
     const matches = (fields) => fields.join(' ').toLowerCase().includes(query);
     const priceFile = report.existing_supply ? vbp.supply_source.file : report.file.file;
@@ -271,6 +276,11 @@ function procurement(vbp, prices, history) {
     paginate($('vbp-table'), $('vbp-pages'), ['检验项目','注册证','生产企业','包装／分组','供应价（元／包装）','单位测试价（元）','来源'],
       (r) => [r[2],r[3],r[7],r[5]+' · '+r[9],display(r[10]),display(r[11]),link(priceFile + (mark === '页' ? '#page='+r[12] : ''), `附件第 ${r[12]} ${mark}`)],
       supply.filter((r) => r[1]===group.value && matches([r[2],r[3],r[4],r[7]])));
+    if (!detail.open) return;
+    if (!report.contracts && report.contracts_parts) {
+      $('vbp-contracts').textContent = '正在加载机构原始明细…';
+      return;
+    }
     const contractRows = (report.contracts || []).filter((r) => r[6]===group.value && (!test.value || test.value===r[7]) && matches(r));
     paginate($('vbp-contracts'), $('vbp-contract-pages'), ['机构','检测小项','企业集团／生产企业','注册证','包装','需求','协议','勾稽','依据'],
       (r) => [r[11],r[7],r[8]+'／'+r[5],r[1],r[4],display(r[13]),display(r[14]),r[24]||'—',link(report.file.file,`第 ${r[15]} 行`)], contractRows);
@@ -363,7 +373,8 @@ function panel(topic, all, names, defaultMetric, preferred = []) {
     const stamps = [];
     if (first) {
       for (let year = Number(first.slice(0, 4)); year <= Number(last.slice(0, 4)); year++) {
-        for (const ending of {annual: ['12-31'], half: ['06-30'], point: ['06-30', '12-31'], quarter: ['03-31','06-30','09-30','12-31']}[frequency.value]) {
+        const pointEndings = [...new Set(['06-30','12-31',...dates.map((date) => date.slice(5))])].sort();
+        for (const ending of {annual: ['12-31'], half: ['06-30'], point: pointEndings, quarter: ['03-31','06-30','09-30','12-31']}[frequency.value]) {
           const p = `${year}-${ending}`;
           if (p >= first && p <= last) stamps.push(p);
         }
@@ -410,9 +421,19 @@ function registration(vbp) {
 }
 
 async function json(path) {
-  const r = await fetch(path);
-  if (!r.ok) throw new Error(`${path} HTTP ${r.status}`);
-  return r.json();
+  const endpoint = new URL(path, document.baseURI);
+  let failure;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt) endpoint.searchParams.set('retry', attempt);
+    try {
+      const r = await fetch(endpoint, {signal: AbortSignal.timeout(15000)});
+      if (!r.ok) throw new Error(`${path} HTTP ${r.status}`);
+      return await r.json();
+    } catch (err) {
+      failure = err;
+    }
+  }
+  throw failure;
 }
 async function start() {
   const [prices, vbp, operating, companies, financial, context, activity, vbpHistory] = await Promise.all([
@@ -424,8 +445,6 @@ async function start() {
   pricing(prices);
   crossProvince(prices);
   baskets(prices);
-  const currentRound = vbpHistory.rounds.find((r) => r.id === 'ah28');
-  currentRound.contracts = (await Promise.all(currentRound.contracts_parts.map((name) => json('public-data/'+name)))).flat();
   procurement(vbp, prices, vbpHistory);
   panel('ivd', ivd, companies.ivd, 'ivd_new_domestic', ['300832.SZ', '688575.SH']);
   panel('icl', icl.concat(financialSeries(financial, companies.icl)), companies.icl, 'icl_services_revenue', ['603882.SH', '300244.SZ', '301060.SZ']);

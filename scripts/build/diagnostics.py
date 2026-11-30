@@ -43,6 +43,31 @@ def build(repo, destination):
                                         'average_cumulative_floor': average},
                             'source': current['source'], 'page': current['page'], 'published': current['published'],
                             'excerpt': f"估算期内试剂收入 {revenues:,.2f} 元 × 2 ÷ 台数下限均值 {average:,.0f}。文件为 {first['source']} 及 {last['source']}。"})
+    prior_shares = {'2024-12-31':('2025-12-31',7.62), '2025-06-30':('2026-06-30',8.82)}
+    for period in ('2023-06-30','2023-12-31','2024-12-31','2025-06-30','2025-12-31','2026-06-30'):
+        share_period, adjustment = prior_shares.get(period,(period,0))
+        share = known.get((share_period,'ivd_overseas_reagent_share'))
+        sales = known.get((period,'ivd_foreign_sales'))
+        total = known.get((period,'ivd_reagent_revenue'))
+        if not (share and sales and total):
+            continue
+        rate=share['value']-adjustment
+        abroad=sales['value']*rate/100
+        domestic=total['value']-abroad
+        if min(abroad,domestic)<=0:
+            continue
+        for area,label,result in [('overseas','境外',abroad),('domestic','境内',domestic)]:
+            derived.append({'topic':'ivd','ticker':'300832.SZ','metric':'ivd_snibe_regional_reagent_'+area,
+                'label':label+'试剂收入（财报口径估算）','value':round(result,2),'unit':'元','qualifier':'约 ',
+                'period':period,'period_kind':'half' if period.endswith('06-30') else 'annual',
+                'scope':'试剂类包含多平台。境外用海外主营收入乘披露的试剂收入占比，境内用试剂收入合计减境外估值。',
+                'method':'regional_reagent_revenue_from_reported_share',
+                'formula':{'regional_sales':sales['value'],'adjusted_share_pct':rate,'prior_share_adjustment_ppt':adjustment,
+                           'total_reagent_revenue':total['value'],'overseas_reagent_revenue':abroad},
+                'inputs':[{'id':r['id'],'value':r['value'],'source':r['source'],'page':r['page'],
+                           'published':r['published'],'pdf_sha256':r.get('pdf_sha256')} for r in (share,sales,total)],
+                'source':share['source'],'page':share['page'],'published':share['published'],
+                'excerpt':f"境外 {sales['value']:,.0f} 元 × ({share['value']:.2f}% - {adjustment:.2f} 个百分点)。境内以 {total['value']:,.2f} 元为合计扣除境外。"})
     industry = [
         {'name': '国内在业 ICL', 'period': '2010', 'value': 89, 'unit': '家', 'tier': 2,
          'scope': '凯普生物2023年报转引行业历史统计，非卫健委年末总量。', 'source': REPORT},
