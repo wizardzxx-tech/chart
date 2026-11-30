@@ -1,0 +1,42 @@
+{
+  "receipt_version": 2,
+  "dataset_id": "operating.metrics",
+  "write_targets": [
+    "v2/update-center/operating-metrics.json"
+  ],
+  "path": "historical PDF replay",
+  "reviewed_at": "2026-11-30T01:51:11+00:00",
+  "reviewed_by": "repository-research-review",
+  "candidate_manifest_sha256": "67af2ba828f5540c9d8078b8eb53b3f4f90f075fc88b4b07beead3254dafcc4d",
+  "validation": {
+    "passed": true,
+    "unique_ids": 10,
+    "existing_records_replaced": 0
+  },
+  "files": [
+    [
+      "https://static.cninfo.com.cn/finalpage/2022-08-18/1214320031.PDF",
+      "f74d3ec60d51b0cc21ada6548ba9148b36bddee150c3f2c14ef73a08ae536319"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2023-08-29/1217676798.PDF",
+      "5aaa44a87f63b3dfe7288ca83ef4bd36b1c0dc772a5fb14a62801a98061b794a"
+    ],
+    [
+      "https://static.cninfo.com.cn/finalpage/2026-04-23/1225149309.PDF",
+      "e7ebee875a9a2850cd1dcbcfa514cd57249fbd45dcdc955c71a5a1b81dac3707"
+    ]
+  ],
+  "added": [
+    "603658.SH/2025-12-31/ivd_autobio_domestic_margin/annual",
+    "603658.SH/2025-12-31/ivd_autobio_domestic_revenue/annual",
+    "603658.SH/2025-12-31/ivd_autobio_foreign_margin/annual",
+    "603658.SH/2025-12-31/ivd_autobio_foreign_revenue/annual",
+    "603658.SH/2025-12-31/ivd_reagent_margin/annual",
+    "603658.SH/2025-12-31/ivd_reagent_revenue/annual",
+    "603658.SH/2025-12-31/ivd_segment_margin/annual",
+    "603658.SH/2025-12-31/ivd_segment_revenue/annual",
+    "603882.SH/2022-06-30/icl_services_revenue/half",
+    "603882.SH/2023-06-30/icl_services_revenue/half"
+  ]
+}

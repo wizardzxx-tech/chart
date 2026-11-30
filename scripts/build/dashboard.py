@@ -1,6 +1,7 @@
 """Generate the overview from accepted research artifacts and existing financial inputs."""
 from collections import defaultdict
 from datetime import date
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -15,11 +16,11 @@ SECTORS = {
     "vaccines": ("疫苗", ["300122.SZ", "300142.SZ", "300601.SZ", "300841.SZ", "301207.SZ", "688185.SH", "688276.SH", "688319.SH", "688670.SH", "688739.SH"]),
     "ophthalmology": ("眼科医院", ["300015.SZ", "301103.SZ", "301239.SZ", "301267.SZ"]),
     "api": ("原料药", ["300702.SZ", "301301.SZ", "603235.SH", "603538.SH", "603707.SH"]),
-    "medical-devices": ("影像设备", ["300633.SZ", "300760.SZ", "688271.SH"]),
+    "medical-devices": ("影像相关上市公司（集团）", ["300633.SZ", "300760.SZ", "688271.SH"]),
     "biosimilars": ("生物类似药", []),
     "insulin": ("胰岛素", ["600867.SH", "603087.SH"]),
-    "ivd": ("IVD · 体外诊断", ["300832.SZ", "603658.SH", "688575.SH", "300463.SZ", "688468.SH"]),
-    "icl": ("ICL · 第三方医学检验", ["603882.SH", "300244.SZ", "301060.SZ"]),
+    "ivd": ("IVD 上市样本（集团）", ["300832.SZ", "603658.SH", "688575.SH", "300463.SZ", "688468.SH"]),
+    "icl": ("ICL 上市样本（集团）", ["603882.SH", "300244.SZ", "301060.SZ"]),
 }
 METRICS = {
     "revenue": ("营业收入同比", "%"), "gross_profit": ("毛利润同比", "%"),
@@ -230,7 +231,7 @@ def new_topic_indicators(root):
             groups[identity].append(point(period, r["value"], r["source"], updated=r.get("published"),
                                           qualifier=qualifier, yoy=reported, yoy_kind="公司公布同比" if reported is not None else None))
     names = {r["ticker"]: r["name"] for r in read(root.parent, "config/company_registry.json")["companies"]}
-    return [series(f"operating/{topic}/{ticker}/{metric}/{period}", f"{names.get(ticker, ticker)} · {label}", unit,
+    return [series(f"operating/{topic}/{ticker}/{metric}/{period}/{sha256((label+scope).encode()).hexdigest()[:8]}", f"{names.get(ticker, ticker)} · {label}", unit,
                    {"half": "上半年", "annual": "年度", "point": "期末", "quarter": "季度"}.get(period, period),
                    scope, topic, points, comparable=True, change_type="percent" if metric.endswith("_yoy") else None,
                    cadence="半年度" if period == "point" else None)

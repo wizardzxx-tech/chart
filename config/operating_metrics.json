@@ -412,6 +412,188 @@
       "%",
       "reported",
       "自产试剂全品类，亚辉龙"
+    ],
+    "icl_diagnostic_products_margin": [
+      "icl",
+      "诊断产品毛利率",
+      "%",
+      "reported",
+      "公司产品销售口径，保留同表经营范围。"
+    ],
+    "icl_diagnostic_products_revenue": [
+      "icl",
+      "诊断产品收入",
+      "元",
+      "reported",
+      "公司产品销售口径，保留同表经营范围。"
+    ],
+    "icl_filing_cfo": [
+      "icl",
+      "集团经营现金流",
+      "元",
+      "reported",
+      "报告期合并现金流量表原值，时期为半年或全年。"
+    ],
+    "icl_credit_impairment": [
+      "icl",
+      "信用减值损失（财报列示符号）",
+      "元",
+      "reported",
+      "合并利润表；损失以负号列示。"
+    ],
+    "icl_filing_capex": [
+      "icl",
+      "集团购建长期资产支付的现金",
+      "元",
+      "reported",
+      "报告期合并现金流量表原值，时期为半年或全年。"
+    ],
+    "icl_filing_fcf": [
+      "icl",
+      "集团自由现金流（披露期）",
+      "元",
+      "reported",
+      "合并现金流净额减购建长期资产支付的现金；半年和全年分别取原值。"
+    ],
+    "icl_specialty_revenue": [
+      "icl",
+      "特检收入",
+      "元",
+      "reported",
+      "公司经营叙述原口径；业务范围同原文。"
+    ],
+    "icl_ar_allowance": [
+      "icl",
+      "应收账款坏账准备",
+      "元",
+      "reported",
+      "附注原值减合并资产负债表净值。"
+    ],
+    "icl_ar_gross": [
+      "icl",
+      "应收账款原值",
+      "元",
+      "reported",
+      "合并报表附注，应收账款原始账龄。"
+    ],
+    "icl_ar_gt1": [
+      "icl",
+      "应收账款一年以上原值",
+      "元",
+      "reported",
+      "合并报表附注，应收账款原始账龄。"
+    ],
+    "icl_ar_net": [
+      "icl",
+      "应收账款净值",
+      "元",
+      "reported",
+      "合并资产负债表应收账款净额。"
+    ],
+    "icl_ar_share_gt1": [
+      "icl",
+      "应收账款一年以上占比",
+      "%",
+      "reported",
+      "合并报表附注，应收账款原始账龄。"
+    ],
+    "icl_ar_share_gt3": [
+      "icl",
+      "应收账款三年以上占比",
+      "%",
+      "reported",
+      "合并报表附注，应收账款原始账龄。"
+    ],
+    "ivd_maccura_immune_dispatch": [
+      "ivd",
+      "国内免疫平台仪器出库",
+      "台",
+      "reported",
+      "迈克国内免疫平台出库。"
+    ],
+    "ivd_segment_margin": [
+      "ivd",
+      "体外诊断分部毛利率",
+      "%",
+      "reported",
+      "迈瑞原披露体外诊断产品分类，2025年调整。"
+    ],
+    "ivd_mindray_mt8000_international": [
+      "ivd",
+      "海外 MT8000 当期装机（明确台数）",
+      "套",
+      "reported",
+      "迈瑞海外 MT8000 流水线，仅该平台。"
+    ],
+    "ivd_snibe_domestic_large_share": [
+      "ivd",
+      "境内大型机装机占比",
+      "%",
+      "reported",
+      "化学发光仪器，公司报告期披露。"
+    ],
+    "ivd_snibe_foreign_large_share": [
+      "ivd",
+      "境外中大型机销售占比",
+      "%",
+      "reported",
+      "化学发光仪器，公司报告期披露。"
+    ],
+    "ivd_autobio_domestic_margin": [
+      "ivd",
+      "境内主营业务毛利率",
+      "%",
+      "reported",
+      "安图财报主营业务地区分类。"
+    ],
+    "ivd_autobio_domestic_revenue": [
+      "ivd",
+      "境内主营业务收入",
+      "元",
+      "reported",
+      "安图财报主营业务地区分类。"
+    ],
+    "ivd_autobio_foreign_margin": [
+      "ivd",
+      "境外主营业务毛利率",
+      "%",
+      "reported",
+      "安图财报主营业务地区分类。"
+    ],
+    "ivd_autobio_foreign_revenue": [
+      "ivd",
+      "境外主营业务收入",
+      "元",
+      "reported",
+      "安图财报主营业务地区分类。"
+    ],
+    "ivd_pumen_menu": [
+      "ivd",
+      "全球配套化学发光试剂菜单",
+      "项",
+      "reported",
+      "普门全球化学发光配套项目。"
+    ],
+    "ivd_own_reagent_revenue": [
+      "ivd",
+      "自产试剂收入",
+      "元",
+      "reported",
+      "亚辉龙自产试剂全平台；与单纯化学发光试剂区分。"
+    ],
+    "ivd_yhlo_clia_overseas": [
+      "ivd",
+      "境外自产化学发光收入",
+      "元",
+      "reported",
+      "亚辉龙自产化学发光，包含仪器和试剂；区域按报告。"
+    ],
+    "ivd_yhlo_clia_domestic": [
+      "ivd",
+      "境内自产化学发光收入",
+      "元",
+      "reported",
+      "亚辉龙自产化学发光，包含仪器和试剂；区域按报告。"
     ]
   },
   "issuers": {
@@ -484,7 +666,9 @@
     "002030.SZ": {
       "icl_services_revenue": "(?:^|\\s)医学诊断服务\\s+([\\d,]+\\.\\d\\d)\\s+[\\d,]+\\.\\d\\d\\s+[\\d.]+%?\\s+[-\\d.]+%",
       "icl_services_margin": "(?:^|\\s)医学诊断服务\\s+[\\d,]+\\.\\d\\d\\s+[\\d,]+\\.\\d\\d\\s+([\\d,]+(?:\\.\\d+)?)%?\\s+[-\\d.]+%"
-    }
+    },
+    "603658.SH": {},
+    "688389.SH": {}
   },
   "unit_scale": {
     "eye_visits": 10000,

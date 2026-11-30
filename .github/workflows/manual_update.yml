@@ -8,6 +8,7 @@ on:
         options:
           - all
           - dashboard
+          - ivd-icl
           - pharmacy
           - blood-products
           - vaccines

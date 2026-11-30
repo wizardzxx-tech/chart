@@ -107,71 +107,173 @@ const selectedGrade = ['三级', '二级', '一级'];
 function pricing(prices) {
   const controls = $('price-controls');
   const region = select(controls, '地区与状态', prices.regions.map((r) => [r.id, `${r.province} · ${r.status}`]), prices.regions[0].id, render);
-  const grade = select(controls, '医院等级', selectedGrade.map((g, i) => [String(i), g]), '0', render);
+  const grade = select(controls, '公布价格口径', selectedGrade.map((g, i) => [String(i), g]), '0', render);
   const group = select(controls, '检验类别', [], '', render);
   const needle = search(controls, '搜索收费项目', render);
   const mode = select(controls, '项目范围', [['all', '全部收费项目'], ['matched', '仅已核对新旧收费']], 'all', render);
   function render() {
     const r = prices.regions.find((row) => row.id === region.value);
+    options(grade, (r.basis || selectedGrade).flatMap((g, i) => g ? [[String(i), g]] : []));
     const tier = Number(grade.value);
     options(group, [['all', '全部类别'], ...choices(r.records.map((row) => row.group))]);
     const all = r.records.filter((row) => (group.value === 'all' || group.value === row.group) &&
       (row.item + row.code).toLowerCase().includes(needle.value.trim().toLowerCase()));
     const matched = all.filter((row) => row.prior && Number.isFinite(percentage(row.prices[tier], row.prior.prices[tier])));
-    const caption = el('p', `${r.province} · ${r.status} · ${r.published} 公布${r.effective ? ` · ${r.effective} 起执行` : ' · 执行日期未定'} · Tier 1 · `, 'chart-note');
+    const caption = el('p', `${r.province} · ${r.status} · ${r.published} 公布${r.effective ? ` · ${r.effective} 起执行` : ' · 执行日期未定'} · Tier ${r.tier || 1} · `, 'chart-note');
     caption.append(link(r.source, '政策原文'), ' · ', link(r.file, '收费附件'));
     if (r.retired) caption.append(' · ', link(r.retired.file, '停用旧项目附件'));
     $('price-summary').replaceChildren(caption);
-    const categories = [...new Set(matched.map((row) => row.group))];
-    const basket = (category) => matched.filter((row) => row.group === category);
-    const cells = categories.map((category) => {
-      const rows = basket(category);
-      const avg = rows.reduce((sum, row) => sum + percentage(row.prices[tier], row.prior.prices[tier]), 0) / rows.length;
-      const c = el('span', `${signed(avg)} · ${rows.length} 项`);
-      if (avg !== 0) c.dataset.direction = avg > 0 ? 'up' : 'down';
-      return c;
-    });
-    table($('price-heat'), ['地区', ...categories], cells.length ? [[r.province, ...cells]] : [], 'ivd-matrix');
-    $('price-heat-note').textContent = matched.length ? '按已核对的单项收费等权平均。单一分析物的原“项”与新“次”按一次对应检测比较。合并项目和口径不清的价格不参与。' : '暂无可核对的新旧收费配对。草案金额可在下表单独查看。';
     const originalRows = (row) => {
       const cell = el('span');
-      cell.append(link(r.file, '新 ' + row.row));
+      cell.append(link(r.file + (row.page ? '#page=' + row.page : ''), '新 ' + (row.page ? '第'+row.page+'页' : '第'+row.row+'行')));
+      cell.title = [row.terms, row.surcharge, row.extension].filter(Boolean).join(' · ');
       if (row.prior) cell.append(' ／ ', link(r.retired.file, '旧 ' + row.prior.row));
       return cell;
     };
-    paginate($('price-table'), $('price-pages'), ['项目编码', '项目／类别', '计价单位', '原指导价（元）', '新指导价（元）', '变化', '医保支付', '附件行'],
+    paginate($('price-table'), $('price-pages'), ['项目编码', '项目／类别', '计价单位', '原指导价（元）', '新指导价（元）', '变化', '加收／扩展与支付', '附件定位'],
       (row) => [row.code, `${row.item} · ${row.group}`, row.prior && row.prior.unit !== row.unit ? row.prior.unit + ' → ' + row.unit : row.unit,
         display(row.prior?.prices[tier]), row.price_text?.[tier] || display(row.prices[tier]),
-        row.prior ? signed(percentage(row.prices[tier], row.prior.prices[tier])) : '—', row.payment || '—',
+        row.prior ? signed(percentage(row.prices[tier], row.prior.prices[tier])) : '—', [row.surcharge && '加收 '+row.surcharge, row.extension && '扩展 '+row.extension, row.payment && '原表支付 '+row.payment].filter(Boolean).join(' · ') || '—',
         originalRows(row)], mode.value === 'matched' ? matched : all);
   }
   render();
 }
 
-function procurement(vbp, prices) {
+const coreGroups = ['甲状腺功能','性激素','传染病','肿瘤标志物','心肌标志物','炎症指标','糖代谢'];
+const money = (v) => Number.isFinite(v) ? display(v) : 'N/A';
+const percentCell = (value, suffix = '') => {
+  const node = el('span', Number.isFinite(value) ? signed(value) + suffix : 'N/A');
+  if (Number.isFinite(value) && value !== 0) node.dataset.direction = value > 0 ? 'up' : 'down';
+  return node;
+};
+
+function crossProvince(prices) {
+  const host = $('cross-price-controls');
+  const category = select(host, '跨省比较检验类别', choices(coreGroups), '甲状腺功能', render);
+  const measure = select(host, '跨省比较指标', [['price','新收费（元）'],['change','新旧变化（%）']], 'price', render);
+  const basis = select(host, '跨省价格口径', [['all','各地公布首列（院级／省直见表头）'],['grade','仅明确三级医院']], 'all', render);
+  const rowsByRegion = new Map(prices.regions.map((r) => [r.id, new Map(r.records.map((p) => [p.code, p]))]));
+  function render() {
+    const visible = prices.regions.filter((r) => basis.value === 'all' || r.basis?.[0] === '三级');
+    const coded = new Map();
+    visible.forEach((r) => r.records.filter((p) => p.group === category.value && /^\d{15}$/.test(p.code)).forEach((p) => coded.set(p.code,p)));
+    const codes = [...coded.values()].filter((p) => measure.value === 'price' || visible.some((r) => rowsByRegion.get(r.id).get(p.code)?.prior));
+    const headings = ['项目／目录单位', ...visible.map((r) => `${r.province} · ${r.basis[0]}${r.effective ? '' : '（拟）'}`)];
+    paginate($('cross-prices'), $('cross-pages'), headings, (p) => [p.item + ' · ' + p.unit, ...visible.map((r) => {
+      const record = rowsByRegion.get(r.id).get(p.code);
+      if (!record || record.unit !== p.unit) return 'N/A';
+      const v = record.prices[0];
+      if (measure.value === 'change') return percentCell(percentage(v, record.prior?.prices[0]));
+      return Number.isFinite(v) ? link(r.file+(record.page ? '#page='+record.page : ''), money(v)) : 'N/A';
+    })], codes);
+    const counts = visible.map((r) => [r, r.records.filter((p) => p.prior && p.group && Number.isFinite(percentage(p.prices[0],p.prior.prices[0])))]);
+    table($('price-heat'), ['地区 · 口径', ...coreGroups], counts.map(([r, pairs]) => [
+      `${r.province} · ${r.basis[0]}`, ...coreGroups.map((group) => {
+        const points = pairs.filter((p) => p.group === group);
+        return points.length ? percentCell(points.reduce((s,p) => s+percentage(p.prices[0],p.prior.prices[0]),0) / points.length, ` · ${points.length}项`) : 'N/A';
+      })
+    ]), 'ivd-matrix');
+    $('price-heat-note').textContent = '各地区只对原件可核对的单位与单项收费计算变化，类别格为已核对项目的等权平均。各地医院等级及拟价状态见表头。';
+  }
+  render();
+  table($('province-matrix'), ['地区','政策状态','最新公布','新价项目','旧价附件','映射附件或已配对','已核对配对','生效日','政策与附件'], prices.coverage.map((r) => {
+    const source = el('span');
+    source.append(link(r.portal,'医保局'));
+    if (r.source) source.append(' · ',link(r.source,`政策 · Tier ${r.tier}`));
+    if (r.file) source.append(' · ',link(r.file,'附件'));
+    const inForce = r.effective && r.effective <= new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'});
+    return [r.province, inForce ? '已正式执行' : r.status, r.published || '—', r.prices ?? '—',
+      r.old ? '已取得' : '—', r.mapping ? '已取得' : '—', r.pairs ?? '—', r.effective || '—', source];
+  }));
+}
+
+function baskets(prices) {
+  const selected = select($('basket-controls'), '固定检验组合', prices.baskets.map((b, i) => [String(i),b.label]), '0', render);
+  function render() {
+    const basket = prices.baskets[Number(selected.value)];
+    $('basket-scope').textContent = `${basket.definition}。联检场景须同一样本、同次检验操作。分开检测只按单项相加。价格不含验前服务、未核实加减收、除外耗材及医保报销比例。`;
+    table($('basket-table'), ['地区及口径','分别检测（元）','同次联检（元）','旧费同口径（元）','联检新旧变化','计价证据'], prices.regions.map((r) => {
+      const byCode = new Map(r.records.map((p) => [p.code,p]));
+      const current = basket.lines.map(([code,n]) => [byCode.get(code),n]);
+      const complete = current.every(([line,n]) => Number.isFinite(line?.prices[0]) && ['项','次'].includes(line.unit) && (n === 1 || line.unit === '项'));
+      const sum = complete ? current.reduce((total,[line,n]) => total + n * line.prices[0],0) : null;
+      const count = basket.lines.reduce((total,[,n]) => total+n,0);
+      const rate = r.multiplex?.find(([limit]) => limit === null || count <= limit)?.[1];
+      const multiplex = complete && rate ? sum * rate : null;
+      const evidence = el('span', r.basket_citation || '联检折扣未取得原件');
+      evidence.append(' · ',link(r.file,'价表'));
+      evidence.title = current.map(([line,n]) => line ? `${line.item} × ${n}${line.terms ? ' · '+line.terms : ''}` : '缺少匹配项').join('\n');
+      return [`${r.province} · ${r.basis[0]}`,money(sum),money(multiplex),'N/A','N/A',evidence];
+    }));
+  }
+  render();
+}
+
+function coverage(topic, records, names) {
+  const metrics = [...new Map(records.map((r) => [r.metric,r.label]))].sort((a,b) => a[1].localeCompare(b[1], 'zh'));
+  const ids = Object.keys(names);
+  const values = new Map();
+  for (const r of records) {
+    const k = r.metric+'/'+r.ticker;
+    if (!values.has(k)) values.set(k,new Set());
+    if (Number.isFinite(r.value)) values.get(k).add(periodLabel(r.period, r.period_kind));
+  }
+  table($(`${topic}-coverage`), ['指标', ...ids.map((t) => names[t])], metrics.map(([metric,label]) => [
+    label, ...ids.map((id) => [...(values.get(metric+'/'+id) || [])].sort().join(' · ') || '—')
+  ]));
+}
+
+function procurement(vbp, prices, history) {
   const controls = $('vbp-controls');
-  const groups = Object.keys(vbp.groups).filter((g) => g !== '全部');
-  const group = select(controls, '集采项目组', choices(groups), '甲状腺功能检测', render);
-  const basis = select(controls, '协议量分类', [['brand', '按品牌集团'], ['registration', '按注册属性']], 'brand', render);
+  const round = select(controls, '集采轮次', history.rounds.map((r) => [r.id,r.name]), 'ah28', render);
+  const loading = new Map();
+  const group = select(controls, '集采项目组', [], '', render);
+  const test = select(controls, '协议量比较项目', [], '', render);
+  const basis = select(controls, '协议量分类', [['brand','按企业集团'],['registration','按注册属性']], 'brand', render);
   const needle = search(controls, '搜索注册证、企业或产品', render);
   function render() {
-    const subsets = basis.value === 'brand' ? ['境内品牌', '境外品牌', '未核实'] : ['境内注册', '进口注册', '注册未知'];
-    figure($('vbp-chart'), subsets.map((name) => ({name, x: groups, y: groups.map((groupName) => {
-      const row = vbp.groups[groupName];
-      const total = subsets.reduce((sum, key) => sum + row[key], 0);
-      return total ? 100 * row[name] / total : null;
-    })})), '%', {bars: true});
+    const report = history.rounds.find((r) => r.id === round.value);
+    const external = ['supply','contracts'].filter((k) => !report[k] && report[k+'_parts']);
+    if (external.length && !loading.has(report.id)) {
+      $('vbp-caption').textContent = '正在加载该轮次原始清单…';
+      loading.set(report.id, Promise.all(external.map(async (field) => {
+        const chunks = await Promise.all(report[field+'_parts'].map((name) => json('public-data/'+name)));
+        report[field] = chunks.flat();
+      })));
+      loading.get(report.id).then(() => {
+        if (round.value === report.id) render();
+      }).catch(() => {
+        loading.delete(report.id);
+        if (round.value === report.id) $('vbp-caption').textContent = '当前轮次附件读取失败，可重新选择轮次。';
+      });
+    }
+    if (external.length) return;
+    const supply = report.existing_supply ? vbp.supply : report.supply;
+    if (!supply) return;
+    options(group, choices(supply.map((r) => r[1])), group.value || (report.existing_supply ? '甲状腺功能检测' : ''));
+    const candidates = (report.totals || []).filter((r) => r.group === group.value);
+    options(test, candidates.length ? choices(candidates.map((r) => r.item)) : [['','暂无经复核的可加总单位']]);
+    test.disabled = !candidates.length;
+    const compare = candidates.find((r) => r.item === test.value);
+    const totals = new Map();
+    compare?.rows.forEach((r) => {
+      const k = basis.value === 'brand' ? r[0] : r[1];
+      totals.set(k,(totals.get(k) || 0) + r[2]);
+    });
+    const sum = [...totals.values()].reduce((a,b) => a+b,0);
+    figure($('vbp-chart'), [...totals].map(([name,n]) => ({name,x:[compare.item],y:[sum ? n/sum*100 : null]})), '%', {bars:true});
     const cap = $('vbp-caption');
-    cap.replaceChildren(`${vbp.region} · ${vbp.effective} 起执行 · ${vbp.institution_count} 家报量机构 · ${vbp.quantity_rows.toLocaleString('zh-CN')} 条有效明细 · ${vbp.quantity_basis} `,
-      link(vbp.quantity_source.file, '协议量附件'), ' · ', link(vbp.supply_source.source, '执行通知'));
-    const searchFor = needle.value.trim().toLowerCase();
-    const hits = (text) => text.join(' ').toLowerCase().includes(searchFor);
-    const selected = vbp.supply.filter((row) => row[1] === group.value && hits([row[2], row[3], row[4], row[7]]));
-    paginate($('vbp-table'), $('vbp-pages'), ['检验项目', '注册证', '生产企业', '包装／分组', '供应价（元／包装）', '单位测试价（元）', '来源'],
-      (r) => [r[2], r[3], r[7], r[5] + ' · ' + r[9], display(r[10]), display(r[11]), link(vbp.supply_source.file, `附件第 ${r[12]} 行`)], selected);
-    table($('vbp-contracts'), ['项目', '企业', '注册证', '包装', '品牌归属', '注册属性', '需求量', '协议量', '记录数'],
-      vbp.contracts.filter((row) => row[0] === group.value && hits([row[1], row[2], row[3]])).map((r) =>
-        [r[1], r[2], r[3], r[4], r[5], r[6], ...r.slice(7).map(display)]));
+    cap.replaceChildren(`${report.scope} · ${(report.contracts?.length||0).toLocaleString('zh-CN')} 条原始协议明细 · ${report.basis ? '同一检测项目按人份汇总' : '原件未确认可加总协议量单位'} · `,link(report.file.file,'原始附件'), ' · ',link(report.file.source,'执行通知'));
+    const query = needle.value.trim().toLowerCase();
+    const matches = (fields) => fields.join(' ').toLowerCase().includes(query);
+    const priceFile = report.existing_supply ? vbp.supply_source.file : report.file.file;
+    const mark = report.locator || '行';
+    paginate($('vbp-table'), $('vbp-pages'), ['检验项目','注册证','生产企业','包装／分组','供应价（元／包装）','单位测试价（元）','来源'],
+      (r) => [r[2],r[3],r[7],r[5]+' · '+r[9],display(r[10]),display(r[11]),link(priceFile + (mark === '页' ? '#page='+r[12] : ''), `附件第 ${r[12]} ${mark}`)],
+      supply.filter((r) => r[1]===group.value && matches([r[2],r[3],r[4],r[7]])));
+    const contractRows = (report.contracts || []).filter((r) => r[6]===group.value && (!test.value || test.value===r[7]) && matches(r));
+    paginate($('vbp-contracts'), $('vbp-contract-pages'), ['机构','检测小项','企业集团／生产企业','注册证','包装','需求','协议','勾稽','依据'],
+      (r) => [r[11],r[7],r[8]+'／'+r[5],r[1],r[4],display(r[13]),display(r[14]),r[24]||'—',link(report.file.file,`第 ${r[15]} 行`)], contractRows);
   }
   render();
   table($('vbp-history'), ['时间','采购项目','执行范围','状态','已确认口径','来源'],
@@ -191,7 +293,7 @@ function procurement(vbp, prices) {
 }
 
 const financeMetrics = {
-  dso: ['集团 DSO · TTM 方法 C', '天'], cfo: ['集团经营现金流', '元'], fcf: ['集团自由现金流', '元'],
+  dso: ['集团 DSO · TTM 方法 C', '天'], cfo: ['集团经营现金流', '元'], capex: ['集团资本开支（单季）','元'], fcf: ['集团自由现金流', '元'],
 };
 function financialSeries(ledger, issuers) {
   return ledger.records.filter((row) => Object.hasOwn(issuers, row.ticker)).flatMap((r) => {
@@ -200,6 +302,7 @@ function financialSeries(ledger, issuers) {
     return [
       {...base, metric: 'dso', value: r.ttm?.dso, scope: '集团 TTM 扩展应收口径，五季度加权余额。'},
       {...base, metric: 'cfo', value: flows.operating_cash_flow, scope: '集团单季度经营活动现金净流量。'},
+      {...base, metric: 'capex', value: flows.capex, scope: '集团单季度购建长期资产支付的现金。'},
       {...base, metric: 'fcf', value: Number.isFinite(flows.operating_cash_flow) && Number.isFinite(flows.capex) ? flows.operating_cash_flow - flows.capex : null,
         scope: '集团单季度经营现金流减去购建长期资产支付的现金。'},
     ].map((p) => ({...p, label: financeMetrics[p.metric][0], unit: financeMetrics[p.metric][1]}));
@@ -213,7 +316,7 @@ function panel(topic, all, names, defaultMetric, preferred = []) {
   const fields = new Map(all.map((r) => [r.metric, r]));
   const metric = select(host, topic.toUpperCase() + ' 研究指标', [...fields].map(([key, r]) => [key, r.label]), defaultMetric, onMetric);
   const frequency = select(host, topic.toUpperCase() + ' 报告期', [], 'half', render);
-  const mode = select(host, topic.toUpperCase() + ' 图表显示', [['raw','绝对值'],['yoy','可比同比']], 'raw', render);
+  const mode = select(host, topic.toUpperCase() + ' 图表显示', [['yoy','可比同比'],['raw','绝对值']], 'yoy', render);
   const checks = el('fieldset', null, 'company-checks');
   checks.append(el('legend', '比较公司'));
   host.after(checks);
@@ -250,6 +353,7 @@ function panel(topic, all, names, defaultMetric, preferred = []) {
     function change(r) {
       const prior = lookup.get(r.ticker + '/' + previousYear(r.period));
       if (alreadyGrowth) return r.value;
+      if (r.ticker === '300760.SZ' && metric.value.startsWith('ivd_segment') && prior && prior.scope !== r.scope) return null;
       if (!prior || !Number.isFinite(r.value) || !Number.isFinite(prior.value) || r.qualifier || prior.qualifier) return null;
       return definition.unit === '%' || definition.unit === '天' ? r.value - prior.value : percentage(r.value, prior.value);
     }
@@ -311,16 +415,22 @@ async function json(path) {
   return r.json();
 }
 async function start() {
-  const [prices, vbp, operating, companies, financial, context, activity] = await Promise.all([
+  const [prices, vbp, operating, companies, financial, context, activity, vbpHistory] = await Promise.all([
     json('public-data/service-prices.json'), json('public-data/reagent-vbp.json'), json('../update-center/operating-metrics.json'), json('companies.json'),
-    json('../pharmacy/public-data/financials.standard.json'), json('public-data/industry-context.json'), json('../medical-services/activity.json'),
+    json('../pharmacy/public-data/financials.standard.json'), json('public-data/industry-context.json'), json('../medical-services/activity.json'), json('public-data/reagent-vbp-history.json'),
   ]);
   const ivd = operating.records.filter((r) => r.topic === 'ivd').concat(context.derived);
   const icl = operating.records.filter((r) => r.topic === 'icl');
   pricing(prices);
-  procurement(vbp, prices);
+  crossProvince(prices);
+  baskets(prices);
+  const currentRound = vbpHistory.rounds.find((r) => r.id === 'ah28');
+  currentRound.contracts = (await Promise.all(currentRound.contracts_parts.map((name) => json('public-data/'+name)))).flat();
+  procurement(vbp, prices, vbpHistory);
   panel('ivd', ivd, companies.ivd, 'ivd_new_domestic', ['300832.SZ', '688575.SH']);
   panel('icl', icl.concat(financialSeries(financial, companies.icl)), companies.icl, 'icl_services_revenue', ['603882.SH', '300244.SZ', '301060.SZ']);
+  coverage('ivd', ivd, companies.ivd);
+  coverage('icl', icl, companies.icl);
   registration(vbp);
   const current = activity.monthly.at(-1);
   const demand = current?.data?.all;
@@ -328,7 +438,7 @@ async function start() {
     {name: '全国医疗卫生机构诊疗人次', value: demand?.visits, unit: '亿人次', period: current?.period, scope: '卫健委医疗服务需求代理指标', source: current?.source, tier: 1},
     {name: '全国医疗卫生机构出院人次', value: demand?.discharges, unit: '万人次', period: current?.period, scope: '卫健委医疗服务需求代理指标', source: current?.source, tier: 1},
   ]).map((r) => [r.name, r.period, `${display(r.value)} ${r.unit}`, r.scope, r.source ? link(r.source, `Tier ${r.tier}`) : '—']));
-  $('research-status').textContent = `收费 ${prices.regions.length} 个地区 · 青海集采协议量 ${vbp.quantity_rows.toLocaleString('zh-CN')} 条原始明细 · 已核对公司特色数据 ${ivd.length + icl.length} 项次`;
+  $('research-status').textContent = `收费 ${prices.regions.length} 个地区入库 · ${prices.coverage.length} 个省级地区政策追踪 · ${vbpHistory.rounds.length} 个集采轮次原表 · 已核对公司特色数据 ${ivd.length + icl.length} 项次`;
   document.body.dataset.ready = 'true';
 }
 window.addEventListener('load', () => start().catch((err) => {

@@ -30,8 +30,10 @@ def a_share(company, http, start, end):
         params={"reportName":report,"columns":",".join(("SECUCODE","REPORT_DATE","NOTICE_DATE",*columns)),
                 "filter":f'(SECUCODE="{ticker}")', "pageSize":100, "sortColumns":"REPORT_DATE",
                 "sortTypes":"-1","pageNumber":1}
-        if start >= "2024-01-01":
-            params["filter"]+=f'(REPORT_DATE>=\'{start[:4]}-01-01\')'
+        # The first requested TTM period needs prior-year balances and
+        # cumulative reports to reconstruct its opening quarterly flows.
+        warmup_year = int(start[:4]) - 1
+        params["filter"] += f"(REPORT_DATE>='{warmup_year}-01-01')"
         raw=json.loads(http.get(EAST,params=params))
         if not raw.get("success") or raw["result"]["pages"] != 1:
             raise ValueError(f"CN filing history truncated: {ticker} {report}")

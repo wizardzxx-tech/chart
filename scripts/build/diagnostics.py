@@ -33,6 +33,14 @@ def build(repo, destination):
                             'label': f'{geography}年化单机试剂产出参考值', 'period_kind': 'half', 'period': period,
                             'scope': '年化分区试剂收入估算÷期初与期末累计台数披露下限均值。海外为累计销量，境内为累计装机。试剂收入由地区主营收入及披露占比估算，境内由试剂合计扣除海外。结果仅为口径代理。',
                             'value': revenues * 2 / average, 'unit': '元／台', 'qualifier': '约 ',
+                            'method': 'estimated_regional_reagent_revenue_divided_by_mean_reported_cumulative_floor',
+                            'inputs': [{'id': r['id'], 'value': r['value'], 'period': r['period'],
+                                        'pdf_sha256': r.get('pdf_sha256'), 'source': r['source'],
+                                        'page': r['page'], 'published': r['published']}
+                                       for r in (first,last,geographic_sales,reagent_sales,current)],
+                            'formula': {'annualization': 2, 'reagent_share_pct': share,
+                                        'overseas_reagent_revenue': abroad, 'regional_reagent_revenue': revenues,
+                                        'average_cumulative_floor': average},
                             'source': current['source'], 'page': current['page'], 'published': current['published'],
                             'excerpt': f"估算期内试剂收入 {revenues:,.2f} 元 × 2 ÷ 台数下限均值 {average:,.0f}。文件为 {first['source']} 及 {last['source']}。"})
     industry = [
@@ -42,6 +50,15 @@ def build(repo, destination):
          'scope': '凯普生物2023年报转引行业历史统计，统计截至6月28日。', 'source': REPORT},
         {'name': '全国公立医院检验市场规模', 'period': '2021', 'value': 4093, 'unit': '亿元', 'tier': 2,
          'scope': '凯普生物2023年报转引《中国卫生健康统计年鉴》，限公立医院。', 'source': REPORT},
+        {'name': '全国临检室间质评参加样本', 'period': '2023', 'value': 14405, 'unit': '个实验室', 'tier': 2,
+         'scope': '全国临检中心参评实验室建设研究样本，包含不同机构类型。',
+         'source': 'https://cs.medjournals.cn/cn/toc/64410'},
+        {'name': '临检专业十五项质量指标评价样本', 'period': '2024', 'value': 14436, 'unit': '个实验室', 'tier': 2,
+         'scope': '国家及省级临检中心十五项指标室间评价样本；与2023年建设研究范围不同，不计算同比。',
+         'source': 'https://www.sinomed.ac.cn/article.do?ui=2026214315'},
+        {'name': '境内三类医疗器械中的 IVD 试剂注册受理', 'period': '2025', 'value': 2003, 'unit': '项', 'tier': 1,
+         'scope': '药监局注册工作报告，境内第三类 IVD 试剂注册申请受理量。',
+         'source': 'https://www.nmpa.gov.cn/xxgk/fgwj/gzwj/gzwjylqx/20260224172356196.html'},
         {'name': '全国 IVD 市场规模', 'period': '2025', 'value': 1300, 'unit': '亿元', 'tier': 2,
          'scope': '国家医保局指南政策解读转述，约数。', 'source': 'https://www.nhsa.gov.cn/art/2026/8/14/art_14_21764.html'},
     ]

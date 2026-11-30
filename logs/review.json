@@ -5796,11 +5796,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=002030",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "002030.SZ/2024-03-31",
       "candidate_sha256": "bc16f51ce826c1aa209af000823c86a23e34f1e72b35173405551f6d5fe0888b",
-      "unit_id": "002030.SZ"
+      "unit_id": "002030.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "a382a33444517b07ccd985c8": {
       "title": "financials.standard · 002030.SZ/2024-06-30 历史修订",
@@ -5809,11 +5813,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=002030",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "002030.SZ/2024-06-30",
       "candidate_sha256": "ca07354ec3cd4c3bcbe9f07e95bcee25871eac8d5bc671f06618827bf9fe1c13",
-      "unit_id": "002030.SZ"
+      "unit_id": "002030.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "370ecc8b086a8ad200a4026d": {
       "title": "financials.standard · 002030.SZ/2024-09-30 历史修订",
@@ -5822,11 +5830,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=002030",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "002030.SZ/2024-09-30",
       "candidate_sha256": "e35978f80bd719a8c683b04750e50eeee4d41f6d736403527ad879f85dd2afca",
-      "unit_id": "002030.SZ"
+      "unit_id": "002030.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "4244742fec2dfffa33fb30fa": {
       "title": "financials.standard · 002030.SZ/2024-12-31 历史修订",
@@ -5835,11 +5847,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=002030",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "002030.SZ/2024-12-31",
       "candidate_sha256": "3954e729372ec6df9e85aa8157f83b28dd99423d278d555ef101472a378fe8f7",
-      "unit_id": "002030.SZ"
+      "unit_id": "002030.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "44ae6482cb5421e5a9d31ad9": {
       "title": "financials.standard · 300244.SZ/2024-03-31 历史修订",
@@ -5848,11 +5864,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300244",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300244.SZ/2024-03-31",
       "candidate_sha256": "b7a271816c248de941cd9bf63dba8fd9e30831fd6df1eb163b2507d25953d581",
-      "unit_id": "300244.SZ"
+      "unit_id": "300244.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "c0ff7515b25f356df377fff3": {
       "title": "financials.standard · 300244.SZ/2024-06-30 历史修订",
@@ -5861,11 +5881,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300244",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300244.SZ/2024-06-30",
       "candidate_sha256": "64bcb8a4f866ebe3acb0878f912ce56e515d8069c80df68ada023189ac93feea",
-      "unit_id": "300244.SZ"
+      "unit_id": "300244.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "f301f6cb1a37819aa411f778": {
       "title": "financials.standard · 300244.SZ/2024-09-30 历史修订",
@@ -5874,11 +5898,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300244",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300244.SZ/2024-09-30",
       "candidate_sha256": "dff59ff304cc393c66c915282bc4274db20212592151e17e315cd39d362467e0",
-      "unit_id": "300244.SZ"
+      "unit_id": "300244.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "0369b67df8aa256a3edd1db7": {
       "title": "financials.standard · 300244.SZ/2024-12-31 历史修订",
@@ -5887,11 +5915,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300244",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300244.SZ/2024-12-31",
       "candidate_sha256": "03c40b470f1425138034b78584916206f16b5db7945ae79dc5bfff687542580b",
-      "unit_id": "300244.SZ"
+      "unit_id": "300244.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "e0888c3d0bf8dba0876f4416": {
       "title": "financials.standard · 300289.SZ/2024-03-31 历史修订",
@@ -5900,11 +5932,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300289",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300289.SZ/2024-03-31",
       "candidate_sha256": "6f1970662f5000c93e27ae50636388ae1764026efc49499e8a731916281253a4",
-      "unit_id": "300289.SZ"
+      "unit_id": "300289.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "467c0b0d301113add9bf15a8": {
       "title": "financials.standard · 300289.SZ/2024-06-30 历史修订",
@@ -5913,11 +5949,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300289",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300289.SZ/2024-06-30",
       "candidate_sha256": "043dfc60172398a9054312aeeb3d62da4d9e9b7ccffd01684fefe0d74dc52903",
-      "unit_id": "300289.SZ"
+      "unit_id": "300289.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "73468e3fd627151a41aede06": {
       "title": "financials.standard · 300289.SZ/2024-09-30 历史修订",
@@ -5926,11 +5966,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300289",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300289.SZ/2024-09-30",
       "candidate_sha256": "e0171f0a0331739b8d7c7894eeb2ca0a9721283b912471fafa15bdf9428de574",
-      "unit_id": "300289.SZ"
+      "unit_id": "300289.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "7222e866b13d1f0874e2b0df": {
       "title": "financials.standard · 300289.SZ/2024-12-31 历史修订",
@@ -5939,11 +5983,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300289",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300289.SZ/2024-12-31",
       "candidate_sha256": "aa960a4d6daecc051843b06931d31444762287bea10a5cba59095d011b5c2c21",
-      "unit_id": "300289.SZ"
+      "unit_id": "300289.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "b9c18ed5244e31bbefbebbe7": {
       "title": "financials.standard · 300406.SZ/2024-03-31 历史修订",
@@ -5952,11 +6000,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300406",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300406.SZ/2024-03-31",
       "candidate_sha256": "b59e460ef02be1d15dbe6c2aa2c27ba4f8322e69ffe0ba58747eb27edf1d71c3",
-      "unit_id": "300406.SZ"
+      "unit_id": "300406.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "b05eaa4f6ca87864306732f3": {
       "title": "financials.standard · 300406.SZ/2024-06-30 历史修订",
@@ -5965,11 +6017,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300406",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300406.SZ/2024-06-30",
       "candidate_sha256": "7d2d16deb2f62a6bb2c9aa41ff22645bd7f890a9652ccda1b4c3d34cfc9dff76",
-      "unit_id": "300406.SZ"
+      "unit_id": "300406.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "baa26d7e06494793c4a2f1e8": {
       "title": "financials.standard · 300406.SZ/2024-09-30 历史修订",
@@ -5978,11 +6034,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300406",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300406.SZ/2024-09-30",
       "candidate_sha256": "1fa43e930a5e4d06a76389d2ef93e7a6c009d1ff8b9211126b8755d189f8d20a",
-      "unit_id": "300406.SZ"
+      "unit_id": "300406.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "1b0bf3824582cdf2adc1427c": {
       "title": "financials.standard · 300406.SZ/2024-12-31 历史修订",
@@ -5991,11 +6051,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300406",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300406.SZ/2024-12-31",
       "candidate_sha256": "1c5075fadfbc6ffe59121befa6786b2c82773fccb587e458a6bac06a9ea178ce",
-      "unit_id": "300406.SZ"
+      "unit_id": "300406.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "a204307c998de01b0519ec26": {
       "title": "financials.standard · 300463.SZ/2024-03-31 历史修订",
@@ -6004,11 +6068,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300463",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300463.SZ/2024-03-31",
       "candidate_sha256": "23f3b607953227eee51c37801f7bc0c1c084052efa2efe7199432a3dc8593d22",
-      "unit_id": "300463.SZ"
+      "unit_id": "300463.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "c7661b6da768da88605bdf70": {
       "title": "financials.standard · 300463.SZ/2024-06-30 历史修订",
@@ -6017,11 +6085,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300463",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300463.SZ/2024-06-30",
       "candidate_sha256": "d2c775d915886f22d26e55a119e9ae2ab6af3e82dac968f2f24c2c03a427df18",
-      "unit_id": "300463.SZ"
+      "unit_id": "300463.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "1f5c51b93c9f20fc7930e78f": {
       "title": "financials.standard · 300463.SZ/2024-09-30 历史修订",
@@ -6030,11 +6102,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300463",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300463.SZ/2024-09-30",
       "candidate_sha256": "a18b1fe944d2812b2c30e2e9185c596f7efd2baad7477785e467ad5c36748013",
-      "unit_id": "300463.SZ"
+      "unit_id": "300463.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "d2bcc49d886017a9a48da096": {
       "title": "financials.standard · 300463.SZ/2024-12-31 历史修订",
@@ -6043,11 +6119,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300463",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300463.SZ/2024-12-31",
       "candidate_sha256": "e532a71cfb3b462be10e248ac1200f023955a1bb1a740c000ea87a30a2375373",
-      "unit_id": "300463.SZ"
+      "unit_id": "300463.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "b2e4a1ea3debd815a1ff296d": {
       "title": "financials.standard · 300482.SZ/2024-03-31 历史修订",
@@ -6056,11 +6136,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300482",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300482.SZ/2024-03-31",
       "candidate_sha256": "0313e93731062e3ffbf748bb83b41f1973015a224d5e436eb3ac478e56dd94b3",
-      "unit_id": "300482.SZ"
+      "unit_id": "300482.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "f115298c9ed96d3e4563fb99": {
       "title": "financials.standard · 300482.SZ/2024-06-30 历史修订",
@@ -6069,11 +6153,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300482",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300482.SZ/2024-06-30",
       "candidate_sha256": "02518dfdd6f74d2e3a08f0a73834a88ce17ba1da01690e5b3254773ca04b17ac",
-      "unit_id": "300482.SZ"
+      "unit_id": "300482.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "a1c42dadd310f466ba91e266": {
       "title": "financials.standard · 300482.SZ/2024-09-30 历史修订",
@@ -6082,11 +6170,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300482",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300482.SZ/2024-09-30",
       "candidate_sha256": "9ded18ca3a47a775275cf3a84ebccb5babe96ce3755aa1e7232069710df033e2",
-      "unit_id": "300482.SZ"
+      "unit_id": "300482.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "830e123640ffa58226f2c71e": {
       "title": "financials.standard · 300482.SZ/2024-12-31 历史修订",
@@ -6095,11 +6187,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300482",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300482.SZ/2024-12-31",
       "candidate_sha256": "18896c93223bd7c1e6450a3164f8dee917c58adcea557ba7c64eb6a6f63d29a3",
-      "unit_id": "300482.SZ"
+      "unit_id": "300482.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "a3bcf02b3eb48c06d4970607": {
       "title": "financials.standard · 300685.SZ/2024-03-31 历史修订",
@@ -6108,11 +6204,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300685",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300685.SZ/2024-03-31",
       "candidate_sha256": "cec0b26ea42f9e6e846456610d860104de64152faf0d4d37122fa120bd1e5dad",
-      "unit_id": "300685.SZ"
+      "unit_id": "300685.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "b3243e2d0f3cc8585fcca45d": {
       "title": "financials.standard · 300685.SZ/2024-06-30 历史修订",
@@ -6121,11 +6221,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300685",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300685.SZ/2024-06-30",
       "candidate_sha256": "9955d0fe6a0490a10f4059d891030565fe549a4c9d2c10ad694d7c76b199cd32",
-      "unit_id": "300685.SZ"
+      "unit_id": "300685.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "9121fc7681b12fe6f1f0c285": {
       "title": "financials.standard · 300685.SZ/2024-09-30 历史修订",
@@ -6134,11 +6238,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300685",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300685.SZ/2024-09-30",
       "candidate_sha256": "0cb5e87424bd930765143337f41ca7e0c375e55bf2d4c16f3ff5bb53bc6e0364",
-      "unit_id": "300685.SZ"
+      "unit_id": "300685.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "a6c9ffd43c18a1d3decca74b": {
       "title": "financials.standard · 300685.SZ/2024-12-31 历史修订",
@@ -6147,11 +6255,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300685",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300685.SZ/2024-12-31",
       "candidate_sha256": "6dee253c5e9c24262db6c2099c86382f0026264c1b701a8277fc08897661fdec",
-      "unit_id": "300685.SZ"
+      "unit_id": "300685.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "e1bae064cd85eb5b045fe46a": {
       "title": "financials.standard · 300832.SZ/2024-03-31 历史修订",
@@ -6160,11 +6272,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300832",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300832.SZ/2024-03-31",
       "candidate_sha256": "1d0ebb6d0563e2f9bedad97de0d40b5d41edeb52e47fbea2c0480532db020a58",
-      "unit_id": "300832.SZ"
+      "unit_id": "300832.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "f2174a6be680e4b7eccd3a25": {
       "title": "financials.standard · 300832.SZ/2024-06-30 历史修订",
@@ -6173,11 +6289,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300832",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300832.SZ/2024-06-30",
       "candidate_sha256": "0e24908231ead85a8f1c8a3de6c8c2bfd05d16a6eb0adc50745fe6c9266e228e",
-      "unit_id": "300832.SZ"
+      "unit_id": "300832.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "21fec6a1873afad71d617e04": {
       "title": "financials.standard · 300832.SZ/2024-09-30 历史修订",
@@ -6186,11 +6306,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300832",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300832.SZ/2024-09-30",
       "candidate_sha256": "8615811b742d5665480560204e2cd65cf58574ff7dc179945c6733876b925b6c",
-      "unit_id": "300832.SZ"
+      "unit_id": "300832.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "60497130693b80ba8560ccac": {
       "title": "financials.standard · 300832.SZ/2024-12-31 历史修订",
@@ -6199,11 +6323,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300832",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "300832.SZ/2024-12-31",
       "candidate_sha256": "137dbf6f22de4c95d8627d5ab3f8dfb7387a8f546194de8ba25834540c31bf96",
-      "unit_id": "300832.SZ"
+      "unit_id": "300832.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "91c3482edffdc0428441c8cd": {
       "title": "financials.standard · 301060.SZ/2024-03-31 历史修订",
@@ -6212,11 +6340,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=301060",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "301060.SZ/2024-03-31",
       "candidate_sha256": "0fbd4530d8e7d9aa85eee57976c37fbc7149b7969de756a89dba66530627324f",
-      "unit_id": "301060.SZ"
+      "unit_id": "301060.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "1b0381b06ffdd13372325be9": {
       "title": "financials.standard · 301060.SZ/2024-06-30 历史修订",
@@ -6225,11 +6357,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=301060",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "301060.SZ/2024-06-30",
       "candidate_sha256": "c0283f0ec8ef502a081ac8b445ed8cfb595f42ebe7cade83d66e3638c07491c9",
-      "unit_id": "301060.SZ"
+      "unit_id": "301060.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "9615ec6d70e84efdf00b878c": {
       "title": "financials.standard · 301060.SZ/2024-09-30 历史修订",
@@ -6238,11 +6374,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=301060",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "301060.SZ/2024-09-30",
       "candidate_sha256": "799e9c28701a5361f20b7e3c424738c5fbdb97bb3e5145678706b447eaa73b1c",
-      "unit_id": "301060.SZ"
+      "unit_id": "301060.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "64430b5115817a7db9f64023": {
       "title": "financials.standard · 301060.SZ/2024-12-31 历史修订",
@@ -6251,11 +6391,15 @@
       "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=301060",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "301060.SZ/2024-12-31",
       "candidate_sha256": "44b09ab2c488a7175d90fe380a0df80d29770274077b46903e7d519575a016bd",
-      "unit_id": "301060.SZ"
+      "unit_id": "301060.SZ",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "d24ea2f57c401f4f1158cb9a": {
       "title": "financials.standard · 603387.SH/2024-03-31 历史修订",
@@ -6264,11 +6408,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603387",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "603387.SH/2024-03-31",
       "candidate_sha256": "aee97c74bd62657ff5755901b13e438da2625cf107600df33096e7c395aede7d",
-      "unit_id": "603387.SH"
+      "unit_id": "603387.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "bce304bdfe7ccec2a125b486": {
       "title": "financials.standard · 603387.SH/2024-06-30 历史修订",
@@ -6277,11 +6425,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603387",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "603387.SH/2024-06-30",
       "candidate_sha256": "8caedba9a59a0b130029ed1861faf27fc3f03cf088948fb740603c9a25d8984f",
-      "unit_id": "603387.SH"
+      "unit_id": "603387.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "590095f4fe6c655ab4dfc67f": {
       "title": "financials.standard · 603387.SH/2024-09-30 历史修订",
@@ -6290,11 +6442,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603387",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "603387.SH/2024-09-30",
       "candidate_sha256": "aa7ff164fc3522450953549bf4693fb5d06f20b7fbe00053fb6982b40abc13e5",
-      "unit_id": "603387.SH"
+      "unit_id": "603387.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "b6cc1a1367ad7e2ee8fae343": {
       "title": "financials.standard · 603387.SH/2024-12-31 历史修订",
@@ -6303,11 +6459,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603387",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "603387.SH/2024-12-31",
       "candidate_sha256": "602e968787d12785fdc9d227eae33ca565c8c9250ac7d9d1860c36333bda1fef",
-      "unit_id": "603387.SH"
+      "unit_id": "603387.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "199b8fc3f1bf800414d81fea": {
       "title": "financials.standard · 603658.SH/2024-03-31 历史修订",
@@ -6316,11 +6476,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603658",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "603658.SH/2024-03-31",
       "candidate_sha256": "dc4428ba74cbeaceac02ee430949055b89327cf99eb39beb0f4710623b6c5234",
-      "unit_id": "603658.SH"
+      "unit_id": "603658.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "20f9a79f5d9c7bdc6c6df1bf": {
       "title": "financials.standard · 603658.SH/2024-06-30 历史修订",
@@ -6329,11 +6493,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603658",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "603658.SH/2024-06-30",
       "candidate_sha256": "b24fc727d70c6f8bf6fe352e981b1f8d934138360ca6e0119fe0343b8dded698",
-      "unit_id": "603658.SH"
+      "unit_id": "603658.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "38d6355597104403af22d5ed": {
       "title": "financials.standard · 603658.SH/2024-09-30 历史修订",
@@ -6342,11 +6510,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603658",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "603658.SH/2024-09-30",
       "candidate_sha256": "7644cc1f78a8342ae03dcab737066dd9abd3534d68b95624e523c8f80cb8ada8",
-      "unit_id": "603658.SH"
+      "unit_id": "603658.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "6bb34eb0f1206deb115892f0": {
       "title": "financials.standard · 603658.SH/2024-12-31 历史修订",
@@ -6355,11 +6527,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603658",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "603658.SH/2024-12-31",
       "candidate_sha256": "1410853cb3c3be5561e23455c89a07772b86d60b460de77a7585409a55b8d9e8",
-      "unit_id": "603658.SH"
+      "unit_id": "603658.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "f2fab501aa94d2855bd662ec": {
       "title": "financials.standard · 603882.SH/2024-03-31 历史修订",
@@ -6368,11 +6544,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603882",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "603882.SH/2024-03-31",
       "candidate_sha256": "54ae61b4391daabce75e2a83e46d69d6908f4c5a702199c6df14c0becce94996",
-      "unit_id": "603882.SH"
+      "unit_id": "603882.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "77ae9ee481a2e2364e8465ec": {
       "title": "financials.standard · 603882.SH/2024-06-30 历史修订",
@@ -6381,11 +6561,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603882",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "603882.SH/2024-06-30",
       "candidate_sha256": "7ab824fc8bc258087d3728460a590c15e469ca962564e7dab11a84636ca8497e",
-      "unit_id": "603882.SH"
+      "unit_id": "603882.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "ce26f69afd86ee294dd38203": {
       "title": "financials.standard · 603882.SH/2024-09-30 历史修订",
@@ -6394,11 +6578,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603882",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "603882.SH/2024-09-30",
       "candidate_sha256": "aa0ea4e995d9e687f51a5b136e20f965046338e0fc7d0b796f6ea734975a8a90",
-      "unit_id": "603882.SH"
+      "unit_id": "603882.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "546b8d119892390faa31f4ef": {
       "title": "financials.standard · 603882.SH/2024-12-31 历史修订",
@@ -6407,11 +6595,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603882",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "603882.SH/2024-12-31",
       "candidate_sha256": "33916ae7b4b36fe12d3c55ca8f44b465b36c2adce0f9bd4d5f0e3b3f5e85ea00",
-      "unit_id": "603882.SH"
+      "unit_id": "603882.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "cc94f19abc296c3688e126ac": {
       "title": "financials.standard · 688289.SH/2024-03-31 历史修订",
@@ -6420,11 +6612,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688289",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688289.SH/2024-03-31",
       "candidate_sha256": "21aa87ffcb0fae27f9942c4ee8de113264e823b5da5f885f16f8301d5d7e2949",
-      "unit_id": "688289.SH"
+      "unit_id": "688289.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "1c7a741ac49dd4227ac6c035": {
       "title": "financials.standard · 688289.SH/2024-06-30 历史修订",
@@ -6433,11 +6629,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688289",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688289.SH/2024-06-30",
       "candidate_sha256": "960bf38caeeac75cd78112b6be53566b8a66147f3bf6d86009d6a207fe893ecb",
-      "unit_id": "688289.SH"
+      "unit_id": "688289.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "c23f21ce6d3f2a09a050fec8": {
       "title": "financials.standard · 688289.SH/2024-09-30 历史修订",
@@ -6446,11 +6646,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688289",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688289.SH/2024-09-30",
       "candidate_sha256": "3e584a62cd94281c6c79878fac22cb28f2330a3a2126fd9afd166e7fb69f1da5",
-      "unit_id": "688289.SH"
+      "unit_id": "688289.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "d6f2a70be6302384d9453562": {
       "title": "financials.standard · 688289.SH/2024-12-31 历史修订",
@@ -6459,11 +6663,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688289",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688289.SH/2024-12-31",
       "candidate_sha256": "44788dd2b5fecd42dcafe8ff65d9dbbcbd5bb6b0d235ef99433337e4954ae524",
-      "unit_id": "688289.SH"
+      "unit_id": "688289.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "61ec24c1f038293308ddbda9": {
       "title": "financials.standard · 688298.SH/2024-03-31 历史修订",
@@ -6472,11 +6680,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688298",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688298.SH/2024-03-31",
       "candidate_sha256": "a46645dc0e892ef6f27c97d490ad7bb1a8be9ddc2022f1d39dcfe0fe6092ca5d",
-      "unit_id": "688298.SH"
+      "unit_id": "688298.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "a2d5489968b84727d83ef5a8": {
       "title": "financials.standard · 688298.SH/2024-06-30 历史修订",
@@ -6485,11 +6697,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688298",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688298.SH/2024-06-30",
       "candidate_sha256": "664d627eb61df2be1dff69693220eaa0c7d06854fe94750b22d5ad35d8bb0cbf",
-      "unit_id": "688298.SH"
+      "unit_id": "688298.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "d3cd01e27f70a93f5aee9f2d": {
       "title": "financials.standard · 688298.SH/2024-09-30 历史修订",
@@ -6498,11 +6714,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688298",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688298.SH/2024-09-30",
       "candidate_sha256": "5cd8f76491158f1783f084b57656ed49c30c22ba8aff5af0646475fb285bcea4",
-      "unit_id": "688298.SH"
+      "unit_id": "688298.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "93da21954cfab28e1fade26f": {
       "title": "financials.standard · 688298.SH/2024-12-31 历史修订",
@@ -6511,11 +6731,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688298",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688298.SH/2024-12-31",
       "candidate_sha256": "742e150e40f412f33ff28cedd0ca0aa757ac915de7f053992f1db660ca065557",
-      "unit_id": "688298.SH"
+      "unit_id": "688298.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "9da24d5fd898fe166a6dc948": {
       "title": "financials.standard · 688338.SH/2024-03-31 历史修订",
@@ -6524,11 +6748,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688338",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688338.SH/2024-03-31",
       "candidate_sha256": "f9793d1d75681b79cd2521fdc1113430ca90c0464fa06835f4481c04d9c932b1",
-      "unit_id": "688338.SH"
+      "unit_id": "688338.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "a230aedb37f21aa8ed19705b": {
       "title": "financials.standard · 688338.SH/2024-06-30 历史修订",
@@ -6537,11 +6765,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688338",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688338.SH/2024-06-30",
       "candidate_sha256": "40d8b7ab39671d53aa44140f66c676996595201574f7e06492844941ccb1f49b",
-      "unit_id": "688338.SH"
+      "unit_id": "688338.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "2cf250f49611ef44041d390a": {
       "title": "financials.standard · 688338.SH/2024-09-30 历史修订",
@@ -6550,11 +6782,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688338",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688338.SH/2024-09-30",
       "candidate_sha256": "fdcb561b9a1d125f9fc17c22c392a9a7f9c7fb321842c44da44c3b5b3164066e",
-      "unit_id": "688338.SH"
+      "unit_id": "688338.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "4eee82ccfe2251e6976ce690": {
       "title": "financials.standard · 688338.SH/2024-12-31 历史修订",
@@ -6563,11 +6799,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688338",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688338.SH/2024-12-31",
       "candidate_sha256": "952811eeb915e6de9aa8ad26f9ea1170fcfc706fd8db49834d549ab42c82244d",
-      "unit_id": "688338.SH"
+      "unit_id": "688338.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "0f8d7e3ea8871edd5ee5d75c": {
       "title": "financials.standard · 688389.SH/2024-03-31 历史修订",
@@ -6576,11 +6816,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688389",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688389.SH/2024-03-31",
       "candidate_sha256": "064d0bb04af3b73178514d0bd03a86042a07d629db456a4ae862eea6e4dce88f",
-      "unit_id": "688389.SH"
+      "unit_id": "688389.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "c4f661d5fc11fc27a9a6a047": {
       "title": "financials.standard · 688389.SH/2024-06-30 历史修订",
@@ -6589,11 +6833,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688389",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688389.SH/2024-06-30",
       "candidate_sha256": "d2b6c0df1ef7ce97917e8e9e9075aa4975df5137aedafd3d040f0403484b6783",
-      "unit_id": "688389.SH"
+      "unit_id": "688389.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "d1b709a9e044003ca79e4bcb": {
       "title": "financials.standard · 688389.SH/2024-09-30 历史修订",
@@ -6602,11 +6850,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688389",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688389.SH/2024-09-30",
       "candidate_sha256": "1288dd44ab424e4679fcb52abc161e061be8587c5d6c9a21139edf9592b0dc2a",
-      "unit_id": "688389.SH"
+      "unit_id": "688389.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "976784b876e4d391f2f91f42": {
       "title": "financials.standard · 688389.SH/2024-12-31 历史修订",
@@ -6615,11 +6867,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688389",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688389.SH/2024-12-31",
       "candidate_sha256": "ee6191884556059491aa83219520ab0bb6f88e2f496c220ec5047a7937ffaa7f",
-      "unit_id": "688389.SH"
+      "unit_id": "688389.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "9f22ab8bb4941b0e050802dc": {
       "title": "financials.standard · 688399.SH/2024-03-31 历史修订",
@@ -6628,11 +6884,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688399",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688399.SH/2024-03-31",
       "candidate_sha256": "a22346d10188c44c4948a522ca298d624d7e26469f301bdf070930fcda002b13",
-      "unit_id": "688399.SH"
+      "unit_id": "688399.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "f4fbd6ab7c6efcc887c4161b": {
       "title": "financials.standard · 688399.SH/2024-06-30 历史修订",
@@ -6641,11 +6901,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688399",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688399.SH/2024-06-30",
       "candidate_sha256": "b5adbe8421108b91e9aa7f6f366e14e8ad54dc0f64e17f2efde76b36aee2db2e",
-      "unit_id": "688399.SH"
+      "unit_id": "688399.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "c82f23dbc26d52a37f604235": {
       "title": "financials.standard · 688399.SH/2024-09-30 历史修订",
@@ -6654,11 +6918,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688399",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688399.SH/2024-09-30",
       "candidate_sha256": "ffdf64eb8b3a296754b3e73de6e779367e49b6f860f07db3bf937cb3f1eff30b",
-      "unit_id": "688399.SH"
+      "unit_id": "688399.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "f12827822568a226630edeb2": {
       "title": "financials.standard · 688399.SH/2024-12-31 历史修订",
@@ -6667,11 +6935,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688399",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688399.SH/2024-12-31",
       "candidate_sha256": "ad1f6705732c4c27966cb4525fad78b3002635b4232e42c4a87739fd4a460bd6",
-      "unit_id": "688399.SH"
+      "unit_id": "688399.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "376c7ca5a9f52add5fb57531": {
       "title": "financials.standard · 688468.SH/2024-03-31 历史修订",
@@ -6680,11 +6952,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688468",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688468.SH/2024-03-31",
       "candidate_sha256": "384e8a9ad36c9b28190296fe63865eeb782d93c1b2e62f363cd37efe6316991c",
-      "unit_id": "688468.SH"
+      "unit_id": "688468.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "6daff0d6c00134548387928b": {
       "title": "financials.standard · 688468.SH/2024-06-30 历史修订",
@@ -6693,11 +6969,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688468",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688468.SH/2024-06-30",
       "candidate_sha256": "4ebd4f8163b90a0dbd66c7beee1a11ec190e5d5ccefb5b41615cc443f6bf171a",
-      "unit_id": "688468.SH"
+      "unit_id": "688468.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "6b9abfae6f776e0d089cc88f": {
       "title": "financials.standard · 688468.SH/2024-09-30 历史修订",
@@ -6706,11 +6986,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688468",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688468.SH/2024-09-30",
       "candidate_sha256": "1d2c4ba9016db68497bfa7969de8c52d7125dee92a59a59f703ffcb8b7fb2002",
-      "unit_id": "688468.SH"
+      "unit_id": "688468.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "a20b2ea69f2b3ba836ed4b77": {
       "title": "financials.standard · 688468.SH/2024-12-31 历史修订",
@@ -6719,11 +7003,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688468",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688468.SH/2024-12-31",
       "candidate_sha256": "7fd684b04d5b2de1fc5e907f622e5dc102ca3f485318eef08cc8570098790003",
-      "unit_id": "688468.SH"
+      "unit_id": "688468.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "24ed8acf13e86dba0d28159c": {
       "title": "financials.standard · 688575.SH/2024-03-31 历史修订",
@@ -6732,11 +7020,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688575",
       "period": "2024-03-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688575.SH/2024-03-31",
       "candidate_sha256": "33761c7101f19859b1b29085d919502ab501239772a2de639d05b52e7da0ccb3",
-      "unit_id": "688575.SH"
+      "unit_id": "688575.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "3cab57642ffae6f867bb240c": {
       "title": "financials.standard · 688575.SH/2024-06-30 历史修订",
@@ -6745,11 +7037,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688575",
       "period": "2024-06-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688575.SH/2024-06-30",
       "candidate_sha256": "07470938536f624e973afce79884ec7b04342c168904fd13719e7fbb175f1745",
-      "unit_id": "688575.SH"
+      "unit_id": "688575.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "a1b402bdfd05601da67219e0": {
       "title": "financials.standard · 688575.SH/2024-09-30 历史修订",
@@ -6758,11 +7054,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688575",
       "period": "2024-09-30",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688575.SH/2024-09-30",
       "candidate_sha256": "f76703ba9c3e2cc71a45614ccfaff541e03b21167dfb5d0e51f80c9000d57535",
-      "unit_id": "688575.SH"
+      "unit_id": "688575.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "2bb3c9cfaa50eadc5173d87e": {
       "title": "financials.standard · 688575.SH/2024-12-31 历史修订",
@@ -6771,11 +7071,15 @@
       "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688575",
       "period": "2024-12-31",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "688575.SH/2024-12-31",
       "candidate_sha256": "7acda455e5ba8dedba88a61b8202e1f4acce79bda9827ca605fb413069b322be",
-      "unit_id": "688575.SH"
+      "unit_id": "688575.SH",
+      "reviewed_at": "2026-11-30T00:51:53+00:00",
+      "receipt_sha256": "33b4b707abbe702f31acea3e05fce71b7665e76c94a1a2e1d86bc5afd7a4bbc4",
+      "resolution": "增量窗口缺少期初及上年累计，足窗重放与已发数据一致",
+      "receipt_path": "logs/reviewed/financial-warmup-33b4b707abbe.json"
     },
     "b5eb02b67a8812f3a04f428e": {
       "title": "vax.trade-reference-history · hs-reference-archive/3002410011/2026-09-01/X 历史修订",

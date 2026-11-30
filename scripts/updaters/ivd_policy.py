@@ -24,6 +24,8 @@ def originals(province):
 
 
 def collect(spec, http, start, end):
+    if spec.get("province") == "全国":
+        return national(spec, http, start, end)
     queue = []
     checks = []
     warnings = []
@@ -55,3 +57,100 @@ def collect(spec, http, start, end):
     if warnings and all(row['status'] == 'failed' for row in checks):
         raise SourceUnavailable('；'.join(warnings))
     return {'notices': queue, 'checks': checks, 'warnings': warnings}
+
+
+def national(spec, http, start, end):
+    """Check government indices for each jurisdiction and version every available attachment."""
+    from concurrent.futures import ThreadPoolExecutor
+    from urllib.parse import urljoin, urlsplit
+
+    from bs4 import BeautifulSoup
+    import re
+    from updaters.http import HTTP
+
+    root = ROOT.parents[2]
+    catalog = json.loads((root / 'config/ivd_provinces.json').read_text())
+    coverage = json.loads((ROOT / 'service-prices.json').read_text())
+    accepted = {r['province']: r for r in coverage['regions']}
+
+    def per_province(entry):
+        province, urls = entry
+        client = HTTP()
+        discovered, checks, warnings, queued = {}, [], [], []
+        issues = []
+        try:
+            for index in (urls[1:] or urls[:1]):
+                try:
+                    raw = client.get(index)
+                    visible = BeautifulSoup(raw, 'html.parser')
+                    if len(visible.select('a[href]')) < 10 or visible.select_one('title') is None:
+                        raise ValueError('省级栏目未返回可识别公告索引')
+                    for row in notices.notices_from_html(raw,index,spec['title_pattern']):
+                        if start <= row['published'] <= end:
+                            discovered[row['url']] = row
+                    checks.append(unit(province, 'provincial policy catalog', end, 'records' if discovered else 'no_new',
+                                       count=len(discovered), detail=index))
+                    break
+                except (SourceUnavailable, ValueError) as error:
+                    issues.append(str(error))
+            if not checks:
+                reason = '；'.join(issues)
+                warnings.append(f'{province} · {reason}')
+                checks.append(unit(province, 'provincial policy catalog', end, 'failed', detail=reason))
+            region = accepted.get(province)
+            for row in discovered.values():
+                try:
+                    body = client.get(row['url'])
+                    soup = BeautifulSoup(body,'html.parser')
+                    attachments = sorted({urljoin(row['url'],a['href']) for a in soup.select('a[href]')
+                        if re.search(r'\.(?:xlsx?|docx?|pdf|zip)$',urlsplit(a['href']).path,re.I) and
+                        urlsplit(urljoin(row['url'],a['href'])).hostname == urlsplit(row['url']).hostname})
+                    if not attachments:
+                        raise ValueError('未从公告解析出同站附件')
+                    files = [{'url':url,'sha256':sha256(client.get(url,limit=24_000_000)).hexdigest()} for url in attachments[:12]]
+                    digest = sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()
+                    checks.append(unit(f'{province}/{row["url"]}', 'policy attachments', end,'records',count=len(files)))
+                    seen = {item['sha256'] for item in (region, region.get('retired'), region.get('mapping')) if item} if region else set()
+                    if row['published'] > spec['review_since'] or (
+                            region and row['url'] == region['source'] and not seen <= {x['sha256'] for x in files}):
+                        queued.append({**row,'title':province+' · '+row['title'],'period':row['published'],
+                            'indicators':spec['label'],'dataset_checksum':digest,'attachments':files,
+                            'revision':bool(region and row['url']==region['source'])})
+                except (SourceUnavailable, ValueError) as error:
+                    warnings.append(f'{province} · {error}')
+                    checks.append(unit(f'{province}/{row["url"]}', 'policy attachments', end,'failed',detail=error))
+                    if row['published'] > spec['review_since']:
+                        queued.append({**row,'title':province+' · '+row['title'],'period':row['published'],
+                            'indicators':spec['label'],'attachment_error':str(error)})
+            # Directly verify previously approved official attachment URLs even after an older notice falls off the index.
+            if region and region['tier']==1 and province not in ('青海','新疆'):
+                for item in (region,region.get('mapping'),region.get('retired')):
+                    if not item:
+                        continue
+                    try:
+                        url=item['file']
+                        raw=client.get(url,limit=24_000_000)
+                        if not raw.startswith(b'PK'):
+                            raise ValueError('旧附件未返回 XLSX')
+                        digest=sha256(raw).hexdigest()
+                        changed=digest != item['sha256']
+                        checks.append(unit(province+'/'+url,'approved price attachment',end,'records' if changed else 'no_new',count=int(changed)))
+                        if changed:
+                            queued.append({'title':province+' · 收费附件版本修订','url':url,'published':end,'period':end,
+                                'dataset_checksum':digest,'previous_sha256':item['sha256'],'source_document':region['source'],
+                                'indicators':spec['label'],'revision':True})
+                    except (SourceUnavailable,ValueError) as error:
+                        warnings.append(f'{province} · {error}')
+                        checks.append(unit(province+'/'+item['file'],'approved price attachment',end,'failed',detail=error))
+            return queued, checks, warnings, client.evidence
+        finally:
+            client.session.close()
+
+    notices_out, checks, warnings = {}, [], []
+    with ThreadPoolExecutor(max_workers=7) as pool:
+        for found, units, errors, evidence in pool.map(per_province,catalog.items()):
+            notices_out.update({row['url']:row for row in found})
+            checks.extend(units)
+            warnings.extend(errors)
+            http.evidence.extend(evidence)
+    return {'notices':list(notices_out.values()),'checks':checks,'warnings':warnings}

@@ -14,7 +14,7 @@ def notices_from_html(body, source, title_pattern):
     html += "".join(fragments)
     soup = BeautifulSoup(html, "html.parser")
     expression = re.compile(title_pattern)
-    dates = re.compile(r"20\d\d[-/]\d{1,2}[-/]\d{1,2}")
+    dates = re.compile(r"20\d\d(?:-\d{1,2}-\d{1,2}|/\d{1,2}/\d{1,2}|年\d{1,2}月\d{1,2}(?=日))")
     results = {}
     for anchor in soup.select("a[href]"):
         title = " ".join((anchor.get("title") or anchor.get_text(" ", strip=True)).split())
@@ -25,9 +25,11 @@ def notices_from_html(body, source, title_pattern):
         parsed = urlsplit(target)
         if target == source or parsed.scheme != "https" or not parsed.hostname:
             continue
-        if parsed.hostname != urlsplit(source).hostname or not re.search(r"\.s?html?$", parsed.path):
+        if parsed.hostname != urlsplit(source).hostname or not re.search(r"(?:\.s?html?|/content/\d+)/?$", parsed.path):
             continue
         matches = dates.search(anchor.parent.get_text(" ", strip=True))
+        if not matches and anchor.parent.name in ("span", "a", "div"):
+            matches = dates.search(anchor.find_parent("li").get_text(" ", strip=True)) if anchor.find_parent("li") else None
         if not matches:
             likely = re.search(r"/(20\d\d)/(\d{1,2})/(\d{1,2})/", parsed.path)
             if not likely:
@@ -36,7 +38,7 @@ def notices_from_html(body, source, title_pattern):
                 continue
             published = date(*map(int, likely.groups())).isoformat()
         else:
-            published = date(*map(int, re.split(r"[-/]", matches[0]))).isoformat()
+            published = date(*map(int, re.split(r"[-/年月]", matches[0]))).isoformat()
         results[target] = {"title": title, "url": target, "published": published}
     return list(results.values())
 

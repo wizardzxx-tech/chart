@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T00:19:23+00:00",
+  "generated_at": "2026-11-30T01:51:11+00:00",
   "datasets": [
     {
       "dataset_id": "pharmacy.stores",
@@ -15786,7 +15786,7 @@
       "chart_binding": false,
       "latest_data_period": "2026-09-30",
       "last_checked": "2026-11-30T00:19:23+00:00",
-      "last_success": "2026-11-30T00:00:00+08:00",
+      "last_success": "2026-11-30T01:51:11+00:00",
       "last_source_success": "2026-11-30T00:19:23+00:00",
       "recent_log": [
         {
@@ -15842,12 +15842,24 @@
           "status": "Partial success",
           "detail": "17 份来源文件待审核。 成功 9/12，失败 3，未覆盖 0，修订待审 0。",
           "period": "2026-09-30"
+        },
+        {
+          "time": "2026-11-30T01:38:02+00:00",
+          "status": "Updated",
+          "detail": "核对后回填 411 条 IVD／ICL 披露指标。",
+          "period": "2026-09-30"
+        },
+        {
+          "time": "2026-11-30T01:51:11+00:00",
+          "status": "Updated",
+          "detail": "核对后回填 10 条 IVD／ICL 披露指标。",
+          "period": "2026-09-30"
         }
       ],
       "status": "Partial success",
       "detail": "17 份来源文件待审核。 成功 9/12，失败 3，未覆盖 0，修订待审 0。",
       "eligible_cloud_check": true,
-      "chart_applied_at": "2026-11-30T00:00:00+08:00",
+      "chart_applied_at": "2026-11-30T01:51:11+00:00",
       "last_extracted": "2026-11-30T00:19:23+00:00",
       "quality_notes": [
         "002030.SZ: 2026年三季度报告: 现有规则无可确认字段",
@@ -16163,7 +16175,7 @@
       "dataset_id": "ivd.service-prices",
       "topic": "ivd-icl",
       "label": "检验服务收费及新旧项目映射",
-      "source_name": "青海、新疆医疗保障局检验收费原表",
+      "source_name": "省级医疗保障部门检验收费原表及可追溯原件转载",
       "source_url": "https://ybj.qinghai.gov.cn/20261118/90601f3830ca483aa71e86fab8e1ff6c/c.html",
       "data_frequency": "irregular",
       "check_frequency": "manual",
@@ -16174,8 +16186,23 @@
       "monitoring_enabled": false,
       "chart_binding": false,
       "latest_data_period": "2026-11-23",
-      "recent_log": [],
+      "last_success": "2026-11-30T01:51:11+00:00",
+      "recent_log": [
+        {
+          "time": "2026-11-30T01:38:02+00:00",
+          "status": "Updated",
+          "detail": "发布省级价表、政策覆盖及联检口径。",
+          "period": "2026-11-23"
+        },
+        {
+          "time": "2026-11-30T01:51:11+00:00",
+          "status": "Updated",
+          "detail": "发布省级价表、政策覆盖及联检口径。",
+          "period": "2026-11-23"
+        }
+      ],
       "status": "Manual update required",
+      "chart_applied_at": "2026-11-30T01:51:11+00:00",
       "source": "https://ybj.qinghai.gov.cn/20261118/90601f3830ca483aa71e86fab8e1ff6c/c.html"
     },
     {
@@ -16193,8 +16220,23 @@
       "monitoring_enabled": false,
       "chart_binding": false,
       "latest_data_period": "2026-02-10",
-      "recent_log": [],
+      "last_success": "2026-11-30T01:51:11+00:00",
+      "recent_log": [
+        {
+          "time": "2026-11-30T01:38:02+00:00",
+          "status": "Updated",
+          "detail": "发布三个联盟轮次的机构协议明细或中选供应价。",
+          "period": "2026-02-10"
+        },
+        {
+          "time": "2026-11-30T01:51:11+00:00",
+          "status": "Updated",
+          "detail": "发布三个联盟轮次的机构协议明细或中选供应价。",
+          "period": "2026-02-10"
+        }
+      ],
       "status": "Manual update required",
+      "chart_applied_at": "2026-11-30T01:51:11+00:00",
       "source": "https://ybj.qinghai.gov.cn/20260203/7d26cca7731e4c2c8b9ed12e85614049/c.html"
     },
     {
@@ -16232,7 +16274,6 @@
       "detail": "已检查官方目录。",
       "eligible_cloud_check": true,
       "quality_notes": [],
-      "source": "https://ybj.qinghai.gov.cn/tzgg.htm",
       "subtasks": [
         {
           "id": "公告目录",
@@ -16291,7 +16332,8 @@
         "no_new": 5,
         "actual_data": 0,
         "latest": 0
-      }
+      },
+      "source": "https://ybj.qinghai.gov.cn/tzgg.htm"
     },
     {
       "dataset_id": "ivd.policy-xinjiang",
@@ -16328,7 +16370,6 @@
       "detail": "已检查官方目录。",
       "eligible_cloud_check": true,
       "quality_notes": [],
-      "source": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/list.shtml",
       "subtasks": [
         {
           "id": "公告目录",
@@ -16360,7 +16401,8 @@
         "no_new": 2,
         "actual_data": 0,
         "latest": 0
-      }
+      },
+      "source": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/list.shtml"
     },
     {
       "dataset_id": "ivd.industry-context",
@@ -16399,6 +16441,416 @@
       "recent_log": [],
       "status": "Manual update required",
       "source": "https://www.cninfo.com.cn/"
+    },
+    {
+      "dataset_id": "ivd.policy-provinces",
+      "topic": "ivd-icl",
+      "label": "全国31省级地区检验收费及试剂集采发现",
+      "source_name": "省级医疗保障局公开公告栏目",
+      "source_url": "https://www.nhsa.gov.cn/",
+      "data_frequency": "irregular",
+      "check_frequency": "weekly",
+      "automation_level": "rule_based",
+      "review_required": true,
+      "section": "pricing",
+      "topic_label": "体外诊断与第三方医学检验",
+      "monitoring_enabled": true,
+      "chart_binding": false,
+      "latest_data_period": "2026-11-23",
+      "recent_log": [
+        {
+          "time": "2026-11-30T01:43:18+00:00",
+          "status": "Partial success",
+          "detail": "部分公告或原始附件检查失败。",
+          "period": "2026-11-23"
+        }
+      ],
+      "status": "Partial success",
+      "source": "https://www.nhsa.gov.cn/",
+      "quality_notes": [
+        "天津 · ReadTimeout · ybj.tj.gov.cn",
+        "黑龙江 · ReadTimeout · ylbzj.hlj.gov.cn",
+        "江西 · 省级栏目未返回可识别公告索引；省级栏目未返回可识别公告索引",
+        "山东 · Official sources must use HTTPS",
+        "湖北 · HTTP 412 · ybj.hubei.gov.cn",
+        "湖南 · SSLError · ybj.hunan.gov.cn",
+        "广西 · SSLError · ybj.gxzf.gov.cn",
+        "贵州 · SSLError · ybj.guizhou.gov.cn",
+        "云南 · SSLError · ybj.yn.gov.cn",
+        "甘肃 · HTTP 412 · ylbz.gansu.gov.cn",
+        "天津: ReadTimeout · ybj.tj.gov.cn",
+        "黑龙江: ReadTimeout · ylbzj.hlj.gov.cn",
+        "江西: 省级栏目未返回可识别公告索引；省级栏目未返回可识别公告索引",
+        "山东: Official sources must use HTTPS",
+        "湖北: HTTP 412 · ybj.hubei.gov.cn",
+        "湖南: SSLError · ybj.hunan.gov.cn",
+        "广西: SSLError · ybj.gxzf.gov.cn",
+        "贵州: SSLError · ybj.guizhou.gov.cn",
+        "云南: SSLError · ybj.yn.gov.cn",
+        "甘肃: HTTP 412 · ylbz.gansu.gov.cn"
+      ],
+      "last_source_success": "2026-11-30T01:43:18+00:00",
+      "subtasks": [
+        {
+          "id": "北京",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ybj.beijing.gov.cn/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "天津",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "failed",
+          "attempted": true,
+          "count": 0,
+          "detail": "ReadTimeout · ybj.tj.gov.cn"
+        },
+        {
+          "id": "河北",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ylbzj.hebei.gov.cn/category/31",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "河北/https://ylbzj.hebei.gov.cn/cms/upload/1067175a-63ef-42a5-b9fc-0d8b3eaea017.xlsx",
+          "kind": "approved price attachment",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "河北/https://ylbzj.hebei.gov.cn/cms/upload/281aff9a-87f1-4da1-855b-3c8ac771424c.xlsx",
+          "kind": "approved price attachment",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "河北/https://ylbzj.hebei.gov.cn/cms/upload/9399bc3b-2ddd-4d79-a34f-2b635ddf118a.xlsx",
+          "kind": "approved price attachment",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "山西",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ybj.shanxi.gov.cn/xxfb/fdzdgknr/tzgg/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "内蒙古",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ylbzj.nmg.gov.cn/xwzx/tzgg/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "辽宁",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ybj.ln.gov.cn/ybj/zxzx/tzgg/index.shtml",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "吉林",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ybj.jl.gov.cn/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "黑龙江",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "failed",
+          "attempted": true,
+          "count": 0,
+          "detail": "ReadTimeout · ylbzj.hlj.gov.cn"
+        },
+        {
+          "id": "上海",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ybj.sh.gov.cn/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "江苏",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ybj.jiangsu.gov.cn/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "浙江",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ybj.zj.gov.cn/col/col1229228999/index.html",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "安徽",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ybj.ah.gov.cn/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "福建",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ybj.fujian.gov.cn/zwgk/zcwjzw/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "江西",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "failed",
+          "attempted": true,
+          "count": 0,
+          "detail": "省级栏目未返回可识别公告索引；省级栏目未返回可识别公告索引"
+        },
+        {
+          "id": "山东",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "failed",
+          "attempted": true,
+          "count": 0,
+          "detail": "Official sources must use HTTPS"
+        },
+        {
+          "id": "河南",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ylbz.henan.gov.cn/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "湖北",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "failed",
+          "attempted": true,
+          "count": 0,
+          "detail": "HTTP 412 · ybj.hubei.gov.cn"
+        },
+        {
+          "id": "湖南",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "failed",
+          "attempted": true,
+          "count": 0,
+          "detail": "SSLError · ybj.hunan.gov.cn"
+        },
+        {
+          "id": "广东",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://hsa.gd.gov.cn/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "广西",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "failed",
+          "attempted": true,
+          "count": 0,
+          "detail": "SSLError · ybj.gxzf.gov.cn"
+        },
+        {
+          "id": "海南",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ybj.hainan.gov.cn/xxgk/zcwj/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "重庆",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ylbzj.cq.gov.cn/igixmj/gkyjzj/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "四川",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ylbzj.sc.gov.cn/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "贵州",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "failed",
+          "attempted": true,
+          "count": 0,
+          "detail": "SSLError · ybj.guizhou.gov.cn"
+        },
+        {
+          "id": "云南",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "failed",
+          "attempted": true,
+          "count": 0,
+          "detail": "SSLError · ybj.yn.gov.cn"
+        },
+        {
+          "id": "西藏",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ylbzj.xizang.gov.cn/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "陕西",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ybj.shaanxi.gov.cn/zfxxgk/fdzdgknr/zcwj/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "甘肃",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "failed",
+          "attempted": true,
+          "count": 0,
+          "detail": "HTTP 412 · ylbz.gansu.gov.cn"
+        },
+        {
+          "id": "青海",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "records",
+          "attempted": true,
+          "count": 1,
+          "detail": "https://ybj.qinghai.gov.cn/tzgg.htm",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "青海/https://ybj.qinghai.gov.cn/20261118/90601f3830ca483aa71e86fab8e1ff6c/c.html",
+          "kind": "policy attachments",
+          "period": "2026-11-30",
+          "status": "records",
+          "attempted": true,
+          "count": 4,
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "宁夏",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "no_new",
+          "attempted": true,
+          "count": 0,
+          "detail": "https://ylbz.nx.gov.cn/",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "新疆",
+          "kind": "provincial policy catalog",
+          "period": "2026-11-30",
+          "status": "records",
+          "attempted": true,
+          "count": 1,
+          "detail": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/list.shtml",
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        },
+        {
+          "id": "新疆/https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202611/0e53565f3e8842038a25169308287f64.shtml",
+          "kind": "policy attachments",
+          "period": "2026-11-30",
+          "status": "records",
+          "attempted": true,
+          "count": 2,
+          "last_ok": "2026-11-30T01:43:18+00:00"
+        }
+      ],
+      "coverage": {
+        "configured": 36,
+        "checked": 36,
+        "successful": 26,
+        "previously_verified": 0,
+        "failed": 10,
+        "uncovered": 0,
+        "pending_revision": 0,
+        "no_new": 22,
+        "actual_data": 0,
+        "latest": 0
+      },
+      "detail": "部分公告或原始附件检查失败。",
+      "last_checked": "2026-11-30T01:43:18+00:00"
     }
   ]
 }

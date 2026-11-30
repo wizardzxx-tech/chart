@@ -1,0 +1,358 @@
+{
+  "verified": "2026-11-30",
+  "existing": {
+    "青海": {
+      "tier": 1,
+      "basis": [
+        "三级",
+        "二级",
+        "一级及以下"
+      ],
+      "multiplex": [
+        [
+          5,
+          0.8
+        ],
+        [
+          10,
+          0.7
+        ],
+        [
+          null,
+          0.6
+        ]
+      ],
+      "basket_citation": "新项目附件使用说明 · 同样本一次操作。"
+    },
+    "新疆": {
+      "tier": 1,
+      "basis": [
+        "三级",
+        "二级",
+        "一级及以下"
+      ],
+      "multiplex": [
+        [
+          5,
+          0.8
+        ],
+        [
+          10,
+          0.7
+        ],
+        [
+          null,
+          0.6
+        ]
+      ],
+      "basket_citation": "附件1使用说明 · 同样本一次操作。"
+    }
+  },
+  "schedules": [
+    {
+      "province": "河北",
+      "id": "hb-202611",
+      "published": "2026-11-20",
+      "source": "https://ylbzj.hebei.gov.cn/content/5643",
+      "tier": 1,
+      "basis": [
+        "省级拟价",
+        "市级拟价",
+        null
+      ],
+      "multiplex": [
+        [
+          5,
+          0.8
+        ],
+        [
+          10,
+          0.7
+        ],
+        [
+          null,
+          0.6
+        ]
+      ],
+      "basket_citation": "附件1，第11行。",
+      "format": "xlsx",
+      "minimum": 650,
+      "files": [
+        [
+          "hb_1.xlsx",
+          "https://ylbzj.hebei.gov.cn/cms/upload/1067175a-63ef-42a5-b9fc-0d8b3eaea017.xlsx"
+        ],
+        [
+          "hb_2.xlsx",
+          "https://ylbzj.hebei.gov.cn/cms/upload/281aff9a-87f1-4da1-855b-3c8ac771424c.xlsx"
+        ],
+        [
+          "hb_3.xlsx",
+          "https://ylbzj.hebei.gov.cn/cms/upload/9399bc3b-2ddd-4d79-a34f-2b635ddf118a.xlsx"
+        ]
+      ]
+    },
+    {
+      "province": "江西",
+      "id": "jx-202610",
+      "published": "2026-10-19",
+      "source": "http://caivd-org.cn/article.asp?id=19412",
+      "tier": 2,
+      "basis": [
+        "在昌省直拟价",
+        null,
+        null
+      ],
+      "multiplex": [
+        [
+          5,
+          0.8
+        ],
+        [
+          10,
+          0.7
+        ],
+        [
+          null,
+          0.6
+        ]
+      ],
+      "basket_citation": "附件1，使用说明第8条。",
+      "format": "xlsx",
+      "minimum": 650,
+      "files": [
+        [
+          "jx_new.xlsx",
+          "http://caivd-org.cn/webfile/file/20261019/2026101920460780780.xlsx"
+        ],
+        [
+          "jx_map.xlsx",
+          "http://caivd-org.cn/webfile/file/20261019/20261019204628122812.xlsx"
+        ],
+        [
+          "jx_old.xlsx",
+          "http://caivd-org.cn/webfile/file/20261019/20261019204746014601.xlsx"
+        ]
+      ]
+    },
+    {
+      "province": "安徽",
+      "id": "ah-202610",
+      "published": "2026-10-16",
+      "source": "http://caivd-org.cn/article.asp?id=19409",
+      "tier": 2,
+      "basis": [
+        "征求意见价",
+        null,
+        null
+      ],
+      "multiplex": [
+        [
+          5,
+          0.8
+        ],
+        [
+          10,
+          0.7
+        ],
+        [
+          null,
+          0.6
+        ]
+      ],
+      "basket_citation": "附件1，使用说明。",
+      "format": "doc",
+      "minimum": 600,
+      "files": [
+        [
+          "ah_new.doc",
+          "http://caivd-org.cn/webfile/file/20261017/20261017092371517151.doc"
+        ],
+        [
+          "ah_map.doc",
+          "http://caivd-org.cn/webfile/file/20261017/20261017092352545254.doc"
+        ],
+        [
+          "ah_old.doc",
+          "http://caivd-org.cn/webfile/file/20261017/20261017092367146714.doc"
+        ]
+      ]
+    },
+    {
+      "province": "辽宁",
+      "id": "ln-202610",
+      "published": "2026-10-19",
+      "source": "http://caivd-org.cn/webfile/file/20261019/20261019184199589958.pdf",
+      "tier": 2,
+      "basis": [
+        "最高限价建议",
+        null,
+        null
+      ],
+      "format": "pdf",
+      "minimum": 550,
+      "files": [
+        [
+          "liaoning.pdf",
+          "http://caivd-org.cn/webfile/file/20261019/20261019184199589958.pdf"
+        ]
+      ]
+    },
+    {
+      "province": "浙江",
+      "id": "zj-202610",
+      "published": "2026-10-30",
+      "source": "http://caivd-org.cn/article.asp?id=19415",
+      "tier": 2,
+      "basis": [
+        "公开拟价",
+        null,
+        null
+      ],
+      "format": "pdf",
+      "minimum": 550,
+      "files": [
+        [
+          "zt.pdf",
+          "http://caivd-org.cn/webfile/file/20261030/20261030231119801980.pdf"
+        ]
+      ]
+    }
+  ],
+  "leads": {
+    "北京": {
+      "status": "政策线索 · 尚缺原件",
+      "source": "https://m.instrument.com.cn/news/d-1008623.html",
+      "tier": 3
+    },
+    "吉林": {
+      "status": "征求意见函已发现 · 未取得完整价表",
+      "source": "https://www.ivdworker.com/news/51275",
+      "file": "https://cms.ivdworker.com/Upload/Editor/202611/8161_e2105dd580ea4734a4082a8894b27350.png",
+      "published": "2026-11-09",
+      "tier": 2
+    },
+    "黑龙江": {
+      "status": "征求意见线索 · 尚缺原件",
+      "source": "https://www.iivd.net/article-48933-1.html",
+      "tier": 3
+    },
+    "云南": {
+      "status": "征求意见线索 · 未取得完整价表",
+      "source": "https://www.weivd.com/article-8865-1.html",
+      "file": "https://www.weivd.com/data/attachment/portal/202611/23/112027i3kkngg2mxak0ak2.png",
+      "tier": 3
+    },
+    "内蒙古": {
+      "status": "政策线索 · 尚缺原件",
+      "source": "https://www.weivd.com/article-8865-1.html",
+      "tier": 3
+    }
+  },
+  "baskets": [
+    {
+      "label": "甲功五项",
+      "definition": "TSH、总T3、总T4、FT3、FT4",
+      "lines": [
+        [
+          "012205001740000",
+          1
+        ],
+        [
+          "012205001940000",
+          1
+        ],
+        [
+          "012205001930000",
+          1
+        ],
+        [
+          "012205001960000",
+          1
+        ],
+        [
+          "012205001950000",
+          1
+        ]
+      ]
+    },
+    {
+      "label": "性激素六项",
+      "definition": "FSH、LH、PRL、E2、孕酮、睾酮",
+      "lines": [
+        [
+          "012205001730000",
+          1
+        ],
+        [
+          "012205001720000",
+          1
+        ],
+        [
+          "012205001680000",
+          1
+        ],
+        [
+          "012205002090000",
+          1
+        ],
+        [
+          "012205002120000",
+          1
+        ],
+        [
+          "012205002140000",
+          1
+        ]
+      ]
+    },
+    {
+      "label": "传染病八项",
+      "definition": "乙肝五项（抗体3、抗原2）、HCV抗体、HIV抗体、梅毒螺旋体抗体",
+      "lines": [
+        [
+          "012206001300000",
+          3
+        ],
+        [
+          "012206001310000",
+          2
+        ],
+        [
+          "012206001320000",
+          1
+        ],
+        [
+          "012206001430000",
+          1
+        ],
+        [
+          "012206001650000",
+          1
+        ]
+      ]
+    },
+    {
+      "label": "肿瘤标志物五项",
+      "definition": "CEA、AFP、CA125、CA19-9、总PSA；两项糖类抗原须按单指标计",
+      "lines": [
+        [
+          "012206001770000",
+          1
+        ],
+        [
+          "012206001780000",
+          1
+        ],
+        [
+          "012206001860000",
+          2
+        ],
+        [
+          "012206001810000",
+          1
+        ]
+      ]
+    }
+  ]
+}

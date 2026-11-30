@@ -13,3 +13,7 @@
 .company-checks{display:flex;flex-wrap:wrap;gap:7px 14px;background:#fff;border:1px solid var(--line);border-radius:5px;margin:6px 0 9px;padding:8px 11px;font-size:.84rem}
 .company-checks legend{color:var(--muted);font-size:.82rem}.company-checks input{accent-color:var(--teal);margin-right:4px}
 .company-checks label:has(input:disabled){color:#74858a}.ivd-matrix td:has([data-direction=down]){background:#fae9e7}.ivd-matrix td:has([data-direction=up]){background:#e0f0e9}
+
+#cross-prices th, #basket-table th, #province-matrix th { white-space: nowrap; }
+#ivd-coverage td:not(:first-child), #icl-coverage td:not(:first-child) { min-width: 11rem; font-size: .77rem; }
+#cross-prices td[data-direction], #cross-prices [data-direction] { font-variant-numeric: tabular-nums; }

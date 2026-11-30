@@ -2085,9 +2085,9 @@ datasets:
 - dataset_id: ivd.service-prices
   topic: ivd-icl
   label: 检验服务收费及新旧项目映射
-  source_name: 青海、新疆医疗保障局检验收费原表
+  source_name: 省级医疗保障部门检验收费原表及可追溯原件转载
   source_url: https://ybj.qinghai.gov.cn/20261118/90601f3830ca483aa71e86fab8e1ff6c/c.html
-  source_format: XLSX
+  source_format: XLSX / PDF / DOC
   data_frequency: irregular
   check_frequency: manual
   latest_data_period: '2026-11-23'
@@ -2108,6 +2108,16 @@ datasets:
   check_frequency: manual
   latest_data_period: '2026-02-10'
   local_data_path: v2/ivd-icl/public-data/reagent-vbp.json
+  related_paths:
+  - v2/ivd-icl/public-data/reagent-vbp-history.json
+  - v2/ivd-icl/public-data/vbp-biochemistry-1.json
+  - v2/ivd-icl/public-data/vbp-biochemistry-2.json
+  - v2/ivd-icl/public-data/vbp-biochemistry-3.json
+  - v2/ivd-icl/public-data/vbp-biochemistry-4.json
+  - v2/ivd-icl/public-data/vbp-biochemistry-5.json
+  - v2/ivd-icl/public-data/vbp-contracts-ah25.json
+  - v2/ivd-icl/public-data/vbp-contracts-ah28.json
+  - v2/ivd-icl/public-data/vbp-supply-ah25.json
   updater_script: null
   automation_level: manual_or_ai_review
   validation_rules:
@@ -2188,3 +2198,23 @@ datasets:
   - 统一公司注册表使用相同证券代码；混合业务样本及固定景气样本明确区分。
   review_required: true
   section: ivd
+- dataset_id: ivd.policy-provinces
+  topic: ivd-icl
+  label: 全国31省级地区检验收费及试剂集采发现
+  source_name: 省级医疗保障局公开公告栏目
+  source_url: https://www.nhsa.gov.cn/
+  source_format: HTML / XLSX / PDF / DOC
+  data_frequency: irregular
+  check_frequency: weekly
+  latest_data_period: '2026-11-23'
+  local_data_path: null
+  updater_script: scripts/updaters/ivd_policy.py
+  adapter: ivd_policy
+  province: 全国
+  title_pattern: 检验类|检验.*医疗服务.*价格|体外诊断|检测试剂|生化类.*试剂|肿瘤标志物
+  review_since: '2026-11-24'
+  automation_level: rule_based
+  review_required: true
+  validation_rules:
+  - 区域分别记录访问状态，候选公告及附件哈希进入审核。新增公告不直接修改公开收费及集采数据。
+  section: pricing

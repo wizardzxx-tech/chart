@@ -54,7 +54,8 @@ def extract(ticker,title,published,url,raw):
     output=[]
     found={}
     rules=config["issuers"].get(ticker,{})
-    for page,text in enumerate(pages(raw),1):
+    source_pages=pages(raw)
+    for page,text in enumerate(source_pages,1):
         compact=" ".join(text.split())
         compact=re.sub(r"\s*([，,；;（(）)])\s*",r"\1 ",compact)
         compact=re.sub(r"(?<=\d), (?=\d{3}(?:[,\. ]|$))",",",compact)
@@ -80,6 +81,14 @@ def extract(ticker,title,published,url,raw):
             "value":float(value),"page":page,"excerpt":text,"source":url,
             "published":published,"pdf_sha256":digest,"extraction":"rule",
             **({"qualifier":qualifier} if qualifier else {})})
+    from build.ivd_operating_history import extract_report
+    existing={row["id"] for row in output}
+    historical=extract_report(ticker,title,published,url,digest,stamp,mode,source_pages)
+    groups={}
+    for row in historical:
+        groups.setdefault(row["id"],[]).append(row)
+    output.extend(rows[0] for identifier,rows in groups.items() if identifier not in existing and
+                  len({row["value"] for row in rows})==1)
     return sorted(output,key=lambda row:row["id"])
 
 
