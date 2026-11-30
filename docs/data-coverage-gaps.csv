@@ -11,4 +11,4 @@ GAP-09,标准财务,礼来资本开支、研发及其他发行人的非标准标
 GAP-10,IVD & ICL,新产业与同业单机试剂产出,2024–2026,同平台活跃和累计装机不足,v2/ivd-icl/public-data/industry-context.json,保留早期代理，勿将出货量当活跃设备
 GAP-11,IVD & ICL,省价旧组合费、全量有效注册、全国检验量,最新及历史,原件不足或访问受限,https://www.nmpa.gov.cn/datasearch/home-index.html,发布已核验的单项及联检费用，避免跨院等级误配
 GAP-12,标准财务,迈瑞2024Q1与H1成本相关TTM,2024上半年,原始和重分类口径不同,../logs/reviewed/financial-mindray-2024-fbd73879176f.json,待同一重分类版本的历史输入
-GAP-13,胰岛素,非中选协议量、未披露分地区试剂及价格,各轮,公开披露不足,v2/insulin/tracker.json,出厂价、集采价、销量及医保用量独立记录
+GAP-13,胰岛素,非中选协议量、未披露分地区产品销量及价格,各轮,公开披露不足,v2/insulin/tracker.json,出厂价、集采价、销量及医保用量独立记录
