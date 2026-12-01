@@ -109,6 +109,14 @@ export async function verifyInnovative(page,url,check){
       assert.equal(mobile.labels,mobile.expected);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,"mobile document overflows viewport");
     }finally{await page.setViewportSize(originalSize);}
+    await chart.evaluate(g=>{
+      const trace=g.data.find(t=>t.name==='HRS9531');
+      const id=trace.customdata.find(v=>v.includes('NCT06841445/main-dose2')&&v.includes('/efficacy/'));
+      g.emit('plotly_click',{points:[{customdata:id}]});
+    });
+    const coincident=page.locator('#clinical-detail').getByRole('button',{name:/50 mg/});
+    await coincident.click();
+    assert.match(await page.locator('#clinical-detail strong').textContent(),/50 mg/);
     await page.locator('#clinical-population').selectOption('obesity-t2d');
     await page.waitForFunction(()=>document.querySelector('#clinical-context').textContent.includes('当前筛选人群'));
     await page.locator('#clinical-population').selectOption('obesity-no-t2d');

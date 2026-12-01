@@ -134,8 +134,22 @@ export async function mountClinical(meta,subset){
   async function detail(r){
     const src=(await getSources()).get(r.source_id);
     const links=(r.trial?.registry_ids||[r.arm.trial_id]).filter(x=>x.startsWith('NCT')).map(x=>sourceLink('https://clinicaltrials.gov/study/'+x,x)).join('');
+    const neighbors=chartMode()==='scatter'&&isEndpoint(r)?current.filter(p=>
+      isEndpoint(p)&&p.id!==r.id&&p.week===r.week&&p.value===r.value):[];
     el('clinical-detail').innerHTML=`<strong>${escape(rowLabel(r))} · ${escape(trialName(r))}</strong><p>${escape(groups[r.group])} · ${escape(estimateLabel(r.estimand))} · ${escape(metricName(r.metric))} ${fmt(r.value)} ${escape(r.unit)} ${r.low!=null?`(${r.ci_level}% CI ${fmt(r.low)} 至 ${fmt(r.high)})`:''}</p>
     <p class="muted">${escape(r.locator)} · ${escape(r.method||r.origin)} ${r.p_value?' · P '+escape(r.p_value):''} ${r.arm.titration?' · '+escape(r.arm.titration):''}</p>${links}${sourceLink(src?.url,src?.title)}${sourceLink(r.china?.url,'中国肥胖开发证据')}${sourceLink(meta.sources[r.development_source_id]?.url,'终止研发公告')}`;
+    if(neighbors.length){
+      const other=document.createElement('p');
+      other.append('同坐标结果 ');
+      neighbors.forEach(p=>{
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent=`${rowLabel(p)} · ${estimateLabel(p.estimand)}`;
+        button.onclick=()=>void detail(p);
+        other.append(button,' ');
+      });
+      el('clinical-detail').append(other);
+    }
     el('clinical-detail').focus({preventScroll:true});
   }
   const recordsForExport=()=>current.map(r=>{

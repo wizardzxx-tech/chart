@@ -14,6 +14,67 @@ export function reportHeight(width,labels){
   return width<600?Math.max(700,375+labels*22):Math.max(650,390+labels*9);
 }
 
+// Assign narrow-screen labels to two columns together. A greedy assignment can
+// send the last labels to the opposite end of a crowded plot.
+function narrowLayout(points,bounds,measure,offsets){
+  if(!points.length)return [];
+  const subjects=points.filter(p=>p.marker!==false);
+  const refs=points.some(p=>p.marker===false)?
+    layoutLabels(points,bounds,measure,offsets).filter(p=>p.point.marker===false):[];
+  if(!subjects.length)return refs;
+  const sizes=subjects.map(measure);
+  const rowHeight=Math.max(...sizes.map(s=>s.height))+gap+2;
+  const columnWidth=(bounds.right-bounds.left-8)/2;
+  const slots=[];
+  for(let top=bounds.top+2;top+rowHeight<=bounds.bottom;top+=rowHeight){
+    slots.push({top,left:bounds.left+2},{top,left:bounds.left+4+columnWidth});
+  }
+  if(slots.length<subjects.length)return refs;
+  const blocked=1e9;
+  const options=subjects.map((point,i)=>slots.map(slot=>{
+    const {width,height}=sizes[i];
+    const box={left:slot.left,right:slot.left+width,top:slot.top,bottom:slot.top+height};
+    if(width>columnWidth||subjects.some(p=>pointIn(box,p))||refs.some(r=>intersects(box,r.box)))return null;
+    const center={x:box.left+width/2,y:box.top+height/2};
+    const [dx,dy]=offsets[point.id]||offsets[point.molecule]||point.offset||[0,0];
+    const score=(center.x-point.x-dx)**2+3*(center.y-point.y-dy)**2;
+    return {point,box,center,score};
+  }));
+  // Minimum-cost rectangular assignment. Each column index owns one label.
+  const rowOffset=Array(subjects.length+1).fill(0);
+  const columnOffset=Array(slots.length+1).fill(0);
+  const owner=Array(slots.length+1).fill(0);
+  for(let row=1;row<=subjects.length;row++){
+    owner[0]=row;
+    const costs=Array(slots.length+1).fill(Infinity);
+    const cameFrom=Array(slots.length+1).fill(0);
+    const visited=new Set();
+    let column=0;
+    do {
+      visited.add(column);
+      const current=owner[column];
+      let delta=Infinity,next=0;
+      for(let j=1;j<=slots.length;j++){
+        if(visited.has(j))continue;
+        const cost=(options[current-1][j-1]?.score??blocked)-rowOffset[current]-columnOffset[j];
+        if(cost<costs[j]){costs[j]=cost;cameFrom[j]=column;}
+        if(costs[j]<delta){delta=costs[j];next=j;}
+      }
+      for(let j=0;j<=slots.length;j++){
+        if(visited.has(j)){rowOffset[owner[j]]+=delta;columnOffset[j]-=delta;}
+        else costs[j]-=delta;
+      }
+      column=next;
+    } while(owner[column]);
+    do {
+      const previous=cameFrom[column];
+      owner[column]=owner[previous];
+      column=previous;
+    } while(column);
+  }
+  return [...refs,...owner.slice(1).flatMap((row,i)=>row&&options[row-1][i]?[options[row-1][i]]:[])];
+}
+
 export function layoutLabels(points,bounds,measure,offsets={}){
   const candidates=[];
   const sorted=[...points].sort((a,b)=>(b.priority??0)-(a.priority??0)||a.y-b.y||a.x-b.x||a.id.localeCompare(b.id));
@@ -89,10 +150,12 @@ export function annotateReport(graph,labelRows,offsets){
   const escape=line=>line.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   const points=labelRows.map(p=>({...p,lines:p.lines.flatMap(wrap),x:x._offset+x.d2p(p.week),y:y._offset+y.d2p(p.value)}))
     .filter(p=>p.x>=bounds.left-1&&p.x<=bounds.right+1&&p.y>=bounds.top-1&&p.y<=bounds.bottom+1);
-  const placements=layoutLabels(points,bounds,p=>({
+  const measure=p=>({
     width:Math.ceil(Math.max(...p.lines.map(line=>ctx.measureText(line).width)))+9,
     height:Math.ceil(font*1.32*p.lines.length)+5
-  }),offsets).map(({point,center,box})=>{
+  });
+  const packed=x._length<410?narrowLayout(points,bounds,measure,offsets):layoutLabels(points,bounds,measure,offsets);
+  const placements=packed.map(({point,center,box})=>{
     const insideX=point.x>=box.left&&point.x<=box.right;
     const insideY=point.y>=box.top&&point.y<=box.bottom;
     return {
