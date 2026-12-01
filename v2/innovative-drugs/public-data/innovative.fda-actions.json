@@ -1,1 +1,2526 @@
-{"records":[],"source_files":[]}
+{
+  "dataset_id": "innovative.fda-actions",
+  "updated_at": "2026-12-01T12:26:30+00:00",
+  "source_files": [
+    {
+      "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22DULAGLUTIDE%22&limit=100&skip=0",
+      "sha256": "957c2ac3f62837d2136b3769ec66e175bdd3e4fd50a47be4c4011b120266d4d9",
+      "bytes": 20147,
+      "etag": "W/\"4eb3-0mm4eaYCzUlusj788Li4w3NPFBY\""
+    },
+    {
+      "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22INSULIN+DEGLUDEC%22&limit=100&skip=0",
+      "sha256": "23e31091c2c6581a07f15bd6f15d77dc5716e831b64343ece46b3424b9a15658",
+      "bytes": 42186,
+      "etag": "W/\"a4ca-RHTtRqTYeikkhFFu4ZBgiD0UTiM\""
+    },
+    {
+      "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22LIRAGLUTIDE%22&limit=100&skip=0",
+      "sha256": "2a7b0651b758b8d6e9e49b45c49de0cb4f4fc2b01807d55103c8261216730f91",
+      "bytes": 85005,
+      "etag": "W/\"14c0d-nhTkcPr7pJ6twPEqsZMBilQMK6Y\""
+    },
+    {
+      "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22LIXISENATIDE%22&limit=100&skip=0",
+      "sha256": "c9524133c3c0be16b59ee3e64c6352d054dcdabcd888d94d124361b3f9d3f1dc",
+      "bytes": 20747,
+      "etag": "W/\"510b-/VSEu3kFgnomakLdh/C57mAsh1A\""
+    },
+    {
+      "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22ORFORGLIPRON+CALCIUM%22&limit=100&skip=0",
+      "sha256": "705315d02ad8436d55049d2be8e1a5468871192850edc48abc09332d200f6cfa",
+      "bytes": 6720,
+      "etag": "W/\"1a40-A3NwgIjqCaAg7Q9cDKHmdUu+DEA\""
+    },
+    {
+      "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22SEMAGLUTIDE%22&limit=100&skip=0",
+      "sha256": "e4b2c7e2d4008ed3cae48a54497b2cc1d7921cbe6561cd66ef51cb438d0a9bda",
+      "bytes": 64888,
+      "etag": "W/\"fd78-zDawLZYrAk/i5oDWaZE1qc3o78Y\""
+    },
+    {
+      "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22TIRZEPATIDE%22&limit=100&skip=0",
+      "sha256": "fc0d1429ce7aadd657bac88feeabec2b7e13df224323080ee74d58fe69ffecbf",
+      "bytes": 50238,
+      "etag": "W/\"c43e-EKeJlq8kMnfJ/AjvZXmQEtx8Knw\""
+    }
+  ],
+  "records": [
+    {
+      "id": "NDA213051/SUPPL/18/2024-01-24",
+      "period": "2024-01-24",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA213051/SUPPL/18/2024-01-24",
+        "application": "NDA213051",
+        "submission": "18",
+        "period": "2024-01-24",
+        "source_id": "905c76ad9027c087bcf6",
+        "brand": "OZEMPIC / RYBELSUS",
+        "product_id": null,
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "905c76ad9027c087bcf6",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+        "title": "Drugs@FDA NDA213051",
+        "sha256": "d99793f3bad64f77b11dcef768f0f8243ad6d1ad66c9d2328c33c5eff5f4d291",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215256/SUPPL/11/2024-03-08",
+      "period": "2024-03-08",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215256/SUPPL/11/2024-03-08",
+        "application": "NDA215256",
+        "submission": "11",
+        "period": "2024-03-08",
+        "source_id": "b05d29c14daa1b8fb931",
+        "brand": "WEGOVY / WEGOVY FLEXTOUCH / WEGOVY HD",
+        "product_id": "wegovy",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b05d29c14daa1b8fb931",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+        "title": "Drugs@FDA NDA215256",
+        "sha256": "59078e3b14dc11d327a56f7d873fece8a1bcaf97ec04095580c647f9f739ac86",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA217806/SUPPL/3/2024-03-28",
+      "period": "2024-03-28",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA217806/SUPPL/3/2024-03-28",
+        "application": "NDA217806",
+        "submission": "3",
+        "period": "2024-03-28",
+        "source_id": "b17557ec889ec444af7d",
+        "brand": "ZEPBOUND / ZEPBOUND (AUTOINJECTOR) / ZEPBOUND KWIKPEN",
+        "product_id": "zepbound",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b17557ec889ec444af7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+        "title": "Drugs@FDA NDA217806",
+        "sha256": "5aacc0ae0e419e03a81a2bc84a5e0530df9b87733693e0b269deef65b7b4c33c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA217806/SUPPL/11/2024-10-18",
+      "period": "2024-10-18",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA217806/SUPPL/11/2024-10-18",
+        "application": "NDA217806",
+        "submission": "11",
+        "period": "2024-10-18",
+        "source_id": "b17557ec889ec444af7d",
+        "brand": "ZEPBOUND / ZEPBOUND (AUTOINJECTOR) / ZEPBOUND KWIKPEN",
+        "product_id": "zepbound",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b17557ec889ec444af7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+        "title": "Drugs@FDA NDA217806",
+        "sha256": "5aacc0ae0e419e03a81a2bc84a5e0530df9b87733693e0b269deef65b7b4c33c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA217806/SUPPL/15/2024-10-18",
+      "period": "2024-10-18",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA217806/SUPPL/15/2024-10-18",
+        "application": "NDA217806",
+        "submission": "15",
+        "period": "2024-10-18",
+        "source_id": "b17557ec889ec444af7d",
+        "brand": "ZEPBOUND / ZEPBOUND (AUTOINJECTOR) / ZEPBOUND KWIKPEN",
+        "product_id": "zepbound",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b17557ec889ec444af7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+        "title": "Drugs@FDA NDA217806",
+        "sha256": "5aacc0ae0e419e03a81a2bc84a5e0530df9b87733693e0b269deef65b7b4c33c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA217806/SUPPL/19/2024-10-18",
+      "period": "2024-10-18",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA217806/SUPPL/19/2024-10-18",
+        "application": "NDA217806",
+        "submission": "19",
+        "period": "2024-10-18",
+        "source_id": "b17557ec889ec444af7d",
+        "brand": "ZEPBOUND / ZEPBOUND (AUTOINJECTOR) / ZEPBOUND KWIKPEN",
+        "product_id": "zepbound",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b17557ec889ec444af7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+        "title": "Drugs@FDA NDA217806",
+        "sha256": "5aacc0ae0e419e03a81a2bc84a5e0530df9b87733693e0b269deef65b7b4c33c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA217806/SUPPL/5/2024-10-18",
+      "period": "2024-10-18",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA217806/SUPPL/5/2024-10-18",
+        "application": "NDA217806",
+        "submission": "5",
+        "period": "2024-10-18",
+        "source_id": "b17557ec889ec444af7d",
+        "brand": "ZEPBOUND / ZEPBOUND (AUTOINJECTOR) / ZEPBOUND KWIKPEN",
+        "product_id": "zepbound",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b17557ec889ec444af7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+        "title": "Drugs@FDA NDA217806",
+        "sha256": "5aacc0ae0e419e03a81a2bc84a5e0530df9b87733693e0b269deef65b7b4c33c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA217806/SUPPL/6/2024-10-18",
+      "period": "2024-10-18",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA217806/SUPPL/6/2024-10-18",
+        "application": "NDA217806",
+        "submission": "6",
+        "period": "2024-10-18",
+        "source_id": "b17557ec889ec444af7d",
+        "brand": "ZEPBOUND / ZEPBOUND (AUTOINJECTOR) / ZEPBOUND KWIKPEN",
+        "product_id": "zepbound",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b17557ec889ec444af7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+        "title": "Drugs@FDA NDA217806",
+        "sha256": "5aacc0ae0e419e03a81a2bc84a5e0530df9b87733693e0b269deef65b7b4c33c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA125469/SUPPL/61/2024-11-01",
+      "period": "2024-11-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125469",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125469/SUPPL/61/2024-11-01",
+        "application": "BLA125469",
+        "submission": "61",
+        "period": "2024-11-01",
+        "source_id": "f7ff3c1ab3e4036ad158",
+        "brand": "TRULICITY",
+        "product_id": "trulicity",
+        "molecule_ids": [
+          "dulaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "f7ff3c1ab3e4036ad158",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125469",
+        "title": "Drugs@FDA BLA125469",
+        "sha256": "0ba920a5d0e333801edde88f9568a9ad712972caae389bc4fd120a08856edde3",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA125469/SUPPL/62/2024-11-01",
+      "period": "2024-11-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125469",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125469/SUPPL/62/2024-11-01",
+        "application": "BLA125469",
+        "submission": "62",
+        "period": "2024-11-01",
+        "source_id": "f7ff3c1ab3e4036ad158",
+        "brand": "TRULICITY",
+        "product_id": "trulicity",
+        "molecule_ids": [
+          "dulaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "f7ff3c1ab3e4036ad158",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125469",
+        "title": "Drugs@FDA BLA125469",
+        "sha256": "0ba920a5d0e333801edde88f9568a9ad712972caae389bc4fd120a08856edde3",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA208471/SUPPL/9/2024-11-01",
+      "period": "2024-11-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208471",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA208471/SUPPL/9/2024-11-01",
+        "application": "BLA208471",
+        "submission": "9",
+        "period": "2024-11-01",
+        "source_id": "8a08cb5ba791b3caace7",
+        "brand": "ADLYXIN",
+        "product_id": "adlyxin",
+        "molecule_ids": [
+          "lixisenatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "8a08cb5ba791b3caace7",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208471",
+        "title": "Drugs@FDA BLA208471",
+        "sha256": "73fad2f6817d9ec1fc741c6d0621a24b129e74040189d8ae803234cadda2250b",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA208583/SUPPL/24/2024-11-01",
+      "period": "2024-11-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208583",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA208583/SUPPL/24/2024-11-01",
+        "application": "BLA208583",
+        "submission": "24",
+        "period": "2024-11-01",
+        "source_id": "9dc44ec40c468e06f529",
+        "brand": "XULTOPHY 100/3.6",
+        "product_id": null,
+        "molecule_ids": [
+          "liraglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "unverified",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "9dc44ec40c468e06f529",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208583",
+        "title": "Drugs@FDA BLA208583",
+        "sha256": "56beaf74d4a5940b0d358aa70833f7d955087fc7684a2b7ecc54c4d25d2939b1",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA208673/SUPPL/14/2024-11-01",
+      "period": "2024-11-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208673",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA208673/SUPPL/14/2024-11-01",
+        "application": "BLA208673",
+        "submission": "14",
+        "period": "2024-11-01",
+        "source_id": "50bf40a37a22cfe8db7d",
+        "brand": "SOLIQUA 100/33",
+        "product_id": null,
+        "molecule_ids": [
+          "lixisenatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "unverified",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "50bf40a37a22cfe8db7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208673",
+        "title": "Drugs@FDA BLA208673",
+        "sha256": "ddc215997b955b26bce1f6db1916e2a31bb0e073edc6ad52a6e9ad52d5b0a44c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA022341/SUPPL/43/2024-11-01",
+      "period": "2024-11-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022341",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA022341/SUPPL/43/2024-11-01",
+        "application": "NDA022341",
+        "submission": "43",
+        "period": "2024-11-01",
+        "source_id": "fcce6fc85fceb161ec75",
+        "brand": "VICTOZA",
+        "product_id": "victoza",
+        "molecule_ids": [
+          "liraglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "fcce6fc85fceb161ec75",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022341",
+        "title": "Drugs@FDA NDA022341",
+        "sha256": "06d9a68126c17a7362bcf75ff59ae7d89c91e739dfd7b317fb7c462a941d57cf",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA206321/SUPPL/19/2024-11-01",
+      "period": "2024-11-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206321",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA206321/SUPPL/19/2024-11-01",
+        "application": "NDA206321",
+        "submission": "19",
+        "period": "2024-11-01",
+        "source_id": "4ba75a6525fbcf79160a",
+        "brand": "SAXENDA",
+        "product_id": "saxenda",
+        "molecule_ids": [
+          "liraglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "4ba75a6525fbcf79160a",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206321",
+        "title": "Drugs@FDA NDA206321",
+        "sha256": "697a271b0edfc34d34d0f7525bd7d9e74f941ef50d267c5f633d888f5bfd78d5",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA209637/SUPPL/32/2024-11-01",
+      "period": "2024-11-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA209637/SUPPL/32/2024-11-01",
+        "application": "NDA209637",
+        "submission": "32",
+        "period": "2024-11-01",
+        "source_id": "9ec428dc6f449551bf56",
+        "brand": "OZEMPIC",
+        "product_id": "ozempic",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "9ec428dc6f449551bf56",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+        "title": "Drugs@FDA NDA209637",
+        "sha256": "9f2a7caba5d11b94e1e975f84c296539bdc89039bf0e43887c394c2034101333",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA213051/SUPPL/23/2024-11-01",
+      "period": "2024-11-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA213051/SUPPL/23/2024-11-01",
+        "application": "NDA213051",
+        "submission": "23",
+        "period": "2024-11-01",
+        "source_id": "905c76ad9027c087bcf6",
+        "brand": "OZEMPIC / RYBELSUS",
+        "product_id": null,
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "905c76ad9027c087bcf6",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+        "title": "Drugs@FDA NDA213051",
+        "sha256": "d99793f3bad64f77b11dcef768f0f8243ad6d1ad66c9d2328c33c5eff5f4d291",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215256/SUPPL/21/2024-11-01",
+      "period": "2024-11-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215256/SUPPL/21/2024-11-01",
+        "application": "NDA215256",
+        "submission": "21",
+        "period": "2024-11-01",
+        "source_id": "b05d29c14daa1b8fb931",
+        "brand": "WEGOVY / WEGOVY FLEXTOUCH / WEGOVY HD",
+        "product_id": "wegovy",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b05d29c14daa1b8fb931",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+        "title": "Drugs@FDA NDA215256",
+        "sha256": "59078e3b14dc11d327a56f7d873fece8a1bcaf97ec04095580c647f9f739ac86",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215866/SUPPL/10/2024-11-01",
+      "period": "2024-11-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215866/SUPPL/10/2024-11-01",
+        "application": "NDA215866",
+        "submission": "10",
+        "period": "2024-11-01",
+        "source_id": "2bcff68dd24708481949",
+        "brand": "MOUNJARO / MOUNJARO (AUTOINJECTOR) / MOUNJARO KWIKPEN",
+        "product_id": "mounjaro",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "2bcff68dd24708481949",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+        "title": "Drugs@FDA NDA215866",
+        "sha256": "9deb27969bc9e089d93abf232c6a290fbde0207ca6a2460e9f7af402bbedf03c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215866/SUPPL/15/2024-11-01",
+      "period": "2024-11-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215866/SUPPL/15/2024-11-01",
+        "application": "NDA215866",
+        "submission": "15",
+        "period": "2024-11-01",
+        "source_id": "2bcff68dd24708481949",
+        "brand": "MOUNJARO / MOUNJARO (AUTOINJECTOR) / MOUNJARO KWIKPEN",
+        "product_id": "mounjaro",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "2bcff68dd24708481949",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+        "title": "Drugs@FDA NDA215866",
+        "sha256": "9deb27969bc9e089d93abf232c6a290fbde0207ca6a2460e9f7af402bbedf03c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215866/SUPPL/22/2024-11-01",
+      "period": "2024-11-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215866/SUPPL/22/2024-11-01",
+        "application": "NDA215866",
+        "submission": "22",
+        "period": "2024-11-01",
+        "source_id": "2bcff68dd24708481949",
+        "brand": "MOUNJARO / MOUNJARO (AUTOINJECTOR) / MOUNJARO KWIKPEN",
+        "product_id": "mounjaro",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "2bcff68dd24708481949",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+        "title": "Drugs@FDA NDA215866",
+        "sha256": "9deb27969bc9e089d93abf232c6a290fbde0207ca6a2460e9f7af402bbedf03c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215256/SUPPL/15/2024-11-27",
+      "period": "2024-11-27",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215256/SUPPL/15/2024-11-27",
+        "application": "NDA215256",
+        "submission": "15",
+        "period": "2024-11-27",
+        "source_id": "b05d29c14daa1b8fb931",
+        "brand": "WEGOVY / WEGOVY FLEXTOUCH / WEGOVY HD",
+        "product_id": "wegovy",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b05d29c14daa1b8fb931",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+        "title": "Drugs@FDA NDA215256",
+        "sha256": "59078e3b14dc11d327a56f7d873fece8a1bcaf97ec04095580c647f9f739ac86",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA213051/SUPPL/20/2024-12-09",
+      "period": "2024-12-09",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA213051/SUPPL/20/2024-12-09",
+        "application": "NDA213051",
+        "submission": "20",
+        "period": "2024-12-09",
+        "source_id": "905c76ad9027c087bcf6",
+        "brand": "OZEMPIC / RYBELSUS",
+        "product_id": null,
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "905c76ad9027c087bcf6",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+        "title": "Drugs@FDA NDA213051",
+        "sha256": "d99793f3bad64f77b11dcef768f0f8243ad6d1ad66c9d2328c33c5eff5f4d291",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA213051/SUPPL/21/2024-12-09",
+      "period": "2024-12-09",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA213051/SUPPL/21/2024-12-09",
+        "application": "NDA213051",
+        "submission": "21",
+        "period": "2024-12-09",
+        "source_id": "905c76ad9027c087bcf6",
+        "brand": "OZEMPIC / RYBELSUS",
+        "product_id": null,
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "905c76ad9027c087bcf6",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+        "title": "Drugs@FDA NDA213051",
+        "sha256": "d99793f3bad64f77b11dcef768f0f8243ad6d1ad66c9d2328c33c5eff5f4d291",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA217806/SUPPL/13/2024-12-20",
+      "period": "2024-12-20",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA217806/SUPPL/13/2024-12-20",
+        "application": "NDA217806",
+        "submission": "13",
+        "period": "2024-12-20",
+        "source_id": "b17557ec889ec444af7d",
+        "brand": "ZEPBOUND / ZEPBOUND (AUTOINJECTOR) / ZEPBOUND KWIKPEN",
+        "product_id": "zepbound",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b17557ec889ec444af7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+        "title": "Drugs@FDA NDA217806",
+        "sha256": "5aacc0ae0e419e03a81a2bc84a5e0530df9b87733693e0b269deef65b7b4c33c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA209637/SUPPL/25/2025-01-28",
+      "period": "2025-01-28",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA209637/SUPPL/25/2025-01-28",
+        "application": "NDA209637",
+        "submission": "25",
+        "period": "2025-01-28",
+        "source_id": "9ec428dc6f449551bf56",
+        "brand": "OZEMPIC",
+        "product_id": "ozempic",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "9ec428dc6f449551bf56",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+        "title": "Drugs@FDA NDA209637",
+        "sha256": "9f2a7caba5d11b94e1e975f84c296539bdc89039bf0e43887c394c2034101333",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA217806/SUPPL/20/2025-02-07",
+      "period": "2025-02-07",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA217806/SUPPL/20/2025-02-07",
+        "application": "NDA217806",
+        "submission": "20",
+        "period": "2025-02-07",
+        "source_id": "b17557ec889ec444af7d",
+        "brand": "ZEPBOUND / ZEPBOUND (AUTOINJECTOR) / ZEPBOUND KWIKPEN",
+        "product_id": "zepbound",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b17557ec889ec444af7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+        "title": "Drugs@FDA NDA217806",
+        "sha256": "5aacc0ae0e419e03a81a2bc84a5e0530df9b87733693e0b269deef65b7b4c33c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA022341/SUPPL/42/2025-02-12",
+      "period": "2025-02-12",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022341",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA022341/SUPPL/42/2025-02-12",
+        "application": "NDA022341",
+        "submission": "42",
+        "period": "2025-02-12",
+        "source_id": "fcce6fc85fceb161ec75",
+        "brand": "VICTOZA",
+        "product_id": "victoza",
+        "molecule_ids": [
+          "liraglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "fcce6fc85fceb161ec75",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022341",
+        "title": "Drugs@FDA NDA022341",
+        "sha256": "06d9a68126c17a7362bcf75ff59ae7d89c91e739dfd7b317fb7c462a941d57cf",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA125469/SUPPL/63/2025-05-28",
+      "period": "2025-05-28",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125469",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125469/SUPPL/63/2025-05-28",
+        "application": "BLA125469",
+        "submission": "63",
+        "period": "2025-05-28",
+        "source_id": "f7ff3c1ab3e4036ad158",
+        "brand": "TRULICITY",
+        "product_id": "trulicity",
+        "molecule_ids": [
+          "dulaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "f7ff3c1ab3e4036ad158",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125469",
+        "title": "Drugs@FDA BLA125469",
+        "sha256": "0ba920a5d0e333801edde88f9568a9ad712972caae389bc4fd120a08856edde3",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA208471/SUPPL/10/2025-05-28",
+      "period": "2025-05-28",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208471",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA208471/SUPPL/10/2025-05-28",
+        "application": "BLA208471",
+        "submission": "10",
+        "period": "2025-05-28",
+        "source_id": "8a08cb5ba791b3caace7",
+        "brand": "ADLYXIN",
+        "product_id": "adlyxin",
+        "molecule_ids": [
+          "lixisenatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "8a08cb5ba791b3caace7",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208471",
+        "title": "Drugs@FDA BLA208471",
+        "sha256": "73fad2f6817d9ec1fc741c6d0621a24b129e74040189d8ae803234cadda2250b",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA208583/SUPPL/25/2025-05-28",
+      "period": "2025-05-28",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208583",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA208583/SUPPL/25/2025-05-28",
+        "application": "BLA208583",
+        "submission": "25",
+        "period": "2025-05-28",
+        "source_id": "9dc44ec40c468e06f529",
+        "brand": "XULTOPHY 100/3.6",
+        "product_id": null,
+        "molecule_ids": [
+          "liraglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "unverified",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "9dc44ec40c468e06f529",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208583",
+        "title": "Drugs@FDA BLA208583",
+        "sha256": "56beaf74d4a5940b0d358aa70833f7d955087fc7684a2b7ecc54c4d25d2939b1",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA208673/SUPPL/18/2025-05-28",
+      "period": "2025-05-28",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208673",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA208673/SUPPL/18/2025-05-28",
+        "application": "BLA208673",
+        "submission": "18",
+        "period": "2025-05-28",
+        "source_id": "50bf40a37a22cfe8db7d",
+        "brand": "SOLIQUA 100/33",
+        "product_id": null,
+        "molecule_ids": [
+          "lixisenatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "unverified",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "50bf40a37a22cfe8db7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208673",
+        "title": "Drugs@FDA BLA208673",
+        "sha256": "ddc215997b955b26bce1f6db1916e2a31bb0e073edc6ad52a6e9ad52d5b0a44c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA022341/SUPPL/44/2025-05-28",
+      "period": "2025-05-28",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022341",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA022341/SUPPL/44/2025-05-28",
+        "application": "NDA022341",
+        "submission": "44",
+        "period": "2025-05-28",
+        "source_id": "fcce6fc85fceb161ec75",
+        "brand": "VICTOZA",
+        "product_id": "victoza",
+        "molecule_ids": [
+          "liraglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "fcce6fc85fceb161ec75",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022341",
+        "title": "Drugs@FDA NDA022341",
+        "sha256": "06d9a68126c17a7362bcf75ff59ae7d89c91e739dfd7b317fb7c462a941d57cf",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA206321/SUPPL/20/2025-05-28",
+      "period": "2025-05-28",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206321",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA206321/SUPPL/20/2025-05-28",
+        "application": "NDA206321",
+        "submission": "20",
+        "period": "2025-05-28",
+        "source_id": "4ba75a6525fbcf79160a",
+        "brand": "SAXENDA",
+        "product_id": "saxenda",
+        "molecule_ids": [
+          "liraglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "4ba75a6525fbcf79160a",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206321",
+        "title": "Drugs@FDA NDA206321",
+        "sha256": "697a271b0edfc34d34d0f7525bd7d9e74f941ef50d267c5f633d888f5bfd78d5",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215866/SUPPL/31/2025-05-28",
+      "period": "2025-05-28",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215866/SUPPL/31/2025-05-28",
+        "application": "NDA215866",
+        "submission": "31",
+        "period": "2025-05-28",
+        "source_id": "2bcff68dd24708481949",
+        "brand": "MOUNJARO / MOUNJARO (AUTOINJECTOR) / MOUNJARO KWIKPEN",
+        "product_id": "mounjaro",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "2bcff68dd24708481949",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+        "title": "Drugs@FDA NDA215866",
+        "sha256": "9deb27969bc9e089d93abf232c6a290fbde0207ca6a2460e9f7af402bbedf03c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215256/SUPPL/24/2025-08-15",
+      "period": "2025-08-15",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215256/SUPPL/24/2025-08-15",
+        "application": "NDA215256",
+        "submission": "24",
+        "period": "2025-08-15",
+        "source_id": "b05d29c14daa1b8fb931",
+        "brand": "WEGOVY / WEGOVY FLEXTOUCH / WEGOVY HD",
+        "product_id": "wegovy",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b05d29c14daa1b8fb931",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+        "title": "Drugs@FDA NDA215256",
+        "sha256": "59078e3b14dc11d327a56f7d873fece8a1bcaf97ec04095580c647f9f739ac86",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215866/SUPPL/34/2025-09-25",
+      "period": "2025-09-25",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215866/SUPPL/34/2025-09-25",
+        "application": "NDA215866",
+        "submission": "34",
+        "period": "2025-09-25",
+        "source_id": "2bcff68dd24708481949",
+        "brand": "MOUNJARO / MOUNJARO (AUTOINJECTOR) / MOUNJARO KWIKPEN",
+        "product_id": "mounjaro",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "2bcff68dd24708481949",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+        "title": "Drugs@FDA NDA215866",
+        "sha256": "9deb27969bc9e089d93abf232c6a290fbde0207ca6a2460e9f7af402bbedf03c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA217806/SUPPL/31/2025-09-25",
+      "period": "2025-09-25",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA217806/SUPPL/31/2025-09-25",
+        "application": "NDA217806",
+        "submission": "31",
+        "period": "2025-09-25",
+        "source_id": "b17557ec889ec444af7d",
+        "brand": "ZEPBOUND / ZEPBOUND (AUTOINJECTOR) / ZEPBOUND KWIKPEN",
+        "product_id": "zepbound",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b17557ec889ec444af7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+        "title": "Drugs@FDA NDA217806",
+        "sha256": "5aacc0ae0e419e03a81a2bc84a5e0530df9b87733693e0b269deef65b7b4c33c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA208583/SUPPL/26/2025-10-14",
+      "period": "2025-10-14",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208583",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA208583/SUPPL/26/2025-10-14",
+        "application": "BLA208583",
+        "submission": "26",
+        "period": "2025-10-14",
+        "source_id": "9dc44ec40c468e06f529",
+        "brand": "XULTOPHY 100/3.6",
+        "product_id": null,
+        "molecule_ids": [
+          "liraglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "unverified",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "9dc44ec40c468e06f529",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208583",
+        "title": "Drugs@FDA BLA208583",
+        "sha256": "56beaf74d4a5940b0d358aa70833f7d955087fc7684a2b7ecc54c4d25d2939b1",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA022341/SUPPL/46/2025-10-14",
+      "period": "2025-10-14",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022341",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA022341/SUPPL/46/2025-10-14",
+        "application": "NDA022341",
+        "submission": "46",
+        "period": "2025-10-14",
+        "source_id": "fcce6fc85fceb161ec75",
+        "brand": "VICTOZA",
+        "product_id": "victoza",
+        "molecule_ids": [
+          "liraglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "fcce6fc85fceb161ec75",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022341",
+        "title": "Drugs@FDA NDA022341",
+        "sha256": "06d9a68126c17a7362bcf75ff59ae7d89c91e739dfd7b317fb7c462a941d57cf",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA206321/SUPPL/22/2025-10-14",
+      "period": "2025-10-14",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206321",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA206321/SUPPL/22/2025-10-14",
+        "application": "NDA206321",
+        "submission": "22",
+        "period": "2025-10-14",
+        "source_id": "4ba75a6525fbcf79160a",
+        "brand": "SAXENDA",
+        "product_id": "saxenda",
+        "molecule_ids": [
+          "liraglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "4ba75a6525fbcf79160a",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206321",
+        "title": "Drugs@FDA NDA206321",
+        "sha256": "697a271b0edfc34d34d0f7525bd7d9e74f941ef50d267c5f633d888f5bfd78d5",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA209637/SUPPL/35/2025-10-14",
+      "period": "2025-10-14",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA209637/SUPPL/35/2025-10-14",
+        "application": "NDA209637",
+        "submission": "35",
+        "period": "2025-10-14",
+        "source_id": "9ec428dc6f449551bf56",
+        "brand": "OZEMPIC",
+        "product_id": "ozempic",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "9ec428dc6f449551bf56",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+        "title": "Drugs@FDA NDA209637",
+        "sha256": "9f2a7caba5d11b94e1e975f84c296539bdc89039bf0e43887c394c2034101333",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA209637/SUPPL/37/2025-10-14",
+      "period": "2025-10-14",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA209637/SUPPL/37/2025-10-14",
+        "application": "NDA209637",
+        "submission": "37",
+        "period": "2025-10-14",
+        "source_id": "9ec428dc6f449551bf56",
+        "brand": "OZEMPIC",
+        "product_id": "ozempic",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "9ec428dc6f449551bf56",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+        "title": "Drugs@FDA NDA209637",
+        "sha256": "9f2a7caba5d11b94e1e975f84c296539bdc89039bf0e43887c394c2034101333",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215256/SUPPL/26/2025-10-14",
+      "period": "2025-10-14",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215256/SUPPL/26/2025-10-14",
+        "application": "NDA215256",
+        "submission": "26",
+        "period": "2025-10-14",
+        "source_id": "b05d29c14daa1b8fb931",
+        "brand": "WEGOVY / WEGOVY FLEXTOUCH / WEGOVY HD",
+        "product_id": "wegovy",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b05d29c14daa1b8fb931",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+        "title": "Drugs@FDA NDA215256",
+        "sha256": "59078e3b14dc11d327a56f7d873fece8a1bcaf97ec04095580c647f9f739ac86",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA213051/SUPPL/24/2025-10-17",
+      "period": "2025-10-17",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA213051/SUPPL/24/2025-10-17",
+        "application": "NDA213051",
+        "submission": "24",
+        "period": "2025-10-17",
+        "source_id": "905c76ad9027c087bcf6",
+        "brand": "OZEMPIC / RYBELSUS",
+        "product_id": null,
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "905c76ad9027c087bcf6",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+        "title": "Drugs@FDA NDA213051",
+        "sha256": "d99793f3bad64f77b11dcef768f0f8243ad6d1ad66c9d2328c33c5eff5f4d291",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA213051/SUPPL/28/2025-10-17",
+      "period": "2025-10-17",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA213051/SUPPL/28/2025-10-17",
+        "application": "NDA213051",
+        "submission": "28",
+        "period": "2025-10-17",
+        "source_id": "905c76ad9027c087bcf6",
+        "brand": "OZEMPIC / RYBELSUS",
+        "product_id": null,
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "905c76ad9027c087bcf6",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+        "title": "Drugs@FDA NDA213051",
+        "sha256": "d99793f3bad64f77b11dcef768f0f8243ad6d1ad66c9d2328c33c5eff5f4d291",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA213051/SUPPL/29/2025-10-17",
+      "period": "2025-10-17",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA213051/SUPPL/29/2025-10-17",
+        "application": "NDA213051",
+        "submission": "29",
+        "period": "2025-10-17",
+        "source_id": "905c76ad9027c087bcf6",
+        "brand": "OZEMPIC / RYBELSUS",
+        "product_id": null,
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "905c76ad9027c087bcf6",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+        "title": "Drugs@FDA NDA213051",
+        "sha256": "d99793f3bad64f77b11dcef768f0f8243ad6d1ad66c9d2328c33c5eff5f4d291",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215256/SUPPL/23/2025-11-21",
+      "period": "2025-11-21",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215256/SUPPL/23/2025-11-21",
+        "application": "NDA215256",
+        "submission": "23",
+        "period": "2025-11-21",
+        "source_id": "b05d29c14daa1b8fb931",
+        "brand": "WEGOVY / WEGOVY FLEXTOUCH / WEGOVY HD",
+        "product_id": "wegovy",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b05d29c14daa1b8fb931",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+        "title": "Drugs@FDA NDA215256",
+        "sha256": "59078e3b14dc11d327a56f7d873fece8a1bcaf97ec04095580c647f9f739ac86",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215866/SUPPL/39/2025-12-19",
+      "period": "2025-12-19",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215866/SUPPL/39/2025-12-19",
+        "application": "NDA215866",
+        "submission": "39",
+        "period": "2025-12-19",
+        "source_id": "2bcff68dd24708481949",
+        "brand": "MOUNJARO / MOUNJARO (AUTOINJECTOR) / MOUNJARO KWIKPEN",
+        "product_id": "mounjaro",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "2bcff68dd24708481949",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+        "title": "Drugs@FDA NDA215866",
+        "sha256": "9deb27969bc9e089d93abf232c6a290fbde0207ca6a2460e9f7af402bbedf03c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA218316/ORIG/1/2025-12-22",
+      "period": "2025-12-22",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218316",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA218316/ORIG/1/2025-12-22",
+        "application": "NDA218316",
+        "submission": "1",
+        "period": "2025-12-22",
+        "source_id": "58a2637394d76f5375f3",
+        "brand": "WEGOVY",
+        "product_id": "wegovy-pill",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "initial",
+        "category": "labelled brand",
+        "scope": "Type 3 - New Dosage Form",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "58a2637394d76f5375f3",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218316",
+        "title": "Drugs@FDA NDA218316",
+        "sha256": "323fd9a22a45ef99d7cdb3238f10350fe196bbe470f13ffb85e75402dee7a9af",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215866/SUPPL/41/2026-01-07",
+      "period": "2026-01-07",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215866/SUPPL/41/2026-01-07",
+        "application": "NDA215866",
+        "submission": "41",
+        "period": "2026-01-07",
+        "source_id": "2bcff68dd24708481949",
+        "brand": "MOUNJARO / MOUNJARO (AUTOINJECTOR) / MOUNJARO KWIKPEN",
+        "product_id": "mounjaro",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Manufacturing (CMC)",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "2bcff68dd24708481949",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+        "title": "Drugs@FDA NDA215866",
+        "sha256": "9deb27969bc9e089d93abf232c6a290fbde0207ca6a2460e9f7af402bbedf03c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA217806/SUPPL/37/2026-01-07",
+      "period": "2026-01-07",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA217806/SUPPL/37/2026-01-07",
+        "application": "NDA217806",
+        "submission": "37",
+        "period": "2026-01-07",
+        "source_id": "b17557ec889ec444af7d",
+        "brand": "ZEPBOUND / ZEPBOUND (AUTOINJECTOR) / ZEPBOUND KWIKPEN",
+        "product_id": "zepbound",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Manufacturing (CMC)",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b17557ec889ec444af7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+        "title": "Drugs@FDA NDA217806",
+        "sha256": "5aacc0ae0e419e03a81a2bc84a5e0530df9b87733693e0b269deef65b7b4c33c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215866/SUPPL/9/2026-01-20",
+      "period": "2026-01-20",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215866/SUPPL/9/2026-01-20",
+        "application": "NDA215866",
+        "submission": "9",
+        "period": "2026-01-20",
+        "source_id": "2bcff68dd24708481949",
+        "brand": "MOUNJARO / MOUNJARO (AUTOINJECTOR) / MOUNJARO KWIKPEN",
+        "product_id": "mounjaro",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "2bcff68dd24708481949",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+        "title": "Drugs@FDA NDA215866",
+        "sha256": "9deb27969bc9e089d93abf232c6a290fbde0207ca6a2460e9f7af402bbedf03c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA217806/SUPPL/2/2026-01-20",
+      "period": "2026-01-20",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA217806/SUPPL/2/2026-01-20",
+        "application": "NDA217806",
+        "submission": "2",
+        "period": "2026-01-20",
+        "source_id": "b17557ec889ec444af7d",
+        "brand": "ZEPBOUND / ZEPBOUND (AUTOINJECTOR) / ZEPBOUND KWIKPEN",
+        "product_id": "zepbound",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b17557ec889ec444af7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+        "title": "Drugs@FDA NDA217806",
+        "sha256": "5aacc0ae0e419e03a81a2bc84a5e0530df9b87733693e0b269deef65b7b4c33c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215256/SUPPL/30/2026-01-29",
+      "period": "2026-01-29",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215256/SUPPL/30/2026-01-29",
+        "application": "NDA215256",
+        "submission": "30",
+        "period": "2026-01-29",
+        "source_id": "b05d29c14daa1b8fb931",
+        "brand": "WEGOVY / WEGOVY FLEXTOUCH / WEGOVY HD",
+        "product_id": "wegovy",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b05d29c14daa1b8fb931",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+        "title": "Drugs@FDA NDA215256",
+        "sha256": "59078e3b14dc11d327a56f7d873fece8a1bcaf97ec04095580c647f9f739ac86",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA218316/SUPPL/2/2026-01-29",
+      "period": "2026-01-29",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218316",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA218316/SUPPL/2/2026-01-29",
+        "application": "NDA218316",
+        "submission": "2",
+        "period": "2026-01-29",
+        "source_id": "58a2637394d76f5375f3",
+        "brand": "WEGOVY",
+        "product_id": "wegovy-pill",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "58a2637394d76f5375f3",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218316",
+        "title": "Drugs@FDA NDA218316",
+        "sha256": "323fd9a22a45ef99d7cdb3238f10350fe196bbe470f13ffb85e75402dee7a9af",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA213051/SUPPL/30/2026-01-30",
+      "period": "2026-01-30",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA213051/SUPPL/30/2026-01-30",
+        "application": "NDA213051",
+        "submission": "30",
+        "period": "2026-01-30",
+        "source_id": "905c76ad9027c087bcf6",
+        "brand": "OZEMPIC / RYBELSUS",
+        "product_id": null,
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "905c76ad9027c087bcf6",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+        "title": "Drugs@FDA NDA213051",
+        "sha256": "d99793f3bad64f77b11dcef768f0f8243ad6d1ad66c9d2328c33c5eff5f4d291",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA206321/SUPPL/25/2026-02-25",
+      "period": "2026-02-25",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206321",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA206321/SUPPL/25/2026-02-25",
+        "application": "NDA206321",
+        "submission": "25",
+        "period": "2026-02-25",
+        "source_id": "4ba75a6525fbcf79160a",
+        "brand": "SAXENDA",
+        "product_id": "saxenda",
+        "molecule_ids": [
+          "liraglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "4ba75a6525fbcf79160a",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206321",
+        "title": "Drugs@FDA NDA206321",
+        "sha256": "697a271b0edfc34d34d0f7525bd7d9e74f941ef50d267c5f633d888f5bfd78d5",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215256/SUPPL/33/2026-02-25",
+      "period": "2026-02-25",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215256/SUPPL/33/2026-02-25",
+        "application": "NDA215256",
+        "submission": "33",
+        "period": "2026-02-25",
+        "source_id": "b05d29c14daa1b8fb931",
+        "brand": "WEGOVY / WEGOVY FLEXTOUCH / WEGOVY HD",
+        "product_id": "wegovy",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b05d29c14daa1b8fb931",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+        "title": "Drugs@FDA NDA215256",
+        "sha256": "59078e3b14dc11d327a56f7d873fece8a1bcaf97ec04095580c647f9f739ac86",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA217806/SUPPL/42/2026-02-25",
+      "period": "2026-02-25",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA217806/SUPPL/42/2026-02-25",
+        "application": "NDA217806",
+        "submission": "42",
+        "period": "2026-02-25",
+        "source_id": "b17557ec889ec444af7d",
+        "brand": "ZEPBOUND / ZEPBOUND (AUTOINJECTOR) / ZEPBOUND KWIKPEN",
+        "product_id": "zepbound",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b17557ec889ec444af7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+        "title": "Drugs@FDA NDA217806",
+        "sha256": "5aacc0ae0e419e03a81a2bc84a5e0530df9b87733693e0b269deef65b7b4c33c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA218316/SUPPL/4/2026-02-25",
+      "period": "2026-02-25",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218316",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA218316/SUPPL/4/2026-02-25",
+        "application": "NDA218316",
+        "submission": "4",
+        "period": "2026-02-25",
+        "source_id": "58a2637394d76f5375f3",
+        "brand": "WEGOVY",
+        "product_id": "wegovy-pill",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "58a2637394d76f5375f3",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218316",
+        "title": "Drugs@FDA NDA218316",
+        "sha256": "323fd9a22a45ef99d7cdb3238f10350fe196bbe470f13ffb85e75402dee7a9af",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA125469/SUPPL/65/2026-03-12",
+      "period": "2026-03-12",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125469",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125469/SUPPL/65/2026-03-12",
+        "application": "BLA125469",
+        "submission": "65",
+        "period": "2026-03-12",
+        "source_id": "f7ff3c1ab3e4036ad158",
+        "brand": "TRULICITY",
+        "product_id": "trulicity",
+        "molecule_ids": [
+          "dulaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "f7ff3c1ab3e4036ad158",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125469",
+        "title": "Drugs@FDA BLA125469",
+        "sha256": "0ba920a5d0e333801edde88f9568a9ad712972caae389bc4fd120a08856edde3",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA208471/SUPPL/12/2026-03-12",
+      "period": "2026-03-12",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208471",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA208471/SUPPL/12/2026-03-12",
+        "application": "BLA208471",
+        "submission": "12",
+        "period": "2026-03-12",
+        "source_id": "8a08cb5ba791b3caace7",
+        "brand": "ADLYXIN",
+        "product_id": "adlyxin",
+        "molecule_ids": [
+          "lixisenatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "8a08cb5ba791b3caace7",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208471",
+        "title": "Drugs@FDA BLA208471",
+        "sha256": "73fad2f6817d9ec1fc741c6d0621a24b129e74040189d8ae803234cadda2250b",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA208673/SUPPL/23/2026-03-12",
+      "period": "2026-03-12",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208673",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA208673/SUPPL/23/2026-03-12",
+        "application": "BLA208673",
+        "submission": "23",
+        "period": "2026-03-12",
+        "source_id": "50bf40a37a22cfe8db7d",
+        "brand": "SOLIQUA 100/33",
+        "product_id": null,
+        "molecule_ids": [
+          "lixisenatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "unverified",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "50bf40a37a22cfe8db7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208673",
+        "title": "Drugs@FDA BLA208673",
+        "sha256": "ddc215997b955b26bce1f6db1916e2a31bb0e073edc6ad52a6e9ad52d5b0a44c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215256/SUPPL/29/2026-03-19",
+      "period": "2026-03-19",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215256/SUPPL/29/2026-03-19",
+        "application": "NDA215256",
+        "submission": "29",
+        "period": "2026-03-19",
+        "source_id": "b05d29c14daa1b8fb931",
+        "brand": "WEGOVY / WEGOVY FLEXTOUCH / WEGOVY HD",
+        "product_id": "wegovy",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b05d29c14daa1b8fb931",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+        "title": "Drugs@FDA NDA215256",
+        "sha256": "59078e3b14dc11d327a56f7d873fece8a1bcaf97ec04095580c647f9f739ac86",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA218316/SUPPL/5/2026-03-19",
+      "period": "2026-03-19",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218316",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA218316/SUPPL/5/2026-03-19",
+        "application": "NDA218316",
+        "submission": "5",
+        "period": "2026-03-19",
+        "source_id": "58a2637394d76f5375f3",
+        "brand": "WEGOVY",
+        "product_id": "wegovy-pill",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "58a2637394d76f5375f3",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218316",
+        "title": "Drugs@FDA NDA218316",
+        "sha256": "323fd9a22a45ef99d7cdb3238f10350fe196bbe470f13ffb85e75402dee7a9af",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA220934/ORIG/1/2026-04-01",
+      "period": "2026-04-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220934",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA220934/ORIG/1/2026-04-01",
+        "application": "NDA220934",
+        "submission": "1",
+        "period": "2026-04-01",
+        "source_id": "15b56822904a3e720d55",
+        "brand": "FOUNDAYO",
+        "product_id": "foundayo",
+        "molecule_ids": [],
+        "region": "US",
+        "action_kind": "initial",
+        "category": "labelled brand",
+        "scope": "Type 1 - New Molecular Entity",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "15b56822904a3e720d55",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220934",
+        "title": "Drugs@FDA NDA220934",
+        "sha256": "44dbf6b643f0eb064b898adc81bb9b9acc59ad4267ca0ec134674d427e19653a",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA217806/SUPPL/50/2026-04-22",
+      "period": "2026-04-22",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA217806/SUPPL/50/2026-04-22",
+        "application": "NDA217806",
+        "submission": "50",
+        "period": "2026-04-22",
+        "source_id": "b17557ec889ec444af7d",
+        "brand": "ZEPBOUND / ZEPBOUND (AUTOINJECTOR) / ZEPBOUND KWIKPEN",
+        "product_id": "zepbound",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b17557ec889ec444af7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+        "title": "Drugs@FDA NDA217806",
+        "sha256": "5aacc0ae0e419e03a81a2bc84a5e0530df9b87733693e0b269deef65b7b4c33c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA209637/SUPPL/39/2026-05-05",
+      "period": "2026-05-05",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA209637/SUPPL/39/2026-05-05",
+        "application": "NDA209637",
+        "submission": "39",
+        "period": "2026-05-05",
+        "source_id": "9ec428dc6f449551bf56",
+        "brand": "OZEMPIC",
+        "product_id": "ozempic",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Manufacturing (CMC)",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "9ec428dc6f449551bf56",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+        "title": "Drugs@FDA NDA209637",
+        "sha256": "9f2a7caba5d11b94e1e975f84c296539bdc89039bf0e43887c394c2034101333",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215256/SUPPL/31/2026-05-05",
+      "period": "2026-05-05",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215256/SUPPL/31/2026-05-05",
+        "application": "NDA215256",
+        "submission": "31",
+        "period": "2026-05-05",
+        "source_id": "b05d29c14daa1b8fb931",
+        "brand": "WEGOVY / WEGOVY FLEXTOUCH / WEGOVY HD",
+        "product_id": "wegovy",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Manufacturing (CMC)",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b05d29c14daa1b8fb931",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+        "title": "Drugs@FDA NDA215256",
+        "sha256": "59078e3b14dc11d327a56f7d873fece8a1bcaf97ec04095580c647f9f739ac86",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA218316/SUPPL/3/2026-05-05",
+      "period": "2026-05-05",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218316",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA218316/SUPPL/3/2026-05-05",
+        "application": "NDA218316",
+        "submission": "3",
+        "period": "2026-05-05",
+        "source_id": "58a2637394d76f5375f3",
+        "brand": "WEGOVY",
+        "product_id": "wegovy-pill",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "58a2637394d76f5375f3",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218316",
+        "title": "Drugs@FDA NDA218316",
+        "sha256": "323fd9a22a45ef99d7cdb3238f10350fe196bbe470f13ffb85e75402dee7a9af",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA209637/SUPPL/38/2026-06-01",
+      "period": "2026-06-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA209637/SUPPL/38/2026-06-01",
+        "application": "NDA209637",
+        "submission": "38",
+        "period": "2026-06-01",
+        "source_id": "9ec428dc6f449551bf56",
+        "brand": "OZEMPIC",
+        "product_id": "ozempic",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "9ec428dc6f449551bf56",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+        "title": "Drugs@FDA NDA209637",
+        "sha256": "9f2a7caba5d11b94e1e975f84c296539bdc89039bf0e43887c394c2034101333",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA206321/SUPPL/24/2026-06-02",
+      "period": "2026-06-02",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206321",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA206321/SUPPL/24/2026-06-02",
+        "application": "NDA206321",
+        "submission": "24",
+        "period": "2026-06-02",
+        "source_id": "4ba75a6525fbcf79160a",
+        "brand": "SAXENDA",
+        "product_id": "saxenda",
+        "molecule_ids": [
+          "liraglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "4ba75a6525fbcf79160a",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206321",
+        "title": "Drugs@FDA NDA206321",
+        "sha256": "697a271b0edfc34d34d0f7525bd7d9e74f941ef50d267c5f633d888f5bfd78d5",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215256/SUPPL/25/2026-06-18",
+      "period": "2026-06-18",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215256/SUPPL/25/2026-06-18",
+        "application": "NDA215256",
+        "submission": "25",
+        "period": "2026-06-18",
+        "source_id": "b05d29c14daa1b8fb931",
+        "brand": "WEGOVY / WEGOVY FLEXTOUCH / WEGOVY HD",
+        "product_id": "wegovy",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Manufacturing (CMC)",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b05d29c14daa1b8fb931",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215256",
+        "title": "Drugs@FDA NDA215256",
+        "sha256": "59078e3b14dc11d327a56f7d873fece8a1bcaf97ec04095580c647f9f739ac86",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA218316/SUPPL/7/2026-06-18",
+      "period": "2026-06-18",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218316",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA218316/SUPPL/7/2026-06-18",
+        "application": "NDA218316",
+        "submission": "7",
+        "period": "2026-06-18",
+        "source_id": "58a2637394d76f5375f3",
+        "brand": "WEGOVY",
+        "product_id": "wegovy-pill",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "58a2637394d76f5375f3",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218316",
+        "title": "Drugs@FDA NDA218316",
+        "sha256": "323fd9a22a45ef99d7cdb3238f10350fe196bbe470f13ffb85e75402dee7a9af",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA220934/SUPPL/3/2026-08-04",
+      "period": "2026-08-04",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220934",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA220934/SUPPL/3/2026-08-04",
+        "application": "NDA220934",
+        "submission": "3",
+        "period": "2026-08-04",
+        "source_id": "15b56822904a3e720d55",
+        "brand": "FOUNDAYO",
+        "product_id": "foundayo",
+        "molecule_ids": [],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "15b56822904a3e720d55",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220934",
+        "title": "Drugs@FDA NDA220934",
+        "sha256": "44dbf6b643f0eb064b898adc81bb9b9acc59ad4267ca0ec134674d427e19653a",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA217806/SUPPL/41/2026-08-26",
+      "period": "2026-08-26",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA217806/SUPPL/41/2026-08-26",
+        "application": "NDA217806",
+        "submission": "41",
+        "period": "2026-08-26",
+        "source_id": "b17557ec889ec444af7d",
+        "brand": "ZEPBOUND / ZEPBOUND (AUTOINJECTOR) / ZEPBOUND KWIKPEN",
+        "product_id": "zepbound",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "b17557ec889ec444af7d",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806",
+        "title": "Drugs@FDA NDA217806",
+        "sha256": "5aacc0ae0e419e03a81a2bc84a5e0530df9b87733693e0b269deef65b7b4c33c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA209637/SUPPL/44/2026-08-27",
+      "period": "2026-08-27",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA209637/SUPPL/44/2026-08-27",
+        "application": "NDA209637",
+        "submission": "44",
+        "period": "2026-08-27",
+        "source_id": "9ec428dc6f449551bf56",
+        "brand": "OZEMPIC",
+        "product_id": "ozempic",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "9ec428dc6f449551bf56",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
+        "title": "Drugs@FDA NDA209637",
+        "sha256": "9f2a7caba5d11b94e1e975f84c296539bdc89039bf0e43887c394c2034101333",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215866/SUPPL/44/2026-08-27",
+      "period": "2026-08-27",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215866/SUPPL/44/2026-08-27",
+        "application": "NDA215866",
+        "submission": "44",
+        "period": "2026-08-27",
+        "source_id": "2bcff68dd24708481949",
+        "brand": "MOUNJARO / MOUNJARO (AUTOINJECTOR) / MOUNJARO KWIKPEN",
+        "product_id": "mounjaro",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "2bcff68dd24708481949",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+        "title": "Drugs@FDA NDA215866",
+        "sha256": "9deb27969bc9e089d93abf232c6a290fbde0207ca6a2460e9f7af402bbedf03c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA215866/SUPPL/45/2026-08-27",
+      "period": "2026-08-27",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA215866/SUPPL/45/2026-08-27",
+        "application": "NDA215866",
+        "submission": "45",
+        "period": "2026-08-27",
+        "source_id": "2bcff68dd24708481949",
+        "brand": "MOUNJARO / MOUNJARO (AUTOINJECTOR) / MOUNJARO KWIKPEN",
+        "product_id": "mounjaro",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "2bcff68dd24708481949",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
+        "title": "Drugs@FDA NDA215866",
+        "sha256": "9deb27969bc9e089d93abf232c6a290fbde0207ca6a2460e9f7af402bbedf03c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    }
+  ]
+}
