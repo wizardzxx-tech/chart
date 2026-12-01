@@ -57,8 +57,11 @@ export async function verifyAuditRepairs(page, url, check) {
       }
     });
     await jump('ophthalmology/');
+    await page.locator('#network-changes tr').first().waitFor();
     await page.locator('#network-metric').selectOption('heshi');
-    const cells = await page.locator('#network-changes tr').filter({hasText:'何氏眼科'}).locator('td').allTextContents();
+    const heshi = page.locator('#network-changes tr').filter({hasText:'何氏眼科'});
+    await heshi.waitFor();
+    const cells = await heshi.locator('td').allTextContents();
     assert.deepEqual(cells.slice(0,3),['2026-06-30','121','口径不同']);
     const {points,edges} = await page.evaluate(() => window.__auditPaths);
     const [a,b,c] = points.slice(-3);

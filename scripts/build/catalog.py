@@ -350,7 +350,7 @@ def sector_history(catalog, read, dashboard):
                     before = str(int(row['end'][:4])-1)+row['end'][4:]
                     prior = next((p for p in rows if p['end']==before),None)
                     change,note = delta(row[field],prior.get(field) if prior else None,'%')
-                    if prior and (row.get('scope_break') or row.get('scope') != prior.get('scope') or row['detail']!=prior['detail']):
+                    if prior and (row.get('comparisonBasis') != prior.get('comparisonBasis') or row['detail']!=prior['detail']):
                         change,note = None,'机构覆盖范围或披露说明不同'
                     points.append({'p':row['end'],'v':row[field],'source':row['url'],'tier':1,'change':change,
                                    'quality':row['detail'],'change_state':note})
