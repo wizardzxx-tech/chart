@@ -3,3 +3,13 @@
 @media(max-width:900px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.summary{gap:6px}.stat{padding:8px}.stat strong{font-size:1.1rem}.chart{min-height:320px}.controls{column-gap:7px}.controls select{max-width:150px}.panel{margin-bottom:9px}}
 .checks{position:absolute;z-index:20;min-width:160px;max-height:30vh;overflow:auto;background:white;border:1px solid var(--line);padding:7px 12px;box-shadow:0 4px 14px #122a341d}.controls summary{font-size:.83rem;padding:6px 9px;background:white;border:1px solid #bfcfce;border-radius:5px}.js-plotly-plot .plotly .modebar{display:none}
+
+#clinical-filters .clinical-primary{padding-bottom:6px}
+#clinical-filters .clinical-advanced{margin:2px 0 8px}
+#clinical-filters .clinical-advanced>summary{font-size:13px;width:fit-content;background:#f7f9fa;border:1px solid #d8e2e5;border-radius:4px;padding:5px 9px}
+.clinical-context{min-height:1.45em;font-size:12px;margin:5px 0 3px}
+#efficacy-chart{width:100%;min-width:0}
+@media(max-width:599px){
+  #clinical-filters .clinical-primary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #clinical-filters .clinical-primary select{max-width:100%;width:100%}
+}

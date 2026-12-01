@@ -21,6 +21,7 @@ class InnovativeDataTests(unittest.TestCase):
         self.assertEqual(aliases["ozempic"],aliases["wegovy"])
         self.assertEqual(aliases["ly3298176"],aliases["zepbound"])
         self.assertEqual(aliases["gzr18"],"bofanglutide")
+        self.assertEqual(aliases["vct220"],aliases["cx11"])
 
     def test_cross_registration_dedupes_only_matching_scope(self):
         row={"id":"NCT00000001","registry_ids":["NCT00000001","CTR00000001"],
@@ -50,9 +51,25 @@ class InnovativeDataTests(unittest.TestCase):
         sem=next(r for r in eligible if r["arm_id"]=="NCT03548935/sema24" and r["estimand"]=="treatment policy")
         self.assertEqual((sem["value"],sem["low"],sem["high"],sem["week"]),(-12.4,-13.4,-11.5,68))
         digital=[r for r in eligible if r["origin"]=="digitized"]
-        self.assertEqual(len(digital),23)
+        self.assertEqual(sum(r["series_role"]=="benchmark" for r in digital),23)
         self.assertTrue(all(r["estimand"]=="observed visit mean" and "low" not in r for r in digital))
         self.assertFalse(any(r["arm_id"].startswith("NCT05822830") for r in eligible))
+
+    def test_report_data_preserves_estimands_and_source_differences(self):
+        results=self.db["trial_results"]
+        contrasts=lambda arm:{r["estimand"]:r["value"] for r in results
+                              if r["arm_id"]==arm and r["metric"]=="placebo_adjusted_weight"}
+        self.assertEqual(contrasts("NCT05869903/o36"),{"efficacy":-11.5,"treatment regimen":-9.1})
+        self.assertEqual(contrasts("NCT05564117/oral-25"),{"trial product":-13.9,"treatment policy":-11.4})
+        self.assertEqual(contrasts("NCT06841445/main-dose3"),{"efficacy":-9.8,"treatment policy":-9.3})
+        old=next(r for r in results if r["arm_id"]=="NCT05869903/o6" and r.get("previous_versions"))
+        self.assertEqual((old["value"],old["previous_versions"][0]["value"]),(-5.5,-5.4))
+        xw014=[r for r in results if r["arm_id"].startswith("NCT05579314")]
+        self.assertEqual({r["metric"] for r in xw014},{"weight"})
+        self.assertIn(-5.57,{r["value"] for r in xw014})
+        vct=[r for r in results if r["arm_id"]=="NCT06569355/main-dose4" and r["metric"]=="placebo_adjusted_weight"]
+        self.assertEqual(next(r["value"] for r in vct if r["origin"]=="published"),-8.11)
+        self.assertEqual([r["week"] for r in sorted(vct,key=lambda r:r["week"]) if r["series_role"]=="visit-curve"],[0,2,4,6,8,12,16])
 
     def test_estimated_catalysts_and_license_amounts(self):
         future=events(self.db["trials"],date(2026,12,1))

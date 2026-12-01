@@ -2374,6 +2374,7 @@ datasets:
   - v2/innovative-drugs/data/targets.json
   - v2/innovative-drugs/data/trial_arms.json
   - v2/innovative-drugs/data/trial_results.json
+  - v2/innovative-drugs/data/clinical_china_evidence.json
   - v2/innovative-drugs/data/trials.json
   - v2/innovative-drugs/data/utilization_pricing.json
   - v2/innovative-drugs/summary.json

@@ -159,6 +159,7 @@ def build(site,today=None):
         if r["region"]=="CN" and r.get("indication_id")=="obesity" and r["action_kind"] in ("initial","indication_expansion"):
             development[ids["products"][r["product_id"]]["molecule_id"]]="approved"
     clinical_sources={r["source_id"] for r in db["trial_results"]}
+    clinical_sources.update(r["development_source_id"] for r in db["trial_results"] if r.get("development_source_id"))
     sales_sources={r["source_id"] for r in db["product_sales"]}
     target_ids={r["trial_id"] for r in db["trial_arms"]}
     clinical_trials=[{**r,"short":short_title(r,db["trial_arms"],db["trial_results"],src)} for r in db["trials"] if r["id"] in target_ids]

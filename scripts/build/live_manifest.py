@@ -20,7 +20,8 @@ if (site/"v2/catalog/snapshots.json").exists():
 innovative=(site/"v2/innovative-drugs/summary.json").exists()
 if innovative:
     files.extend("innovative-drugs/"+p for p in ("summary.json","index.html","glp1/index.html","glp1/tracker.js",
-                                                "clinical-benchmark.js","data/product_sales.json","data/trial_results.json"))
+                                                "clinical-benchmark.js","clinical-report-layout.js","data/clinical_china_evidence.json",
+                                                "data/product_sales.json","data/trial_results.json"))
     files.extend(str(p.relative_to(site/"v2")) for p in (site/"v2/innovative-drugs/data").glob("*-[0-9].json"))
 hashes={f"v2/{x}":sha256((site/"v2"/x).read_bytes()).hexdigest() for x in files if (site/"v2"/x).exists()}
 

@@ -79,7 +79,8 @@ def validate(db):
     registry_ids = set()
     for name, links in TABLES.items():
         for row in db[name]:
-            for field, table in {**links, "source_id": "sources", "fx_source_id": "sources"}.items():
+            for field, table in {**links, "source_id": "sources", "fx_source_id": "sources",
+                                 "development_source_id": "sources"}.items():
                 val = row.get(field)
                 if val is not None and val not in by_id[table]:
                     raise ValueError(f"Broken {name}.{field} for {row['id']}")
