@@ -45,7 +45,7 @@ export async function mountClinical(meta,subset){
   const estimands=Array.from(new Set(rows.map(r=>r.estimand)),v=>[v,estimateLabel(v)]);
   el('clinical-filters').innerHTML=`<div class="controls clinical-primary">${[
     option('clinical-route','给药方式',[all(),...routeNames],'all'),
-    option('clinical-population','人群',[['obesity-no-t2d',groups['obesity-no-t2d']],['obesity-t2d',groups['obesity-t2d']],
+    option('clinical-population','人群',[['obesity-no-t2d',groups['obesity-no-t2d']],['obesity-t2d','T2D（含超重或肥胖人群）'],
       all('全部人群'),...Object.entries(groups).filter(([key])=>!['obesity-no-t2d','obesity-t2d'].includes(key))],'obesity-no-t2d'),
     option('clinical-metric','体重指标',[['placebo_adjusted_weight','安慰剂调整后'],['weight','绝对减重']], 'placebo_adjusted_weight'),
     option('clinical-presentation','展示模式',[['report','Report View'],['explorer','Interactive Explorer']], 'report'),
@@ -111,7 +111,9 @@ export async function mountClinical(meta,subset){
   const phaseLabel=r=>r.study_phase||(r.trial?.phases||[]).map(p=>phaseNames[p]).filter(Boolean).join('/')||'阶段未披露';
   const unitLabel=r=>r.unit==='百分点'?' pp':r.unit==='%'?'%':` ${r.unit}`;
   const basisNote=()=>{
-    if(strict())return '严格可比要求同人群、同一估计策略及相同治疗周数。';
+    if(strict())return filter('population')==='obesity-t2d'
+      ?'严格可比仅纳入超重或肥胖合并 T2D 的人群，并要求估计策略及治疗周数相同。'
+      :'严格可比要求同人群、同一估计策略及相同治疗周数。';
     return filter('estimand')==='primary'?'默认每组每时间点显示一个估计。跨试验可混用估计策略。':'跨试验描述性比较。';
   };
   const referenceNote=()=>current.some(isBenchmark)
