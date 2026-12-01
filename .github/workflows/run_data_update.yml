@@ -131,7 +131,9 @@ jobs:
           for asset in snapshot ivd-analytics icl-analytics; do
             cp "$RUNNER_TEMP/chart-site/v2/ivd-icl/public-data/$asset.json" v2/ivd-icl/public-data/
           done
-          cp "$RUNNER_TEMP/chart-site/v2/catalog/data.json" v2/catalog/
+          cp "$RUNNER_TEMP/chart-site/v2/catalog/"{data,snapshots}.json v2/catalog/
+          mkdir -p v2/catalog/series
+          cp "$RUNNER_TEMP/chart-site/v2/catalog/series/"*.json v2/catalog/series/
           git add -- v2 logs
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
