@@ -31,3 +31,7 @@
 | 检验收费与产品注册证 | P2 | 部分地区旧价、组合价及正式附件不足。全量有效证仍须查询药监局。[国家药监局数据入口](https://www.nmpa.gov.cn/datasearch/home-index.html) |
 
 研究结构以及统一导出首先用于 IVD & ICL。其他专题沿用现有布局，并纳入独立目录。
+
+## 生产验收
+
+北京时间 2026-12-01 09:53 完成生产快照 [1e294f1](https://github.com/wizardzxx-tech/chart/commit/1e294f113c0de4ca589f7d431f9a6f5bcebc277f) 验收。97 项全部通过，0 失败、0 跳过，包含此前 83 项，以及新增静态资源哈希和 4 组浏览器用例。独立财务、专题、平台合计 121 组勾稽规则本地复跑无差异。云端 16 项程序测试通过，药房对官方公告目录实跑显示暂无新增。浏览器验证了真实 PNG 文件、筛选后的 CSV、政策状态、原始组合规则、加载失败隔离及数据目录。[云端更新与部署](https://github.com/wizardzxx-tech/chart/actions/runs/46556635868) · [线上验证日志](https://github.com/wizardzxx-tech/chart/actions/runs/46556635868/job/142333662013)
