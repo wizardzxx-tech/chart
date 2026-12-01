@@ -2224,3 +2224,162 @@ datasets:
   validation_rules:
   - 区域分别记录访问状态，候选公告及附件哈希进入审核。新增公告不直接修改公开收费及集采数据。
   section: pricing
+
+- dataset_id: innovative.trial-versions
+  topic: innovative-drugs
+  label: 临床登记版本
+  source_name: ClinicalTrials.gov
+  source_url: https://clinicaltrials.gov/api/v2
+  source_format: JSON
+  data_frequency: irregular
+  check_frequency: weekly
+  latest_data_period: —
+  local_data_path: v2/innovative-drugs/public-data/innovative.trial-versions.json
+  updater_script: scripts/updaters/innovative.py
+  adapter: innovative
+  feed: trials
+  automation_level: fully_automated
+  validation_rules:
+  - 源文件哈希、标识唯一、可核查统计期、量纲与证据关联。
+  review_required: false
+  section: datasets
+  view: records
+  chart_binding: true
+  incremental_start: '2015-01-01'
+  max_rows_per_check: 12000
+- dataset_id: innovative.fda-actions
+  topic: innovative-drugs
+  label: FDA 申请审批动作
+  source_name: Drugs@FDA
+  source_url: https://api.fda.gov/drug/drugsfda.json
+  source_format: JSON
+  data_frequency: irregular
+  check_frequency: weekly
+  latest_data_period: —
+  local_data_path: v2/innovative-drugs/public-data/innovative.fda-actions.json
+  updater_script: scripts/updaters/innovative.py
+  adapter: innovative
+  feed: fda
+  automation_level: fully_automated
+  validation_rules:
+  - 源文件哈希、标识唯一、可核查统计期、量纲与证据关联。
+  review_required: false
+  section: datasets
+  view: records
+  chart_binding: true
+  incremental_start: '2024-01-01'
+  max_rows_per_check: 12000
+- dataset_id: innovative.novo-sales
+  topic: innovative-drugs
+  label: 诺和诺德产品报告销售
+  source_name: Novo Nordisk Financial Workbooks
+  source_url: https://www.novonordisk.com/investors/financial-results.html
+  source_format: XLSX
+  data_frequency: quarterly
+  check_frequency: weekly
+  latest_data_period: —
+  local_data_path: v2/innovative-drugs/public-data/innovative.novo-sales.json
+  updater_script: scripts/updaters/innovative.py
+  adapter: innovative
+  feed: novo
+  automation_level: fully_automated
+  validation_rules:
+  - 源文件哈希、标识唯一、可核查统计期、量纲与证据关联。
+  review_required: false
+  section: datasets
+  view: records
+  chart_binding: true
+  incremental_start: '2025-01-01'
+  max_rows_per_check: 12000
+- dataset_id: innovative.cms-partd
+  topic: innovative-drugs
+  label: GLP-1 Medicare Part D
+  source_name: CMS Spending by Drug
+  source_url: https://data.cms.gov/
+  source_format: CSV
+  data_frequency: annual
+  check_frequency: monthly
+  latest_data_period: —
+  local_data_path: v2/innovative-drugs/public-data/innovative.cms-partd.json
+  updater_script: scripts/updaters/innovative.py
+  adapter: innovative
+  feed: cms
+  automation_level: fully_automated
+  validation_rules:
+  - 源文件哈希、标识唯一、可核查统计期、量纲与证据关联。
+  review_required: false
+  section: datasets
+  view: records
+  chart_binding: true
+  incremental_start: '2019-01-01'
+  max_rows_per_check: 12000
+- dataset_id: innovative.discovery
+  topic: innovative-drugs
+  label: 新试验与新分子候选
+  source_name: ClinicalTrials.gov
+  source_url: https://clinicaltrials.gov/api/v2
+  source_format: JSON
+  data_frequency: irregular
+  check_frequency: weekly
+  latest_data_period: —
+  local_data_path: v2/innovative-drugs/data/trials.json
+  updater_script: scripts/updaters/innovative_review.py
+  adapter: innovative_review
+  feed: new-trials
+  automation_level: manual_or_ai_review
+  validation_rules:
+  - 候选按原始版本哈希进入审核。
+  review_required: true
+  section: datasets
+- dataset_id: innovative.lilly-reports
+  topic: innovative-drugs
+  label: 礼来财报发现与待审核
+  source_name: Eli Lilly Quarterly Results
+  source_url: https://investor.lilly.com/financial-information/quarterly-results
+  source_format: XLSX
+  data_frequency: irregular
+  check_frequency: weekly
+  latest_data_period: —
+  local_data_path: v2/innovative-drugs/data/product_sales.json
+  updater_script: scripts/updaters/innovative_review.py
+  adapter: innovative_review
+  feed: lilly-report
+  automation_level: manual_or_ai_review
+  validation_rules:
+  - 候选按原始版本哈希进入审核。
+  review_required: true
+  section: datasets
+- dataset_id: innovative.public-research
+  topic: innovative-drugs
+  label: GLP-1 公开研究底表
+  source_name: 公司财报、完整论文及原始登记
+  source_url: https://clinicaltrials.gov/data-api/api
+  source_format: JSON
+  data_frequency: irregular
+  check_frequency: manual
+  latest_data_period: 2026Q3
+  local_data_path: v2/innovative-drugs/data/molecules.json
+  related_paths:
+  - v2/innovative-drugs/data/catalysts.json
+  - v2/innovative-drugs/data/commercial_rights.json
+  - v2/innovative-drugs/data/companies.json
+  - v2/innovative-drugs/data/indications.json
+  - v2/innovative-drugs/data/licensing_deals.json
+  - v2/innovative-drugs/data/molecule_targets.json
+  - v2/innovative-drugs/data/patent_exclusivity.json
+  - v2/innovative-drugs/data/product_sales.json
+  - v2/innovative-drugs/data/products.json
+  - v2/innovative-drugs/data/regulatory_events.json
+  - v2/innovative-drugs/data/sources.json
+  - v2/innovative-drugs/data/targets.json
+  - v2/innovative-drugs/data/trial_arms.json
+  - v2/innovative-drugs/data/trial_results.json
+  - v2/innovative-drugs/data/trials.json
+  - v2/innovative-drugs/data/utilization_pricing.json
+  - v2/innovative-drugs/summary.json
+  updater_script: null
+  automation_level: manual_or_ai_review
+  validation_rules:
+  - 临床终点、给药剂量、估计策略及来源分版本；销售币种与季别分离。
+  review_required: true
+  section: datasets

@@ -12,6 +12,7 @@ from build.diagnostics import build as diagnostics
 from build.ivd_views import build as ivd_views
 from build.catalog import build as catalog
 from research.review_status import reconcile
+from innovative.publish import build as innovative_drugs
 from research.trade_review import revision_batches
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,6 +48,7 @@ def build(destination):
     (destination / "v2/update-center/trade-review.json").write_text(json.dumps(summary, ensure_ascii=False) + "\n")
     financial_coverage(ROOT,destination)
     operating_coverage(ROOT,destination)
+    innovative_drugs(destination)
     dashboard(ROOT, destination)
     diagnostics(ROOT, destination)
     ivd_views(destination)

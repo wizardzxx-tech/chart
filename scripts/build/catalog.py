@@ -147,14 +147,16 @@ class Catalog:
         kind = 'series' if points else 'unavailable'
         mount = '#research-analytics' if topic in MAIN_ANCHORS else '#macro'
         href = f'../{topic}/?series={ident}{mount}' if topic in MAIN_ANCHORS and points else f'../{topic}/{mount}'
+        if topic == 'innovative-drugs' and points and key.startswith('drug-sales/'):
+            href = f"../innovative-drugs/glp1/?product={quote(key.split('/')[-1])}#sales"
         if topic == 'dashboard' and points:
             href = f'../dashboard/?macro={quote(key,safe="")}#macro-selection'
             title += f' · {frequency}'
-        row = {'id': ident, 'topic': topic, 'sector': self.topics.get(topic, topic), 'title': title, 'company': company, 'ticker': ticker,
+        row = {'id': ident, 'topic': topic, 'sector': self.topics.get(topic, '创新药' if topic=='innovative-drugs' else topic), 'title': title, 'company': company, 'ticker': ticker,
                'frequency': frequency, 'unit': unit, 'currency': currency(unit) if coin is None else coin, 'change_unit': change_unit,
                'scope': scope, 'kind': kind, **coverage(points, frequency), 'target': href,
                'source': points[-1].get('source') if points else None,
-               'original': f'../{topic}/#{anchor or (original if original in TOPIC_ALIASES else MAIN_ANCHORS.get(topic,""))}'}
+               'original': href if topic=='innovative-drugs' else f'../{topic}/#{anchor or (original if original in TOPIC_ALIASES else MAIN_ANCHORS.get(topic,""))}'}
         if points:
             row['updated'] = max((p['updated'] for p in points if p.get('updated')),default=None)
             self.series[topic][ident] = points

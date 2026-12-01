@@ -21,6 +21,7 @@ SECTORS = {
     "insulin": ("胰岛素", ["600867.SH", "603087.SH"]),
     "ivd": ("IVD 上市样本（集团）", ["300832.SZ", "603658.SH", "688575.SH", "300463.SZ", "688468.SH"]),
     "icl": ("ICL 上市样本（集团）", ["603882.SH", "300244.SZ", "301060.SZ"]),
+    "innovative-drugs": ("创新药", []),
 }
 METRICS = {
     "revenue": ("营业收入同比", "%"), "gross_profit": ("毛利润同比", "%"),
@@ -238,6 +239,21 @@ def new_topic_indicators(root):
             for (topic, ticker, metric, label, unit, period, scope), points in groups.items()]
 
 
+def innovative_indicators(site):
+    from innovative.publish import rows as table
+    base = site / "v2/innovative-drugs/data"
+    products = {r["id"]:r for r in table(base/"products.json")}
+    selected = defaultdict(list)
+    for r in table(base/"product_sales.json"):
+        if (r["product_id"] in ("wegovy","mounjaro","zepbound") and r["region"]=="world"
+                and r["window"]=="quarter" and r["basis"]=="reported"):
+            selected[(r["product_id"],r["currency"])].append(point(r["period"],r["million"],r["source"],confidence=1,
+                yoy=r.get("reported_yoy"),yoy_kind="公司公布同比" if r.get("reported_yoy") is not None else None))
+    return [series("drug-sales/"+pid,products[pid]["name"]+" · 全球产品收入",currency+" 百万","季度",
+                   "公司财报报告口径 · 已核实披露", "innovative-drugs", points,comparable=True)
+            for (pid,currency),points in sorted(selected.items())]
+
+
 def build(repo, destination):
     root = repo / "v2"
     statuses = read(root, "update-center/status.json", {}).get("datasets", [])
@@ -250,7 +266,7 @@ def build(repo, destination):
     fin = read(root, FINANCE)
     companies = read(repo, "config/company_registry.json")["companies"]
     metrics = (retail + blood(root) + issuing(root, "blood-products") + issuing(root, "vaccines") +
-               eyes(root) + usa_markets(root) + trade_operating(trade) + new_topic_indicators(root))
+               eyes(root) + usa_markets(root) + trade_operating(trade) + new_topic_indicators(root) + innovative_indicators(destination))
     output = {
         "sectors": [{"id": k, "label": label, "cohort": cohort} for k, (label, cohort) in SECTORS.items()],
         "macro": pooled(root) + medical_services(root) + [r for r in retail if r["id"].startswith("retail/")] + manufacture(root),

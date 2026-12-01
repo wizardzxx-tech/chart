@@ -14,6 +14,14 @@ def paths(spec):
 
 def covered_files(root, datasets):
     declared = {path for row in datasets for path in paths(row)}
+    # A registered manifest also registers its sibling partitions.
+    for name in tuple(declared):
+        path = root / name
+        if path.parent == root / "v2/innovative-drugs/data" and path.is_file() and path.suffix == ".json":
+            parts = json.loads(path.read_text()).get("parts",[])
+            if any(not re.fullmatch(re.escape(path.stem) + r"-[1-9]\d*\.json", part) for part in parts):
+                raise ValueError(f"Invalid partition manifest {name}")
+            declared.update(path.with_name(part).relative_to(root).as_posix() for part in parts)
     topics = {r["topic"] for r in datasets}
     actual = {p.relative_to(root).as_posix() for topic in topics for p in (root / "v2" / topic).rglob("*")
               if p.is_file() and p.suffix in (".json", ".csv", ".zip", ".txt")}

@@ -17,6 +17,11 @@ files.extend(str(x.relative_to(site/"v2")) for x in (site/"v2").glob("*/public-d
 if (site/"v2/catalog/snapshots.json").exists():
     files.extend(["catalog/snapshots.json","assets/research-topic.js","assets/research-series.js","assets/research-section.css"])
     files.extend(str(x.relative_to(site/"v2")) for x in sorted((site/"v2/catalog/series").glob("*.json")))
+innovative=(site/"v2/innovative-drugs/summary.json").exists()
+if innovative:
+    files.extend("innovative-drugs/"+p for p in ("summary.json","index.html","glp1/index.html","glp1/tracker.js",
+                                                "clinical-benchmark.js","data/product_sales.json","data/trial_results.json"))
+    files.extend(str(p.relative_to(site/"v2")) for p in (site/"v2/innovative-drugs/data").glob("*-[0-9].json"))
 hashes={f"v2/{x}":sha256((site/"v2"/x).read_bytes()).hexdigest() for x in files if (site/"v2"/x).exists()}
 
 def rows(path):
@@ -69,7 +74,7 @@ data={"commit":known,"hashes":hashes,
       "fresh_trade":fresh_trade,"reference_trade":reference_trade,
       "operating":next((r for r in reversed(approved_op) if r["metric"]=="plasma_collection"),None),
       "agency":{"period":agency[-1]["period"],"total":agency[-1]["registered_agencies"]} if agency else None,
-      "dashboard": bool(dash), "ivd": (site/"v2/ivd-icl/index.html").exists(),
+      "dashboard": bool(dash), "innovative": innovative, "ivd": (site/"v2/ivd-icl/index.html").exists(),
       "research_standard": (site/"v2/catalog/snapshots.json").exists(),
       "post_audit": (site/"v2/catalog/data.json").exists(),
       "audit": 'id="site-audit"' in (site/"v2/update-center/index.html").read_text()}

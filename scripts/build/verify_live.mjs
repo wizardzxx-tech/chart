@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {readFile,writeFile,appendFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
+import {verifyInnovative} from './verify_innovative.mjs';
 import {verifyDashboard} from './verify_dashboard.mjs';
 import {verifyIVD} from './verify_ivd.mjs';
 import {verifyStandardization} from './verify_standardization.mjs';
@@ -175,6 +176,7 @@ try {
   if (manifest.audit) await verifyAuditRepairs(page, url, check);
 } finally {
   if (manifest.post_audit) await verifyPostAudit(page,url,check);
+  if (manifest.innovative) await verifyInnovative(page,url,check);
   if (manifest.research_standard) await verifyStandardization(page,url,check);
   await browser.close();
 }

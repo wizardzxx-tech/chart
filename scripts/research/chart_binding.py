@@ -9,7 +9,7 @@ def applies(spec, changed):
     adapter=spec.get("adapter")
     if adapter=="finance":
         return bool(changed)
-    if adapter in ("trade_monthly_sources", "nbs_pharma"):
+    if adapter in ("trade_monthly_sources", "nbs_pharma", "innovative"):
         return bool(changed)
     if adapter=="trade_values":
         if spec.get("upstream_frequency")=="M":

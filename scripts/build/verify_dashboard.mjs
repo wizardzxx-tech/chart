@@ -19,7 +19,7 @@ export async function verifyDashboard(page, base, check) {
   const url = (path) => new URL('v2/' + path, base.endsWith('/') ? base : base + '/');
   await check('dashboard/navigation', async () => {
     await page.goto(url('').href, {waitUntil: 'domcontentloaded'});
-    assert.equal(await page.locator('.topic-grid > a[id^="topic-"]').count(), 11);
+    assert.equal(await page.locator('.topic-grid > a[id^="topic-"]').count(), 12);
     assert.equal(await page.locator('main [data-update-center]').count(), 0);
     assert.equal(await page.locator('#data-updates').getAttribute('href'), 'update-center/');
     assert.equal(await page.locator('a[href^="mailto:"]').count(), 0);
@@ -34,7 +34,7 @@ export async function verifyDashboard(page, base, check) {
     assert.equal(await page.locator('#company-content .plot').getAttribute('data-display'), 'growth');
     assert.equal(await page.locator('#export-content .plot').getAttribute('data-display'), 'growth');
     assert.equal(await page.locator('#operating-table tbody tr').count(), (await json(page, url('dashboard/dashboard.json'))).operating.length);
-    return '11 specialist links, independent Update Center, default growth and quarterly revenue';
+    return '12 specialist links, independent Update Center, default growth and quarterly revenue';
   }, true);
 
   const [insurance, financial, overview, nbs, ct, nhc] = await Promise.all([

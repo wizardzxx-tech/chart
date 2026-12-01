@@ -19,6 +19,7 @@ on:
           - medical-devices
           - biosimilars
           - insulin
+          - innovative-drugs
         default: all
       datasets:
         description: 'Optional registry IDs, separated by commas'

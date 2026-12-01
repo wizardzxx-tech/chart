@@ -1,0 +1,128 @@
+"""Normalize public trial registration without treating planned dates as readouts."""
+from hashlib import sha256
+import json
+import re
+
+from innovative.model import key, source
+
+CT_API = "https://clinicaltrials.gov/api/v2"
+ACTIVE = {"RECRUITING", "ACTIVE_NOT_RECRUITING", "NOT_YET_RECRUITING", "ENROLLING_BY_INVITATION"}
+FIELDS = ("NCTId,BriefTitle,OverallStatus,Phase,LeadSponsorName,OrgStudyId,SecondaryId,Condition,"
+          "InterventionName,InterventionOtherName,StartDate,PrimaryCompletionDate,PrimaryCompletionDateType,"
+          "StudyFirstPostDate,LastUpdatePostDate,LocationCountry,StudyType")
+
+
+def terms(molecule):
+    return " OR ".join([molecule["name"], *[a for a in molecule["aliases"] if a.isascii()]])
+
+
+def params(term):
+    return {"query.intr": term, "pageSize": 80, "countTotal": "true", "fields": FIELDS,
+            "query.term": "AREA[StudyType]INTERVENTIONAL"}
+
+
+def pages(http, query):
+    p = dict(query)
+    seen = set()
+    count = None
+    while True:
+        payload = json.loads(http.get(f"{CT_API}/studies", params=p))
+        if payload.get("totalCount") is not None:
+            if count is not None and payload["totalCount"] != count:
+                raise ValueError("ClinicalTrials.gov total changed during pagination")
+            count = payload["totalCount"]
+        for row in payload["studies"]:
+            nct = row["protocolSection"]["identificationModule"]["nctId"]
+            if nct in seen:
+                raise ValueError(f"Duplicate ClinicalTrials.gov page: {nct}")
+            seen.add(nct)
+        yield payload
+        if not (token := payload.get("nextPageToken")):
+            break
+        if token == p.get("pageToken") or len(seen) > 3000:
+            raise ValueError("ClinicalTrials.gov pagination bound exceeded")
+        p["pageToken"] = token
+    if count is not None and len(seen) != count:
+        raise ValueError("ClinicalTrials.gov pagination incomplete")
+
+
+def indication(conditions):
+    text = " ".join(conditions).lower()
+    names = []
+    for identifier, pattern in (
+        ("obesity", r"obes|overweight|weight management"),
+        ("t2d", r"type\s*(?:2|ii)\s+diabetes|diabetes mellitus, type 2|t2d"),
+        ("cvd", r"cardiovascular|heart failure|coronary|atheroscler"),
+        ("ckd", r"kidney disease|ckd|renal impairment"),
+        ("mash", r"steatohepatitis|steatotic liver|nafld|nash|mash"),
+        ("osa", r"obstructive sleep apn|\bosa\b"),
+    ):
+        if re.search(pattern, text):
+            names.append(identifier)
+    return names or ["other"]
+
+
+def normalize(item, aliases):
+    p = item["protocolSection"]
+    identification = p["identificationModule"]
+    if p.get("designModule", {}).get("studyType") != "INTERVENTIONAL":
+        return None, None
+    mapped = set()
+    for arm in p.get("armsInterventionsModule", {}).get("interventions", []):
+        names = [arm["name"], *arm.get("otherNames", [])]
+        for name in names:
+            normalized = key(name)
+            if normalized in aliases:
+                mapped.add(aliases[normalized])
+                continue
+            # Strip the dose only from exact name + numeric strength. Comparator and combination text stays intact.
+            prefix = re.split(r"\s+\d+(?:\.\d+)?\s*(?:mg|mcg|µg|mg/ml)\b", name, maxsplit=1, flags=re.I)
+            if len(prefix)>1 and not prefix[1].strip() and key(prefix[0]) in aliases:
+                mapped.add(aliases[key(prefix[0])])
+    if not mapped:
+        return None, None
+    if "cagrilintide" in mapped and "semaglutide" in mapped and any("cagrisema" in key(x["name"]) for x in p["armsInterventionsModule"]["interventions"]):
+        mapped.add("cagrisema")
+    nct = identification["nctId"]
+    status = p["statusModule"]
+    secondary = [a["id"] for a in identification.get("secondaryIdInfos", []) if a.get("id")]
+    protocol = identification.get("orgStudyIdInfo", {}).get("id")
+    registry_ids = sorted({nct, *[n.upper() for n in [protocol or "", *secondary] if re.fullmatch(r"CTR\d{8,}",n,re.I)]})
+    updated = status.get("lastUpdatePostDateStruct", {}).get("date")
+    raw = json.dumps(item,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+    src = source(f"https://clinicaltrials.gov/study/{nct}", f"ClinicalTrials.gov {nct}",
+                 raw=raw, published=updated, kind="registry", locator="protocolSection (selected fields)")
+    return {"id":nct, "registry_ids":registry_ids, "protocol":protocol,"secondary_ids":secondary,
+            "title":identification["briefTitle"], "molecule_ids":sorted(mapped),
+            "sponsor":p.get("sponsorCollaboratorsModule", {}).get("leadSponsor",{}).get("name"),
+            "indication_ids":indication(p.get("conditionsModule",{}).get("conditions", [])),
+            "conditions":p.get("conditionsModule",{}).get("conditions",[]), "phases":p["designModule"].get("phases",[]),
+            "countries":sorted({a["country"] for a in p.get("contactsLocationsModule",{}).get("locations",[]) if a.get("country")}),
+            "status":status.get("overallStatus"), "first_posted":status.get("studyFirstPostDateStruct",{}).get("date"),
+            "start":status.get("startDateStruct",{}).get("date"),
+            "primary_completion":status.get("primaryCompletionDateStruct",{}).get("date"),
+            "completion_basis":status.get("primaryCompletionDateStruct",{}).get("type"),
+            "updated":updated, "source_id":src["id"], "version":sha256(raw).hexdigest()},src
+
+
+def merge(rows):
+    """Collapse only explicit cross-registration or the same sponsor protocol and disease scope."""
+    grouped = {}
+    seen = {}
+    for row in sorted(rows,key=lambda r:r["id"]):
+        identity = ((key(row["sponsor"]), key(row["protocol"]), tuple(row["indication_ids"]))
+                    if row.get("sponsor") and row.get("protocol") else None)
+        matches={seen[token] for token in [*row["registry_ids"], identity] if token in seen}
+        if len(matches) > 1:
+            raise ValueError(f"Ambiguous cross-registration for {row['id']}")
+        canonical=matches.pop() if matches else row["id"]
+        previous=grouped.get(canonical)
+        if previous:
+            grouped[canonical]={**previous,"registry_ids":sorted(set(previous["registry_ids"]+row["registry_ids"])),
+                                "molecule_ids":sorted(set(previous["molecule_ids"]+row["molecule_ids"]))}
+        else:
+            grouped[canonical]=row
+        for token in [*row["registry_ids"], identity]:
+            if token is not None:
+                seen[token]=canonical
+    return list(grouped.values())

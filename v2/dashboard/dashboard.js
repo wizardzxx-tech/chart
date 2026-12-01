@@ -359,7 +359,7 @@ function momentum() {
     drill(`${sector.label} · ${row.quarter} · ${data.metrics[metric][0]}`, [
       `当期 ${row.period} · 同期 ${prev} · 口径 ${mode === 'ttm' ? 'TTM' : '单季'} · 单位 ${metric === 'gross_margin' ? '%' : metric === 'ccc' ? '天' : '人民币百万元'}`,
       `${formula} 固定样本覆盖 ${v.n}/${v.denominator}。这些数据反映上市集团整体财务。最近更新 ${data.finance_updated?.slice(0, 10) || '暂无'}。`,
-      ...(!sector.cohort.length ? ['该专题暂缺可验证的独立生物类似药分部财务，集团财务仅纳入公司页。'] : []),
+      ...(!sector.cohort.length ? ['该专题暂缺可验证的固定可比财务样本。'] : []),
       `合计或加权值 ${moneyPair(v.current, metric)} ／ ${moneyPair(v.previous, metric)}`,
     ], ['公司', '代码', '当期', '同期', '当期来源', '同期来源'], inputRows);
   }

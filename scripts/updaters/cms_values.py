@@ -17,7 +17,7 @@ from research.checks import unit
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def part_d(raw):
+def part_d(raw, *, classifier=classify):
     columns = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
     years=sorted({column[-4:] for column in columns.fieldnames if re.fullmatch(r"Tot_Spndng_20\d\d",column)})
     if len(years)!=5:
@@ -27,7 +27,7 @@ def part_d(raw):
     for row in columns:
         if row["Mftr_Name"]!="Overall":
             continue
-        molecule=classify(row["Gnrc_Name"])
+        molecule=classifier(row["Gnrc_Name"])
         if not molecule:
             continue
         brand=row["Brnd_Name"]; generic=row["Gnrc_Name"]

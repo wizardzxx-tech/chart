@@ -127,6 +127,8 @@ jobs:
           cp "$RUNNER_TEMP/chart-site/v2/update-center/financial-coverage.json" v2/update-center/
           cp "$RUNNER_TEMP/chart-site/v2/update-center/operating-review.json" v2/update-center/
           cp "$RUNNER_TEMP/chart-site/v2/dashboard/dashboard.json" v2/dashboard/
+          cp "$RUNNER_TEMP/chart-site/v2/innovative-drugs/summary.json" v2/innovative-drugs/
+          cp "$RUNNER_TEMP/chart-site/v2/innovative-drugs/data/"*.json v2/innovative-drugs/data/
           cp "$RUNNER_TEMP/chart-site/v2/ivd-icl/public-data/industry-context.json" v2/ivd-icl/public-data/
           for asset in snapshot ivd-analytics icl-analytics; do
             cp "$RUNNER_TEMP/chart-site/v2/ivd-icl/public-data/$asset.json" v2/ivd-icl/public-data/
