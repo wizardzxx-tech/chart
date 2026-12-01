@@ -90,6 +90,7 @@ function renderCenter(root, datasets) {
       tag.dataset.status = item.status || 'initial'; tag.title = item.status || '';
       cell.append(tag);
       if (item.detail) cell.append(node('span', item.detail, 'update-sub'));
+      if (item.pending_review_tasks > 0) cell.append(node('span', `当前开放 ${item.pending_review_tasks} 条 · 历史修订 ${item.pending_revision_tasks} 条`, 'update-sub'));
       if(item.coverage&&item.subtasks?.length){
         const c=item.coverage;
         const more=node('details');
@@ -266,3 +267,23 @@ async function operatingEvidence() {
 }
 financeEvidence().catch(console.warn);
 operatingEvidence().catch(console.warn);
+
+const tradeReview = document.querySelector('[data-trade-review]');
+if (tradeReview) {
+  tradeReview.append(node('h2','海关历史修订审核批次'));
+  const detail = node('details');
+  const body = node('div');
+  detail.append(node('summary','按来源与原件版本查看待审批次'),body);
+  tradeReview.append(detail);
+  detail.addEventListener('toggle', async () => {
+    if (!detail.open || body.dataset.loaded) return;
+    try {
+      const rows = await evidenceData('trade-review.json');
+      body.replaceChildren(node('p', `${rows.length} 批 · ${rows.reduce((n,r) => n+r.open_tasks,0)} 条开放候选。`),
+        evidenceTable(['数据集','版本／事件','覆盖期','待审条数','原始页面'], rows.map((r) => [r.dataset_id,
+          r.original_sha256 ? `${r.original_sha256.slice(0,12)} · ${formatted(r.event)}` : `待核对原件 · ${formatted(r.event)}`,
+          `${r.first_period} 至 ${r.last_period}`,Number(r.open_tasks).toString(),link('查看该税号',r.source)])));
+      body.dataset.loaded = 'true';
+    } catch {body.textContent = '待审批次暂时无法读取。';}
+  });
+}

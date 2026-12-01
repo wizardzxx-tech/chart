@@ -19,7 +19,11 @@ BRANDS = (
 
 
 def manufacturer_group(name):
-    return next((brand for brand, pat in BRANDS if re.search(pat, name, re.I)), '其他／待映射')
+    extra = {'上海科华生物工程股份有限公司':'科华生物', '基蛋生物科技股份有限公司':'基蛋生物',
+             '北京万泰生物药业股份有限公司':'万泰生物', '圣湘生物科技股份有限公司':'圣湘生物',
+             '北京热景生物技术股份有限公司':'热景生物', '上海之江生物科技股份有限公司':'之江生物'}
+    return next((brand for brand, pat in BRANDS if re.search(pat, name, re.I)),
+                extra.get(name, '其他已识别生产企业' if name.strip() else '未映射企业'))
 
 
 def origin(cert):
@@ -150,16 +154,23 @@ def build(evidence_dir, qh28, output):
     jp=evidence_dir/biochem['file']
     rounds=[
         {'id':'ah28','name':'安徽 28 省联盟 2024 轮次','scope':'青海执行 · 当地医疗机构','period':registry['effective'],
-         'file':registry['quantity_source'],'contracts':raw28,'totals':totals28,'basis':basis,'existing_supply':True},
+         'file':registry['quantity_source'],'supply_source':registry['supply_source'],'contract_source':registry['quantity_source'],
+         'contracts':raw28,'totals':totals28,'basis':basis,'existing_supply':True},
         {'id':'ah25','name':'安徽 25 省联盟 2023 轮次','scope':'青海执行 · 当地医疗机构','period':'2025-02-14',
-         'file':evidence(old['u'],price_25['url'],path),'supply':supply,'contracts':raw,'totals':totals,'basis':'人份'},
+         'file':evidence(old['u'],price_25['url'],path),
+         'supply_source':{**evidence(old['u'],price_25['url'],path),'sheet':'中选产品供应清单'},
+         'contract_source':{**evidence(old['u'],price_25['url'],path),'sheet':'协议采购量明细'},
+         'supply':supply,'contracts':raw,'totals':totals,'basis':'人份'},
         {'id':'jxbiochem','name':'江西糖代谢等生化试剂联盟','scope':'陕西公布的联盟中选供应清单','period':'2026-01-08',
-         'file':evidence(jr['u'],biochem['url'],jp),'supply':read_biochem(jp),'locator':'页'},
+         'file':evidence(jr['u'],biochem['url'],jp),'supply_source':evidence(jr['u'],biochem['url'],jp),
+         'supply':read_biochem(jp),'locator':'页'},
     ]
     biochem_rows=rounds[-1].pop('supply')
     rounds[-1]['supply_parts']=[]
     for r in rounds:
         r['contract_count']=len(r.get('contracts',[]))
+        if r['contract_count']:
+            r['contract_groups']=sorted({row[6] for row in r['contracts']})
     for r in rounds[:2]:
         for field in ('supply','contracts'):
             if field in r:

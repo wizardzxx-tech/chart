@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>数据目录 · 医药公开数据</title>
+  <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../dashboard/dashboard.css">
+  <script type="module" src="catalog.js"></script>
+</head>
+<body class="dashboard-page"><div class="dashboard-shell">
+  <nav class="site-nav dashboard-nav" aria-label="主导航"><a class="brand" href="../">医药公开数据</a><div class="dashboard-nav-links"><a href="../dashboard/">行业总览</a><a href="../#topics">行业专题</a><a href="../update-center/">数据更新中心</a></div></nav>
+  <main>
+    <header class="dashboard-heading"><div><p class="dashboard-english">Data Catalog</p><h1>研究数据目录</h1></div></header>
+    <section class="research-group">
+      <div class="controls chart-options">
+        <label class="field">指标或公司<input id="catalog-query" type="search" placeholder="例如新产业、装机或 CCC"></label>
+        <label class="field">子行业<select id="catalog-topic"></select></label>
+        <label class="field">公司<select id="catalog-company"></select></label>
+        <label class="field">频率<select id="catalog-frequency"></select></label>
+        <label class="field">覆盖年份<input id="catalog-year" type="number" min="1900" max="2100" step="1" placeholder="例如 2025"></label>
+      </div>
+      <p id="catalog-count" role="status">正在读取目录…</p>
+      <div class="scroll-table"><table><thead><tr><th scope="col">子行业</th><th scope="col">指标</th><th scope="col">公司</th><th scope="col">频率</th><th scope="col">历史覆盖</th><th scope="col">来源与入口</th></tr></thead><tbody id="catalog-rows"></tbody></table></div>
+      <nav id="catalog-pages" class="controls" aria-label="数据目录翻页"></nav>
+    </section>
+  </main>
+</div></body></html>

@@ -1,0 +1,142 @@
+﻿专题路由,原审计序号,控件类型,控件ID,区域,标签,判定,Chromium证据
+api/,1,select,focus-metric,重点品种量价,指标,正常,选项改变实际结果 amount
+api/,3,checkbox,,重点品种量价,单位金额,正常,勾选改变图表像素、轨迹或明细
+blood-products/,14,select,albumin-view,人血白蛋白批签发,展示,正常,选项改变实际结果 counts
+blood-products/,15,select,albumin-series,人血白蛋白批签发,统计口径,正常,选项改变实际结果 observed
+blood-products/,20,select,blood-chart-metric,公司历年趋势,指标,正常,选项改变实际结果 station
+blood-products/,22,checkbox,,公司历年趋势,上海莱士,正常,勾选改变图表像素、轨迹或明细
+blood-products/,23,checkbox,,公司历年趋势,天坛生物,正常,勾选改变图表像素、轨迹或明细
+blood-products/,24,checkbox,,公司历年趋势,华兰生物,正常,勾选改变图表像素、轨迹或明细
+blood-products/,26,checkbox,,公司历年趋势,派林生物,正常,勾选改变图表像素、轨迹或明细
+blood-products/,27,checkbox,,公司历年趋势,博雅生物,正常,勾选改变图表像素、轨迹或明细
+blood-products/,28,checkbox,,公司历年趋势,卫光生物,正常,勾选改变图表像素、轨迹或明细
+blood-products/,29,checkbox,,公司历年趋势,博晖创新,正常,勾选改变图表像素、轨迹或明细
+blood-products/,42,select,capital-metric,营运资金周转天数,图表指标,正常,选项改变实际结果 0
+blood-products/,43,select,capital-range,营运资金周转天数,图表时间,正常,选项改变实际结果 all
+blood-products/,44,checkbox,,营运资金周转天数,上海莱士,正常,勾选改变图表像素、轨迹或明细
+blood-products/,45,checkbox,,营运资金周转天数,天坛生物,正常,勾选改变图表像素、轨迹或明细
+blood-products/,46,checkbox,,营运资金周转天数,华兰生物,正常,勾选改变图表像素、轨迹或明细
+blood-products/,47,checkbox,,营运资金周转天数,禾元生物-U,正常,勾选改变图表像素、轨迹或明细
+blood-products/,48,checkbox,,营运资金周转天数,派林生物,正常,勾选改变图表像素、轨迹或明细
+blood-products/,49,checkbox,,营运资金周转天数,博雅生物,正常,勾选改变图表像素、轨迹或明细
+blood-products/,50,checkbox,,营运资金周转天数,卫光生物,正常,勾选改变图表像素、轨迹或明细
+blood-products/,51,checkbox,,营运资金周转天数,博晖创新,正常,勾选改变图表像素、轨迹或明细
+blood-products/,62,select,lot-category,血制品批签发,品种,正常,选项改变实际结果 白蛋白
+blood-products/,63,select,lot-product,血制品批签发,产品,正常,选项改变实际结果 冻干静注人免疫球蛋白
+blood-products/,78,checkbox,,静丙浓度与凝血因子升级,静丙（全部已识别规格）,正常,勾选改变图表像素、轨迹或明细
+blood-products/,79,checkbox,,静丙浓度与凝血因子升级,人凝血因子Ⅷ,正常,勾选改变图表像素、轨迹或明细
+blood-products/,80,checkbox,,静丙浓度与凝血因子升级,人凝血因子Ⅸ,正常,勾选改变图表像素、轨迹或明细
+blood-products/,81,checkbox,,静丙浓度与凝血因子升级,凝血酶原复合物,正常,勾选改变图表像素、轨迹或明细
+blood-products/,82,checkbox,,静丙浓度与凝血因子升级,人纤维蛋白原,正常,勾选改变图表像素、轨迹或明细
+blood-products/,83,checkbox,,静丙浓度与凝血因子升级,人凝血酶,正常,勾选改变图表像素、轨迹或明细
+blood-products/,84,checkbox,,静丙浓度与凝血因子升级,人纤维蛋白粘合剂,正常,勾选改变图表像素、轨迹或明细
+dashboard/,5,select,,医保统筹基金,医保统筹基金显示,正常,选项改变实际结果 absolute
+dashboard/,8,select,,职工及居民医保,职工及居民医保显示,正常,选项改变实际结果 absolute
+dashboard/,11,select,,医疗服务需求,医疗服务需求显示,正常,选项改变实际结果 absolute
+dashboard/,14,select,,零售药品市场,零售药品市场显示,正常,选项改变实际结果 absolute
+dashboard/,17,select,,规上医药制造业财务,规上医药制造业财务显示,正常,选项改变实际结果 absolute
+dashboard/,136,select,,行业经营指标,经营指标显示,正常,选项改变实际结果 absolute
+dashboard/,432,select,,中国医药出口追踪,最新快照商品,正常,选项改变实际结果 devices.trade-summary/38221300/38221300/kg
+dashboard/,437,select,,中国医药出口追踪,出口图表显示,正常,选项改变实际结果 absolute
+dashboard/,529,select,,上市公司基本面,财务图表显示,正常,选项改变实际结果 absolute
+insulin/,2,select,compare-status,2021 与 2024 集采量价对比,产品匹配,正常,切换为不限制后改变实际结果
+ivd-icl/,2,select,,检验服务收费,检验类别,正常,选项改变实际结果 临床检验
+ivd-icl/,14,select,,试剂集采,集采轮次,正常,选项改变实际结果 ah25
+ivd-icl/,17,select,,试剂集采,协议量分类,已修复,旧默认轮次无可比协议量；新安徽25省默认有实际图，企业集团及注册属性切换有实际轨迹变化。
+ivd-icl/,27,checkbox,,IVD 装机、试剂与分部收入,新产业,正常,勾选改变图表像素、轨迹或明细
+ivd-icl/,48,checkbox,,ICL 经营、应收与现金流,金域医学,正常,勾选改变图表像素、轨迹或明细
+ivd-icl/,49,checkbox,,ICL 经营、应收与现金流,迪安诊断,正常,勾选改变图表像素、轨迹或明细
+ivd-icl/,57,button,,化学发光相关注册证与菜单,下一页,正常,分页实际翻页
+medical-devices/,9,checkbox,,2026 年月度与累计,2025 年,正常,勾选改变图表像素、轨迹或明细
+medical-devices/,10,checkbox,,2026 年月度与累计,2026 年,正常,勾选改变图表像素、轨迹或明细
+medical-devices/,13,select,,海关进出口,视图,正常,选项改变实际结果 multi
+medical-devices/,14,select,,海关进出口,编码层级,正常,选项改变实际结果 6
+medical-devices/,16,search,,海关进出口,名称或代码,正常,实际过滤 MRI
+medical-devices/,18,select,,海关进出口,趋势指标,正常,选项改变实际结果 qty
+medical-devices/,22,checkbox,,海关进出口,出口,正常,勾选改变图表像素、轨迹或明细
+medical-devices/,23,checkbox,,海关进出口,进口,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,0,checkbox,,基本医保基金与参保,基金收入,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,1,checkbox,,基本医保基金与参保,基金支出,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,2,checkbox,,基本医保基金与参保,收支差额,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,4,checkbox,,医疗机构与药店费用,职工医保 · 医疗机构,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,5,checkbox,,医疗机构与药店费用,职工医保 · 药店,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,6,checkbox,,医疗机构与药店费用,居民医保 · 医疗机构,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,7,checkbox,,医疗机构与药店费用,居民医保 · 药店,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,8,checkbox,,医疗机构与药店费用,医疗机构 · 两险合计,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,9,checkbox,,医疗机构与药店费用,药店 · 两险合计,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,12,checkbox,,分等级次均住院费用,总体,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,13,checkbox,,分等级次均住院费用,三级,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,14,checkbox,,分等级次均住院费用,二级,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,15,checkbox,,分等级次均住院费用,一级及以下,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,17,checkbox,,分等级次均住院费用,总体,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,18,checkbox,,分等级次均住院费用,三级,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,19,checkbox,,分等级次均住院费用,二级,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,20,checkbox,,分等级次均住院费用,一级及以下,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,21,checkbox,,省级医药采购平台药品网采订单,网采订单总额,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,22,checkbox,,省级医药采购平台药品网采订单,西药,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,23,checkbox,,省级医药采购平台药品网采订单,中成药,正常,勾选改变图表像素、轨迹或明细
+medical-insurance/,24,checkbox,,省级医药采购平台药品网采订单,医保目录内药品,正常,勾选改变图表像素、轨迹或明细
+medical-services/,0,select,service-period,医疗服务趋势,时间口径,正常,选项改变实际结果 cumulative
+medical-services/,1,select,service-metric,医疗服务趋势,指标,正常,选项改变实际结果 visits
+medical-services/,3,checkbox,,医疗服务趋势,医疗卫生机构合计,正常,勾选改变图表像素、轨迹或明细
+medical-services/,4,checkbox,,医疗服务趋势,医院合计,正常,勾选改变图表像素、轨迹或明细
+medical-services/,5,checkbox,,医疗服务趋势,公立医院,正常,勾选改变图表像素、轨迹或明细
+medical-services/,6,checkbox,,医疗服务趋势,民营医院,正常,勾选改变图表像素、轨迹或明细
+medical-services/,7,checkbox,,医疗服务趋势,基层医疗卫生机构,正常,勾选改变图表像素、轨迹或明细
+ophthalmology/,1,checkbox,,中国眼科行业,所选指标,正常,勾选改变图表像素、轨迹或明细
+ophthalmology/,14,select,network-range,公司医院及诊所网络,图表时间,正常,选项改变实际结果 all
+ophthalmology/,15,checkbox,,公司医院及诊所网络,爱尔眼科,正常,勾选改变图表像素、轨迹或明细
+ophthalmology/,16,checkbox,,公司医院及诊所网络,华厦眼科,正常,勾选改变图表像素、轨迹或明细
+ophthalmology/,17,checkbox,,公司医院及诊所网络,普瑞眼科,正常,勾选改变图表像素、轨迹或明细
+ophthalmology/,19,checkbox,,公司医院及诊所网络,光正眼科,正常,勾选改变图表像素、轨迹或明细
+ophthalmology/,20,checkbox,,公司医院及诊所网络,朝聚眼科,正常,勾选改变图表像素、轨迹或明细
+ophthalmology/,21,checkbox,,公司医院及诊所网络,希玛医疗,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,3,checkbox,,上市药房门店数,益丰药房,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,4,checkbox,,上市药房门店数,大参林,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,5,checkbox,,上市药房门店数,国药一致,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,6,checkbox,,上市药房门店数,老百姓,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,7,checkbox,,上市药房门店数,一心堂,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,8,checkbox,,上市药房门店数,漱玉平民,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,9,checkbox,,上市药房门店数,华人健康,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,10,checkbox,,上市药房门店数,第一医药,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,11,checkbox,,上市药房门店数,健之佳,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,12,checkbox,,上市药房门店数,达嘉维康,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,13,checkbox,,上市药房门店数,同仁堂,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,14,checkbox,,上市药房门店数,人民同泰,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,15,checkbox,,上市药房门店数,九州通,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,16,checkbox,,上市药房门店数,柳药集团,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,34,select,unit-metric,单店经营效率,图表指标,正常,选项改变实际结果 growth
+pharmacy/,35,checkbox,,单店经营效率,漱玉平民,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,42,checkbox,,单店经营效率,大参林,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,44,checkbox,,单店经营效率,老百姓,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,45,checkbox,,单店经营效率,益丰药房,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,46,checkbox,,单店经营效率,健之佳,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,48,checkbox,,单店经营效率,一心堂,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,56,select,mix-metric,收入与业务结构,图表指标,正常,选项改变实际结果 revenue
+pharmacy/,57,checkbox,,收入与业务结构,漱玉平民,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,58,checkbox,,收入与业务结构,达嘉维康,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,59,checkbox,,收入与业务结构,华人健康,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,60,checkbox,,收入与业务结构,同仁堂,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,61,checkbox,,收入与业务结构,人民同泰,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,62,checkbox,,收入与业务结构,第一医药,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,64,checkbox,,收入与业务结构,大参林,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,65,checkbox,,收入与业务结构,柳药集团,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,66,checkbox,,收入与业务结构,老百姓,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,67,checkbox,,收入与业务结构,益丰药房,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,68,checkbox,,收入与业务结构,健之佳,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,69,checkbox,,收入与业务结构,国药一致,正常,勾选改变图表像素、轨迹或明细
+pharmacy/,70,checkbox,,收入与业务结构,一心堂,正常,勾选改变图表像素、轨迹或明细
+update-center/,2,search,,Data Update Center · 医药行业公开数据,搜索,正常,实际过滤 CCC
+vaccines/,2,select,competition-program,疫苗品种竞争格局,免疫规划目录,正常,选项改变实际结果 目录内品种
+vaccines/,3,select,competition-mode,疫苗品种竞争格局,展示方式,正常,选项改变实际结果 total
+vaccines/,4,select,competition-scale,疫苗品种竞争格局,纵轴,正常,选项改变实际结果 share
+vaccines/,5,select,competition-start,疫苗品种竞争格局,图表起始年,正常,选项改变实际结果 2010
+vaccines/,10,select,doses-category,公司披露的批签发剂数,疫苗品种,正常,选项改变实际结果 百白破
+vaccines/,11,select,doses-period,公司披露的批签发剂数,披露期间,正常,切换为不限制后改变实际结果
+vaccines/,18,select,lot-agency,批签发查询,签发机构,正常,选项改变实际结果 北京市药品检验研究院
+vaccines/,19,select,lot-origin,批签发查询,国产／进口,正常,选项改变实际结果 待核
+vaccines/,20,select,lot-program,批签发查询,免疫规划目录,正常,选项改变实际结果 目录内品种
+vaccines/,31,search,,疫苗海关进出口,名称或代码,正常,实际过滤 MRI
+vaccines/,33,select,,疫苗海关进出口,趋势指标,正常,选项改变实际结果 qty
+vaccines/,36,checkbox,,疫苗海关进出口,出口,正常,勾选改变图表像素、轨迹或明细
+vaccines/,37,checkbox,,疫苗海关进出口,进口,正常,勾选改变图表像素、轨迹或明细

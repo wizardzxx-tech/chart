@@ -9,8 +9,17 @@ from build.financial_coverage import build as financial_coverage
 from build.operating_coverage import build as operating_coverage
 from build.dashboard import build as dashboard
 from build.diagnostics import build as diagnostics
+from build.ivd_views import build as ivd_views
+from build.catalog import build as catalog
+from research.review_status import reconcile
+from research.trade_review import revision_batches
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def read_standard_finance(site):
+    path = site / "v2/pharmacy/public-data/financials.standard.json"
+    return json.loads(path.read_text()).get("updated_at") if path.exists() else None
 
 
 def build(destination):
@@ -24,10 +33,24 @@ def build(destination):
     copy2(ROOT / "index.html", destination)
     copy2(ROOT / ".nojekyll", destination)
     copytree(ROOT / "v2", destination / "v2", dirs_exist_ok=True)
+    tasks = json.loads((ROOT / "logs/review.json").read_text())["tasks"]
+    finance = read_standard_finance(destination)
+    for item in state['datasets']:
+        if item['dataset_id'] == 'financials.standard' and finance and finance > (item.get('last_success') or ''):
+            item.update(last_success=finance, chart_applied_at=finance)
+    reconcile(state["datasets"], tasks)
+    (destination / "v2/update-center/status.json").write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n")
+    batches = revision_batches(ROOT, tasks)
+    summary = [{**{k: v for k, v in batch.items() if k != "tasks"}, "open_tasks": len(batch["tasks"]),
+                "first_period": min(t["period"] for t in batch["tasks"]),
+                "last_period": max(t["period"] for t in batch["tasks"])} for batch in batches]
+    (destination / "v2/update-center/trade-review.json").write_text(json.dumps(summary, ensure_ascii=False) + "\n")
     financial_coverage(ROOT,destination)
     operating_coverage(ROOT,destination)
     dashboard(ROOT, destination)
     diagnostics(ROOT, destination)
+    ivd_views(destination)
+    catalog(destination)
 
 
 if __name__ == "__main__":

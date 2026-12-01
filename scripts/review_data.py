@@ -11,6 +11,7 @@ from pathlib import Path
 import os
 
 from data_update import ROOT, REVIEW, STATE, TODAY, dump_json, load_registry, read_json, save
+from research.review_status import reconcile
 from updaters.http import HTTP
 from validators.data import material, validate_records
 
@@ -218,6 +219,7 @@ def apply(receipt, task):
     audit = {**approval, **receipt}
     tasks["tasks"][identifier].update(status="resolved",reviewed_at=timestamp,receipt_sha256=digest,
                              source_versions=receipt["files"],approval=approval,write_targets=receipt["write_targets"])
+    reconcile(state["datasets"], tasks["tasks"])
     # Generate and validate the complete transaction before writing any files.
     for output, contents in updates:
         from tempfile import NamedTemporaryFile

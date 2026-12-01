@@ -12,7 +12,7 @@ jobs:
     with:
       schedule: all
       replay_research: ${{ startsWith(github.ref_name, 'codex/phase-2') }}
-      datasets: ${{ github.ref_name == 'main' && contains(github.event.head_commit.message, '[refresh:ivd-icl]') && 'ivd.policy-provinces,ivd.policy-qinghai,ivd.policy-xinjiang' || github.ref_name == 'main' && contains(github.event.head_commit.message, '[refresh:qa]') && 'insurance.monthly,nbs.pharma-manufacturing' || github.ref_name == 'codex/phase-2' && 'financials.standard,devices.trade-values,vax.trade-values,cms.partd-values,nih.clinical-trials,fda.research-actions' || github.ref_name == 'codex/phase-2-1' && 'financials.standard,filings.exchange-notices,cms.partb-values,cms.partd-values,api.trade-monthly,devices.trade-monthly,vax.trade-monthly,vax.agency-coverage' || '' }}
+      datasets: ${{ github.ref_name == 'main' && contains(github.event.head_commit.message, '[refresh:post-audit]') && 'pharmacy.policy-notices' || github.ref_name == 'main' && contains(github.event.head_commit.message, '[refresh:ivd-icl]') && 'ivd.policy-provinces,ivd.policy-qinghai,ivd.policy-xinjiang' || github.ref_name == 'main' && contains(github.event.head_commit.message, '[refresh:qa]') && 'insurance.monthly,nbs.pharma-manufacturing' || github.ref_name == 'codex/phase-2' && 'financials.standard,devices.trade-values,vax.trade-values,cms.partd-values,nih.clinical-trials,fda.research-actions' || github.ref_name == 'codex/phase-2-1' && 'financials.standard,filings.exchange-notices,cms.partb-values,cms.partd-values,api.trade-monthly,devices.trade-monthly,vax.trade-monthly,vax.agency-coverage' || '' }}
       apply: ${{ github.ref == 'refs/heads/main' }}
     permissions:
       contents: write

@@ -1,4 +1,5 @@
 """Discover official documents and queue their links for review."""
+from calendar import monthrange
 from datetime import date
 import re
 import unicodedata
@@ -14,7 +15,7 @@ def notices_from_html(body, source, title_pattern):
     html += "".join(fragments)
     soup = BeautifulSoup(html, "html.parser")
     expression = re.compile(title_pattern)
-    dates = re.compile(r"20\d\d(?:-\d{1,2}-\d{1,2}|/\d{1,2}/\d{1,2}|年\d{1,2}月\d{1,2}(?=日))")
+    dates = re.compile(r"(?<!\d)(?:20\d\d-\d{1,2}-\d{1,2}|20\d\d/\d{1,2}/\d{1,2}|20\d\d年\d{1,2}月\d{1,2}(?=日))(?!\d|[-/])")
     results = {}
     for anchor in soup.select("a[href]"):
         title = " ".join((anchor.get("title") or anchor.get_text(" ", strip=True)).split())
@@ -27,20 +28,26 @@ def notices_from_html(body, source, title_pattern):
             continue
         if parsed.hostname != urlsplit(source).hostname or not re.search(r"(?:\.s?html?|/content/\d+)/?$", parsed.path):
             continue
-        matches = dates.search(anchor.parent.get_text(" ", strip=True))
-        if not matches and anchor.parent.name in ("span", "a", "div"):
-            matches = dates.search(anchor.find_parent("li").get_text(" ", strip=True)) if anchor.find_parent("li") else None
-        if not matches:
-            likely = re.search(r"/(20\d\d)/(\d{1,2})/(\d{1,2})/", parsed.path)
-            if not likely:
-                likely = re.search(r"/(20\d\d)(\d{2})(\d{2})/", parsed.path)
-            if not likely:
-                continue
-            published = date(*map(int, likely.groups())).isoformat()
-        else:
-            published = date(*map(int, re.split(r"[-/年月]", matches[0]))).isoformat()
+        # The policy index prints an archive ID such as 2026-02-00014
+        # before the title. Only complete calendar dates are admissible.
+        container = anchor.find_parent("li") or anchor.parent
+        labels = " ".join(str(t) for t in container.find_all(string=True) if anchor not in t.parents)
+        published = next((d for match in dates.finditer(labels)
+                          if (d := calendar_date(re.split(r"[-/年月]", match[0])))), None)
+        if not published:
+            match = re.search(r"/(20\d\d)/(\d{1,2})/(\d{1,2})/|/(20\d\d)(\d{2})(\d{2})/", parsed.path)
+            published = calendar_date(x for x in match.groups() if x) if match else None
+        if not published:
+            continue
         results[target] = {"title": title, "url": target, "published": published}
     return list(results.values())
+
+
+def calendar_date(parts):
+    try:
+        return date(*map(int, parts)).isoformat()
+    except ValueError:
+        return None
 
 
 def reporting_end(title, published):
@@ -50,15 +57,15 @@ def reporting_end(title, published):
             year = int(points[-1][0] or points[0][0])
             if not points[-1][0] and int(points[-1][1]) < int(points[0][1]):
                 year += 1
-            return date(year, int(points[-1][1]), int(points[-1][2])).isoformat()
+            return calendar_date((year, *points[-1][1:])) or published
     annual = re.match(r"(20\d\d)年全国医疗保障事业发展统计公报", title)
     if annual:
         return annual[1] + "-12-31"
     monthly = re.match(r"(20\d\d)年(?:\d{1,2}[-—–])?(\d{1,2})月", title)
     if monthly:
-        from calendar import monthrange
         year, month = map(int, monthly.groups())
-        return date(year, month, monthrange(year, month)[1]).isoformat()
+        if 1 <= month <= 12:
+            return date(year, month, monthrange(year, month)[1]).isoformat()
     return published
 
 

@@ -1,0 +1,43 @@
+"""Build lazy IVD and ICL views from approved research data and the standard ledger."""
+import json
+
+
+def build(site):
+    def read(path):
+        return json.loads((site / 'v2' / path).read_text())
+
+    target = site / 'v2/ivd-icl/public-data'
+    if not target.exists():
+        return
+
+    def write(name, value):
+        (target / (name + '.json')).write_text(json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n')
+
+    all_operating = read('update-center/operating-metrics.json')['records']
+    context = read('ivd-icl/public-data/industry-context.json')
+    issuers = read('ivd-icl/companies.json')
+    ledger = read('pharmacy/public-data/financials.standard.json')['records']
+    ivd = [r for r in all_operating if r['topic'] == 'ivd'] + context['derived']
+    icl = [r for r in all_operating if r['topic'] == 'icl']
+    financial = [dict(ticker=r['ticker'], period=r['period'], source=r['source'],
+                      filing={k:r['filing'].get(k) for k in ('announced','document_url')},
+                      quarter={k:r['quarter'].get(k) for k in ('operating_cash_flow','capex')},
+                      ttm={'dso':r['ttm'].get('dso')}, approved_revision=r.get('approved_revision'))
+                 for r in ledger if r['ticker'] in issuers['icl']]
+    write('ivd-analytics', {'companies': issuers['ivd'], 'records': ivd})
+    write('icl-analytics', {'companies': issuers['icl'], 'records': icl, 'financial': financial})
+    records = []
+    for ticker, metric, label in (
+        ('300832.SZ', 'ivd_new_domestic', '新产业 · 国内新增装机'),
+        ('300832.SZ', 'ivd_overseas_reagent_yoy', '新产业 · 海外试剂收入同比'),
+        ('603882.SH', 'icl_ar_gross', '金域医学 · 应收账款原值'),
+        ('300244.SZ', 'icl_services_revenue', '迪安诊断 · 诊断服务收入'),
+    ):
+        candidates = [r for r in all_operating if r['ticker'] == ticker and r['metric'] == metric and r['period_kind'] == 'half']
+        if not candidates:
+            continue
+        latest = max(candidates,key=lambda r:r['period'])
+        previous = str(int(latest['period'][:4])-1) + latest['period'][4:]
+        comparable = next((r for r in candidates if r['period'] == previous), None)
+        records.append({'label': label, 'topic': latest['topic'], 'current': latest, 'prior': comparable})
+    write('snapshot', records)

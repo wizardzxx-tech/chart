@@ -18,53 +18,63 @@
     <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">h</span>医药公开数据</a>
     <div class="dashboard-nav-links"><a href="../dashboard/">行业总览</a><a href="../#topics">行业专题</a><a href="../update-center/">数据更新中心</a></div>
   </nav>
-  <main>
+  <main id="top">
     <header class="dashboard-heading"><div><p class="dashboard-english">IVD &amp; ICL</p><h1>体外诊断与第三方医学检验</h1></div></header>
-    <nav class="dashboard-sections" aria-label="专题目录"><a href="#pricing">检验收费</a><a href="#vbp">试剂集采</a><a href="#ivd">IVD 装机与经营</a><a href="#icl">ICL 经营</a><a href="#industry">行业需求与供给</a><a href="#registration">产品注册</a></nav>
-    <p id="research-status" role="status">正在读取公开数据…</p>
+    <nav class="dashboard-sections" aria-label="专题目录"><a href="#snapshot">行业快照</a><a href="#pricing">检验收费</a><a href="#vbp">试剂集采</a><a href="#ivd">IVD 装机与经营</a><a href="#icl">ICL 经营</a><a href="#industry">行业需求与供给</a><a href="#registration">产品注册</a><a href="#raw-data">原始数据与来源</a><a href="../catalog/">数据目录</a></nav>
+    <section class="research-group" id="snapshot">
+      <header><div><p class="dashboard-english">Industry Snapshot</p><h2>行业快照</h2></div></header>
+      <div class="snapshot-grid" id="snapshot-grid"><p id="research-status" role="status">正在读取行业快照…</p></div>
+    </section>
+    <div class="research-section-label">Research Analytics · 研究分析</div>
     <section class="research-group" id="pricing">
       <header><div><h2>检验服务收费</h2><p>按医院等级比较政府指导价。草案和正式公布分别标识。</p></div></header>
+      <div class="controls chart-options"><label class="field">政策状态<select id="policy-status" aria-label="政策状态"><option value="all">全部政策状态</option><option value="active">正式执行</option><option value="announced">正式公布待执行</option><option value="draft">征求意见稿</option><option value="missing">未取得附件</option></select></label></div>
       <div class="controls chart-options" id="price-controls"></div>
       <div class="chart-card" id="price-summary"></div>
       <h3 class="minor-heading">跨省绝对收费与新旧变化</h3>
       <div class="controls chart-options" id="cross-price-controls"></div>
-      <div class="scroll-table" id="cross-prices"></div><div class="table-nav" id="cross-pages"></div>
-      <h3 class="minor-heading">各地区新旧收费变化热力图</h3>
+      <div class="export-controls" id="cross-download"></div><div class="scroll-table" id="cross-prices"></div><div class="table-nav" id="cross-pages"></div>
+      <h3 class="minor-heading">各省独立样本等权变化</h3>
       <div class="scroll-table" id="price-heat"></div>
+      <h3 class="minor-heading">固定共同项目等权变化</h3><div class="scroll-table" id="price-common-heat"></div>
       <p class="section-note" id="price-heat-note"></p>
-      <h3 class="minor-heading">收费项目原表</h3>
-      <div class="scroll-table" id="price-table"></div>
-      <div class="table-nav" id="price-pages"></div>
+      <details class="data-caption"><summary>收费项目原表</summary><div class="export-controls" id="price-download"></div>
+      <div class="scroll-table" id="price-table"></div><div class="table-nav" id="price-pages"></div></details>
       <h3 class="minor-heading">固定检验组合 · Test Basket Tracker</h3>
       <div class="controls chart-options" id="basket-controls"></div>
-      <p class="section-note" id="basket-scope"></p>
-      <div class="scroll-table" id="basket-table"></div>
+      <p class="section-note" id="basket-scope"></p><div id="basket-source-status"></div>
+      <div class="export-controls" id="basket-download"></div><div class="scroll-table" id="basket-table"></div>
       <details class="data-caption"><summary>31 个省级地区政策、附件及执行覆盖</summary><div class="scroll-table" id="province-matrix"></div></details>
     </section>
     <section class="research-group" id="vbp">
       <header><div><h2>试剂集采</h2><p>按集采轮次、项目和执行地区追踪中选供应价格、机构原始申报及协议量。</p></div></header>
       <div class="controls chart-options" id="vbp-controls"></div>
       <div class="chart-card">
-        <h3>首年协议量结构</h3><div class="plot" id="vbp-chart"></div><p class="chart-note" id="vbp-caption"></p>
+        <h3>首年协议量结构</h3><div class="export-controls" id="vbp-mix-download"></div><div class="plot" id="vbp-chart"></div><p class="chart-note" id="vbp-caption"></p>
       </div>
       <details class="data-caption"><summary>历次集采、落地与续约</summary><div class="scroll-table" id="vbp-history"></div></details>
-      <h3 class="minor-heading">中选供应价格</h3>
-      <div class="scroll-table" id="vbp-table"></div><div class="table-nav" id="vbp-pages"></div>
-      <details class="data-caption"><summary>按机构、企业、注册证和包装查看原始需求量及协议量</summary><div class="scroll-table" id="vbp-contracts"></div><div class="table-nav" id="vbp-contract-pages"></div></details>
-      <div class="chart-card comparison-card"><h3>收费与试剂价格对照</h3><p class="section-note">收费按政府指导价列示。试剂按中选主试剂价与包装标示测试数换算。两端样本及单位见下表。</p><div class="scroll-table" id="price-cost"></div></div>
+      <details class="data-caption"><summary>中选供应价格</summary>
+        <div class="controls chart-options" id="vbp-supply-controls"></div><p id="vbp-supply-note" class="section-note"></p>
+        <div class="export-controls" id="vbp-supply-download"></div><div class="scroll-table" id="vbp-table"></div><div class="table-nav" id="vbp-pages"></div>
+      </details>
+      <details class="data-caption"><summary>按机构、企业、注册证和包装查看原始需求量及协议量</summary>
+        <div class="controls chart-options" id="vbp-contract-controls"></div><div class="export-controls" id="vbp-contract-download"></div>
+        <div class="scroll-table" id="vbp-contracts"></div><div class="table-nav" id="vbp-contract-pages"></div>
+      </details>
+      <details class="data-caption"><summary>收费与试剂价格对照</summary><p class="section-note">收费按政府指导价列示。试剂按中选主试剂价与包装标示测试数换算。</p><div class="scroll-table" id="price-cost"></div></details>
     </section>
     <section class="research-group" id="ivd">
       <header><div><h2>IVD 装机、试剂与分部收入</h2><p>新增装机、当期销售、累计装机及活跃装机分别列示。试剂产出按匹配口径计算。</p></div></header>
       <div class="controls chart-options" id="ivd-controls"></div>
-      <div class="chart-card"><div class="series-legend" id="ivd-summary"></div><div class="plot tall" id="ivd-plot"></div><p class="chart-note" id="ivd-scope"></p></div>
-      <details class="data-caption" open><summary>原值、同比和原文</summary><div class="scroll-table" id="ivd-table"></div></details>
+      <div class="chart-card"><div class="series-legend" id="ivd-summary"></div><div class="export-controls" id="ivd-download"></div><div class="plot tall" id="ivd-plot"></div><p class="chart-note" id="ivd-scope"></p></div>
+      <details class="data-caption"><summary>原值、同比和原文</summary><div class="scroll-table" id="ivd-table"></div><div class="table-nav" id="ivd-pages"></div></details>
       <details class="data-caption"><summary>化学发光历史覆盖与数据缺口</summary><div class="scroll-table" id="ivd-coverage"></div></details>
     </section>
     <section class="research-group" id="icl">
       <header><div><h2>ICL 经营、应收与现金流</h2><p>诊断服务、独立实验室业务与剔除新冠后的收入分别展示。集团现金流及 DSO 单列。</p></div></header>
       <div class="controls chart-options" id="icl-controls"></div>
-      <div class="chart-card"><div class="series-legend" id="icl-summary"></div><div class="plot tall" id="icl-plot"></div><p class="chart-note" id="icl-scope"></p></div>
-      <details class="data-caption" open><summary>原值、同比和原文</summary><div class="scroll-table" id="icl-table"></div></details>
+      <div class="chart-card"><div class="series-legend" id="icl-summary"></div><div class="export-controls" id="icl-download"></div><div class="plot tall" id="icl-plot"></div><p class="chart-note" id="icl-scope"></p></div>
+      <details class="data-caption"><summary>原值、同比和原文</summary><div class="scroll-table" id="icl-table"></div><div class="table-nav" id="icl-pages"></div></details>
       <details class="data-caption"><summary>公司及历史报告期覆盖</summary><div class="scroll-table" id="icl-coverage"></div></details>
     </section>
     <section class="research-group" id="industry">
@@ -74,14 +84,17 @@
     </section>
     <section class="research-group" id="registration">
       <header><div><h2>化学发光相关注册证与菜单</h2><p>按集采中选附件中的注册证去重。注册有效期、注销及未中选产品以药监局为准。</p></div></header>
-      <div class="controls chart-options" id="reg-controls"></div>
+      <button type="button" class="control-button" id="load-registration">加载中选注册证</button><div class="controls chart-options" id="reg-controls"></div><div class="export-controls" id="reg-download"></div>
       <div class="scroll-table" id="reg-table"></div><div class="table-nav" id="reg-pages"></div>
       <details class="data-caption"><summary>国家药监局全量登记入口</summary>
         <p class="section-note">全量有效注册证、续证及注销以官方实时查询为准。本站集采中选样本暂无可核实的全量分母。</p>
         <p class="section-note"><a href="https://www.nmpa.gov.cn/datasearch/home-index.html">国家药监局医疗器械数据查询</a></p>
       </details>
     </section>
-    <footer class="dashboard-footer"><span>来源按统计口径附在各表。未能核实的值留空。</span><a href="../update-center/">数据更新与审核</a></footer>
+    <section class="research-group" id="raw-data"><header><div><p class="dashboard-english">Raw Data &amp; Sources</p><h2>原始数据与来源</h2></div></header>
+      <ul class="source-list"><li><a href="#pricing">收费指导价、旧目录及计价说明</a></li><li><a href="#vbp">中选供应表与机构协议量原件</a></li><li><a href="#ivd">公司经营数据、报告期及页码</a></li><li><a href="../catalog/?topic=ivd-icl">在数据目录搜索全部相关数据</a></li><li><a href="https://github.com/wizardzxx-tech/chart/blob/main/docs/ivd-icl.md">统计口径与审核说明</a></li></ul>
+    </section>
+    <footer class="dashboard-footer"><span>来源按统计口径附在各表。未能核实的值留空。</span><a href="#top">返回顶部</a><a href="../update-center/">数据更新与审核</a></footer>
   </main>
 </div>
 </body>

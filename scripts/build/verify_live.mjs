@@ -3,6 +3,7 @@ import {readFile,writeFile,appendFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
 import {verifyDashboard} from './verify_dashboard.mjs';
 import {verifyIVD} from './verify_ivd.mjs';
+import {verifyPostAudit} from './verify_post_audit.mjs';
 import {verifyAuditRepairs} from './verify_audit.mjs';
 
 const [base,manifestName,reportName]=process.argv.slice(2);
@@ -172,6 +173,7 @@ try {
   if (manifest.ivd) await verifyIVD(page, url, check);
   if (manifest.audit) await verifyAuditRepairs(page, url, check);
 } finally {
+  if (manifest.post_audit) await verifyPostAudit(page,url,check);
   await browser.close();
 }
 const counts=Object.fromEntries(['passed','failed','skipped'].map(s=>[s,checks.filter(x=>x.status===s).length]));

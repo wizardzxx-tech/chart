@@ -2144,6 +2144,8 @@ datasets:
   validation_rules:
   - 发现官方公告并进入审核，逐项复核计价单位、院级、执行及附件。
   review_required: true
+  related_paths:
+  - v2/ivd-icl/public-data/basket-prior.json
   section: pricing
 - dataset_id: ivd.policy-xinjiang
   topic: ivd-icl

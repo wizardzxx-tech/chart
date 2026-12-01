@@ -17,6 +17,7 @@ from build.audit import generate, verify_inventory
 from updaters.http import HTTP, SourceUnavailable
 from research.chart_binding import applies
 from research.checks import GOOD, PROBLEM, summarize
+from research.review_status import reconcile
 from validators.data import material
 from validators.data import validate_notices, validate_records
 
@@ -204,7 +205,9 @@ def check_one(spec, state, http, args, tasks, now):
                         "first_seen":now,"status":"open","revision":True,"row_id":row["id"],
                         "candidate_sha256":stamp,"unit_id":identifier})
                     if task:
-                        task.update(status="pending_revision",detail="来源值有变，保留上次通过校验的数据")
+                        if tasks[key]["status"] == "open":
+                            task.setdefault("pre_review_status", task["status"])
+                            task.update(status="pending_revision",detail="来源值有变，保留上次通过校验的数据")
                 else:
                     accepted.append(row)
             try:
@@ -341,6 +344,8 @@ def main():
         state |= {"status": status, "detail": detail, "last_checked": now}
         if os.environ.get("GITHUB_ACTIONS") == "true" and status in ("Updated", "No new data", "Pending review", "Partial success"):
             state["eligible_cloud_check"] = True
+        reconcile([state], tasks)
+        status, detail = state["status"], state["detail"]
         event = {"dataset_id": name, "time": now, "status": status, "detail": detail,
                  "period": state["latest_data_period"], "source_files": http.evidence,
                  "quality_notes":state.get("quality_notes", []), "subtasks":checks,
@@ -359,6 +364,7 @@ def main():
         state["recent_log"] = [*state["recent_log"], {k: event[k] for k in ("time", "status", "detail", "period")}][-12:]
         report_items.append(event)
         print(f"{name:30} {status:24} {detail}", flush=True)
+    reconcile(states.values(), tasks)
     report = {"time": now, "dry_run": args.dry_run, "results": report_items,
               "counts": dict(Counter(row["status"] for row in report_items))}
     if not args.dry_run:

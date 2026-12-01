@@ -2,13 +2,13 @@
 GAP-01,全国医保,统筹基金,2026-11,尚未发布,https://www.nhsa.gov.cn/col/col7/,保持最新2026-10，不将未发布视作失败
 GAP-02,医疗服务,诊疗、出院、床位使用率,2026-04起,尚未找到可靠来源,https://www.nhc.gov.cn/,先核对分群覆盖，累计月份不可自行分拆
 GAP-03,疫苗与血制品,全国批签发,最新公示周,部分覆盖,https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs,补原件及证书实际签发日期后计算全国
-GAP-04,贸易,原料药、器械、疫苗HS8与HS10,2025–2026,来源和历史版本冲突,https://stats.customs.gov.cn/,按原编码和单位补官方结果，312条第三方候选另审
+GAP-04,贸易,原料药、器械、疫苗HS8与HS10,2025–2026,来源和历史版本冲突,https://stats.customs.gov.cn/,按原编码和单位补官方结果；312条分13批，240条同版本重放、72条版本不同，均待独立核验
 GAP-05,药房,2017—2022全国季度末及部分公司门店,历史中间季度,公开披露范围不足,v2/pharmacy/china-pharmacy-stores.csv,估计值及未披露单列，对照早期招股书
 GAP-06,血制品,同规模浆站及收入拆分,历史缺失期,源内企业口径不同,v2/blood-products/company-plasma.csv,年初、年末及投产范围分别核对
 GAP-07,眼科,何氏直营同比,2026H1对2025H1,统计口径不一致,https://www.cnpharm.com/upload/resources/file/2025/08/28/176963.pdf#page=12,需一致直营范围的前期比较
 GAP-08,生物类似药,部分药物的最新CMS统计和比较期,分产品最新报告,可得原件需复核,https://data.cms.gov/,区分单季、累计、全年及ASP计价单位
 GAP-09,标准财务,礼来资本开支、研发及其他发行人的非标准标签,2026Q3,原件可得、需解析,https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm,映射内联标签及同期范围，保留无法验证的币种字段为空
 GAP-10,IVD & ICL,新产业与同业单机试剂产出,2024–2026,同平台活跃和累计装机不足,v2/ivd-icl/public-data/industry-context.json,保留早期代理，勿将出货量当活跃设备
-GAP-11,IVD & ICL,省价旧组合费、全量有效注册、全国检验量,最新及历史,原件不足或访问受限,https://www.nmpa.gov.cn/datasearch/home-index.html,发布已核验的单项及联检费用，避免跨院等级误配
+GAP-11,IVD & ICL,省价旧组合费、全量有效注册、全国检验量,最新及历史,原件不足或访问受限,https://www.nmpa.gov.cn/datasearch/home-index.html,青海两组旧分别检测已核验；旧固定联检总价及更多省份原件继续待核
 GAP-12,标准财务,迈瑞2024Q1与H1成本相关TTM,2024上半年,原始和重分类口径不同,../logs/reviewed/financial-mindray-2024-fbd73879176f.json,待同一重分类版本的历史输入
 GAP-13,胰岛素,非中选协议量、未披露分地区产品销量及价格,各轮,公开披露不足,v2/insulin/tracker.json,出厂价、集采价、销量及医保用量独立记录

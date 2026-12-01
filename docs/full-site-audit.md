@@ -49,3 +49,7 @@
 现有公司 × 指标 × 报告期覆盖可按财务字段和原始公告追溯，批准后的经营指标逐项保留公司、报告期、统计范围和原件链接。专题特有的披露数据仍须结合专题源表和覆盖缺口表。[财务字段覆盖](https://wizardzxx-tech.github.io/chart/v2/update-center/financial-coverage.json) · [已批准经营指标](https://wizardzxx-tech.github.io/chart/v2/update-center/operating-metrics.json)
 
 复跑入口为 `scripts/audit/{platform_checks,finance_checks,sector_checks,inventory}.py`。独立脚本从发布文件重算，生产浏览器回归在 `scripts/build/verify_audit.mjs` 执行。
+
+## 后续复测
+
+更新中心待审状态、药房政策日期、海关批次及原有 141 个控件已按后续复测记录核对。[审计后修复](post-audit.md) · [控件逐项结果](post-audit-controls.csv)
