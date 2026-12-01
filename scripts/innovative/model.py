@@ -13,7 +13,7 @@ TABLES = {
     "molecule_targets": {"molecule_id": "molecules", "target_id": "targets"},
     "products": {"molecule_id": "molecules"},
     "companies": {"parent_id": "companies"},
-    "commercial_rights": {"product_id": "products", "company_id": "companies", "indication_id": "indications"},
+    "commercial_rights": {"molecule_id": "molecules", "product_id": "products", "company_id": "companies", "indication_id": "indications"},
     "indications": {},
     "trials": {"indication_id": "indications"},
     "trial_arms": {"trial_id": "trials", "molecule_id": "molecules"},

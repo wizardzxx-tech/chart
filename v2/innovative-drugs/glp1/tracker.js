@@ -21,7 +21,7 @@ function populateSnapshot(summary){
     el('snapshot-'+key+'-detail').textContent=`${row.period} · 同比 ${pct(row.yoy)} · ${row.comparable_products}/${row.product_count} 项可比`;
   }
   el('snapshot-trials').textContent=`${fmt(summary.active_trials)} 项活跃试验`;
-  el('snapshot-trials-detail').textContent=`样本 ${summary.active_molecules} 个活跃分子 · ${summary.active_china} 项含中国站点 · ${summary.next_catalyst?.period||'暂无可核实近期催化剂'}`;
+  el('snapshot-trials-detail').textContent=`样本 ${summary.active_molecules} 个分子关联活跃试验 · ${summary.active_china} 项含中国站点 · ${summary.next_catalyst?.period||'暂无可核实近期催化剂'}`;
 }
 
 function salesPeriods(source,window){
@@ -196,15 +196,18 @@ async function mountEvents(summary){
     [escape(r.period),escape(r.region),escape(products.get(r.product_id)?.name||r.brand),escape(r.application),escape(r.action_kind),sourceLink(found.get(r.source_id)?.url)]));
 }
 async function mountMarket(summary){
-  const [spending,deals,sources]=await Promise.all([table('utilization_pricing'),table('licensing_deals'),table('sources')]);
+  const [spending,deals,sources,patents]=await Promise.all([table('utilization_pricing'),table('licensing_deals'),table('sources'),table('patent_exclusivity')]);
   const s=index(sources),p=index(summary.products),m=index(summary.molecules);
   el('market-content').innerHTML='<h3>CMS Part D 公共数据</h3>'+rowTable(['期间','产品','范围','总支出 USD','处方数','给药单位','来源'],
-    [...spending].sort((a,b)=>b.period.localeCompare(a.period)).slice(0,60).map(r=>
+    spending.filter(r=>r.kind!=='formulary').sort((a,b)=>b.period.localeCompare(a.period)).slice(0,60).map(r=>
     [escape(r.period),escape(p.get(r.product_id)?.name),escape(r.scope),fmt(r.spending),fmt(r.claims),fmt(r.doses),sourceLink(s.get(r.source_id)?.url)]))+
+    '<h3>中国医保目录</h3>'+rowTable(['产品','范围','支付条件','生效','到期','原件'],spending.filter(r=>r.kind==='formulary').map(r=>
+      [escape(p.get(r.product_id)?.name),escape(r.scope),escape(r.coverage),escape(r.effective_from),escape(r.effective_to),sourceLink(s.get(r.source_id)?.url)]))+
     '<h3>授权交易</h3>'+rowTable(['公告','分子','区域','首付款','潜在总额','实收','原件'],deals.map(r=>
     [escape(r.period),escape(m.get(r.molecule_id)?.name),escape(r.territory),`${fmt(r.upfront_million)} ${escape(r.currency)} 百万`,
     fmt(r.potential_total_million),fmt(r.cash_received_million),sourceLink(s.get(r.source_id)?.url)]))+
-    '<p class="muted">目录或许可变更以主管部门及企业发布的原件为准。</p>';
+    '<h3>专利及监管独占</h3><p class="muted">年份按公司定期报告所列保护类型及地区展示。</p>'+rowTable(['产品','地区','保护类型','到期年','原件'],patents.map(r=>
+      [escape(p.get(r.product_id)?.name),escape(r.region),escape(r.type),fmt(r.expiry_year),sourceLink(s.get(r.source_id)?.url)]));
 }
 
 readAsset('summary.json').then(summary=>{

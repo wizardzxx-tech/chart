@@ -30,7 +30,7 @@ export async function mountClinical(meta,subset){
     option('clinical-view','研究视图',[['scatter','周数与疗效'],['curves','实际访视时间曲线'],['safety','疗效与因 AE 停药'],['threshold','减重阈值达标率'],
       ['dose','剂量组与安全性'],['withdrawal','停药后体重'],['body','瘦体重与脂肪量'],['outcomes','血糖、心血管及肾脏终点']], 'scatter'),
     option('clinical-metric','体重指标',[['placebo_adjusted_weight','安慰剂调整后'],['weight','绝对减重']], 'placebo_adjusted_weight'),
-    option('clinical-estimand','估计策略',[['policy-family','治疗策略 / 治疗方案'],all(),...Array.from(new Set(rows.map(r=>r.estimand)),v=>[v,estimateLabel(v)])], 'policy-family'),
+    option('clinical-estimand','估计策略',[['policy-family','治疗策略 / 治疗方案'],all(),...Array.from(new Set(rows.map(r=>r.estimand)),v=>[v,estimateLabel(v)])], 'all'),
     option('clinical-population','人群',[all(),...Object.entries(groups)],'obesity-no-t2d'),
     option('clinical-route','给药方式',[all(),...routeNames],'all'),
     option('clinical-mechanism','机制',[all(),...mechanismNames],'all'),
@@ -164,9 +164,6 @@ export async function mountClinical(meta,subset){
       escape(metricName(r.metric)),`${fmt(r.value)} ${escape(r.unit)}`,sourceLink(sources.get(r.source_id)?.url)]));
   }
   el('clinical-filters').addEventListener('change',event=>{
-    if(event.target.id==='clinical-phase'&&['PHASE1','PHASE2'].includes(filter('phase'))&&filter('estimand')==='policy-family'){
-      el('clinical-estimand').value='all';
-    }
     if(event.target.id==='clinical-view'){
       const view=chartMode();
       if(view==='withdrawal'||view==='outcomes')el('clinical-population').value='all';
