@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="research.css">
   <script defer src="../dashboard/vendor/plotly-basic-2.35.2.min.js"></script>
   <script type="module" src="research.js"></script>
+<link rel="stylesheet" href="../assets/research-section.css"><script type="module" src="../assets/research-topic.js"></script>
 </head>
 <body class="dashboard-page">
 <div class="dashboard-shell">
@@ -25,6 +26,13 @@
       <header><div><p class="dashboard-english">Industry Snapshot</p><h2>行业快照</h2></div></header>
       <div class="snapshot-grid" id="snapshot-grid"><p id="research-status" role="status">正在读取行业快照…</p></div>
     </section>
+    <div class="research-standard" data-research-topic="ivd-icl"><section class="research-layer" id="research-analytics" hidden>
+  <span class="research-layer-label">Research Analytics</span><h2>历史指标分析</h2>
+  <div class="research-controls"></div><p class="research-note" data-research-message role="status">正在读取对应统计序列…</p>
+  <div class="research-chart" aria-label="所选指标历史图表"></div><div class="research-actions"></div>
+  <p class="research-note" data-research-scope></p>
+  <details class="research-observations"><summary>查看筛选数据与原始来源</summary><div class="research-table-wrap"></div><div class="research-pager"></div></details>
+</section></div>
     <div class="research-section-label">Research Analytics · 研究分析</div>
     <section class="research-group" id="pricing">
       <header><div><h2>检验服务收费</h2><p>按医院等级比较政府指导价。草案和正式公布分别标识。</p></div></header>
@@ -92,7 +100,7 @@
       </details>
     </section>
     <section class="research-group" id="raw-data"><header><div><p class="dashboard-english">Raw Data &amp; Sources</p><h2>原始数据与来源</h2></div></header>
-      <ul class="source-list"><li><a href="#pricing">收费指导价、旧目录及计价说明</a></li><li><a href="#vbp">中选供应表与机构协议量原件</a></li><li><a href="#ivd">公司经营数据、报告期及页码</a></li><li><a href="../catalog/?topic=ivd-icl">在数据目录搜索全部相关数据</a></li><li><a href="https://github.com/wizardzxx-tech/chart/blob/main/docs/ivd-icl.md">统计口径与审核说明</a></li></ul>
+      <ul class="source-list"><li><a href="#pricing">收费指导价、旧目录及计价说明</a></li><li><a href="#vbp">中选供应表与机构协议量原件</a></li><li><a href="#ivd">公司经营数据、报告期及页码</a></li><li><a href="#research-analytics">打开目录历史指标</a></li><li><a href="../catalog/?topic=ivd-icl">在数据目录搜索全部相关数据</a></li><li><a href="https://github.com/wizardzxx-tech/chart/blob/main/docs/ivd-icl.md">统计口径与审核说明</a></li></ul>
     </section>
     <footer class="dashboard-footer"><span>来源按统计口径附在各表。未能核实的值留空。</span><a href="#top">返回顶部</a><a href="../update-center/">数据更新与审核</a></footer>
   </main>

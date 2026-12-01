@@ -23,22 +23,31 @@ function button(title, onClick) {
   return el;
 }
 
+export function exportCsv(filename, rows) {
+  if (!rows.length) return;
+  const fields = [...new Set(rows.flatMap(Object.keys))];
+  const csv = [fields, ...rows.map((row) => fields.map((field) => row[field]))].map((row) => row.map(csvCell).join(',')).join('\r\n');
+  download(filename, '\ufeff' + csv + '\r\n', 'text/csv;charset=utf-8');
+}
+
 export function downloadControl(host, filename, currentRows) {
-  const control = button('下载筛选 CSV', () => {
-    const rows = currentRows();
-    if (!rows.length) return;
-    const fields = [...new Set(rows.flatMap(Object.keys))];
-    const csv = [fields, ...rows.map((row) => fields.map((field) => row[field]))].map((row) => row.map(csvCell).join(',')).join('\r\n');
-    download(filename, '\ufeff' + csv + '\r\n', 'text/csv;charset=utf-8');
-  });
+  const control = button('下载筛选 CSV', () => exportCsv(filename,currentRows()));
   control.disabled = !currentRows().length;
   host.replaceChildren(control);
+  return control;
 }
 
 export function plotControl(host, element, filename, enabled) {
-  const control = button('导出图表 PNG', () => (globalThis.Plotly || globalThis.exports?.Plotly).downloadImage(element, {
-    format:'png', filename, width:Math.max(800,element.clientWidth), height:Math.max(400,element.clientHeight), scale:2,
-  }));
+  const control = button('导出图表 PNG', () => {
+    if (element instanceof HTMLCanvasElement) {
+      element.toBlob((blob) => {if (blob) download(filename+'.png',blob,'image/png');});
+      return;
+    }
+    (globalThis.Plotly || globalThis.exports?.Plotly).downloadImage(element, {
+      format:'png', filename, width:Math.max(800,element.clientWidth), height:Math.max(400,element.clientHeight), scale:2,
+    });
+  });
   control.disabled = !enabled;
   host.append(control);
+  return control;
 }

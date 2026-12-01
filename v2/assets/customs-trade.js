@@ -109,10 +109,15 @@ function mountRecent(recent,products) {
       return dates.map((_,i)=>{
         const [amount,qty]=rows.get(Number(s.code)*100+i+1)??[];
         return Number.isFinite(amount)?{count:amount/1e6,value:display(amount,' 美元'),
-          detail:display(qty,selected().unit?' '+selected().unit:'')}:null;
+          detail:display(qty,selected().unit?' '+selected().unit:''), original:amount}:null;
       });
     },
-    describe:point=>point??{value:'—'}
+    describe:point=>point??{value:'—'},
+    exports:{filename:'customs-recent',row(company,point,period) {
+      const r = selected();
+      return {period:company.code+'-'+period.split(' ')[0].padStart(2,'0'),value:point.original,metric:'出口或进口金额',
+              currency:'USD',unit:'美元',code:r.code,flow:r.flow,source:recent.sources[r.source].url,quality:recent.sources[r.source].label};
+    }},
   });
   function update(){
     const {points,unit}=selected();
@@ -258,7 +263,11 @@ async function start() {
           (a.metric==='partner'&&['amount','amountYoY','top5'].includes(metric))||
           (a.metric==='unit'&&metric==='qty'&&product.code==='90275010')||a.metric===metric.replace('YoY',''));
         const flags=alerts.map(a=>[a.label,names[a.partner],a.detail].filter(Boolean).join(' '));
+        const unit = isPercent(metric)?'%':metric==='amount'?'美元':metric==='qty'?units(product):'美元／'+units(product);
         return {count:value/(metric==='amount'?1e6:1),
+          evidence:{metric:controls.metric.selectedOptions[0].textContent,value,unit,code:row.code,product:product.label,flow,
+                    partner:names[partner],currency:['amount','unit'].includes(metric)?'USD':'',source:row.url,
+                    quality:datum.quality,scope:product.scope,revision:row.provenance?.sha256},
           value:display(value,isPercent(metric)?'%':metric==='amount'?' 美元':metric==='qty'?' '+units(product):' 美元／'+units(product)),
           detail:[row.code,row.source,['qty','unit','qtyYoY'].includes(metric)?datum.quality:product.scope,...flags].join(' · '),
           breakBefore:product.breakYear===year||(previous&&!sameScope(row,previous))||
@@ -269,7 +278,8 @@ async function start() {
             (previous&&observe(previous,partner,product)?.quality==='估算状态未提供'))};
       });
     },
-    describe:point=>point??{value:'—'}
+    describe:point=>point??{value:'—'},
+    exports:{filename:'customs-annual-trend',row:(series,point)=>point.evidence},
   });
 
   function selectedReports() {

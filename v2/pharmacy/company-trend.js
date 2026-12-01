@@ -1,3 +1,5 @@
+import {downloadControl, plotControl} from '../assets/research-export.js';
+
 const halfYearReporters = new Set(['000028', '301408']);
 const expansionCompanies = new Set(['301126', '600085', '600829', '600998', '603368']);
 const colors = ['#176d65', '#315e99', '#9b551f', '#86528f', '#64802d',
@@ -53,13 +55,16 @@ export function mountCompanyTrend(figure, companies, periods, {
   getStart = () => 0,
   getEnd = dates => dates.length - 1,
   maxGap = () => 1,
-  emptyMessage = '勾选公司后查看门店数'
+  emptyMessage = '勾选公司后查看门店数',
+  exports = null
 } = {}) {
   const canvas = figure.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const tooltip = figure.querySelector('.company-trend-tooltip');
   const controls = figure.querySelector('fieldset');
+  const actions = exports ? document.createElement('div') : null;
+  if (actions) {actions.className = 'research-legacy-actions'; controls.after(actions);}
   let active = -1;
   let visible = [];
   let first = 0;
@@ -248,6 +253,15 @@ export function mountCompanyTrend(figure, companies, periods, {
     active = -1;
     tooltip.hidden = true;
     draw();
+    if (exports) {
+      const rows = visible.flatMap(({company,points}) => points.slice(first,last+1).flatMap((point,index) => {
+        const period = periods[first+index];
+        return point ? [{company:company.name, code:company.code, period,value:point.count,
+                         ...exports.row(company,point,period)}] : [];
+      }));
+      downloadControl(actions,exports.filename+'.csv',() => rows);
+      plotControl(actions,canvas,exports.filename,rows.length>0);
+    }
   }
   controls.addEventListener('change', updateSelection);
   figure.hidden = false;

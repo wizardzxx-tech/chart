@@ -115,7 +115,17 @@ import { mountCompanyTrend } from './company-trend.js';
     filters.hidden=false;
     table.hidden=false;
     render();
-    mountCompanyTrend(panel.querySelector('#company-store-trend'), companies, [...periods].reverse());
+    const reports = new Map(companies.map((company) => [company.code,new Map(company.records)]));
+    mountCompanyTrend(panel.querySelector('#company-store-trend'), companies, [...periods].reverse(), {
+      exports: {filename:'pharmacy-store-trend',row(company,point,period) {
+        const companyRows = reports.get(company.code);
+        const observation = companyRows.get(period)?.total;
+        const comparisons = point.estimate ? [point.estimate.previous,point.estimate.next] : [period];
+        const sourcesUsed = comparisons.flatMap((p) => (companyRows.get(p)?.total?.[1] || []).map((id) => sources[id][1]));
+        return {metric:'期末门店数',unit:'家',quality:point.estimate ? '前后披露均值估算' : observation?.[2],
+                scope:observation?.[3] || (point.estimate ? comparisons.join('、') : ''),source:[...new Set(sourcesUsed)].join(' | ')};
+      }},
+    });
   }
   load().catch(()=>{
     status.textContent='门店表暂时无法加载。可下载 CSV 查看完整数据。';

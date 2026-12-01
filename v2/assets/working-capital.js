@@ -48,6 +48,11 @@ async function start() {
   const trend = mountCompanyTrend(figure,companies,periods,{
     defaultCode: ['603939', '600161', '300122', '300015'].find(code => companies.some(c => c.code === code)),
     emptyMessage: '勾选公司后查看周转天数',
+    exports:{filename:'working-capital-trend',row(company,point,quarter) {
+      const record = company.periods.get(quarter);
+      return {metric:metric.selectedOptions[0].textContent,unit:'天',scope:mode.selectedOptions[0].textContent,
+              source:record[3]?.url || record[4],quality:point.detail || '合并财报复算',source_date:record[3]?.published};
+    }},
     getStart: dates => range.value==='all' ? 0 : Math.max(0,dates.length-Number(range.value)),
     getPoints: (company,dates) => dates.map(quarter => {
       if (pharmacy && !pharmacy.includes(company.code,quarter,peerSelect.value)) return null;

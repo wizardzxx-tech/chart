@@ -249,7 +249,13 @@ function macroCard(title, list, defaultMode, notice) {
   const modes = [...new Set(list.map((r) => r.period_type))];
   const choices = list.map((r) => [r.id, r.title + ' · ' + r.period_type + (r.id.startsWith('retail/') ? ' · ' + r.scope.split(' · ')[0] : '')]);
   const controlled = !['医保统筹基金'].includes(title);
-  const select = selector(top, title + '口径', controlled ? choices : modes.map((m) => [m, m]), defaultMode, render);
+  const requested = new URLSearchParams(location.search).get('macro');
+  const match = controlled && choices.find(([id]) => id === requested);
+  const select = selector(top, title + '口径', controlled ? choices : modes.map((m) => [m, m]), match ? match[0] : defaultMode, render);
+  if (match) {
+    section.id = 'macro-selection';
+    requestAnimationFrame(() => section.scrollIntoView({block:'start'}));
+  }
   const published = list.every((s) => s.change_type === 'published');
   const display = published ? () => 'growth' : localMode(top, defaultMode, title + '显示', render);
   function render() {

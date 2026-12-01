@@ -3,6 +3,7 @@ import {readFile,writeFile,appendFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
 import {verifyDashboard} from './verify_dashboard.mjs';
 import {verifyIVD} from './verify_ivd.mjs';
+import {verifyStandardization} from './verify_standardization.mjs';
 import {verifyPostAudit} from './verify_post_audit.mjs';
 import {verifyAuditRepairs} from './verify_audit.mjs';
 
@@ -174,6 +175,7 @@ try {
   if (manifest.audit) await verifyAuditRepairs(page, url, check);
 } finally {
   if (manifest.post_audit) await verifyPostAudit(page,url,check);
+  if (manifest.research_standard) await verifyStandardization(page,url,check);
   await browser.close();
 }
 const counts=Object.fromEntries(['passed','failed','skipped'].map(s=>[s,checks.filter(x=>x.status===s).length]));

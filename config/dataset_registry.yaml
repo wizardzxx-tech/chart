@@ -2194,6 +2194,10 @@ datasets:
   check_frequency: manual
   latest_data_period: '2026-11-30'
   local_data_path: v2/ivd-icl/companies.json
+  related_paths:
+  - v2/ivd-icl/public-data/snapshot.json
+  - v2/ivd-icl/public-data/ivd-analytics.json
+  - v2/ivd-icl/public-data/icl-analytics.json
   updater_script: null
   automation_level: manual_or_ai_review
   validation_rules:

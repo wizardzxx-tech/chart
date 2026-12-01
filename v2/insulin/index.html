@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../assets/working-capital.css">
   <link rel="stylesheet" href="../blood-products/blood.css">
   <link rel="stylesheet" href="insulin.css?v=20261121a">
-<link rel="stylesheet" href="../assets/data-updates.css"><script type="module" src="../assets/data-updates.js"></script></head>
+<link rel="stylesheet" href="../assets/data-updates.css"><script type="module" src="../assets/data-updates.js"></script><link rel="stylesheet" href="../assets/research-section.css"><script type="module" src="../assets/research-topic.js"></script></head>
 <body data-update-topic="insulin">
 <div class="wrap">
   <nav class="site-nav" aria-label="站点导航">
@@ -24,6 +24,18 @@
       <h1>胰岛素公开数据</h1>
       <p>中国集采量价、胰岛素注册与研发、美国 Medicare Part D，以及三家核心公司的经营披露。</p>
     </header>
+<div class="research-standard" data-research-topic="insulin">
+  <nav class="research-jumps" aria-label="标准化研究导航"><a href="#research-snapshot">行业快照</a><a href="#research-analytics">历史指标</a><a href="#vbp-tracker">集采</a><a href="#partd">海外医保用量</a><a href="#working-capital">营运资金</a><a href="#research-sources">原始数据与来源</a></nav>
+  <section class="research-layer" id="research-snapshot"><span class="research-layer-label">Industry Snapshot</span><h2>行业快照</h2><div class="research-snapshot-grid"></div></section>
+  <section class="research-layer" id="research-analytics">
+  <span class="research-layer-label">Research Analytics</span><h2>历史指标分析</h2>
+  <div class="research-controls"></div><p class="research-note" data-research-message role="status">正在读取对应统计序列…</p>
+  <div class="research-chart" aria-label="所选指标历史图表"></div><div class="research-actions"></div>
+  <p class="research-note" data-research-scope></p>
+  <details class="research-observations"><summary>查看筛选数据与原始来源</summary><div class="research-table-wrap"></div><div class="research-pager"></div></details>
+</section>
+</div>
+
     <nav class="insulin-nav" aria-label="胰岛素研究模块">
       <a href="#industry" data-view="industry">行业数据</a>
       <a href="#vbp-tracker" data-view="vbp-tracker">集采量价</a>
@@ -261,7 +273,12 @@
       </div>
       <details class="panel source-panel"><summary>数据来源与统计边界</summary><div id="sources"></div></details>
     </div>
-  <section class="update-topic-status" aria-label="数据来源"><a href="../update-center/">查看数据更新日志</a></section></main>
+
+<section class="research-layer research-standard" id="research-sources"><span class="research-layer-label">Raw Data &amp; Sources</span><h2>原始数据与来源</h2>
+  <nav class="research-links" aria-label="专题原表与来源"><a href="#vbp-tracker">集采</a><a href="#partd">海外医保用量</a><a href="#working-capital">营运资金</a><a href="../catalog/?topic=insulin">专题数据目录</a><a href="#research-snapshot">返回顶部</a></nav>
+  <div class="research-links" data-research-raw-links></div>
+</section>
+<section class="update-topic-status" aria-label="数据来源"><a href="../update-center/">查看数据更新日志</a></section></main>
   <footer class="site-footer"><span>医药公开数据 · 胰岛素</span><span>如有建议，欢迎邮件联系 <a href="mailto:wizardzxx@qq.com">wizardzxx@qq.com</a></span></footer>
 </div>
 <script defer src="../vaccines/equity-incentives.js"></script>

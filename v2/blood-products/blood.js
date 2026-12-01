@@ -112,6 +112,15 @@ function initTrend(data) {
     getPoints:(company,periods)=>periods.map(year=>readPoint(company,year)),
     labelTick:()=>true,
     emptyMessage:'勾选有数据的公司后查看趋势',
+    exports:{filename:'blood-products-company-trend',row(company,point,year) {
+      const record = company.annual.get(Number(year));
+      const refs = company.code==='688765' ? [record.url || record.source] : metric.value==='volume' || metric.value==='station' ?
+        (record.ops?.sources||[]).map((s)=>s.url) : [...(record.pnl?.sources||[]),...(isPerTon() ? record.metrics?.sources||[] : [])].map((s)=>s.url);
+      const unit = metric.selectedOptions[0].dataset.unit;
+      return {metric:metric.selectedOptions[0].textContent,unit,currency:unit.includes('元')?'CNY':'',
+              source:refs.filter((ref)=>typeof ref==='string').join(' | '),quality:point.estimate||'',
+              scope:[(isPerTon()||isShare())&&metricBasis.selectedOptions[0].textContent,point.detail,record.ops?.note,record.pnl?.note].filter(Boolean).join(' · ')};
+    }},
     describe(point) {
       if (!point) return {value:'—'};
       const amount = isPerTon() ? perTon(point.count,point.estimate) :

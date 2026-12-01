@@ -16,10 +16,11 @@
         <label class="field">子行业<select id="catalog-topic"></select></label>
         <label class="field">公司<select id="catalog-company"></select></label>
         <label class="field">频率<select id="catalog-frequency"></select></label>
+        <label class="field">条目类型<select id="catalog-kind"></select></label>
         <label class="field">覆盖年份<input id="catalog-year" type="number" min="1900" max="2100" step="1" placeholder="例如 2025"></label>
       </div>
       <p id="catalog-count" role="status">正在读取目录…</p>
-      <div class="scroll-table"><table><thead><tr><th scope="col">子行业</th><th scope="col">指标</th><th scope="col">公司</th><th scope="col">频率</th><th scope="col">历史覆盖</th><th scope="col">来源与入口</th></tr></thead><tbody id="catalog-rows"></tbody></table></div>
+      <div class="scroll-table"><table><thead><tr><th scope="col">子行业</th><th scope="col">指标</th><th scope="col">公司</th><th scope="col">频率</th><th scope="col">类型</th><th scope="col">观测数</th><th scope="col">最新统计期</th><th scope="col">历史覆盖及缺口</th><th scope="col">来源与入口</th></tr></thead><tbody id="catalog-rows"></tbody></table></div>
       <nav id="catalog-pages" class="controls" aria-label="数据目录翻页"></nav>
     </section>
   </main>

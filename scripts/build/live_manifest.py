@@ -14,6 +14,9 @@ files=["update-center/status.json","biosimilars/data/medicare.json","medical-ins
        "ivd-icl/index.html", "ivd-icl/research.js", "ivd-icl/research.css", "ivd-icl/comparability.js",
        "assets/research-export.js", "catalog/index.html", "catalog/data.json", "catalog/catalog.js", "update-center/trade-review.json"]
 files.extend(str(x.relative_to(site/"v2")) for x in (site/"v2").glob("*/public-data/*.json"))
+if (site/"v2/catalog/snapshots.json").exists():
+    files.extend(["catalog/snapshots.json","assets/research-topic.js","assets/research-series.js","assets/research-section.css"])
+    files.extend(str(x.relative_to(site/"v2")) for x in sorted((site/"v2/catalog/series").glob("*.json")))
 hashes={f"v2/{x}":sha256((site/"v2"/x).read_bytes()).hexdigest() for x in files if (site/"v2"/x).exists()}
 
 def rows(path):
@@ -67,6 +70,7 @@ data={"commit":known,"hashes":hashes,
       "operating":next((r for r in reversed(approved_op) if r["metric"]=="plasma_collection"),None),
       "agency":{"period":agency[-1]["period"],"total":agency[-1]["registered_agencies"]} if agency else None,
       "dashboard": bool(dash), "ivd": (site/"v2/ivd-icl/index.html").exists(),
+      "research_standard": (site/"v2/catalog/snapshots.json").exists(),
       "post_audit": (site/"v2/catalog/data.json").exists(),
       "audit": 'id="site-audit"' in (site/"v2/update-center/index.html").read_text()}
 output.write_text(json.dumps(data,indent=2)+"\n")
