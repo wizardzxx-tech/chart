@@ -5,13 +5,53 @@ from urllib.parse import urlencode
 from bs4 import BeautifulSoup
 
 from innovative.model import alias_index, digest, read
-from innovative.registry import CT_API, normalize, pages, params
+from innovative.registry import CT_API, normalize, pages, params, terms
 from innovative.sales import LILLY
 from updaters.http import SourceUnavailable
-from research.checks import unit
+
+
+def oncology_notices(http,start,end):
+    since=max(start,(date.fromisoformat(end)-timedelta(days=28)).isoformat())
+    scope=[m for m in read("molecules") if m.get("watch_nsclc") and m["mechanism"] not in {"pd1","pdl1","ctla4"}]
+    notices={}
+    failures=[]
+    successful=0
+    for m in scope:
+        try:
+            query=params(terms(m))
+            query["query.cond"]="NSCLC"
+            query["query.term"]+=f" AND AREA[LastUpdatePostDate]RANGE[{since},{end}]"
+            query["fields"]+=",ResultsFirstPostDate,ResultsFirstSubmitDate"
+            for page in pages(http,query):
+                for item in page["studies"]:
+                    p=item["protocolSection"]
+                    nct=p["identificationModule"]["nctId"]
+                    posted=p["statusModule"].get("studyFirstPostDateStruct",{}).get("date")
+                    has_results=p["statusModule"].get("resultsFirstPostDateStruct",{}).get("date")
+                    if not has_results and not (posted and since<=posted<=end):
+                        continue
+                    endpoint=f"{CT_API}/studies/{nct}"
+                    raw=http.get(endpoint)
+                    record=json.loads(raw)
+                    if has_results and not record.get("resultsSection"):
+                        raise ValueError(f"{nct}: registry reported posted results with no results payload")
+                    publish_day=record["protocolSection"]["statusModule"]["lastUpdatePostDateStruct"]["date"]
+                    # Hash content relevant to independent evidence review, excluding availability timestamps.
+                    partial=record.get("resultsSection") if has_results else record["protocolSection"]
+                    notices[nct]={"title":p["identificationModule"]["briefTitle"],"published":publish_day,"period":publish_day,
+                        "url":endpoint,"indicators":"NSCLC 组间结果、数据截止日及统计层级" if has_results else "NSCLC 新登记、方案及治疗场景",
+                        "dataset_checksum":digest(json.dumps(partial,sort_keys=True).encode())}
+            successful+=1
+        except (SourceUnavailable,KeyError,ValueError,TypeError) as error:
+            failures.append(f'{m["id"]}: {error}')
+    if failures and not successful:
+        raise SourceUnavailable("Oncology registry checks unavailable: "+"; ".join(failures))
+    return {"notices":list(notices.values()),"warnings":failures}
 
 
 def collect(spec,http,start,end):
+    if spec["feed"]=="oncology-notices":
+        return oncology_notices(http,start,end)
     if spec["feed"]=="new-trials":
         since=max(start,(date.fromisoformat(end)-timedelta(days=28)).isoformat())
         query=params('"GLP-1 receptor agonist" OR "amylin receptor agonist" OR "glucagon receptor agonist"')

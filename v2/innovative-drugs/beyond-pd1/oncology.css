@@ -1,0 +1,13 @@
+#battlefield-matrix .data-table {min-width: 890px;}
+#battlefield-matrix th:first-child {min-width: 150px;}
+.battle-cell {min-width: 140px;}
+.battle-cell button {padding: 5px 7px; font-size: .78rem; text-align: left; min-height: 34px;}
+.battle-cell small, .data-point small {display:block;}
+.state-approved,.state-positive {background: #e6f3ec;color: #1d6050;}
+.state-failed {background: #fbedea;color: #9b4034;}
+.state-active {background: #edf2f8;color: #284e7b;}
+.state-unknown {color:var(--muted);}
+#hr-note,#km-note {margin-top:6px;}
+#pipeline,#catalysts,#raw-tables {margin-top:8px;}
+#hr-chart {min-height:360px;}
+#market-view .data-table {min-width:620px;}

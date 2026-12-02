@@ -1,0 +1,66 @@
+"""Build the oncology research view from the validated shared innovation tables."""
+from collections import defaultdict
+
+from innovative.oncology import ONCOLOGY_TABLES, market_allocations
+from innovative.registry import ACTIVE
+
+COMMERCIAL = {"pd1", "pdl1", "ctla4"}
+
+
+def oncology_view(ids, now):
+    def select(name, condition):
+        return [r for r in ids[name].values() if condition(r)]
+
+    tables = {name: list(ids[name].values()) for name in ONCOLOGY_TABLES}
+    molecules = select("molecules", lambda r: r.get("topic") == "oncology")
+    molecule_ids = {r["id"] for r in molecules if r["mechanism"] != "chemotherapy"}
+    products = select("products", lambda r: r.get("topic") == "oncology")
+    prod_ids = {r["id"] for r in products}
+    commercial_ids = {r["id"] for r in products if ids["molecules"][r["molecule_id"]]["mechanism"] in COMMERCIAL}
+    linked_trials = {r["trial_id"] for r in tables["trial_comparisons"]}
+    trials = select("trials", lambda r: r["id"] in linked_trials or
+                    (bool(molecule_ids & set(r["molecule_ids"])) and "nsclc" in r["indication_ids"]))
+    trial_ids = {r["id"] for r in trials}
+    tables.update({
+        "molecules": molecules, "products": products, "trials": trials,
+        "trial_arms": select("trial_arms", lambda r: r.get("topic") == "oncology"),
+        "trial_results": select("trial_results", lambda r: r.get("topic") == "oncology"),
+        "product_sales": select("product_sales", lambda r: r["product_id"] in commercial_ids),
+        "regulatory_events": select("regulatory_events", lambda r: r.get("product_id") in prod_ids or
+                                   bool(molecule_ids & set(r.get("molecule_ids", [])))),
+        "patent_exclusivity": select("patent_exclusivity", lambda r: r["product_id"] in prod_ids),
+        "catalysts": select("catalysts", lambda r: r["trial_id"] in trial_ids and r["molecule_id"] in molecule_ids),
+    })
+    for values in tables.values():
+        values.sort(key=lambda r:r["id"])
+    used = {r["source_id"] for rows in tables.values() for r in rows if r.get("source_id")}
+    tables["sources"] = [ids["sources"][i] for i in sorted(used)]
+    tables["companies"] = [ids["companies"][i] for i in sorted({m["company_id"] for m in molecules if m.get("company_id")})]
+    return {
+        "as_of": now.isoformat(), **tables,
+        "sales_snapshot": commercial_snapshot(tables["product_sales"]),
+        "market_model": market_allocations(tables["market_segments"], tables["treatment_displacement"]),
+        "active_trial_count": sum(r["status"] in ACTIVE for r in trials),
+    }
+
+
+def commercial_snapshot(rows):
+    """Same-currency worldwide quarterly products, with a separately defined YoY set."""
+    batches = defaultdict(dict)
+    for r in rows:
+        if r["region"] == "world" and r["window"] == "quarter" and r["basis"] == "reported":
+            batches[r["currency"], r["period"]][r["product_id"]] = r
+    snapshot = {}
+    for currency in sorted({c for c, _ in batches}):
+        period = max(p for c, p in batches if c == currency)
+        now = batches[currency, period]
+        old = batches.get((currency, f"{int(period[:4])-1}{period[4:]}"), {})
+        same = sorted(now.keys() & old.keys())
+        base = sum(old[k]["million"] for k in same)
+        snapshot[currency] = {
+            "period": period, "currency": currency, "million": sum(r["million"] for r in now.values()),
+            "product_ids": sorted(now), "comparable_products": same,
+            "yoy": (sum(now[k]["million"] for k in same)/base-1)*100 if base else None,
+            "source_ids": sorted({r["source_id"] for r in now.values()}),
+        }
+    return snapshot

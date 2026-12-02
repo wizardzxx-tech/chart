@@ -56,6 +56,7 @@ def indication(conditions):
         ("ckd", r"kidney disease|ckd|renal impairment"),
         ("mash", r"steatohepatitis|steatotic liver|nafld|nash|mash"),
         ("osa", r"obstructive sleep apn|\bosa\b"),
+        ("nsclc", r"non[ -]small[ -]cell lung|\bnsclc\b"),
     ):
         if re.search(pattern, text):
             names.append(identifier)

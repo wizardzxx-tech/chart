@@ -160,7 +160,7 @@ def check_one(spec, state, http, args, tasks, now):
         count = sum(task["dataset_id"] == name and task["status"] == "open" for task in tasks.values())
         if count:
             return "Pending review", f"{count} 份来源文件待审核。", output, archive
-        if spec.get("adapter") == "ivd_policy" and response.get("warnings"):
+        if spec.get("adapter") in {"ivd_policy", "innovative_review"} and response.get("warnings"):
             return "Partial success", "部分公告或原始附件检查失败。", output, archive
         return "No new data", "已检查官方目录。", output, archive
 

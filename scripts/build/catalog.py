@@ -149,6 +149,8 @@ class Catalog:
         href = f'../{topic}/?series={ident}{mount}' if topic in MAIN_ANCHORS and points else f'../{topic}/{mount}'
         if topic == 'innovative-drugs' and points and key.startswith('drug-sales/'):
             href = f"../innovative-drugs/glp1/?product={quote(key.split('/')[-1])}#sales"
+        if topic == "innovative-drugs" and points and key.startswith("oncology-sales/"):
+            href = f"../innovative-drugs/beyond-pd1/?product={quote(key.split('/')[-1])}#sales"
         if topic == 'dashboard' and points:
             href = f'../dashboard/?macro={quote(key,safe="")}#macro-selection'
             title += f' · {frequency}'

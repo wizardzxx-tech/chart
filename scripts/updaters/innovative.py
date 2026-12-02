@@ -5,6 +5,7 @@ import re
 
 from innovative.model import alias_index, key, read, source
 from innovative.registry import normalize, pages, params, terms
+from innovative.oncology_sales import merck_reports, parse_merck
 from innovative.sales import FRED, NOVO, fx_quarters, novo_links, novo_report, period_end, product
 from research.checks import unit
 from updaters.cms_values import editions_for, part_d
@@ -22,16 +23,24 @@ def trial_versions(spec,http,start,end):
     found={}
     checked=[]
     record_units={}
+    oncology=spec.get("scope")=="oncology"
     for molecule in read("molecules"):
+        if oncology and not molecule.get("watch_nsclc") or not oncology and molecule.get("topic")=="oncology":
+            continue
         identity=molecule["id"]
         try:
             query=params(terms(molecule))
+            if oncology:
+                query["query.cond"]="NSCLC"
             query["query.term"]+=f" AND AREA[LastUpdatePostDate]RANGE[{since},{end}]"
             batch={}
             for pg in pages(http,query):
                 for trial in pg["studies"]:
                     row, src=normalize(trial,alias)
                     if row and row.get("updated") and since<=row["updated"]<=end:
+                        if oncology:
+                            row["topic"]="oncology"
+                            row["indication_ids"]=sorted(set(row["indication_ids"])|{"nsclc"})
                         version=f'{row["id"]}/{row["updated"]}/{row["version"][:16]}'
                         batch[version]=packed(row,src,"ClinicalTrials.gov version",row["updated"],version)
             record_units.update({k:identity for k in batch if k not in found})
@@ -51,6 +60,10 @@ def fda_actions(spec,http,start,end):
     record_units={}
     compounds=("semaglutide","tirzepatide","liraglutide","dulaglutide","orforglipron","orforglipron calcium",
                "exenatide","lixisenatide","insulin degludec","pramlintide")
+    if spec.get("scope")=="oncology":
+        compounds=("pembrolizumab","nivolumab","atezolizumab","durvalumab","cemiplimab-rwlc",
+                   "ipilimumab","tislelizumab-jsgr","toripalimab-tpzi","datopotamab deruxtecan-dlnk",
+                   "sacituzumab govitecan-hziy","trastuzumab deruxtecan-nxki","relatlimab-rmbw")
     for compound in sorted(set(compounds)):
         try:
             name=compound.upper()
@@ -97,7 +110,8 @@ def fda_application(app,known_products,aliases):
     brands=sorted({p["brand_name"] for p in app.get("products",[]) if p.get("brand_name")})
     active={aliases[key(i["name"])] for p in app.get("products",[]) for i in p.get("active_ingredients",[])
             if key(i["name"]) in aliases}
-    mapped={product(b) or (key(b) if key(b) in known_products else None) for b in brands}
+    products_by_name={key(r["name"]):r["id"] for r in known_products.values() if r.get("topic")=="oncology"}
+    mapped={product(b) or products_by_name.get(key(b)) or (key(b) if key(b) in known_products else None) for b in brands}
     mapped.discard(None)
     if not active and not mapped:
         return
@@ -184,5 +198,27 @@ def cms(spec,http,start,end):
     return {"records":results,"checks":checked,"record_units":record_units}
 
 
+def merck_sales(spec,http,start,end):
+    found=merck_reports(http)
+    candidates={}
+    checks=[]
+    record_units={}
+    periods=sorted(p for p in found if p[:4]>=start[:4] and p[:4]<=end[:4])
+    for period in (periods if spec.get("backfill") else periods[-3:]):
+        try:
+            url=found[period]
+            p,result=parse_merck(http.get(url),url)
+            current=[r for r in result if r["period"]==period and start<=period_end(r["period"])<=end]
+            if not current:
+                raise ValueError("Declared current quarter not present in report")
+            for row in current:
+                candidates[row["id"]]=packed(row,p,"Reported worldwide product sales USD million",period_end(period))
+                record_units[row["id"]]=period
+            checks.append(unit(period,"file",end,"records",latest=period,count=len(current)))
+        except (SourceUnavailable,ValueError,KeyError,TypeError) as error:
+            checks.append(unit(period,"file",end,"failed",detail=error))
+    return {"records":list(candidates.values()),"checks":checks,"record_units":record_units}
+
+
 def collect(spec,http,start,end):
-    return {"trials":trial_versions,"fda":fda_actions,"novo":novo,"cms":cms}[spec["feed"]](spec,http,start,end)
+    return {"trials":trial_versions,"fda":fda_actions,"novo":novo,"cms":cms,"merck":merck_sales}[spec["feed"]](spec,http,start,end)

@@ -35,8 +35,9 @@ const presets=[['oral-landscape','Oral Competitive Landscape'],['all-modalities'
   ['full-dataset','Full Clinical Dataset']];
 
 export async function mountClinical(meta,subset){
-  const [arms,results,territories,selection]=await Promise.all([table('trial_arms'),table('trial_results'),
+  const [allArms,allResults,territories,selection]=await Promise.all([table('trial_arms'),table('trial_results'),
     table('clinical_china_evidence'),table('clinical_report_selection')]);
+  const arms=allArms.filter(r=>r.topic!=='oncology'),results=allResults.filter(r=>r.topic!=='oncology');
   const territory=index(territories);
   const rules=Map.groupBy(selection,r=>r.trial_id);
   const armBy=index(arms),trials=index(subset),molecules=index(meta.molecules),companies=index(meta.companies);

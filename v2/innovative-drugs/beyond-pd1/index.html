@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>后PD-1时代：肿瘤治疗新竞争格局</title>
+<link rel="stylesheet" href="../platform.css">
+<link rel="stylesheet" href="oncology.css">
+<script defer src="../../dashboard/vendor/plotly-basic-2.35.2.min.js"></script>
+<script type="module" src="tracker.js"></script>
+</head>
+<body id="top">
+<header class="site-head"><nav class="wrap" aria-label="网站导航"><a href="../../">医药行业公开数据库</a><a href="../">创新药</a><a href="../../catalog/">数据目录</a></nav></header>
+<main class="wrap">
+<div class="title"><h1>后PD-1时代：肿瘤治疗新竞争格局</h1><p lang="en">Beyond PD-1: The Next Oncology Treatment Landscape</p></div>
+<nav class="jump" aria-label="章节导航"><a href="#snapshot">行业快照</a><a href="#battlefield">竞争矩阵</a><a href="#sales">商业化</a><a href="#comparisons">临床比较</a><a href="#km">生存曲线</a><a href="#history">管线与事件</a><a href="#sources">原始数据与来源</a></nav>
+<section id="snapshot" aria-label="行业快照"><div class="grid summary" id="snapshot-stats" aria-live="polite"><p>正在读取已核实样本…</p></div></section>
+<section class="panel" id="battlefield"><h2>Oncology Battlefield</h2>
+<p class="muted">NSCLC 样本按具体治疗场景呈现。单元格列出已核实状态，监管状态注明地区。点击查看方案及原始记录。</p>
+<div id="battlefield-matrix"></div><div class="data-point" id="battlefield-detail" aria-live="polite"></div></section>
+<section id="research"><h2 class="section-title">研究分析</h2>
+<article class="panel" id="sales"><h3>PD-(L)1 及 CTLA-4 产品销售</h3>
+<p class="muted">销售为公司报告的跨适应症产品收入。按币种和销售地区分开，皮下与静脉剂型单列。TTM 仅在连续四季完整时计算。</p>
+<div class="controls" id="sales-controls"></div><div class="chart" id="sales-chart"></div><div class="toolbar" id="sales-export"></div><p class="muted" id="sales-note"></p><div class="data-point" id="sales-detail"></div></article>
+<article class="panel" id="comparisons"><h3>PFS HR 与 OS HR</h3>
+<p class="muted">Report View 默认限制至同一治疗场景及相近对照。每项点使用同一组间比较和同一分析人群；PFS 与 OS 的不同截止日分别保留。</p>
+<div class="controls" id="hr-controls"></div><div id="hr-chart" class="chart"></div><div id="hr-export" class="toolbar"></div>
+<div id="hr-note" class="muted"></div><div id="hr-detail" class="data-point" aria-live="polite"></div>
+<h3 class="section-title">PFS-only 与不可配对结果</h3><div id="pfs-only"></div></article>
+<article class="panel" id="head-to-head"><h3>与现行 PD-(L)1 方案的随机头对头比较</h3>
+<p class="muted">实心点为 HR，横线为已披露的 95% CI。方案差异与对照逐项展示。</p>
+<div id="forest-controls" class="controls"></div><div id="forest-chart" class="chart"></div><div id="forest-export" class="toolbar"></div><div id="forest-detail" class="data-point"></div><div id="forest-table"></div></article>
+<article class="panel" id="km"><h3>Kaplan–Meier 生存曲线库</h3>
+<p class="muted">实线为从原图读取的阶梯数据，单点为原文报告的 Landmark。RMST 仅基于双组有覆盖且可积分的共同时间范围。</p>
+<div id="km-controls" class="controls"></div><div id="km-chart" class="chart"></div><div id="km-export" class="toolbar"></div>
+<div id="km-note" class="muted"></div><div id="km-landmark"></div><details><summary>风险集人数及分时段事件数</summary><div id="km-risk"></div></details></article>
+<article class="panel" id="safety"><h3>疗效与安全性</h3>
+<p class="muted">安全性定义和分析人群随原文保留。只有同一比较、同一截止日同时报告该安全指标和 PFS HR 时才绘制散点。</p>
+<div id="safety-controls" class="controls"></div><div id="safety-chart" class="chart"></div><div id="safety-export" class="toolbar"></div><div id="safety-table"></div></article>
+<article class="panel" id="history"><h3>管线、结果历史与催化剂</h3>
+<p class="muted">登记预计完成日对应登记字段，数据读出和监管日期须有独立公开依据。</p>
+<div id="history-controls" class="controls"></div><div class="toolbar" id="history-export"></div><div id="history-view"></div><details><summary>注册试验与技术属性</summary><div id="pipeline"></div></details><details><summary>未来 24 个月登记预计完成</summary><div id="catalysts"></div></details></article>
+<article class="panel" id="market"><h3>PD-1 市场替代模型</h3>
+<p class="muted">患者场景有交叉，例如 PD-L1 阳性包含 PD-L1 高表达。情景路径分别保存，每个患者池按互斥分配。当前患者数、净价与疗程覆盖不足，收入留空。</p>
+<div id="market-view"></div></article>
+</section>
+<section id="sources"><h2 class="section-title">原始数据与来源</h2>
+<article class="panel">
+<details id="evidence"><summary>获批适应症、专利、标准治疗及原始数据表</summary><div id="raw-tables"></div></details>
+<details><summary>统计口径</summary><p>首批为已核实的 NSCLC 和商业化品牌样本。HR 归属于试验组与对照组之间的比较。正式检验、探索性更新、未披露与尚不成熟独立显示。跨试验图仅用于描述，各试验之间的差异以原始方案与统计分析为准。</p></details>
+</article>
+</section>
+<footer class="footer"><a href="#top">返回顶部 ↑</a></footer>
+</main>
+</body>
+</html>

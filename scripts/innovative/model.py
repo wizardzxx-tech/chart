@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import unicodedata
+from innovative.oncology import ONCOLOGY_TABLES, validate_oncology
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "v2/innovative-drugs/data"
@@ -25,6 +26,7 @@ TABLES = {
     "patent_exclusivity": {"product_id": "products"},
     "catalysts": {"trial_id": "trials", "molecule_id": "molecules"},
     "sources": {},
+    **ONCOLOGY_TABLES,
 }
 
 
@@ -105,4 +107,5 @@ def validate(db):
                     raise ValueError(f"Invalid confidence interval for {row['id']}")
                 if row["origin"] == "digitized" and (not row.get("locator") or row.get("error_pp") is None):
                     raise ValueError(f"Digitized point is missing figure coordinates or error for {row['id']}")
+    validate_oncology(by_id)
     return by_id

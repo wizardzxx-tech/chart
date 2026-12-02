@@ -20,6 +20,7 @@ function populateSnapshot(summary){
     el('snapshot-'+key).textContent=`${fmt(row.million/1000)} ${row.currency} 十亿`;
     el('snapshot-'+key+'-detail').textContent=`${row.period} · 同比 ${pct(row.yoy)} · ${row.comparable_products}/${row.product_count} 项可比`;
   }
+  summary=summary.glp1||summary;
   el('snapshot-trials').textContent=`${fmt(summary.active_trials)} 项活跃试验`;
   el('snapshot-trials-detail').textContent=`样本 ${summary.active_molecules} 个分子关联活跃试验 · ${summary.active_china} 项含中国站点 · ${summary.next_catalyst?.period||'暂无可核实近期催化剂'}`;
 }
@@ -43,7 +44,7 @@ function salesPeriods(source,window){
 
 async function mountSales(summary){
   const products=index(summary.products);
-  const raw=await table('product_sales');
+  const raw=(await table('product_sales')).filter(r=>products.get(r.product_id)?.topic!=='oncology');
   const opts=[...new Set(raw.map(r=>r.product_id))].sort().map(id=>[id,products.get(id).name]);
   const selectedProduct=opts.some(([id])=>id===params.get('product'))?params.get('product'):'all';
   el('sales-filters').innerHTML=[
@@ -134,7 +135,8 @@ async function mountSales(summary){
 }
 
 async function mountPipeline(summary){
-  const trials=await table('trials'),mol=index(summary.molecules),companies=index(summary.companies),indications=index(summary.indications);
+  const mol=index(summary.molecules),companies=index(summary.companies),indications=index(summary.indications);
+  const trials=(await table('trials')).filter(r=>r.molecule_ids.some(id=>mol.get(id)?.topic!=='oncology'));
   const countryOptions=[['cn','含中国站点或 CTR'],['intl','其他或地区未披露']];
   const search=params.get('molecule')||'';
   el('pipeline-filters').innerHTML=[
@@ -142,7 +144,7 @@ async function mountPipeline(summary){
     option('pipeline-state','登记状态',[['active','活跃'],all(),['COMPLETED','已完成'],['TERMINATED','已终止']],'active'),
     option('pipeline-region','地区',[all(),...countryOptions],'all'),
     option('pipeline-phase','阶段',[all(),...['PHASE1','PHASE2','PHASE3','PHASE4'].map((p,i)=>[p,`Phase ${i+1}`])],'all'),
-    option('pipeline-condition','适应症',[all(),...summary.indications.map(r=>[r.id,r.name])],'all'),
+    option('pipeline-condition','适应症',[all(),...summary.indications.filter(r=>r.topic!=='oncology').map(r=>[r.id,r.name])],'all'),
     option('pipeline-mechanism','机制',[all(),...mechanismNames],'all'),
     option('pipeline-route','分子给药形式',[all(),['oral','口服'],['injection','注射']],'all')
   ].join('');
@@ -190,9 +192,9 @@ async function mountPipeline(summary){
 async function mountEvents(summary){
   const [approval,catalysts,sources]=await Promise.all([table('regulatory_events'),table('catalysts'),table('sources')]);
   const found=index(sources),products=index(summary.products),molecules=index(summary.molecules);
-  el('events-content').innerHTML='<h3>登记预计完成日期</h3>'+rowTable(['预计日期','分子','试验','依据'],catalysts.slice(0,40).map(r=>
+  el('events-content').innerHTML='<h3>登记预计完成日期</h3>'+rowTable(['预计日期','分子','试验','依据'],catalysts.filter(r=>molecules.get(r.molecule_id)?.topic!=='oncology').slice(0,40).map(r=>
     [escape(r.period),escape(molecules.get(r.molecule_id)?.name),escape(r.trial_id),sourceLink(found.get(r.source_id)?.url,'登记预计')]))+
-    '<h3>已核实监管动作</h3>'+rowTable(['日期','地区','药品','申请','类型','原件'],[...approval].sort((a,b)=>b.period.localeCompare(a.period)).slice(0,40).map(r=>
+    '<h3>已核实监管动作</h3>'+rowTable(['日期','地区','药品','申请','类型','原件'],approval.filter(r=>products.get(r.product_id)?.topic!=='oncology'&&!r.molecule_ids?.some(id=>molecules.get(id)?.topic==='oncology')).sort((a,b)=>b.period.localeCompare(a.period)).slice(0,40).map(r=>
     [escape(r.period),escape(r.region),escape(products.get(r.product_id)?.name||r.brand),escape(r.application),escape(r.action_kind),sourceLink(found.get(r.source_id)?.url)]));
 }
 async function mountMarket(summary){
@@ -206,7 +208,7 @@ async function mountMarket(summary){
     '<h3>授权交易</h3>'+rowTable(['公告','分子','区域','首付款','潜在总额','实收','原件'],deals.map(r=>
     [escape(r.period),escape(m.get(r.molecule_id)?.name),escape(r.territory),`${fmt(r.upfront_million)} ${escape(r.currency)} 百万`,
     fmt(r.potential_total_million),fmt(r.cash_received_million),sourceLink(s.get(r.source_id)?.url)]))+
-    '<h3>专利及监管独占</h3><p class="muted">年份按公司定期报告所列保护类型及地区展示。</p>'+rowTable(['产品','地区','保护类型','到期年','原件'],patents.map(r=>
+    '<h3>专利及监管独占</h3><p class="muted">年份按公司定期报告所列保护类型及地区展示。</p>'+rowTable(['产品','地区','保护类型','到期年','原件'],patents.filter(r=>p.get(r.product_id)?.topic!=='oncology').map(r=>
       [escape(p.get(r.product_id)?.name),escape(r.region),escape(r.type),fmt(r.expiry_year),sourceLink(s.get(r.source_id)?.url)]));
 }
 

@@ -24,6 +24,10 @@ if innovative:
                                                 "data/clinical_china_evidence.json","data/clinical_report_selection.json",
                                                 "data/product_sales.json","data/trial_results.json"))
     files.extend(str(p.relative_to(site/"v2")) for p in (site/"v2/innovative-drugs/data").glob("*-[0-9].json"))
+oncology=(site/"v2/innovative-drugs/beyond-pd1/research.json").exists()
+if oncology:
+    files.extend(str(p.relative_to(site/"v2")) for p in
+                 sorted((site/"v2/innovative-drugs/beyond-pd1").glob("*")) if p.is_file())
 hashes={f"v2/{x}":sha256((site/"v2"/x).read_bytes()).hexdigest() for x in files if (site/"v2"/x).exists()}
 
 def rows(path):
@@ -76,7 +80,7 @@ data={"commit":known,"hashes":hashes,
       "fresh_trade":fresh_trade,"reference_trade":reference_trade,
       "operating":next((r for r in reversed(approved_op) if r["metric"]=="plasma_collection"),None),
       "agency":{"period":agency[-1]["period"],"total":agency[-1]["registered_agencies"]} if agency else None,
-      "dashboard": bool(dash), "innovative": innovative, "ivd": (site/"v2/ivd-icl/index.html").exists(),
+      "dashboard": bool(dash), "innovative": innovative, "oncology": oncology, "ivd": (site/"v2/ivd-icl/index.html").exists(),
       "research_standard": (site/"v2/catalog/snapshots.json").exists(),
       "post_audit": (site/"v2/catalog/data.json").exists(),
       "audit": 'id="site-audit"' in (site/"v2/update-center/index.html").read_text()}

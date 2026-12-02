@@ -245,11 +245,11 @@ def innovative_indicators(site):
     products = {r["id"]:r for r in table(base/"products.json")}
     selected = defaultdict(list)
     for r in table(base/"product_sales.json"):
-        if (r["product_id"] in ("wegovy","mounjaro","zepbound") and r["region"]=="world"
+        if ((r["product_id"] in ("wegovy","mounjaro","zepbound") or r.get("topic")=="oncology") and r["region"]=="world"
                 and r["window"]=="quarter" and r["basis"]=="reported"):
             selected[(r["product_id"],r["currency"])].append(point(r["period"],r["million"],r["source"],confidence=1,
                 yoy=r.get("reported_yoy"),yoy_kind="公司公布同比" if r.get("reported_yoy") is not None else None))
-    return [series("drug-sales/"+pid,products[pid]["name"]+" · 全球产品收入",currency+" 百万","季度",
+    return [series(("oncology-sales/" if products[pid].get("topic")=="oncology" else "drug-sales/")+pid,products[pid]["name"]+" · 全球产品收入",currency+" 百万","季度",
                    "公司财报报告口径 · 已核实披露", "innovative-drugs", points,comparable=True)
             for (pid,currency),points in sorted(selected.items())]
 

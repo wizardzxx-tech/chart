@@ -7,11 +7,15 @@ import json
 
 from innovative.model import TABLES, validate, source
 from innovative.registry import ACTIVE, merge
+from innovative.oncology_publish import oncology_view
 
 SECTOR = "innovative-drugs"
 OUT = f"v2/{SECTOR}"
 APPROVALS="innovative.fda-actions"
 TRIALS="innovative.trial-versions"
+ONC_TRIALS="innovative.oncology-trial-versions"
+ONC_SALES="innovative.oncology-sales"
+ONC_FDA="innovative.oncology-fda-actions"
 CMS="innovative.cms-partd"
 NOVO="innovative.novo-sales"
 LILLY="innovative.lilly-sales"
@@ -112,7 +116,7 @@ def build(site,today=None):
     updates=folder/"public-data"
     src=index(db["sources"])
     future_trial={}
-    for r in rows(updates/f"{TRIALS}.json"):
+    for r in (r for feed in (TRIALS, ONC_TRIALS) for r in rows(updates/f"{feed}.json")):
         item=r["item"]
         previous_row=future_trial.get(item["id"])
         if not previous_row or (item.get("updated") or "")>(previous_row.get("updated") or ""):
@@ -122,13 +126,15 @@ def build(site,today=None):
     for k,item in future_trial.items():
         old=trial_rows.get(k)
         if old is None or (item.get("updated") or "")>(old.get("updated") or ""):
-            trial_rows[k]=item
+            trial_rows[k]={**(old or {}),**item}
     db["trials"]=merge(trial_rows.values())
     # Preserve accepted curated trial IDs used by evidence blocks even when a registry duplicate was added.
     aliases={rid:r["id"] for r in db["trials"] for rid in r["registry_ids"]}
     for arm in db["trial_arms"]:
         arm["trial_id"]=aliases.get(arm["trial_id"],arm["trial_id"])
-    for name,feeds in (("product_sales",(NOVO,LILLY)),("regulatory_events",(APPROVALS,)),("utilization_pricing",(CMS,))):
+    for comparison in db["trial_comparisons"]:
+        comparison["trial_id"]=aliases.get(comparison["trial_id"],comparison["trial_id"])
+    for name,feeds in (("product_sales",(NOVO,LILLY,ONC_SALES)),("regulatory_events",(APPROVALS,ONC_FDA)),("utilization_pricing",(CMS,))):
         combined=index(db[name])
         for feed in feeds:
             for r in rows(updates/f"{feed}.json"):
@@ -171,6 +177,15 @@ def build(site,today=None):
              "sources":{s:src[s] for s in clinical_sources},"sales_sources":{s:src[s] for s in sales_sources},
              "table_counts":{name:len(records) for name,records in db.items()},
              **{k:db[k] for k in ("molecules","products","companies","indications")}}
+    glp_active=[r for r in active if any(ids["molecules"][m].get("topic")!="oncology" for m in r["molecule_ids"])]
+    summary["glp1"]={
+        "active_molecules":len({m for r in glp_active for m in r["molecule_ids"] if ids["molecules"][m].get("topic")!="oncology"}),
+        "active_trials":len(glp_active), "active_china":sum(china_site(t) for t in glp_active),
+        "next_catalyst":next((r for r in db["catalysts"] if ids["molecules"][r["molecule_id"]].get("topic")!="oncology"),None),
+    }
+    oncology=folder/"beyond-pd1"
+    if oncology.is_dir():
+        put(oncology/"research.json",oncology_view(ids,now))
     put(folder/"summary.json",summary)
     return summary
 
