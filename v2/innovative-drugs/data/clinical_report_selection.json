@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "NCT05869903/obesity-no-t2d",
+      "trial_id": "NCT05869903",
+      "group": "obesity-no-t2d",
+      "week": 72,
+      "kind": "registered",
+      "arms": [
+        "NCT05869903/o36"
+      ],
+      "reason": "FDA 标签最高获批维持剂量对应试验胶囊 36 mg，保留第 72 周主要终点。",
+      "source": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8ac446c5-feba-474f-a103-23facb9b5c62",
+        "locator": "Table 6 / §14；FDA 等效片剂 17.2 mg"
+      }
+    },
+    {
+      "id": "NCT05051579/obesity-no-t2d",
+      "trial_id": "NCT05051579",
+      "group": "obesity-no-t2d",
+      "week": 26,
+      "kind": "development",
+      "arms": [
+        "NCT05051579/main-dose3"
+      ],
+      "reason": "取此后 ATTAIN-1 延续的 36 mg 试验剂量及第 26 周主要终点。",
+      "source": {
+        "url": "https://www.lilly.com/hcp/congresses/easd-2026/orforglipron-reduced-appetitite-attain",
+        "locator": "ATTAIN-1 胶囊剂量；II 期主要终点见 NEJMoa2302392 Table 2"
+      }
+    },
+    {
+      "id": "NCT05564117/obesity-no-t2d",
+      "trial_id": "NCT05564117",
+      "group": "obesity-no-t2d",
+      "week": 64,
+      "kind": "registered",
+      "arms": [
+        "NCT05564117/oral-25"
+      ],
+      "reason": "采用获批 25 mg 口服制剂和第 64 周主要终点。",
+      "source": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b",
+        "locator": "§2, §14 / OASIS 4"
+      }
+    },
+    {
+      "id": "NCT05035095/obesity-no-t2d",
+      "trial_id": "NCT05035095",
+      "group": "obesity-no-t2d",
+      "week": 68,
+      "kind": "available-arm",
+      "arms": [
+        "NCT05035095/oral-50"
+      ],
+      "reason": "该研究收录一个 50 mg 研究剂量，取主要终点，不计为 25 mg 获批剂量。",
+      "source": {
+        "url": "https://doi.org/10.1016/S0140-6736(23)01185-6",
+        "locator": "OASIS 1 / findings"
+      }
+    },
+    {
+      "id": "NCT03548935/obesity-no-t2d",
+      "trial_id": "NCT03548935",
+      "group": "obesity-no-t2d",
+      "week": 68,
+      "kind": "registered",
+      "arms": [
+        "NCT03548935/sema24"
+      ],
+      "reason": "取 STEP 1 的 2.4 mg 注射剂量及第 68 周主要终点。",
+      "source": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b",
+        "locator": "§14，体重管理临床研究"
+      }
+    },
+    {
+      "id": "NCT04184622/obesity-no-t2d",
+      "trial_id": "NCT04184622",
+      "group": "obesity-no-t2d",
+      "week": 72,
+      "kind": "registered",
+      "arms": [
+        "NCT04184622/tirz15"
+      ],
+      "reason": "取 SURMOUNT-1 最高标签维持剂量 15 mg 的第 72 周主要终点。",
+      "source": {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7-434c-4925-99fa-aa80b1cc776b",
+        "locator": "§2 / §14 Study 1"
+      }
+    },
+    {
+      "id": "NCT04881760/obesity-no-t2d",
+      "trial_id": "NCT04881760",
+      "group": "obesity-no-t2d",
+      "week": 24,
+      "kind": "available-arm",
+      "arms": [
+        "NCT04881760/r12"
+      ],
+      "reason": "本库当前收录 12 mg 组，预设第 24 周主要体重终点。",
+      "source": {
+        "url": "https://doi.org/10.1056/NEJMoa2301972",
+        "locator": "Table 2，primary endpoint"
+      }
+    },
+    {
+      "id": "NCT06250946/obesity-no-t2d",
+      "trial_id": "NCT06250946",
+      "group": "obesity-no-t2d",
+      "week": 26,
+      "kind": "development",
+      "arms": [
+        "NCT06250946/main-dose3",
+        "NCT06250946/main-dose4"
+      ],
+      "reason": "取在中国注册 III 期继续使用的 120 mg 和 180 mg，定位 II 期第 26 周主要评估。",
+      "source": {
+        "url": "https://static.cninfo.com.cn/finalpage/2026-09-04/1225546081.PDF#page=1",
+        "locator": "临 2026-135，II 期第 26 周见 s41467-026-73018-y Fig. 2"
+      }
+    },
+    {
+      "id": "NCT06904105/obesity-no-t2d",
+      "trial_id": "NCT06904105",
+      "group": "obesity-no-t2d",
+      "week": 50,
+      "kind": "development",
+      "arms": [
+        "NCT06904105/main-dose1",
+        "NCT06904105/main-dose2"
+      ],
+      "reason": "保留中国上市申请支持试验的 120 mg 和 180 mg 两组。",
+      "source": {
+        "url": "https://static.cninfo.com.cn/finalpage/2026-09-04/1225546081.PDF#page=1",
+        "locator": "临 2026-135，HARBOR-1 注册剂量；第 50 周指标见原始海报"
+      }
+    },
+    {
+      "id": "NCT06939296/obesity-no-t2d",
+      "trial_id": "NCT06939296",
+      "group": "obesity-no-t2d",
+      "week": 52,
+      "kind": "development",
+      "arms": [
+        "NCT06939296/main-dose1",
+        "NCT06939296/main-dose2"
+      ],
+      "reason": "保留中国注册 III 期 120 mg 和 160 mg 两个剂量组的第 52 周结果。",
+      "source": {
+        "url": "https://www.corxelbio.com/en/press-releases/vincentage-pharma-reports-positive-top-line-results-from-pivotal-phase-3-trial-of-vct220-in-obese-or-overweight-chinese-adults/",
+        "locator": "Pivotal Phase 3 dose arms and week 52"
+      }
+    },
+    {
+      "id": "NCT06569355/obesity-no-t2d",
+      "trial_id": "NCT06569355",
+      "group": "obesity-no-t2d",
+      "week": 16,
+      "kind": "development",
+      "arms": [
+        "NCT06569355/main-dose2"
+      ],
+      "reason": "取与后续中国注册 III 期剂量一致的 120 mg 组，避免将 160 mg 快慢滴定合并。",
+      "source": {
+        "url": "https://www.corxelbio.com/en/press-releases/vincentage-pharma-reports-positive-top-line-results-from-pivotal-phase-3-trial-of-vct220-in-obese-or-overweight-chinese-adults/",
+        "locator": "Phase III target dose；II 期主要终点见 s41392-026-02859-2 Table 2"
+      }
+    },
+    {
+      "id": "NCT06693843/obesity-no-t2d",
+      "trial_id": "NCT06693843",
+      "group": "obesity-no-t2d",
+      "week": 36,
+      "kind": "development",
+      "arms": [
+        "NCT06693843/oral-120"
+      ],
+      "reason": "取公司 III 期设计继续采用的 120 mg 和 ACCESS 第 36 周主要终点。",
+      "source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1888886/000110465926105688/tm2624945d1_ex99-2.htm",
+        "locator": "Slide 18，Phase 3 dose design and ACCESS primary endpoint"
+      }
+    },
+    {
+      "id": "NCT07002905/obesity-no-t2d",
+      "trial_id": "NCT07002905",
+      "group": "obesity-no-t2d",
+      "week": 13,
+      "kind": "primary",
+      "arms": [],
+      "reason": "采用原文第 13 周主要体重终点，剂量按中位规则选择。",
+      "source": {
+        "url": "https://www.ascletis.com/data/upload/admin/20251209/6937c422c3795.pdf#page=4",
+        "locator": "ASC30-202 primary endpoint"
+      }
+    },
+    {
+      "id": "NCT06841445/obesity-no-t2d",
+      "trial_id": "NCT06841445",
+      "group": "obesity-no-t2d",
+      "week": 26,
+      "kind": "primary",
+      "arms": [],
+      "reason": "采用第 26 周主要体重终点，剂量按中位规则选择。",
+      "source": {
+        "url": "https://investors.kailera.com/node/6626/pdf#page=1",
+        "locator": "About the Oral Ribupatide Phase 2 Trial"
+      }
+    }
+  ]
+}

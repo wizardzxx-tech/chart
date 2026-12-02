@@ -78,3 +78,25 @@ class InnovativeDataTests(unittest.TestCase):
         deal=self.rows["licensing_deals"]["ubt251/novo/2025-03-24"]
         self.assertEqual(deal["potential_total_million"],deal["upfront_million"]+deal["combined_milestones_million"])
         self.assertIsNone(deal["cash_received_million"])
+
+    def test_report_selection_evidence_matches_published_rows(self):
+        results=self.db["trial_results"]
+        arms=self.rows["trial_arms"]
+        rules=read("clinical_report_selection")
+        self.assertEqual(len(rules),len({r["id"] for r in rules}))
+        for rule in rules:
+            with self.subTest(rule=rule["id"]):
+                self.assertTrue(rule["source"]["url"].startswith("https://"))
+                self.assertTrue(rule["source"]["locator"])
+                scoped={r["arm_id"] for r in results if r["group"]==rule["group"] and r["week"]==rule["week"]
+                        and r["metric"] in ("weight","placebo_adjusted_weight") and r.get("series_role")!="benchmark"
+                        and arms[r["arm_id"]]["molecule_id"] and arms[r["arm_id"]]["trial_id"]==rule["trial_id"]}
+                self.assertTrue(scoped)
+                self.assertTrue(set(rule["arms"])<=scoped)
+        for arm,end in (("NCT03548935/sema24",68),("NCT04184622/tirz15",72)):
+            for metric in ("weight","placebo_adjusted_weight"):
+                curve=[r for r in results if r["arm_id"]==arm and r.get("series_role")=="benchmark" and r["metric"]==metric]
+                weeks=[r["week"] for r in curve]
+                self.assertEqual(len(weeks),len(set(weeks)))
+                self.assertEqual((min(weeks),max(weeks)),(0,end))
+                self.assertTrue(all(r["origin"]=="digitized" and r["error_pp"]>0 for r in curve))

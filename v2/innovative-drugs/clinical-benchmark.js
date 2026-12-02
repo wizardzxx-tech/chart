@@ -1,6 +1,8 @@
 import {all,chart,checks,colors,el,escape,fmt,handlePoint,index,option,rowTable,selected,sourceLink,table} from './components.js';
 import {downloadControl,plotControl} from '../assets/research-export.js';
 import {annotateReport,reportFont,reportHeight} from './clinical-report-layout.js';
+import {estimandTag,representativeResults} from './clinical-research.js';
+import {mountGap} from './clinical-gap.js';
 
 const groups={'obesity-no-t2d':'肥胖或超重 · 无糖尿病','obesity-t2d':'肥胖或超重 · T2D',
   'obesity-rerandomized':'肥胖 · 再随机剂量探索','withdrawal-runin':'随机撤药 · 导入期后','withdrawal-extension':'停药延长期子组',
@@ -29,10 +31,14 @@ const referenceLines={
 const labelOffsets={'semaglutide':[25,-30],'tirzepatide':[12,35],'orforglipron':[25,0],
   'aleniglipron':[-34,15],'danuglipron':[26,25]};
 const formalEstimands=new Set(['efficacy','trial product','treatment regimen','treatment policy']);
+const presets=[['oral-landscape','Oral Competitive Landscape'],['all-modalities','All Modalities'],
+  ['full-dataset','Full Clinical Dataset']];
 
 export async function mountClinical(meta,subset){
-  const [arms,results,territories]=await Promise.all([table('trial_arms'),table('trial_results'),table('clinical_china_evidence')]);
+  const [arms,results,territories,selection]=await Promise.all([table('trial_arms'),table('trial_results'),
+    table('clinical_china_evidence'),table('clinical_report_selection')]);
   const territory=index(territories);
+  const rules=Map.groupBy(selection,r=>r.trial_id);
   const armBy=index(arms),trials=index(subset),molecules=index(meta.molecules),companies=index(meta.companies);
   const ids=[...new Set(arms.map(a=>a.molecule_id).filter(Boolean))];
   const rows=results.map(row=>{
@@ -43,8 +49,8 @@ export async function mountClinical(meta,subset){
   const fitDoses=arms.filter(a=>a.molecule_id).map(a=>[a.id,`${molecules.get(a.molecule_id)?.name} · ${a.dose}`]);
   const benchmarks=[['both','两条参照曲线'],['semaglutide','STEP 1 · 司美格鲁肽'],['tirzepatide','SURMOUNT-1 · 替尔泊肽'],['none','不叠加']];
   const estimands=Array.from(new Set(rows.map(r=>r.estimand)),v=>[v,estimateLabel(v)]);
-  el('clinical-filters').innerHTML=`<div class="controls clinical-primary">${[
-    option('clinical-route','给药方式',[all(),...routeNames],'all'),
+  el('clinical-filters').innerHTML=`<div class="controls clinical-presets">${option('clinical-preset','研究预设',presets,'oral-landscape')}</div><div class="controls clinical-primary">${[
+    option('clinical-route','给药方式',[all(),...routeNames],'oral'),
     option('clinical-population','人群',[['obesity-no-t2d',groups['obesity-no-t2d']],['obesity-t2d','T2D（含超重或肥胖人群）'],
       all('全部人群'),...Object.entries(groups).filter(([key])=>!['obesity-no-t2d','obesity-t2d'].includes(key))],'obesity-no-t2d'),
     option('clinical-metric','体重指标',[['placebo_adjusted_weight','安慰剂调整后'],['weight','绝对减重']], 'placebo_adjusted_weight'),
@@ -74,11 +80,11 @@ export async function mountClinical(meta,subset){
   const isEndpoint=r=>!isBenchmark(r)&&r.series_role!=='visit-curve';
   const terminated=r=>r.development_status==='terminated'||r.molecule?.development_status==='terminated';
   const strict=()=>filter('comparison')==='strict'&&['scatter','safety'].includes(chartMode());
-  function select(){
+  function select({complete=false}={}){
     const picked=selected('clinical-molecules'),doses=selected('clinical-doses');
     const view=chartMode(),phase=filter('phase'),est=filter('estimand');
     const from=filter('from'),until=filter('until'),overlay=filter('benchmark');
-    return rows.filter(r=>{
+    const results=rows.filter(r=>{
       if(isBenchmark(r)){
         return ['scatter','curves'].includes(view)&&overlay!=='none'&&(overlay==='both'||r.molecule?.id===overlay)&&
           r.metric===filter('metric')&&!!r.molecule;
@@ -95,7 +101,7 @@ export async function mountClinical(meta,subset){
          (until&&(!Number.isFinite(r.week)||r.week>Number(until))))return false;
       if(view==='curves')return r.series_role==='visit-curve'&&r.metric===filter('metric')&&!!r.molecule;
       if(r.series_role==='visit-curve')return false;
-      const estimandFits=est==='all'||(est==='primary'?!r.secondary_estimand:est==='policy-family'?isPolicy.has(r.estimand):est===r.estimand);
+      const estimandFits=(complete&&!strict()&&est==='primary')||est==='all'||(est==='primary'?!r.secondary_estimand:est==='policy-family'?isPolicy.has(r.estimand):est===r.estimand);
       if(!estimandFits&&['scatter','safety','threshold'].includes(view))return false;
       if(strict()&&(!formalEstimands.has(est)||!from||from!==until||
         !['obesity-no-t2d','obesity-t2d'].includes(filter('population'))||
@@ -107,6 +113,8 @@ export async function mountClinical(meta,subset){
       if(view==='dose')return ['ae_discontinuation','sae','gi_ae'].includes(r.metric);
       return r.metric===filter('metric')&&!!r.molecule;
     });
+    if(view!=='scatter'||complete||filter('preset')==='full-dataset'||doses.length)return results;
+    return [...results.filter(isBenchmark),...representativeResults(results.filter(isEndpoint),rules)];
   }
   const phaseLabel=r=>r.study_phase||(r.trial?.phases||[]).map(p=>phaseNames[p]).filter(Boolean).join('/')||'阶段未披露';
   const unitLabel=r=>r.unit==='百分点'?' pp':r.unit==='%'?'%':` ${r.unit}`;
@@ -133,13 +141,14 @@ export async function mountClinical(meta,subset){
     r.china ? '有中国肥胖开发证据 · '+escape(r.arm.route) : r.molecule ? '该剂型的中国肥胖开发状态未核实' : '',
     terminated(r)?'该适应症研发已终止 · 保留历史结果':'',
     `因 AE 停药 ${fmt(safetyFor(r)?.value)}%`,r.origin==='digitized'?`数字化误差约 ±${r.error_pp} 个百分点`:''].filter(Boolean).join('<br>');
-  async function detail(r){
+  async function detail(r,fromGap=false){
     const src=(await getSources()).get(r.source_id);
     const links=(r.trial?.registry_ids||[r.arm.trial_id]).filter(x=>x.startsWith('NCT')).map(x=>sourceLink('https://clinicaltrials.gov/study/'+x,x)).join('');
     const neighbors=chartMode()==='scatter'&&isEndpoint(r)?current.filter(p=>
       isEndpoint(p)&&p.id!==r.id&&p.week===r.week&&p.value===r.value):[];
     el('clinical-detail').innerHTML=`<strong>${escape(rowLabel(r))} · ${escape(trialName(r))}</strong><p>${escape(groups[r.group])} · ${escape(estimateLabel(r.estimand))} · ${escape(metricName(r.metric))} ${fmt(r.value)} ${escape(r.unit)} ${r.low!=null?`(${r.ci_level}% CI ${fmt(r.low)} 至 ${fmt(r.high)})`:''}</p>
-    <p class="muted">${escape(r.locator)} · ${escape(r.method||r.origin)} ${r.p_value?' · P '+escape(r.p_value):''} ${r.arm.titration?' · '+escape(r.arm.titration):''}</p>${links}${sourceLink(src?.url,src?.title)}${sourceLink(r.china?.url,'中国肥胖开发证据')}${sourceLink(meta.sources[r.development_source_id]?.url,'终止研发公告')}`;
+    <p class="muted">${escape(r.locator)} · ${escape(r.method||r.origin)} ${r.p_value?' · P '+escape(r.p_value):''} ${r.arm.titration?' · '+escape(r.arm.titration):''}</p>${links}${sourceLink(src?.url,src?.title)}${sourceLink(r.china?.url,'中国肥胖开发证据')}${sourceLink(meta.sources[r.development_source_id]?.url,'终止研发公告')}
+    ${r.selection?`<p>精选依据 · ${escape(r.selection.reason)} ${sourceLink(r.selection.source?.url,r.selection.source?.locator)}</p>`:''}`;
     if(neighbors.length){
       const other=document.createElement('p');
       other.append('同坐标结果 ');
@@ -153,21 +162,23 @@ export async function mountClinical(meta,subset){
       el('clinical-detail').append(other);
     }
     el('clinical-detail').focus({preventScroll:true});
+    if(fromGap)el('clinical-detail').scrollIntoView({block:'nearest'});
   }
+  const refreshGap=mountGap(rows,referenceLines,{sources:meta.sources,trialName,rowLabel,estimateLabel,groups,detail});
   const recordsForExport=()=>current.map(r=>{
     const s=meta.sources[r.source_id];
     return {'试验':trialName(r),'登记号':r.trial?.registry_ids?.join(' / '),'方案号':r.trial?.protocol,'分子':r.molecule?.name||'安慰剂','公司':r.company?.name,
       '剂量':r.arm.dose,'临床阶段':phaseLabel(r),'给药':r.arm.route,'随机化组N':r.arm.n,'访视N':r.visit_n,'对照访视N':r.comparator_n,'人群':r.group,'估计策略':r.estimand,'周数':r.week,'终点':metricName(r.metric),
-      '数值':r.value,'单位':r.unit,'CI下限':r.low,'CI上限':r.high,'CI水平':r.ci_level,'P值':r.p_value,'因AE停药率%':safetyFor(r)?.value,
+      '数值':r.value,'单位':r.unit,'估计标记':estimandTag(r.estimand),'CI下限':r.low,'CI上限':r.high,'CI水平':r.ci_level,'P值':r.p_value,'因AE停药率%':safetyFor(r)?.value,
       '资料类型':r.origin,'序列角色':isBenchmark(r)?'参照曲线':r.series_role||'试验结果','中国肥胖开发状态':r.china?.status||'未核实',
       '中国开发来源':r.china?.url,'研发状态':terminated(r)?'terminated':null,'终止来源':meta.sources[r.development_source_id]?.url,
       '数字化误差ppt':r.error_pp,'计算方法':r.method,'版本':r.version,'原件位置':r.locator,
-      '发布日期':s?.published,'来源':s?.url,'哈希':s?.sha256};
+      '发布日期':s?.published,'来源':s?.url,'哈希':s?.sha256,'精选依据':r.selection?.reason,
+      '精选依据原件':r.selection?.source?.url,'精选依据位置':r.selection?.source?.locator};
   });
   const toolbar=el('clinical-export');
   const graph=el('efficacy-chart');
   let mode='report',layoutRequest=Promise.resolve(),renderRequest=Promise.resolve(),relabel=()=>{};
-  let reportSuffix=[];
   function scheduleRender(){
     renderRequest=renderRequest.catch(()=>{}).then(render);
     return renderRequest;
@@ -179,19 +190,19 @@ export async function mountClinical(meta,subset){
   };
   const showPlotly=()=>window.Plotly;
   const compareMode=()=>filter('presentation')==='report'&&chartMode()==='scatter';
-  function makeLabels(){
-    const labels=current.filter(r=>!isBenchmark(r)).map(r=>{
+  function makeLabels(data){
+    const labels=data.filter(r=>!isBenchmark(r)).map(r=>{
       const name=['amycretin','ecnoglutide','semaglutide','hrs9531'].includes(r.molecule?.id)&&r.arm.route==='oral'
         ?'Oral '+r.molecule.name:studyNames[r.molecule?.id]||r.molecule?.name;
       const dose=(r.molecule?.id==='cagrisema'?'2.4 + 2.4 mg':r.arm.dose?.replace(/（试验胶囊剂量）/g,''))||'剂量未披露';
       const result=`${fmt(r.value).replace('-', '−')}${unitLabel(r)}`;
-      const lines=[name,`${dose} · ${phaseLabel(r)} · ${result}`];
+      const lines=[name,`${dose} · ${phaseLabel(r)} · ${result} · ${estimandTag(r.estimand)}`];
       if(terminated(r))lines[0]+=' (terminated)';
       return {id:r.id,molecule:r.molecule?.id,week:r.week,value:r.value,lines,
         priority:r.secondary_estimand?0:1,
         color:terminated(r)?palette.ended:undefined};
     });
-    for(const [id,rows] of Map.groupBy(current.filter(isBenchmark),r=>r.molecule.id)){
+    for(const [id,rows] of Map.groupBy(data.filter(isBenchmark),r=>r.molecule.id)){
       const curve=referenceLines[id];
       const point=[...rows].sort((a,b)=>a.week-b.week).at(-1);
       if(!curve||!point)continue;
@@ -201,16 +212,110 @@ export async function mountClinical(meta,subset){
     }
     return labels;
   }
-  function printFootnote(compact){
-    const line=strict()?'严格可比 · 同人群、估计策略和周数':'跨试验 · 多估计策略 · 描述性比较';
-    const refs=current.some(isBenchmark)
+  function printFootnote(compact,data,preset){
+    const line=(strict()?'严格可比 · 同人群、估计策略和周数':'跨试验描述性比较')+' · '+preset;
+    const refs=data.some(isBenchmark)
       ?(filter('population')!=='obesity-no-t2d'?'参照为无 T2D 人群，筛选人群与参照范围不同':
         compact?'参照为无 T2D 人群数字化访视均值，估计口径可不同':'参照为无 T2D 人群数字化访视均值，估计策略与主要终点可不同')
       :'';
-    const text=[line,refs].filter(Boolean).join(compact?'<br>':'　｜　');
+    const text=[line,refs,'TP = Treatment policy · TR = Treatment regimen'].filter(Boolean).join('<br>');
     return [{xref:'paper',yref:'paper',x:0,y:1,xanchor:'left',yanchor:'bottom',yshift:47,text,
       showarrow:false,align:'left',font:{family:reportFont,size:compact?10:11,color:'#526773'}}];
   }
+  function tracesFor(data,view,presentation){
+    const pivot=['scatter','curves','safety'].includes(view);
+    const traces=[];
+    const groupsBy=Map.groupBy(data,r=>isBenchmark(r)?'benchmark:'+r.arm_id:
+      (r.series_role==='visit-curve'?'visit:'+r.arm_id+':'+r.estimand:pivot?r.molecule?.id||r.arm_id:r.metric));
+    for(const [i,[k,values]] of [...groupsBy].entries()){
+      const benchmark=values.every(isBenchmark);
+      const visit=values.every(r=>r.series_role==='visit-curve');
+      const curve=benchmark?referenceLines[values[0].molecule?.id]:null;
+      const order=[...values].sort((a,b)=>(a.week??0)-(b.week??0));
+      const name=benchmark?`${curve?.title||rowLabel(order[0])} · ${trialName(order[0])} · 数字化访视均值`:visit?`${rowLabel(order[0])} · ${trialName(order[0])} · ${order[0].origin==='digitized'?'数字化访视均值':'逐次访视'}`:pivot?(order[0].molecule?.name||rowLabel(order[0])):metricName(k);
+      const color=curve?.color||colors[i%colors.length];
+      const x=order.map(r=>view==='safety'?safetyFor(r).value:pivot?r.week:
+        `${r.molecule?.name||'安慰剂'} · ${r.arm.dose} / ${trialName(r)}`);
+      const y=order.map(r=>r.value);
+      const options={name,x,y,text:order.map(textHover),customdata:order.map(r=>r.id),
+        hovertemplate:'%{text}<extra></extra>',showlegend:presentation!=='report',
+        marker:{color:presentation==='report'&&!benchmark?order.map(r=>r.china?palette.china:palette.unknown):color,
+          size:benchmark?0:8,opacity:.95,symbol:order.map(r=>r.china?'triangle-up':'circle')}};
+      if(!pivot){
+        traces.push({...options,type:'bar'});
+      }else{
+        const visible=presentation!=='report'&&el('clinical-labels').checked&&!benchmark&&!visit;
+        traces.push({...options,type:'scatter',mode:benchmark?'lines':visit?'lines+markers':visible?'markers+text':'markers',
+          line:{color,width:benchmark?2.3:2,dash:benchmark?'dash':'solid'},text:visible?order.map(rowLabel):options.text,
+          hovertext:options.text,hovertemplate:'%{hovertext}<extra></extra>',textposition:'top center',
+          error_y:{type:'data',symmetric:false,visible:el('clinical-ci').checked&&!benchmark,
+            array:order.map(r=>r.high==null?null:r.high-r.value),arrayminus:order.map(r=>r.low==null?null:r.value-r.low)}});
+      }
+    }
+    return {traces,groupsBy,pivot};
+  }
+  function reportLayout(data,traces,width,preset){
+    const candidateCount=data.filter(isEndpoint).length;
+    const compact=width<600;
+    const maxWeek=Math.max(72,...data.map(r=>r.week??0));
+    const showIntervals=el('clinical-ci').checked;
+    const minWeight=Math.min(-5,...data.map(r=>showIntervals?r.low??r.value:r.value));
+    const maxWeight=Math.max(0,...data.map(r=>showIntervals?r.high??r.value:r.value));
+    const y=filter('metric')==='weight'?'体重变化（%）':'安慰剂调整后体重变化（百分点）';
+    if(candidateCount)traces.push(
+      {type:'scatter',mode:'markers',x:[null],y:[null],marker:{color:palette.china,symbol:'triangle-up',size:9},
+        name:'有中国肥胖开发证据',hoverinfo:'skip',showlegend:true},
+      {type:'scatter',mode:'markers',x:[null],y:[null],marker:{color:palette.unknown,symbol:'circle',size:8},
+        name:'该剂型中国开发未核实',hoverinfo:'skip',showlegend:true});
+    const annotations=printFootnote(compact,data,preset);
+    if(!candidateCount)annotations.push({xref:'paper',yref:'paper',x:.5,y:.35,text:strict()?
+      (compact?'请选择同一估计策略、具体人群<br>及相同的起止周数':'请选择单一估计策略、具体人群及相同的起止周数，或检查是否有可比结果。'):
+      '当前筛选下暂无候选结果',
+      showarrow:false,font:{color:'#526773',size:compact?10:12}});
+    return {autosize:false,width,height:reportHeight(width,candidateCount),paper_bgcolor:'#fff',plot_bgcolor:'#fff',
+      hovermode:'closest',annotations,
+      margin:{l:compact?47:82,r:compact?7:22,t:compact?104:91,b:compact?70:57},font:{family:reportFont,color:'#183542',size:11},
+      legend:{orientation:'h',x:0,y:0,yanchor:'top',yshift:-12,font:{size:compact?9:11},itemwidth:30},
+      xaxis:{title:{text:'治疗周数',standoff:10},side:'top',range:[0,Math.ceil(maxWeek/10)*10+(compact?14:24)],
+        dtick:compact?20:10,gridcolor:'#e4e8ea',zeroline:false,showline:true,linecolor:'#c5d0d6'},
+      yaxis:{title:{text:y,standoff:compact?6:13},range:[Math.floor((minWeight-1.1)/5)*5,Math.max(1.2,maxWeight+1)],
+        dtick:5,gridcolor:'#e4e8ea',zeroline:true,zerolinecolor:'#acb7bf',showline:true,linecolor:'#c5d0d6'},
+      uirevision:['preset','metric','population','route','phase','estimand','comparison'].map(filter).join('/')};
+  }
+  async function applyReportLabels(target,data,footnote,showLabels){
+    const labels=makeLabels(data).filter(p=>p.marker===false||showLabels);
+    let result=annotateReport(target,labels,labelOffsets);
+    for(let attempt=0;result.placements.length<result.visible&&attempt<3;attempt++){
+      await showPlotly().relayout(target,{height:Math.ceil(target._fullLayout.height*1.24)});
+      result=annotateReport(target,labels,labelOffsets);
+    }
+    await showPlotly().relayout(target,{annotations:[...footnote,...result.placements]});
+    return result;
+  }
+  async function exportComplete(control){
+    control.disabled=true;
+    const print=document.createElement('div');
+    print.className='clinical-print-chart';
+    print.setAttribute('aria-hidden','true');
+    try{
+      await renderRequest;
+      const data=select({complete:true});
+      const {traces}=tracesFor(data,'scatter','report');
+      const layout=reportLayout(data,traces,1560,'Full Clinical Dataset · 当前筛选');
+      document.body.append(print);
+      await showPlotly().newPlot(print,traces,layout,{displayModeBar:false});
+      await applyReportLabels(print,data,layout.annotations,true);
+      await showPlotly().downloadImage(print,{format:'png',filename:'glp1-clinical-complete',
+        width:print._fullLayout.width,height:print._fullLayout.height,scale:2});
+    }catch{
+      el('clinical-count').textContent='完整图导出失败。可切换到 Full Clinical Dataset 后重试。';
+    }finally{
+      if(print.isConnected)showPlotly().purge(print);
+      print.remove();
+      control.disabled=false;
+    }
+  }
+
   function renderExport(){
     downloadControl(toolbar,'glp1-clinical-filtered.csv',recordsForExport);
     const png=plotControl(toolbar,graph,'glp1-clinical',current.length>0);
@@ -225,82 +330,35 @@ export async function mountClinical(meta,subset){
       }finally{replacement.disabled=false;}
     };
     png.replaceWith(replacement);
+    if(filter('preset')!=='full-dataset'){
+      const full=document.createElement('button');
+      full.type='button';
+      full.textContent='导出完整剂量与时间点 PNG';
+      full.disabled=!current.some(isEndpoint);
+      full.onclick=()=>void exportComplete(full);
+      toolbar.append(full);
+    }
   }
+
 
 
   async function render(){
     const view=chartMode();
     mode=compareMode()?'report':'explorer';
     graph.dataset.reportReady='false';
+    delete graph.dataset.renderedPreset;
     current=select();
     if(view==='safety')current=current.filter(r=>safetyFor(r));
-    const pivot=['scatter','curves','safety'].includes(view);
-    let traces=[];
-    const groupsBy=Map.groupBy(current,r=>isBenchmark(r)?'benchmark:'+r.arm_id:
-      (r.series_role==='visit-curve'?'visit:'+r.arm_id+':'+r.estimand:pivot?r.molecule?.id||r.arm_id:r.metric));
-    for(const [i,[k,values]] of [...groupsBy].entries()){
-      const benchmark=values.every(isBenchmark);
-      const visit=values.every(r=>r.series_role==='visit-curve');
-      const curve=benchmark?referenceLines[values[0].molecule?.id]:null;
-      const order=[...values].sort((a,b)=>(a.week??0)-(b.week??0));
-      const name=benchmark?`${curve?.title||rowLabel(order[0])} · ${trialName(order[0])} · 数字化访视均值`:visit?`${rowLabel(order[0])} · ${trialName(order[0])} · ${order[0].origin==='digitized'?'数字化访视均值':'逐次访视'}`:pivot?(order[0].molecule?.name||rowLabel(order[0])):metricName(k);
-      const color=curve?.color||colors[i%colors.length];
-      const x=order.map(r=>view==='safety'?safetyFor(r).value:pivot?r.week:
-        `${r.molecule?.name||'安慰剂'} · ${r.arm.dose} / ${trialName(r)}`);
-      const y=order.map(r=>r.value);
-      const options={name,x,y,text:order.map(textHover),customdata:order.map(r=>r.id),
-        hovertemplate:'%{text}<extra></extra>',showlegend:mode!=='report',
-        marker:{color:mode==='report'&&!benchmark?order.map(r=>r.china?palette.china:palette.unknown):color,
-          size:benchmark?0:8,opacity:.95,symbol:order.map(r=>r.china?'triangle-up':'circle')}};
-      if(!pivot){
-        traces.push({...options,type:'bar'});
-      }else{
-        const visible=mode!=='report'&&el('clinical-labels').checked&&!benchmark&&!visit;
-        traces.push({...options,type:'scatter',mode:benchmark?'lines':visit?'lines+markers':visible?'markers+text':'markers',
-          line:{color,width:benchmark?2.3:2,dash:benchmark?'dash':'solid'},text:visible?order.map(rowLabel):options.text,
-          hovertext:options.text,hovertemplate:'%{hovertext}<extra></extra>',textposition:'top center',
-          error_y:{type:'data',symmetric:false,visible:el('clinical-ci').checked&&!benchmark,
-            array:order.map(r=>r.high==null?null:r.high-r.value),arrayminus:order.map(r=>r.low==null?null:r.value-r.low)}});
-      }
-    }
+    const {traces,groupsBy,pivot}=tracesFor(current,view,mode);
     let y=pivot?(filter('metric')==='weight'?'体重变化（%）':'安慰剂调整后体重变化（百分点）'):'比例（%）';
     if(mode==='report'){
-      const candidateCount=current.filter(r=>!isBenchmark(r)).length;
-      const compact=graph.clientWidth<600;
-      const maxWeek=Math.max(72,...current.map(r=>r.week??0));
-      const showIntervals=el('clinical-ci').checked;
-      const minWeight=Math.min(-5,...current.map(r=>showIntervals?r.low??r.value:r.value));
-      const maxWeight=Math.max(0,...current.map(r=>showIntervals?r.high??r.value:r.value));
-      if(candidateCount)traces.push(
-        {type:'scatter',mode:'markers',x:[null],y:[null],marker:{color:palette.china,symbol:'triangle-up',size:9},
-          name:'有中国肥胖开发证据',hoverinfo:'skip',showlegend:true},
-        {type:'scatter',mode:'markers',x:[null],y:[null],marker:{color:palette.unknown,symbol:'circle',size:8},
-          name:'该剂型中国开发未核实',hoverinfo:'skip',showlegend:true});
-      reportSuffix=printFootnote(compact);
-      if(!candidateCount)reportSuffix.push({xref:'paper',yref:'paper',x:.5,y:.35,text:strict()?
-        '请选择单一估计策略、具体人群及相同的起止周数，或检查是否有可比结果。':'当前筛选下暂无候选结果',
-        showarrow:false,font:{color:'#526773',size:compact?10:12}});
-      await chart('efficacy-chart',traces,{
-        autosize:false,width:graph.clientWidth,height:reportHeight(graph.clientWidth,candidateCount),
-        hovermode:'closest',annotations:reportSuffix,
-        margin:{l:compact?47:82,r:compact?7:22,t:compact?91:80,b:compact?70:57},font:{family:reportFont,color:'#183542',size:11},
-        legend:{orientation:'h',x:0,y:0,yanchor:'top',yshift:-12,font:{size:compact?9:11},itemwidth:30},
-        xaxis:{title:{text:'治疗周数',standoff:10},side:'top',range:[0,Math.ceil(maxWeek/10)*10+(compact?14:24)],
-          dtick:compact?20:10,gridcolor:'#e4e8ea',zeroline:false,showline:true,linecolor:'#c5d0d6'},
-        yaxis:{title:{text:y,standoff:compact?6:13},range:[Math.floor((minWeight-1.1)/5)*5,Math.max(1.2,maxWeight+1)],
-          dtick:5,gridcolor:'#e4e8ea',zeroline:true,zerolinecolor:'#acb7bf',showline:true,linecolor:'#c5d0d6'},
-        uirevision:[filter('metric'),filter('population'),filter('route'),filter('phase'),filter('estimand'),filter('comparison')].join('/')
-      });
+      const preset=presets.find(([id])=>id===filter('preset'))[1];
+      const layout=reportLayout(current,traces,graph.clientWidth,preset);
+      await chart('efficacy-chart',traces,layout);
       relabel=async()=>{
         if(!compareMode())return;
-        const labels=makeLabels().filter(p=>p.marker===false||el('clinical-labels').checked);
-        let result=annotateReport(graph,labels,labelOffsets);
-        for(let attempt=0;result.placements.length<result.visible&&attempt<3;attempt++){
-          await showPlotly().relayout(graph,{height:Math.ceil(graph._fullLayout.height*1.24)});
-          result=annotateReport(graph,labels,labelOffsets);
-        }
+        const result=await applyReportLabels(graph,current,layout.annotations,el('clinical-labels').checked);
         graph.dataset.reportLabels=String(result.placements.filter(r=>!r.name?.startsWith('reference-')).length);
-        await showPlotly().relayout(graph,{annotations:[...reportSuffix,...result.placements]});
         graph.dataset.reportWidth=String(graph._fullLayout.width);
         graph.dataset.reportReady='true';
       };
@@ -327,6 +385,8 @@ export async function mountClinical(meta,subset){
     el('clinical-context').textContent=[basisNote(),referenceNote()].filter(Boolean).join(' ');
     el('clinical-count').textContent=`${points} 条试验结果 · ${visits} 个曲线访视点。点选可追溯原件。`;
     renderExport();
+    await refreshGap(view==='scatter'?current.filter(isEndpoint):[]);
+    graph.dataset.renderedPreset=filter('preset');
     if(el('raw-open').open)await renderRaw();
   }
   async function renderRaw(){
@@ -336,6 +396,16 @@ export async function mountClinical(meta,subset){
       escape(metricName(r.metric)),`${fmt(r.value)} ${escape(r.unit)}`,sourceLink(sources.get(r.source_id)?.url)]));
   }
   el('clinical-filters').addEventListener('change',event=>{
+    if(event.target.id==='clinical-preset'){
+      const preset=filter('preset');
+      el('clinical-route').value=preset==='oral-landscape'?'oral':'all';
+      el('clinical-view').value='scatter';
+      if(preset==='oral-landscape')el('clinical-benchmark').value='both';
+      if(!strict())el('clinical-estimand').value=preset==='full-dataset'?'all':'primary';
+    }
+    if(event.target.id==='clinical-route'&&filter('route')!=='oral'&&filter('preset')==='oral-landscape'){
+      el('clinical-preset').value='all-modalities';
+    }
     if(event.target.id==='clinical-view'){
       const view=chartMode();
       if(view==='withdrawal'||view==='outcomes')el('clinical-population').value='all';

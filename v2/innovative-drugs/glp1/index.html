@@ -23,10 +23,21 @@
 <h3>临床疗效比较</h3><p class="muted">减重越多，数值越负。样本来自不同试验。可按人群、周数和估计策略缩小比较范围。虚线仅连接原图上可辨认的访视点。</p>
 <div id="clinical-filters" aria-label="疗效筛选"></div>
 <p class="clinical-context muted" id="clinical-context" role="status"></p>
+<details id="clinical-rules"><summary>精选规则与 estimand 标记</summary>
+<p class="muted">按试验、人群、分子和剂型入选。优先采用已核实的注册剂量或后续开发剂量，以及原文主要评估周。多组均有明确依据时可同时保留。缺少依据时，先取该试验已收录的较高阶段，再按中位剂量和最早已收录评估周选取。筛选范围内最多 35 点，优先覆盖不同药物及剂型。疗效数值不参与选择。</p>
+<p class="muted">Efficacy 为疗效估计，TP 为治疗策略，TR 为治疗方案，Trial product 为试验用药估计，Hyp 为假想策略，Obs 为观测均值，LSM 为最小二乘均值，ITT 为意向治疗分析，Other 为其他估计，完整名称见点选详情。</p>
+<p><a href="../data/clinical_report_selection.json">逐试验入选依据</a> · <a href="../data/trial_results.json">完整临床结果 JSON</a></p></details>
 <div id="efficacy-chart" class="chart" aria-label="减重疗效 Plotly 图"></div>
 <div class="toolbar" id="clinical-export"></div><p id="clinical-count" class="muted point-help" role="status"></p>
 <div class="data-point" id="clinical-detail" tabindex="-1"></div>
 <details><summary>临床定义与来源</summary><p>论文发表的组间差优先。若原文只公布组均值，使用同一试验和估计策略下治疗组减去安慰剂，保留计算标记。数字化观测曲线保留图号、像素坐标与读图误差，误差范围按两组读图误差相加。误差区间与统计置信区间分别记录。估计策略与对照组类型可在点选详情或 CSV 中核对。</p><p><a href="https://doi.org/10.1056/NEJMoa2032183">STEP 1 论文</a> · <a href="https://doi.org/10.1056/NEJMoa2206038">SURMOUNT-1 论文</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b">Wegovy 说明书</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7-434c-4925-99fa-aa80b1cc776b">Zepbound 说明书</a></p></details>
+<details id="clinical-gap"><summary>同周数参照差距 · Benchmark-adjusted Efficacy Gap</summary>
+<p class="muted">差距等于参照体重变化减去候选体重变化，正值表示该候选在所报试验中的减重幅度更大。只在同一指标、同单位的参照访视范围内取值。相邻访视线性插值的误差按两端读图误差加权，未包含插值误差或统计置信区间。</p>
+<p class="muted">结果为跨试验描述性比较，受人群、估计策略及试验设计影响。不得据此判断头对头优效或非劣效。散点空心菱形表示候选和参照人群范围不同。</p>
+<div id="clinical-gap-controls" class="controls"></div><div id="clinical-gap-export" class="toolbar"></div>
+<p id="clinical-gap-status" class="muted point-help" role="status"></p>
+<div id="clinical-gap-chart" class="chart" aria-label="同周数参照差距散点图" hidden></div>
+<div id="clinical-gap-table"></div></details>
 </section>
 <section class="panel" id="sales"><h3>产品销售与地区结构</h3>
 <p id="sales-caption" class="muted">单季同比以同产品、同地区定义、同收入基础计算。公司原币为 DKK 或 USD。美元折算按 FRED 每季日均 DKK/USD。</p>
