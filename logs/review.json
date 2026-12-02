@@ -14889,6 +14889,30 @@
       "topic": "innovative-drugs",
       "first_seen": "2026-12-02T02:21:34+00:00",
       "status": "open"
+    },
+    "5f01b733887d7a8ee6a2ac37": {
+      "title": "中检院生物制品批签发信息公示表(签发日期:2026年11月23日至2026年11月29日)",
+      "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612020829272308703.html",
+      "published": "2026-12-02",
+      "period": "2026-11-29",
+      "indicators": "血制品批签发",
+      "revision": false,
+      "dataset_id": "blood.lot-release",
+      "topic": "blood-products",
+      "first_seen": "2026-12-02T18:21:30+00:00",
+      "status": "open"
+    },
+    "b28baf5e7caa43505b8bd7fb": {
+      "title": "中检院生物制品批签发信息公示表(签发日期:2026年11月23日至2026年11月29日)",
+      "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612020829272308703.html",
+      "published": "2026-12-02",
+      "period": "2026-11-29",
+      "indicators": "全国疫苗批签发",
+      "revision": false,
+      "dataset_id": "vax.lot-release",
+      "topic": "vaccines",
+      "first_seen": "2026-12-02T18:21:30+00:00",
+      "status": "open"
     }
   }
 }
