@@ -1,11 +1,12 @@
 """Checks against sourced NSCLC and PD-(L)1 commercialization records."""
 from copy import deepcopy
+from collections import Counter
 from datetime import date
 import unittest
 
 from innovative.model import TABLES, read, validate
 from innovative.oncology import market_allocations
-from innovative.oncology_publish import oncology_view
+from innovative.oncology_publish import commercial_snapshot, oncology_view
 
 
 class OncologyContracts(unittest.TestCase):
@@ -65,3 +66,62 @@ class OncologyContracts(unittest.TestCase):
         routes = [r for r in self.view["treatment_displacement"] if r["segment_id"] == sid][:2]
         with self.assertRaisesRegex(ValueError, "more than once"):
             market_allocations(segments, [{**r, "share": .6} for r in routes])
+
+    def test_optitrop_design_and_decision_status(self):
+        analyses = self.db["survival_analyses"]
+        for nct, mechanism, populations, effect in (
+            ("NCT06448312", "add_adc", (208, 205), (.35, .26, .47)),
+            ("NCT06711900", "keep_pd1_replace_chemo", (229, 226), (.49, .36, .65)),
+        ):
+            c = self.db["trial_comparisons"][f"{nct}/main"]
+            self.assertEqual(c["displacement"], mechanism)
+            self.assertEqual(tuple(self.db["trial_arms"][c[f"{r}_arm_id"]]["n"] for r in ("experimental", "control")), populations)
+            pfs = analyses[f"{c['id']}/PFS/ia"]
+            os = analyses[f"{c['id']}/OS/ia"]
+            self.assertEqual((pfs["hr"], pfs["ci_low"], pfs["ci_high"]), effect)
+            self.assertEqual((pfs["result_status"], os["result_status"], os["formal_test"]), ("met", "immature", False))
+        pfs = analyses["NCT06711900/main/PFS/ia"]
+        self.assertEqual((pfs["cutoff"], pfs["median_exp"], pfs["median_ctl"], pfs["event_count"]),
+                         ("2026-06-09", 15, 5.7, [79, 126]))
+        t = self.db["trials"]["NCT05609968"]
+        self.assertEqual(t["disposition"], "TERMINATED")
+        self.assertIn(t["status_source_id"], self.db["sources"])
+        self.assertIsNone(analyses["NCT05609968/main/PFS/final"]["hr"])
+        self.assertEqual(analyses["NCT05609968/main/PFS/final"]["result_status"], "failed")
+
+    def test_digitized_medians_and_reported_landmarks_are_reproducible(self):
+        rows = [r for r in self.db["survival_curves"].values() if r.get("validation")]
+        self.assertGreaterEqual(len(rows), 40)
+        arms = Counter(r["analysis_id"] for r in rows)
+        self.assertTrue(all(n == 2 for n in arms.values()))
+        risks = {r["curve_id"]:r["points"] for r in self.db["risk_tables"].values()}
+        for curve in rows:
+            with self.subTest(curve=curve["id"]):
+                self.assertEqual(curve["points"][0], [0, 100])
+                self.assertTrue(self.db["sources"][curve["source_id"]]["sha256"])
+                self.assertEqual(risks[curve["id"]][0]["month"], 0)
+                expectation = curve["validation"]
+                crossed = next((t for t,y in curve["points"] if y <= 50), None)
+                self.assertEqual(crossed, expectation["figure_median_month"])
+                if expectation["reported_median_month"] is not None:
+                    self.assertAlmostEqual(crossed, expectation["reported_median_month"], delta=expectation["median_tolerance_month"])
+                for obs in curve["landmarks"]:
+                    self.assertGreaterEqual(curve["points"][-1][0], obs["month"])
+                    self.assertAlmostEqual(next(y for t,y in reversed(curve["points"]) if t <= obs["month"]),
+                                           obs["survival"], delta=curve["error_pp"])
+        self.assertEqual([r["events"] for r in risks["NCT05499390/main/PFS/ia/control/digitized"]][0:4], [0, 9, 52, 69])
+        self.assertEqual(risks["NCT05840016/main/OS/ia/experimental/digitized"][-1]["censored"], 182)
+
+    def test_sales_grain_and_partner_revenue(self):
+        rows = self.view["product_sales"]
+        keys = {(r["company_id"], r["product_id"], r["region"], r["period"], r["currency"], r["window"],
+                 r.get("income_type", "product"), r["geo_scope"]) for r in rows}
+        self.assertEqual(len(rows), len(keys))
+        items = self.db["product_sales"]
+        observed = items["gilead/trodelvy/world/2026Q3/quarter/reported/USD"]
+        self.assertEqual(observed["million"], 506)
+        self.assertTrue(all(r["income_type"] != "product" for r in rows
+                            if r["product_id"]=="padcev" and r["region"]=="us" and r["company_id"]=="astellas"))
+        self.assertEqual(items["daiichi/enhertu/us/2026Q3/quarter/derived/JPY"]["million"], 145900)
+        with self.assertRaisesRegex(ValueError, "Overlapping worldwide product sales"):
+            commercial_snapshot([observed, {**observed, "id": "different-issuer", "company_id": "partner"}])

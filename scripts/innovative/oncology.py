@@ -100,10 +100,19 @@ def validate_oncology(ids):
             prior_t, prior_p = t, p
     for row in ids["risk_tables"].values():
         prior_t, prior_n = -1, float("inf")
+        prior_totals = {"events": 0, "censored": 0}
+        initial_n = row["points"][0]["at_risk"] if row["points"] else 0
         for point in row["points"]:
             t,n = point["month"],point["at_risk"]
-            if not prior_t < t or not isinstance(n,int) or not 0 <= n <= prior_n:
+            if not isfinite(t) or t < 0 or not prior_t < t or not isinstance(n,int) or not 0 <= n <= prior_n:
                 raise ValueError(f"Invalid number-at-risk row: {row['id']}")
+            for field, previous in prior_totals.items():
+                count = point.get(field)
+                if count is None:
+                    continue
+                if not isinstance(count, int) or not previous <= count <= initial_n:
+                    raise ValueError(f"Invalid cumulative {field} in risk table: {row['id']}")
+                prior_totals[field] = count
             prior_t, prior_n = t,n
     market_allocations(ids["market_segments"].values(), ids["treatment_displacement"].values())
 

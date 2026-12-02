@@ -25,7 +25,7 @@ def oncology_view(ids, now):
         "molecules": molecules, "products": products, "trials": trials,
         "trial_arms": select("trial_arms", lambda r: r.get("topic") == "oncology"),
         "trial_results": select("trial_results", lambda r: r.get("topic") == "oncology"),
-        "product_sales": select("product_sales", lambda r: r["product_id"] in commercial_ids),
+        "product_sales": select("product_sales", lambda r: r["product_id"] in prod_ids),
         "regulatory_events": select("regulatory_events", lambda r: r.get("product_id") in prod_ids or
                                    bool(molecule_ids & set(r.get("molecule_ids", [])))),
         "patent_exclusivity": select("patent_exclusivity", lambda r: r["product_id"] in prod_ids),
@@ -33,14 +33,17 @@ def oncology_view(ids, now):
     })
     for values in tables.values():
         values.sort(key=lambda r:r["id"])
-    used = {r["source_id"] for rows in tables.values() for r in rows if r.get("source_id")}
+    used = {r[field] for rows in tables.values() for r in rows
+            for field in ("source_id", "status_source_id", "baseline_source_id") if r.get(field)}
     tables["sources"] = [ids["sources"][i] for i in sorted(used)]
-    tables["companies"] = [ids["companies"][i] for i in sorted({m["company_id"] for m in molecules if m.get("company_id")})]
+    tables["companies"] = [ids["companies"][i] for i in sorted(
+        {m["company_id"] for m in molecules if m.get("company_id")} |
+        {r["company_id"] for r in tables["product_sales"]})]
     return {
         "as_of": now.isoformat(), **tables,
-        "sales_snapshot": commercial_snapshot(tables["product_sales"]),
+        "sales_snapshot": commercial_snapshot(r for r in tables["product_sales"] if r["product_id"] in commercial_ids),
         "market_model": market_allocations(tables["market_segments"], tables["treatment_displacement"]),
-        "active_trial_count": sum(r["status"] in ACTIVE for r in trials),
+        "active_trial_count": sum((r.get("disposition") or r["status"]) in ACTIVE for r in trials),
     }
 
 
@@ -48,8 +51,12 @@ def commercial_snapshot(rows):
     """Same-currency worldwide quarterly products, with a separately defined YoY set."""
     batches = defaultdict(dict)
     for r in rows:
-        if r["region"] == "world" and r["window"] == "quarter" and r["basis"] == "reported":
-            batches[r["currency"], r["period"]][r["product_id"]] = r
+        if (r["region"] == "world" and r["window"] == "quarter" and r["basis"] == "reported"
+                and r.get("income_type", "product") == "product"):
+            bucket = batches[r["currency"], r["period"]]
+            if r["product_id"] in bucket:
+                raise ValueError(f"Overlapping worldwide product sales: {r['id']}")
+            bucket[r["product_id"]] = r
     snapshot = {}
     for currency in sorted({c for c, _ in batches}):
         period = max(p for c, p in batches if c == currency)

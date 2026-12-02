@@ -11,3 +11,10 @@
 #pipeline,#catalysts,#raw-tables {margin-top:8px;}
 #hr-chart {min-height:360px;}
 #market-view .data-table {min-width:620px;}
+.km-arms {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:8px;max-height:270px;overflow:auto;}
+.km-arms fieldset {border:1px solid var(--line);border-radius:5px;margin:0;min-width:0;}
+.km-arms legend,.km-arms label {font-size:.84rem;}
+.km-arms label {display:block;padding:2px 0;}
+.km-warnings {margin-top:4px;color:#8d5024;}
+#km-opt-in[hidden]{display:none;}
+#forest-table .path-badge {border-left:3px solid var(--path);padding-left:6px;white-space:normal;}

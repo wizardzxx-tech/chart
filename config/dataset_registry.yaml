@@ -2391,6 +2391,7 @@ datasets:
   - v2/innovative-drugs/data/market_segments.json
   - v2/innovative-drugs/data/treatment_displacement.json
   - v2/innovative-drugs/summary.json
+  - v2/innovative-drugs/beyond-pd1/research.json
   updater_script: null
   automation_level: manual_or_ai_review
   validation_rules:

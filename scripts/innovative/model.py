@@ -82,6 +82,7 @@ def validate(db):
     for name, links in TABLES.items():
         for row in db[name]:
             for field, table in {**links, "source_id": "sources", "fx_source_id": "sources",
+                                 "status_source_id": "sources", "baseline_source_id": "sources",
                                  "development_source_id": "sources"}.items():
                 val = row.get(field)
                 if val is not None and val not in by_id[table]:
