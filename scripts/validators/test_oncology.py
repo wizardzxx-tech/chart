@@ -92,7 +92,7 @@ class OncologyContracts(unittest.TestCase):
 
     def test_digitized_medians_and_reported_landmarks_are_reproducible(self):
         rows = [r for r in self.db["survival_curves"].values() if r.get("validation")]
-        self.assertGreaterEqual(len(rows), 40)
+        self.assertGreaterEqual(len(rows), 42)
         arms = Counter(r["analysis_id"] for r in rows)
         self.assertTrue(all(n == 2 for n in arms.values()))
         risks = {r["curve_id"]:r["points"] for r in self.db["risk_tables"].values()}
@@ -111,6 +111,9 @@ class OncologyContracts(unittest.TestCase):
                     self.assertAlmostEqual(next(y for t,y in reversed(curve["points"]) if t <= obs["month"]),
                                            obs["survival"], delta=curve["error_pp"])
         self.assertEqual([r["events"] for r in risks["NCT05499390/main/PFS/ia/control/digitized"]][0:4], [0, 9, 52, 69])
+        os = self.db["survival_curves"]["NCT05499390/main/OS/wclc2026/control/digitized"]
+        self.assertEqual(os["landmarks"], [{"month": 24, "survival": 48.0}, {"month": 36, "survival": 33.1}])
+        self.assertEqual(risks[os["id"]][-1]["at_risk"], 1)
         self.assertEqual(risks["NCT05840016/main/OS/ia/experimental/digitized"][-1]["censored"], 182)
 
     def test_sales_grain_and_partner_revenue(self):

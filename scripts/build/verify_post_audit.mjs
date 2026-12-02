@@ -97,7 +97,8 @@ export async function verifyPostAudit(page, url, check) {
       page.off('request',listener);
     }
     await navigate('catalog/?topic=ivd-icl');
-    await page.locator('#catalog-rows tr').first().waitFor();
+    // The full production index can take longer than a compact sector payload to arrive.
+    await page.locator('#catalog-rows tr').first().waitFor({timeout:60000});
     await page.getByRole('searchbox',{name:'指标或公司'}).fill('新产业 装机');
     assert.ok(await page.locator('#catalog-rows').getByText('新产业',{exact:true}).count() > 0);
     assert.match(await page.locator('#catalog-count').textContent(),/覆盖首末期/);

@@ -54,6 +54,13 @@ export async function verifyOncology(page,url,check){
     assert.equal((await chartData('#km-chart'))[0].mode,'lines');
     assert.ok(!await page.locator('#km-tau').isDisabled());
     await curves.selectOption('NCT05499390/main/OS/wclc2026');
+    await page.waitForFunction(()=>document.querySelector('#km-note')?.textContent.includes('2026-08-20'));
+    assert.ok((await chartData('#km-chart')).every(r=>r.mode==='lines'&&r.x.at(-1)>42));
+    await page.locator('#km-month').fill('36');
+    await page.locator('#km-month').press('Tab');
+    await page.waitForFunction(()=>document.querySelector('#km-summary')?.textContent.includes('33.1%'));
+    assert.match(await page.locator('#km-landmark').innerText(),/57\.9/);
+    await curves.selectOption('NCT05870319/main/OS/esmo26');
     await page.waitForFunction(()=>document.querySelector('#km-note')?.textContent.includes('RMST 留空'));
     assert.equal((await chartData('#km-chart'))[0].mode,'markers');
     assert.ok(await page.locator('#km-tau').isDisabled());
