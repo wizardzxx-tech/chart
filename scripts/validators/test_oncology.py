@@ -4,7 +4,8 @@ from collections import Counter
 from datetime import date
 import unittest
 
-from innovative.model import TABLES, read, validate
+from build.dashboard import innovative_indicators
+from innovative.model import ROOT, TABLES, read, validate
 from innovative.oncology import market_allocations
 from innovative.oncology_publish import commercial_snapshot, oncology_view
 
@@ -125,3 +126,6 @@ class OncologyContracts(unittest.TestCase):
         self.assertEqual(items["daiichi/enhertu/us/2026Q3/quarter/derived/JPY"]["million"], 145900)
         with self.assertRaisesRegex(ValueError, "Overlapping worldwide product sales"):
             commercial_snapshot([observed, {**observed, "id": "different-issuer", "company_id": "partner"}])
+        dashboard = {r["id"] for r in innovative_indicators(ROOT)}
+        self.assertIn("oncology-sales/trodelvy", dashboard)
+        self.assertTrue(dashboard.isdisjoint({"oncology-sales/padcev", "oncology-sales/enhertu", "oncology-sales/datroway"}))
