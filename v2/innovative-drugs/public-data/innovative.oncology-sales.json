@@ -1,0 +1,284 @@
+{
+  "dataset_id": "innovative.oncology-sales",
+  "updated_at": "2026-12-02T02:21:34+00:00",
+  "source_files": [
+    {
+      "url": "https://www.merck.com/wp-json/wp/v2/search?search=financial+results&per_page=60",
+      "sha256": "e95698eb56a0a86e219ab60f12d77499271c65e73924e25de35532482fa8d0c0",
+      "bytes": 31018
+    },
+    {
+      "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-first-quarter-2026-financial-results-highlights-significant-regulatory-approvals-and-clinical-milestones/",
+      "sha256": "94e128191635fedeea725df38c7d2f49d5554b34a16377bf90f2f55b382759a1",
+      "bytes": 323638
+    },
+    {
+      "url": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
+      "sha256": "daa1c790996b239f855404c4f8d8b8301e354d7fe56aaf9146f385ca504cc3ad",
+      "bytes": 414747
+    },
+    {
+      "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+      "sha256": "7006e260fffcc1e07f4387ac209ae946dea112e32379d3d1a3c501d01c5e07b3",
+      "bytes": 439879
+    }
+  ],
+  "records": [
+    {
+      "id": "merck/keytruda-qlex/world/2026Q1/quarter/reported/USD",
+      "period": "2026-03-31",
+      "source": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-first-quarter-2026-financial-results-highlights-significant-regulatory-approvals-and-clinical-milestones/",
+      "basis": "Reported worldwide product sales USD million",
+      "item": {
+        "id": "merck/keytruda-qlex/world/2026Q1/quarter/reported/USD",
+        "company_id": "merck",
+        "product_id": "keytruda-qlex",
+        "region": "world",
+        "period": "2026Q1",
+        "window": "quarter",
+        "basis": "reported",
+        "currency": "USD",
+        "million": 128,
+        "source_id": "ec2d1360fe5879b2b1a8",
+        "source": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-first-quarter-2026-financial-results-highlights-significant-regulatory-approvals-and-clinical-milestones/",
+        "locator": "Franchise / Key Product Sales · Keytruda Qlex · 2026 1Q",
+        "geo_scope": "Company product sales",
+        "topic": "oncology",
+        "cer_yoy": null,
+        "reported_yoy": null
+      },
+      "provenance": {
+        "id": "ec2d1360fe5879b2b1a8",
+        "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-first-quarter-2026-financial-results-highlights-significant-regulatory-approvals-and-clinical-milestones/",
+        "title": "Merck quarterly and annual product sales",
+        "sha256": "94e128191635fedeea725df38c7d2f49d5554b34a16377bf90f2f55b382759a1",
+        "kind": "company_filing",
+        "locator": "Franchise / Key Product Sales"
+      }
+    },
+    {
+      "id": "merck/keytruda/world/2026Q1/quarter/reported/USD",
+      "period": "2026-03-31",
+      "source": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-first-quarter-2026-financial-results-highlights-significant-regulatory-approvals-and-clinical-milestones/",
+      "basis": "Reported worldwide product sales USD million",
+      "item": {
+        "id": "merck/keytruda/world/2026Q1/quarter/reported/USD",
+        "company_id": "merck",
+        "product_id": "keytruda",
+        "region": "world",
+        "period": "2026Q1",
+        "window": "quarter",
+        "basis": "reported",
+        "currency": "USD",
+        "million": 7906,
+        "source_id": "ec2d1360fe5879b2b1a8",
+        "source": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-first-quarter-2026-financial-results-highlights-significant-regulatory-approvals-and-clinical-milestones/",
+        "locator": "Franchise / Key Product Sales · Keytruda · 2026 1Q",
+        "geo_scope": "Company product sales",
+        "topic": "oncology",
+        "cer_yoy": null,
+        "reported_yoy": null
+      },
+      "provenance": {
+        "id": "ec2d1360fe5879b2b1a8",
+        "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-first-quarter-2026-financial-results-highlights-significant-regulatory-approvals-and-clinical-milestones/",
+        "title": "Merck quarterly and annual product sales",
+        "sha256": "94e128191635fedeea725df38c7d2f49d5554b34a16377bf90f2f55b382759a1",
+        "kind": "company_filing",
+        "locator": "Franchise / Key Product Sales"
+      }
+    },
+    {
+      "id": "merck/keytruda-qlex/world/2026Q2/quarter/reported/USD",
+      "period": "2026-06-30",
+      "source": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
+      "basis": "Reported worldwide product sales USD million",
+      "item": {
+        "id": "merck/keytruda-qlex/world/2026Q2/quarter/reported/USD",
+        "company_id": "merck",
+        "product_id": "keytruda-qlex",
+        "region": "world",
+        "period": "2026Q2",
+        "window": "quarter",
+        "basis": "reported",
+        "currency": "USD",
+        "million": 463,
+        "source_id": "ac863883b611ca6055dc",
+        "source": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
+        "locator": "Franchise / Key Product Sales · Keytruda Qlex · 2026 2Q",
+        "geo_scope": "Company product sales",
+        "topic": "oncology",
+        "cer_yoy": null,
+        "reported_yoy": null
+      },
+      "provenance": {
+        "id": "ac863883b611ca6055dc",
+        "url": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
+        "title": "Merck quarterly and annual product sales",
+        "sha256": "daa1c790996b239f855404c4f8d8b8301e354d7fe56aaf9146f385ca504cc3ad",
+        "kind": "company_filing",
+        "locator": "Franchise / Key Product Sales"
+      }
+    },
+    {
+      "id": "merck/keytruda/world/2026Q2/quarter/reported/USD",
+      "period": "2026-06-30",
+      "source": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
+      "basis": "Reported worldwide product sales USD million",
+      "item": {
+        "id": "merck/keytruda/world/2026Q2/quarter/reported/USD",
+        "company_id": "merck",
+        "product_id": "keytruda",
+        "region": "world",
+        "period": "2026Q2",
+        "window": "quarter",
+        "basis": "reported",
+        "currency": "USD",
+        "million": 7904,
+        "source_id": "ac863883b611ca6055dc",
+        "source": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
+        "locator": "Franchise / Key Product Sales · Keytruda · 2026 2Q",
+        "geo_scope": "Company product sales",
+        "topic": "oncology",
+        "cer_yoy": null,
+        "reported_yoy": null
+      },
+      "provenance": {
+        "id": "ac863883b611ca6055dc",
+        "url": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
+        "title": "Merck quarterly and annual product sales",
+        "sha256": "daa1c790996b239f855404c4f8d8b8301e354d7fe56aaf9146f385ca504cc3ad",
+        "kind": "company_filing",
+        "locator": "Franchise / Key Product Sales"
+      }
+    },
+    {
+      "id": "merck/keytruda-qlex/world/2026Q3/quarter/reported/USD",
+      "period": "2026-09-30",
+      "source": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+      "basis": "Reported worldwide product sales USD million",
+      "item": {
+        "id": "merck/keytruda-qlex/world/2026Q3/quarter/reported/USD",
+        "company_id": "merck",
+        "product_id": "keytruda-qlex",
+        "region": "world",
+        "period": "2026Q3",
+        "window": "quarter",
+        "basis": "reported",
+        "currency": "USD",
+        "million": 830,
+        "source_id": "d023feb0ba1e1c61831f",
+        "source": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+        "locator": "Franchise / Key Product Sales · Keytruda Qlex · 2026 3Q",
+        "geo_scope": "Company product sales",
+        "topic": "oncology",
+        "cer_yoy": null,
+        "reported_yoy": null
+      },
+      "provenance": {
+        "id": "d023feb0ba1e1c61831f",
+        "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+        "title": "Merck quarterly and annual product sales",
+        "sha256": "7006e260fffcc1e07f4387ac209ae946dea112e32379d3d1a3c501d01c5e07b3",
+        "kind": "company_filing",
+        "locator": "Franchise / Key Product Sales"
+      }
+    },
+    {
+      "id": "merck/keytruda-qlex/world/2026Q3/ytd/reported/USD",
+      "period": "2026-09-30",
+      "source": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+      "basis": "Reported worldwide product sales USD million",
+      "item": {
+        "id": "merck/keytruda-qlex/world/2026Q3/ytd/reported/USD",
+        "company_id": "merck",
+        "product_id": "keytruda-qlex",
+        "region": "world",
+        "period": "2026Q3",
+        "window": "ytd",
+        "basis": "reported",
+        "currency": "USD",
+        "million": 1420,
+        "source_id": "d023feb0ba1e1c61831f",
+        "source": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+        "locator": "Franchise / Key Product Sales · Keytruda Qlex · 2026 Sep YTD",
+        "geo_scope": "Company product sales",
+        "topic": "oncology",
+        "cer_yoy": null,
+        "reported_yoy": null
+      },
+      "provenance": {
+        "id": "d023feb0ba1e1c61831f",
+        "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+        "title": "Merck quarterly and annual product sales",
+        "sha256": "7006e260fffcc1e07f4387ac209ae946dea112e32379d3d1a3c501d01c5e07b3",
+        "kind": "company_filing",
+        "locator": "Franchise / Key Product Sales"
+      }
+    },
+    {
+      "id": "merck/keytruda/world/2026Q3/quarter/reported/USD",
+      "period": "2026-09-30",
+      "source": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+      "basis": "Reported worldwide product sales USD million",
+      "item": {
+        "id": "merck/keytruda/world/2026Q3/quarter/reported/USD",
+        "company_id": "merck",
+        "product_id": "keytruda",
+        "region": "world",
+        "period": "2026Q3",
+        "window": "quarter",
+        "basis": "reported",
+        "currency": "USD",
+        "million": 7771,
+        "source_id": "d023feb0ba1e1c61831f",
+        "source": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+        "locator": "Franchise / Key Product Sales · Keytruda · 2026 3Q",
+        "geo_scope": "Company product sales",
+        "topic": "oncology",
+        "cer_yoy": null,
+        "reported_yoy": null
+      },
+      "provenance": {
+        "id": "d023feb0ba1e1c61831f",
+        "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+        "title": "Merck quarterly and annual product sales",
+        "sha256": "7006e260fffcc1e07f4387ac209ae946dea112e32379d3d1a3c501d01c5e07b3",
+        "kind": "company_filing",
+        "locator": "Franchise / Key Product Sales"
+      }
+    },
+    {
+      "id": "merck/keytruda/world/2026Q3/ytd/reported/USD",
+      "period": "2026-09-30",
+      "source": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+      "basis": "Reported worldwide product sales USD million",
+      "item": {
+        "id": "merck/keytruda/world/2026Q3/ytd/reported/USD",
+        "company_id": "merck",
+        "product_id": "keytruda",
+        "region": "world",
+        "period": "2026Q3",
+        "window": "ytd",
+        "basis": "reported",
+        "currency": "USD",
+        "million": 23581,
+        "source_id": "d023feb0ba1e1c61831f",
+        "source": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+        "locator": "Franchise / Key Product Sales · Keytruda · 2026 Sep YTD",
+        "geo_scope": "Company product sales",
+        "topic": "oncology",
+        "cer_yoy": null,
+        "reported_yoy": null
+      },
+      "provenance": {
+        "id": "d023feb0ba1e1c61831f",
+        "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+        "title": "Merck quarterly and annual product sales",
+        "sha256": "7006e260fffcc1e07f4387ac209ae946dea112e32379d3d1a3c501d01c5e07b3",
+        "kind": "company_filing",
+        "locator": "Franchise / Key Product Sales"
+      }
+    }
+  ]
+}
