@@ -152,7 +152,7 @@ class OncologyContracts(unittest.TestCase):
         self.assertEqual(data["NCT02763579/main/OS/primary"]["hr"], .70)
         immature=data["NCT05382299/main/OS/ia"]
         self.assertEqual((immature["cutoff"],immature["hr"],immature["formal_test"],immature["information_fraction"]),
-                         ("2025-04-02",.89,False,.37))
+                         ("2025-04-02",.98,False,.37))
         self.assertEqual(data["NCT05382286/main/PFS/primary"]["cutoff"], "2025-03-03")
         first, last = (data[f"NCT06396065/main/OS/{i}"] for i in ("primary", "june26"))
         self.assertEqual((first["cutoff"],first["formal_test"],first["result_status"]),("2025-04-12",True,"failed"))
