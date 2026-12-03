@@ -1,156 +1,156 @@
 {
   "dataset_id": "innovative.oncology-trial-versions",
-  "updated_at": "2026-12-03T06:21:09+00:00",
+  "updated_at": "2026-12-03T23:26:25+00:00",
   "source_files": [
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Anlotinib&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=%22Small+Cell+Lung+Cancer%22",
-      "sha256": "c7f5a3ff0c26732a651dee72622c9fd7bf6a35bf123be1259ce0e54fa3f95205",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Anlotinib&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=%22Small+Cell+Lung+Cancer%22",
+      "sha256": "6e004952310b41720c4ae4ffde1d6e7c543ef6ed5ac2adf10491c75020249350",
       "bytes": 2159,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Atezolizumab+OR+Tecentriq+OR+MPDL3280A&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC+OR+%22Small+Cell+Lung+Cancer%22",
-      "sha256": "49bff29a2e2f1493159767d89eebe9715c6039b59bb26b53839806921b196acc",
-      "bytes": 125513,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Atezolizumab+OR+Tecentriq+OR+MPDL3280A&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC+OR+%22Small+Cell+Lung+Cancer%22",
+      "sha256": "c5d6dd2bbaa40edfc5741beec561433ec79d761b82a32fe47bcb2c1b7ad15bba",
+      "bytes": 125445,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Benmelstobart+OR+TQB2450&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=%22Small+Cell+Lung+Cancer%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Benmelstobart+OR+TQB2450&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=%22Small+Cell+Lung+Cancer%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Camrelizumab+OR+SHR-1210&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Camrelizumab+OR+SHR-1210&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Cemiplimab+OR+Libtayo+OR+REGN2810&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC",
-      "sha256": "347fceff001e08c51f29d8edc46c92398d548e07d2d42fa8903bbb2f5e7ec82f",
-      "bytes": 27337,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Cemiplimab+OR+Libtayo+OR+REGN2810&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC",
+      "sha256": "1139ec2c419e12876f262d7888c77a2704cc9e5e69cdc82682c569ed7382cb83",
+      "bytes": 27241,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Datopotamab+deruxtecan+OR+Dato-DXd+OR+DS-1062a+OR+Datroway+OR+Datopotamab+deruxtecan-dlnk&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC+OR+%22Triple+Negative+Breast+Cancer%22",
-      "sha256": "ba66fb5b68f3b91aa6522ac2aea7e6fb39f5362673012a358eacd5f8ff5e5cf7",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Datopotamab+deruxtecan+OR+Dato-DXd+OR+DS-1062a+OR+Datroway+OR+Datopotamab+deruxtecan-dlnk&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC+OR+%22Triple+Negative+Breast+Cancer%22",
+      "sha256": "b648083530fb2a66f8322829e30b3f897e81147c9f5d7902b99d63c56a591bd1",
       "bytes": 34806,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Durvalumab+OR+Imfinzi+OR+MEDI4736&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC+OR+%22Small+Cell+Lung+Cancer%22",
-      "sha256": "735da997096eb6677af877777e2efed2951f9f16279b8ac69d05a5e2cb8316a4",
-      "bytes": 117601,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Durvalumab+OR+Imfinzi+OR+MEDI4736&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC+OR+%22Small+Cell+Lung+Cancer%22",
+      "sha256": "b9170d169d2f2cd18f316994f542601dacc035819a5987a99d2f520b448dc3e0",
+      "bytes": 117118,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Enfortumab+vedotin+OR+Padcev&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=%22Urothelial+Carcinoma%22",
-      "sha256": "5be31f5a6e89316b18fbdfd68dc9fdac55aa1ca21f80e65054179966b7456d1b",
-      "bytes": 17783,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Enfortumab+vedotin+OR+Padcev&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=%22Urothelial+Carcinoma%22",
+      "sha256": "822e68312ea4aee728061be929d2590906b7d50f4824ba464215da1fb7a79aab",
+      "bytes": 19986,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Ifinatamab+deruxtecan+OR+I-DXd+OR+DS-7300a&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=%22Small+Cell+Lung+Cancer%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Ifinatamab+deruxtecan+OR+I-DXd+OR+DS-7300a&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=%22Small+Cell+Lung+Cancer%22",
       "sha256": "6da39652eb8d5a583170706a85de3547865aa34e15182d86dde26eb8523ce8f4",
       "bytes": 6990,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Ivonescimab+OR+AK112+OR+SMT112&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC",
-      "sha256": "52c53d634080f443f36ed22e9a1798f77b4be512bbb89ce039e902f220ee4d15",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Ivonescimab+OR+AK112+OR+SMT112&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC",
+      "sha256": "bacbebf257f140288a023bf0121cecac861c20d90e027f82bc656f2a484407d1",
       "bytes": 10678,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=MK-2010+OR+LM-299&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=MK-2010+OR+LM-299&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Nivolumab+OR+Opdivo+OR+BMS-936558&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC+OR+%22Urothelial+Carcinoma%22",
-      "sha256": "2d5b99e0a724d74273bfbc07099857dde10b3c03e95c59f44fffea80deea9ee6",
-      "bytes": 193812,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Nivolumab+OR+Opdivo+OR+BMS-936558&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC+OR+%22Urothelial+Carcinoma%22",
+      "sha256": "d0b8c3bf87ae48a5aa7bb4224c6a7fa0e310597dacb987e4e0a3d301a569f419",
+      "bytes": 196156,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Patritumab+deruxtecan+OR+HER3-DXd+OR+U3-1402&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Patritumab+deruxtecan+OR+HER3-DXd+OR+U3-1402&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC",
       "sha256": "e6462b4530513c3ec29530d5e5972bbf06bebb138ff80b75e923d2d796563b27",
       "bytes": 3454,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Pembrolizumab+OR+Keytruda+OR+MK-3475&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC+OR+%22Triple+Negative+Breast+Cancer%22+OR+%22Urothelial+Carcinoma%22",
-      "sha256": "543387438e6d3d5ab16e842f16743d9f26d0e93297c944faf600291a2736e212",
-      "bytes": 411126,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Pembrolizumab+OR+Keytruda+OR+MK-3475&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC+OR+%22Triple+Negative+Breast+Cancer%22+OR+%22Urothelial+Carcinoma%22",
+      "sha256": "a5555bc737ca150b761cc7cab0511f6d182faa6ad705a1161fb06cc89991f3eb",
+      "bytes": 495546,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Pembrolizumab+OR+Keytruda+OR+MK-3475&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC+OR+%22Triple+Negative+Breast+Cancer%22+OR+%22Urothelial+Carcinoma%22&pageToken=ZVNj7o2Elu8o3lp9CcCtpqbumpOQJJxtY_Wk2fMZkA",
-      "sha256": "11f50517f94db1a5714b7211308fce965e92120b86139f9ee081e533b1a905ca",
-      "bytes": 235825,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Pembrolizumab+OR+Keytruda+OR+MK-3475&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC+OR+%22Triple+Negative+Breast+Cancer%22+OR+%22Urothelial+Carcinoma%22&pageToken=ZVNj7o2Elu8o3lp9C929o7LumpOQJJxtbPam3fMakA",
+      "sha256": "a7ce651c731fde744835722c1b01314b539f861f660bbe4158fcf647e60d67fb",
+      "bytes": 174271,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Pumitamig+OR+BNT327+OR+PM8002+OR+BMS-986545&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC",
-      "sha256": "813518a4abc90ddb601095fb334cb1c9b697c3f589cc0f839ee1c04bb149a000",
-      "bytes": 30652,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Pumitamig+OR+BNT327+OR+PM8002+OR+BMS-986545&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC",
+      "sha256": "a8573f4f4f9d93143dff2d57053b568c92296231c8cdc9d4c0734e7fb4a52d8d",
+      "bytes": 33840,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Rilvegostomig+OR+AZD2936&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC",
-      "sha256": "cc5f931fe93abeeddd1e347bc8d00557c8003107fbc939f54174f6d0bd16516a",
-      "bytes": 1849,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Rilvegostomig+OR+AZD2936&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC",
+      "sha256": "14450a0b6dc357d691dc3cdf41a80b01c3f5ebec2747cbf278fdcaddc4ab7041",
+      "bytes": 12970,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Sacituzumab+tirumotecan+OR+Sac-TMT+OR+MK-2870+OR+SKB264&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC",
-      "sha256": "dd70f781ac3dd357a2ae674dbd2aaab8c542337fcc32a8702e008178207cef19",
-      "bytes": 40098,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Sacituzumab+tirumotecan+OR+Sac-TMT+OR+MK-2870+OR+SKB264&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC",
+      "sha256": "35c71dce125b69ea4ae49f8b507504162f94a09998f40379c7514bffb2a31e39",
+      "bytes": 41018,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Sacituzumab+govitecan+OR+Trodelvy+OR+IMMU-132+OR+Sacituzumab+govitecan-hziy&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC+OR+%22Triple+Negative+Breast+Cancer%22",
-      "sha256": "867b3521f45113d61eabe93b432fec594bf29dab5d37ce61ee83052220da5e00",
-      "bytes": 10011,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Sacituzumab+govitecan+OR+Trodelvy+OR+IMMU-132+OR+Sacituzumab+govitecan-hziy&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC+OR+%22Triple+Negative+Breast+Cancer%22",
+      "sha256": "0a06d30c1d1e7f9652afe825ad9d96080497f3ff6116ef13b6412ae1df4dff4d",
+      "bytes": 11125,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Sintilimab+OR+Tyvyt+OR+IBI308&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC",
-      "sha256": "8b0daa672e63ae4d6eb37046c31aba5e8f304ea6de70e78fb6d6f82a3d6a73d7",
-      "bytes": 1339,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Sintilimab+OR+Tyvyt+OR+IBI308&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC",
+      "sha256": "8b4698c9345771c959abfffa8ffd9b172371a71719213a1d946b585e9b6ffec7",
+      "bytes": 2303,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=SSGJ-707+OR+PF-08634404+OR+PF-4404&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC",
-      "sha256": "42c53b60bc44a3ce420c60d34178fc56fe27b0b9b7865cc3303c39318b9dfef3",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=SSGJ-707+OR+PF-08634404+OR+PF-4404&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC",
+      "sha256": "25abb1c8aee67e50ff5f8e215cfb00af93774e313bf81c37f96077594108418a",
       "bytes": 22501,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tarlatamab+OR+Imdelltra+OR+AMG+757&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=%22Small+Cell+Lung+Cancer%22",
-      "sha256": "50d8e4b8f11b3b707746d6ecb96bce1c5f735bf55ff22e802a6f6329cf5188f1",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tarlatamab+OR+Imdelltra+OR+AMG+757&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=%22Small+Cell+Lung+Cancer%22",
+      "sha256": "9da6c78a04c02c33d38a031aab5d9d5e10e4ee9799f35c62eefe4cba29e3761b",
       "bytes": 20669,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tislelizumab+OR+Tevimbra+OR+BGB-A317&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC",
-      "sha256": "fd300e538168f37538d82cd6d309dd4a07c25abfbcf79482cc7ee868a2d46abf",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tislelizumab+OR+Tevimbra+OR+BGB-A317&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC",
+      "sha256": "b953c0eb861a9905b18a1c64dd3f98eff076f7b099b5c7b20b910b670d7dec70",
       "bytes": 12324,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Toripalimab+OR+Loqtorzi+OR+JS001&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC",
-      "sha256": "09d7e59c0157bea60651d9e062aa54b80a86ebb3aa84ebe6b43a399d0adb6018",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Toripalimab+OR+Loqtorzi+OR+JS001&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC",
+      "sha256": "ad0222afd73ed94fdf6409654ee33fa2aef1f1397ec0126ac6fa8ce2c00f4b3b",
       "bytes": 2109,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Trastuzumab+deruxtecan+OR+T-DXd+OR+Enhertu+OR+DS-8201a&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-05%2C2026-12-03%5D&query.cond=NSCLC",
-      "sha256": "01193410a292ad389e61a58b4335dacc70a7ba40e5667f68d919fb6956b035a7",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Trastuzumab+deruxtecan+OR+T-DXd+OR+Enhertu+OR+DS-8201a&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=NSCLC",
+      "sha256": "51238e4a852e60a838214986bd826dd67645fdbdc7ad4b81ec2f65f0558610a6",
       "bytes": 10911,
-      "etag": "\"0/0.34.1/mx5yfuyw-gzip\""
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     }
   ],
   "records": [
@@ -14313,6 +14313,1142 @@
         "title": "ClinicalTrials.gov NCT07902921",
         "sha256": "3967bee893933e5852c2d9e694643547209694446b0a79f9af0da0a591f8e6c9",
         "published": "2026-12-02",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT03706690/2026-12-03/c3679a4342dcec55",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT03706690",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT03706690",
+        "registry_ids": [
+          "NCT03706690"
+        ],
+        "protocol": "D933YC00001",
+        "secondary_ids": [
+          "2018-002294-22"
+        ],
+        "title": "A Study of Durvalumab as Consolidation Therapy in Non-Small Cell Lung Cancer Patients",
+        "molecule_ids": [
+          "durvalumab"
+        ],
+        "sponsor": "AstraZeneca",
+        "indication_ids": [
+          "nsclc"
+        ],
+        "conditions": [
+          "Carcinoma, Non-Small-Cell Lung"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "China",
+          "Hong Kong",
+          "India",
+          "Mexico",
+          "Philippines",
+          "Poland",
+          "Russia",
+          "South Korea",
+          "Taiwan",
+          "Turkey (Türkiye)"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2018-10-16",
+        "start": "2018-11-27",
+        "primary_completion": "2024-06-23",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-12-03",
+        "source_id": "9c4efe24bbdb791585a2",
+        "version": "c3679a4342dcec555f029a18565f3a20a273070eb2a19e7ace80e9bec029dfe9",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "9c4efe24bbdb791585a2",
+        "url": "https://clinicaltrials.gov/study/NCT03706690",
+        "title": "ClinicalTrials.gov NCT03706690",
+        "sha256": "c3679a4342dcec555f029a18565f3a20a273070eb2a19e7ace80e9bec029dfe9",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT04191135/2026-12-03/7e39e0d4409dce01",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT04191135",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT04191135",
+        "registry_ids": [
+          "NCT04191135"
+        ],
+        "protocol": "7339-009",
+        "secondary_ids": [
+          "MK-7339-009",
+          "KEYLYNK-009",
+          "195082",
+          "2022-500418-24-00",
+          "U1111-1275-8575",
+          "2019-001892-35"
+        ],
+        "title": "Study of Olaparib Plus Pembrolizumab Versus Chemotherapy Plus Pembrolizumab After Induction With First-Line Chemotherapy Plus Pembrolizumab in Triple Negative Breast Cancer (TNBC) (MK-7339-009/KEYLYNK-009)",
+        "molecule_ids": [
+          "carboplatin",
+          "gemcitabine",
+          "pembrolizumab"
+        ],
+        "sponsor": "Merck Sharp & Dohme LLC",
+        "indication_ids": [
+          "tnbc"
+        ],
+        "conditions": [
+          "Triple Negative Breast Neoplasms"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "Canada",
+          "Chile",
+          "Colombia",
+          "France",
+          "Germany",
+          "Hungary",
+          "Ireland",
+          "Japan",
+          "Poland",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "Ukraine",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "TERMINATED",
+        "first_posted": "2019-12-09",
+        "start": "2019-12-19",
+        "primary_completion": "2022-12-15",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-12-03",
+        "source_id": "add49f83090fe2a3a8b6",
+        "version": "7e39e0d4409dce010e3cf8e904ed206126ccb2eeea612d2a9e40d2cc748edb36",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "add49f83090fe2a3a8b6",
+        "url": "https://clinicaltrials.gov/study/NCT04191135",
+        "title": "ClinicalTrials.gov NCT04191135",
+        "sha256": "7e39e0d4409dce010e3cf8e904ed206126ccb2eeea612d2a9e40d2cc748edb36",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT05176483/2026-12-03/de594cf2c2db0e55",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT05176483",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT05176483",
+        "registry_ids": [
+          "NCT05176483"
+        ],
+        "protocol": "XL092-002",
+        "secondary_ids": [
+          "2023-510061-10-00"
+        ],
+        "title": "Study of Zanzalintinib in Combination With Immuno-Oncology or Other Agents in Participants With Solid Tumors",
+        "molecule_ids": [
+          "docetaxel",
+          "ipilimumab",
+          "nivolumab"
+        ],
+        "sponsor": "Exelixis",
+        "indication_ids": [
+          "nsclc",
+          "urothelial"
+        ],
+        "conditions": [
+          "Renal Cell Carcinoma (RCC)",
+          "Metastatic Castration-Resistant Prostate Cancer (mCRPC)",
+          "Urothelial Carcinoma (UC)",
+          "Solid Tumor",
+          "Hepatocellular Carcinoma (HCC)",
+          "Non-small Cell Lung Cancer (NSCLC)",
+          "Colorectal Cancer (CRC)",
+          "Head and Neck Squamous Cell Carcinoma (HNSCC)",
+          "Clear Cell Renal Cell Carcinoma (ccRCC)",
+          "Non-Clear Cell Renal Cell Carcinoma (nccRCC)",
+          "Drug-Drug Interaction (DDI)"
+        ],
+        "phases": [
+          "PHASE1"
+        ],
+        "countries": [
+          "Australia",
+          "Austria",
+          "Belgium",
+          "France",
+          "Germany",
+          "Israel",
+          "Italy",
+          "New Zealand",
+          "Poland",
+          "Spain",
+          "Switzerland",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2022-01-04",
+        "start": "2021-12-14",
+        "primary_completion": "2027-01-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "3f7362419cff6b99d510",
+        "version": "de594cf2c2db0e55de03d732933bcce1565b6dbfa53df0690511fc716ffdad67",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "3f7362419cff6b99d510",
+        "url": "https://clinicaltrials.gov/study/NCT05176483",
+        "title": "ClinicalTrials.gov NCT05176483",
+        "sha256": "de594cf2c2db0e55de03d732933bcce1565b6dbfa53df0690511fc716ffdad67",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT05870319/2026-12-03/985f5e956e526450",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT05870319",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT05870319",
+        "registry_ids": [
+          "NCT05870319"
+        ],
+        "protocol": "SKB264-Ⅲ-09",
+        "secondary_ids": [],
+        "title": "A Phase III Study of SKB264 for EGFR Mutant NSCLC Patients",
+        "molecule_ids": [
+          "carboplatin",
+          "cisplatin",
+          "pemetrexed",
+          "sac-tmt"
+        ],
+        "sponsor": "Sichuan Kelun-Biotech Biopharmaceutical Co., Ltd.",
+        "indication_ids": [
+          "nsclc"
+        ],
+        "conditions": [
+          "Non-small Cell Lung Cancer"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "China"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2023-05-23",
+        "start": "2023-06-26",
+        "primary_completion": "2024-07-11",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-12-03",
+        "source_id": "597ae1f00092fd2dc778",
+        "version": "985f5e956e52645093d925dbc5552959585969c0132e9d562c2084a52e432cfd",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "597ae1f00092fd2dc778",
+        "url": "https://clinicaltrials.gov/study/NCT05870319",
+        "title": "ClinicalTrials.gov NCT05870319",
+        "sha256": "985f5e956e52645093d925dbc5552959585969c0132e9d562c2084a52e432cfd",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06119581/2026-12-03/dbc834ff4dbc6c05",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT06119581",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06119581",
+        "registry_ids": [
+          "NCT06119581"
+        ],
+        "protocol": "18612",
+        "secondary_ids": [
+          "J3M-MC-JZQB",
+          "U1111-1288-0565",
+          "2023-503412-33-00"
+        ],
+        "title": "A Study of First-Line Olomorasib (LY3537982) and Pembrolizumab With or Without Chemotherapy in Patients With Advanced KRAS G12C-Mutant Non-small Cell Lung Cancer",
+        "molecule_ids": [
+          "carboplatin",
+          "cisplatin",
+          "pembrolizumab",
+          "pemetrexed"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "nsclc"
+        ],
+        "conditions": [
+          "Carcinoma, Non-Small-Cell Lung",
+          "Neoplasm Metastasis"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Australia",
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "Canada",
+          "China",
+          "Czechia",
+          "Denmark",
+          "France",
+          "Germany",
+          "Greece",
+          "Hungary",
+          "India",
+          "Italy",
+          "Japan",
+          "Mexico",
+          "Netherlands",
+          "Norway",
+          "Poland",
+          "Portugal",
+          "Romania",
+          "South Korea",
+          "Spain",
+          "Sweden",
+          "Switzerland",
+          "Taiwan",
+          "Turkey (Türkiye)",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2023-11-07",
+        "start": "2023-12-21",
+        "primary_completion": "2027-11",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "54e8c01f1b916d4b496f",
+        "version": "dbc834ff4dbc6c051b1339e3fbfeae68024a07c3237b2bb87ad100196b78743e",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "54e8c01f1b916d4b496f",
+        "url": "https://clinicaltrials.gov/study/NCT06119581",
+        "title": "ClinicalTrials.gov NCT06119581",
+        "sha256": "dbc834ff4dbc6c051b1339e3fbfeae68024a07c3237b2bb87ad100196b78743e",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06162572/2026-12-03/661070776927e534",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT06162572",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06162572",
+        "registry_ids": [
+          "NCT06162572"
+        ],
+        "protocol": "SPLFIO-174",
+        "secondary_ids": [],
+        "title": "Phase 1b/2 Platform Study of Select Immunotherapy Combinations in Participants With Advanced Non-small Cell Lung Cancer (NSCLC)",
+        "molecule_ids": [
+          "cemiplimab"
+        ],
+        "sponsor": "Servier Bio-Innovation LLC",
+        "indication_ids": [
+          "nsclc"
+        ],
+        "conditions": [
+          "Non-small Cell Lung Cancer (NSCLC)"
+        ],
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "countries": [
+          "Australia",
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "France",
+          "Hong Kong",
+          "Hungary",
+          "Italy",
+          "Romania",
+          "Spain",
+          "Taiwan",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2023-12-08",
+        "start": "2024-08-07",
+        "primary_completion": "2027-04",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "bc22b40da40cd7b1d446",
+        "version": "661070776927e5344f6c6ea9883db695171eac7b1fa8c36c2b8c4043cabd7991",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "bc22b40da40cd7b1d446",
+        "url": "https://clinicaltrials.gov/study/NCT06162572",
+        "title": "ClinicalTrials.gov NCT06162572",
+        "sha256": "661070776927e5344f6c6ea9883db695171eac7b1fa8c36c2b8c4043cabd7991",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06170788/2026-12-03/7c0bfca77a4d0ce4",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT06170788",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06170788",
+        "registry_ids": [
+          "NCT06170788"
+        ],
+        "protocol": "2870-007",
+        "secondary_ids": [
+          "MK-2870-007",
+          "2023-503376-24-00",
+          "jRCT2051240089",
+          "U1111-1287-1395"
+        ],
+        "title": "Sacituzumab Tirumotecan (MK-2870) in Combination With Pembrolizumab Versus Pembrolizumab Alone in Metastatic Non-small Cell Lung Cancer (NSCLC) With Programmed Cell Death Ligand 1 (PD-L1) Tumor Proportion Score (TPS) ≥ 50% (MK-2870-007)",
+        "molecule_ids": [
+          "pembrolizumab",
+          "sac-tmt"
+        ],
+        "sponsor": "Merck Sharp & Dohme LLC",
+        "indication_ids": [
+          "nsclc"
+        ],
+        "conditions": [
+          "Non-small Cell Lung Cancer (NSCLC)"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Brazil",
+          "Canada",
+          "Chile",
+          "China",
+          "Colombia",
+          "Czechia",
+          "Denmark",
+          "France",
+          "Germany",
+          "Italy",
+          "Japan",
+          "Mexico",
+          "Netherlands",
+          "Peru",
+          "Poland",
+          "Portugal",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "Thailand",
+          "Turkey (Türkiye)",
+          "United Kingdom",
+          "United States",
+          "Vietnam"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2023-12-14",
+        "start": "2023-12-15",
+        "primary_completion": "2028-01-25",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "a9bc4938591756140a75",
+        "version": "7c0bfca77a4d0ce4ec629891a2be6eff8d56bbf2adeb2e557e77585337777092",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "a9bc4938591756140a75",
+        "url": "https://clinicaltrials.gov/study/NCT06170788",
+        "title": "ClinicalTrials.gov NCT06170788",
+        "sha256": "7c0bfca77a4d0ce4ec629891a2be6eff8d56bbf2adeb2e557e77585337777092",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06198907/2026-12-03/43758c268840ab9a",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT06198907",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06198907",
+        "registry_ids": [
+          "NCT06198907"
+        ],
+        "protocol": "DZ2023J0002",
+        "secondary_ids": [],
+        "title": "Golidocitinib in Combination With Sintilimab for PD-L1 Selected Treatment Locally Advanced or Metastatic Non-Small Cell Lung Cancer(NSCLC)",
+        "molecule_ids": [
+          "sintilimab"
+        ],
+        "sponsor": "Cancer Institute and Hospital, Chinese Academy of Medical Sciences",
+        "indication_ids": [
+          "nsclc"
+        ],
+        "conditions": [
+          "Non-Small-Cell Lung Cancer"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "China"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2024-01-10",
+        "start": "2024-03-29",
+        "primary_completion": "2027-08",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "54e4eb6144d72968a7cd",
+        "version": "43758c268840ab9ab23446df69b91124d92a954714a315c9d494a94c2a8b0a8d",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "54e4eb6144d72968a7cd",
+        "url": "https://clinicaltrials.gov/study/NCT06198907",
+        "title": "ClinicalTrials.gov NCT06198907",
+        "sha256": "43758c268840ab9ab23446df69b91124d92a954714a315c9d494a94c2a8b0a8d",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06694454/2026-12-03/220e355a52367eed",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT06694454",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06694454",
+        "registry_ids": [
+          "NCT06694454"
+        ],
+        "protocol": "10001609",
+        "secondary_ids": [
+          "001609-C"
+        ],
+        "title": "Neoadjuvant Inhaled Azacytidine With Platinum-Based Chemotherapy and Durvalumab (MEDI4736) - a Combined Epigenetic-Immunotherapy (AZA-AEGEAN) Regimen for Operable Early-Stage Non-Small Cell Lung Cancer (NSCLC)",
+        "molecule_ids": [
+          "carboplatin",
+          "cisplatin",
+          "durvalumab",
+          "gemcitabine",
+          "paclitaxel",
+          "pemetrexed"
+        ],
+        "sponsor": "National Cancer Institute (NCI)",
+        "indication_ids": [
+          "nsclc"
+        ],
+        "conditions": [
+          "Non-small Cell Lung Cancer (NSCLC)",
+          "Carcinoma, Non-Small Cell Lung",
+          "Non-Small Cell Lung Carcinoma",
+          "Non Small Cell Lung Cancer",
+          "Non Small Cell Lung Carcinoma"
+        ],
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "SUSPENDED",
+        "first_posted": "2024-11-19",
+        "start": "2026-12-08",
+        "primary_completion": "2031-12-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "0c2ce5ad67f1e6f8b6ac",
+        "version": "220e355a52367eedddc4487e94d94bf39588fac1341adcf565c00be7d7c2e999",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "0c2ce5ad67f1e6f8b6ac",
+        "url": "https://clinicaltrials.gov/study/NCT06694454",
+        "title": "ClinicalTrials.gov NCT06694454",
+        "sha256": "220e355a52367eedddc4487e94d94bf39588fac1341adcf565c00be7d7c2e999",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06841354/2026-12-03/9e99b84f049b4767",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT06841354",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06841354",
+        "registry_ids": [
+          "NCT06841354"
+        ],
+        "protocol": "2870-011",
+        "secondary_ids": [
+          "MK-2870-011",
+          "TroFuse-011",
+          "2024-516834-36-00",
+          "U1111-1311-2310"
+        ],
+        "title": "A Study of Sacituzumab Tirumotecan (Sac-TMT, MK-2870) as Monotherapy and in Combination With Pembrolizumab (MK-3475) in Participants With Triple-Negative Breast Cancer (MK-2870-011/TroFuse-011)",
+        "molecule_ids": [
+          "carboplatin",
+          "gemcitabine",
+          "nab-paclitaxel",
+          "paclitaxel",
+          "pembrolizumab",
+          "sac-tmt"
+        ],
+        "sponsor": "Merck Sharp & Dohme LLC",
+        "indication_ids": [
+          "tnbc"
+        ],
+        "conditions": [
+          "Triple Negative Breast Neoplasms"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Belgium",
+          "Brazil",
+          "Canada",
+          "Chile",
+          "China",
+          "Colombia",
+          "Czechia",
+          "Denmark",
+          "Finland",
+          "France",
+          "Germany",
+          "Greece",
+          "Hong Kong",
+          "Hungary",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Malaysia",
+          "Mexico",
+          "Netherlands",
+          "New Zealand",
+          "Peru",
+          "Philippines",
+          "Poland",
+          "Romania",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "Thailand",
+          "Turkey (Türkiye)",
+          "Ukraine",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-02-24",
+        "start": "2025-03-16",
+        "primary_completion": "2030-05-18",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "0a96b87cc725407b0bad",
+        "version": "9e99b84f049b476752e282eaccbc8c51a87bbecccb53b38b0d2eb1b67a9c1943",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "0a96b87cc725407b0bad",
+        "url": "https://clinicaltrials.gov/study/NCT06841354",
+        "title": "ClinicalTrials.gov NCT06841354",
+        "sha256": "9e99b84f049b476752e282eaccbc8c51a87bbecccb53b38b0d2eb1b67a9c1943",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06868277/2026-12-03/54d370ff92718c14",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT06868277",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06868277",
+        "registry_ids": [
+          "NCT06868277"
+        ],
+        "protocol": "D702GC00001",
+        "secondary_ids": [
+          "2024-517780-24-00"
+        ],
+        "title": "A Global Phase III Study of Rilvegostomig or Pembrolizumab Monotherapy for First-Line Treatment of PD-L1-high Metastatic Non-small Cell Lung Cancer",
+        "molecule_ids": [
+          "pembrolizumab",
+          "rilvegostomig"
+        ],
+        "sponsor": "AstraZeneca",
+        "indication_ids": [
+          "nsclc"
+        ],
+        "conditions": [
+          "Carcinoma, Non-Small Cell Lung"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Belgium",
+          "Brazil",
+          "Bulgaria",
+          "Canada",
+          "Chile",
+          "China",
+          "Colombia",
+          "Costa Rica",
+          "France",
+          "Georgia",
+          "Germany",
+          "Greece",
+          "Ireland",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Malaysia",
+          "Portugal",
+          "Puerto Rico",
+          "Romania",
+          "South Korea",
+          "Spain",
+          "Switzerland",
+          "Turkey (Türkiye)",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-03-10",
+        "start": "2025-04-10",
+        "primary_completion": "2030-01-17",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "6defdbb43681f44cbb59",
+        "version": "54d370ff92718c1495941dc3645e414aed11bf4b074b0715d7b176ab9a1ef003",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "6defdbb43681f44cbb59",
+        "url": "https://clinicaltrials.gov/study/NCT06868277",
+        "title": "ClinicalTrials.gov NCT06868277",
+        "sha256": "54d370ff92718c1495941dc3645e414aed11bf4b074b0715d7b176ab9a1ef003",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06890598/2026-12-03/1d78928e1de0ce75",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT06890598",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06890598",
+        "registry_ids": [
+          "NCT06890598"
+        ],
+        "protocol": "18763",
+        "secondary_ids": [
+          "2024-512302-25-00",
+          "J3M-MC-JZQH"
+        ],
+        "title": "Study of Olomorasib (LY3537982) in Combination With Standard of Care in Participants With Resected or Unresectable KRAS G12C-mutant Non-Small Cell Lung Cancer",
+        "molecule_ids": [
+          "durvalumab",
+          "pembrolizumab"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "nsclc"
+        ],
+        "conditions": [
+          "Carcinoma, Non-Small-Cell Lung"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Australia",
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "Chile",
+          "China",
+          "Czechia",
+          "France",
+          "Germany",
+          "Greece",
+          "Hungary",
+          "India",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Netherlands",
+          "Norway",
+          "Poland",
+          "Portugal",
+          "Romania",
+          "Slovakia",
+          "South Korea",
+          "Spain",
+          "Sweden",
+          "Switzerland",
+          "Taiwan",
+          "Turkey (Türkiye)",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-03-24",
+        "start": "2025-03-27",
+        "primary_completion": "2029-05",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "f88283c6636dc2bff2f0",
+        "version": "1d78928e1de0ce752f5e24dc5509695c7217aec0923394c1bbd23f55d12c964f",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "f88283c6636dc2bff2f0",
+        "url": "https://clinicaltrials.gov/study/NCT06890598",
+        "title": "ClinicalTrials.gov NCT06890598",
+        "sha256": "1d78928e1de0ce752f5e24dc5509695c7217aec0923394c1bbd23f55d12c964f",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07016399/2026-12-03/1a326b93f82a1d4e",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT07016399",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07016399",
+        "registry_ids": [
+          "NCT07016399"
+        ],
+        "protocol": "VICC-VCBRE23490",
+        "secondary_ids": [
+          "NCI-2025-03600",
+          "VICC-VCBRE23490",
+          "P30CA068485"
+        ],
+        "title": "Neoadjuvant Darolutamide Alone or in Combination With Standard Therapy for Stage II-IIIA, AR+, TNBC",
+        "molecule_ids": [
+          "carboplatin",
+          "paclitaxel",
+          "pembrolizumab"
+        ],
+        "sponsor": "Vandana Abramson",
+        "indication_ids": [
+          "tnbc"
+        ],
+        "conditions": [
+          "Anatomic Stage II Breast Cancer AJCC v8",
+          "Anatomic Stage IIIA Breast Cancer AJCC v8",
+          "Triple-Negative Breast Carcinoma"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-06-11",
+        "start": "2025-09-09",
+        "primary_completion": "2028-09-01",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "5990cff83ca6a454859c",
+        "version": "1a326b93f82a1d4ef59741360453b2b94be07ab9d5f4ddb9b9e50d21987b2929",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "5990cff83ca6a454859c",
+        "url": "https://clinicaltrials.gov/study/NCT07016399",
+        "title": "ClinicalTrials.gov NCT07016399",
+        "sha256": "1a326b93f82a1d4ef59741360453b2b94be07ab9d5f4ddb9b9e50d21987b2929",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07061964/2026-12-03/c36075315c141704",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT07061964",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07061964",
+        "registry_ids": [
+          "NCT07061964"
+        ],
+        "protocol": "NCI-2025-04663",
+        "secondary_ids": [
+          "NCI-2025-04663",
+          "S2427",
+          "S2427",
+          "U10CA180888"
+        ],
+        "title": "Combining Immunotherapy and Radiation Therapy to Help Patients Avoid Bladder Removal After Treatment Shrinks Muscle Invasive Bladder Cancer, BRIGHT Trial",
+        "molecule_ids": [
+          "pembrolizumab"
+        ],
+        "sponsor": "National Cancer Institute (NCI)",
+        "indication_ids": [
+          "urothelial"
+        ],
+        "conditions": [
+          "Muscle Invasive Bladder Urothelial Carcinoma",
+          "Stage II Bladder Cancer AJCC v8",
+          "Stage IIIA Bladder Cancer AJCC v8"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-07-14",
+        "start": "2025-11-25",
+        "primary_completion": "2027-07-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "ad1818cfbf369e2c41db",
+        "version": "c36075315c141704f46ec8ffaca1c2cbcaacf6dd20c9f515e650a9ac457f4534",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "ad1818cfbf369e2c41db",
+        "url": "https://clinicaltrials.gov/study/NCT07061964",
+        "title": "ClinicalTrials.gov NCT07061964",
+        "sha256": "c36075315c141704f46ec8ffaca1c2cbcaacf6dd20c9f515e650a9ac457f4534",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07098988/2026-12-03/b71757ddf6343401",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT07098988",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07098988",
+        "registry_ids": [
+          "NCT07098988"
+        ],
+        "protocol": "CTL-002-003",
+        "secondary_ids": [
+          "2024-516792-32-01"
+        ],
+        "title": "Trial Investigating Visugromab in Combination With Immunochemotherapy in 1L Treatment of Participants With Metastatic NSCLC",
+        "molecule_ids": [
+          "pembrolizumab"
+        ],
+        "sponsor": "CatalYm GmbH",
+        "indication_ids": [
+          "nsclc"
+        ],
+        "conditions": [
+          "Metastatic Non-Squamous Non-Small Cell Lung Cancer",
+          "Adult Solid Tumor"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "Germany",
+          "Italy",
+          "Poland",
+          "Romania",
+          "Spain",
+          "Switzerland",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-08-01",
+        "start": "2025-08-01",
+        "primary_completion": "2029-03-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "a1fb7ac4f3f309bd5a0f",
+        "version": "b71757ddf63434014894897ad346e204d28891f1fb105d0887c93eab2b3e219a",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "a1fb7ac4f3f309bd5a0f",
+        "url": "https://clinicaltrials.gov/study/NCT07098988",
+        "title": "ClinicalTrials.gov NCT07098988",
+        "sha256": "b71757ddf63434014894897ad346e204d28891f1fb105d0887c93eab2b3e219a",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07151586/2026-12-03/bb135816f7665234",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT07151586",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07151586",
+        "registry_ids": [
+          "NCT07151586"
+        ],
+        "protocol": "UC-BCG-2503",
+        "secondary_ids": [
+          "2025-521909-40-00"
+        ],
+        "title": "Testing Two Different Drugs (Sacituzumab-govitecan and Trastuzumab-deruxtecan) Combinations Prescribed in an Alterning Pattern to Patients With Metastatic or Locally Advanced Triple-negative Breast Cancer",
+        "molecule_ids": [
+          "sacituzumab-govitecan",
+          "trastuzumab-dxd"
+        ],
+        "sponsor": "UNICANCER",
+        "indication_ids": [
+          "tnbc"
+        ],
+        "conditions": [
+          "Triple Negative Breast Neoplasms",
+          "Neoplasm Metastasis",
+          "HER 2 Low-expressing Breast Cancer"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "France"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-09-03",
+        "start": "2026-04-29",
+        "primary_completion": "2029-10",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "e3b7a585dabddadb28dd",
+        "version": "bb135816f7665234229e92aeaad66f8ea4175a2681d07f012d3465700b8ddfab",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "e3b7a585dabddadb28dd",
+        "url": "https://clinicaltrials.gov/study/NCT07151586",
+        "title": "ClinicalTrials.gov NCT07151586",
+        "sha256": "bb135816f7665234229e92aeaad66f8ea4175a2681d07f012d3465700b8ddfab",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07902921/2026-12-03/511d1221ca759eed",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT07902921",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07902921",
+        "registry_ids": [
+          "NCT07902921"
+        ],
+        "protocol": "10002527",
+        "secondary_ids": [
+          "002527-C"
+        ],
+        "title": "STAR0602 With Nivolumab in Non Small Cell Lung Cancer and in Metastatic Castrate-Resistant Prostate Cancer, and STAR0602 Alone in Thymic Carcinoma",
+        "molecule_ids": [
+          "nivolumab"
+        ],
+        "sponsor": "National Cancer Institute (NCI)",
+        "indication_ids": [
+          "nsclc"
+        ],
+        "conditions": [
+          "NSCLC",
+          "Non-Small Cell Lung Cancer",
+          "Lung Cancer",
+          "Prostate Cancer",
+          "Thymic Epithelial Tumors",
+          "TETs",
+          "Thymic Carcinomas",
+          "Thymomas",
+          "Metastatic Castrate-resistant Prostate Cancer",
+          "mCRPC"
+        ],
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "first_posted": "2026-10-29",
+        "start": "2026-12-08",
+        "primary_completion": "2029-12-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "85af6dc7d1d830494130",
+        "version": "511d1221ca759eedcf3e8487b883e47db7581bc4fad88cc2c7f4b66b0f738605",
+        "topic": "oncology"
+      },
+      "provenance": {
+        "id": "85af6dc7d1d830494130",
+        "url": "https://clinicaltrials.gov/study/NCT07902921",
+        "title": "ClinicalTrials.gov NCT07902921",
+        "sha256": "511d1221ca759eedcf3e8487b883e47db7581bc4fad88cc2c7f4b66b0f738605",
+        "published": "2026-12-03",
         "kind": "registry",
         "locator": "protocolSection (selected fields)"
       }
