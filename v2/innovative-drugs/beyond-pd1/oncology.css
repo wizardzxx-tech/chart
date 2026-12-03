@@ -18,3 +18,6 @@
 .km-warnings {margin-top:4px;color:#8d5024;}
 #km-opt-in[hidden]{display:none;}
 #forest-table .path-badge {border-left:3px solid var(--path);padding-left:6px;white-space:normal;}
+.tumor-nav {display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tumor-nav a {padding:7px 12px;border:1px solid var(--line);border-radius:5px;font-size:.88rem;text-decoration:none}
+.tumor-nav a[aria-current="page"] {background:#e6f3ec;color:#15574a;border-color:#719e95;font-weight:600}

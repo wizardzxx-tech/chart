@@ -153,4 +153,61 @@ export async function verifyOncology(page,url,check){
       if(viewport)await page.setViewportSize(viewport);
     }
   },true);
+  await check('oncology/multi-tumor-cohort-and-approvals',async()=>{
+    await page.goto(url(path).href);
+    await page.locator('#tumor-nav a[href$="tumor=tnbc"]').click();
+    await page.locator('html[data-oncology="ready"]').waitFor();
+    assert.equal(await page.locator('#tumor-nav [aria-current="page"]').innerText(),'三阴性乳腺癌');
+    assert.match(await page.locator('#battlefield-matrix').innerText(),/CPS ≥10/);
+    await page.locator('#km-curve').selectOption('NCT02819518/main/PFS/primary');
+    await page.waitForFunction(()=>document.querySelector('#km-note')?.textContent.includes('2019-12-11'));
+    assert.equal((await chartData('#km-chart')).length,2);
+    assert.doesNotMatch(await page.locator('#battlefield-matrix').innerText(),/EGFR/);
+    await page.locator('#standard-summary summary').click();
+    assert.match(await page.locator('#standard-summary-table').innerText(),/2026-06-24/);
+    await page.goto(url(path+'?tumor=urothelial').href);
+    await page.locator('html[data-oncology="ready"]').waitFor();
+    await page.locator('#maturity-trial').selectOption('NCT04223856/main|ITT||ITT');
+    await waitTrace('#maturity-chart','2023-08-08');
+    assert.match(await page.locator('#maturity-table').innerText(),/359／489/);
+    await page.locator('#km-curve').selectOption('NCT04223856/main/OS/ia');
+    await page.waitForFunction(()=>document.querySelector('#km-chart')?.data?.length===2);
+    assert.match(await page.locator('#km-summary').innerText(),/31\.51/);
+    await page.goto(url(path+'?tumor=sclc').href);
+    await page.locator('html[data-oncology="ready"]').waitFor();
+    await page.locator('#km-curve').selectOption('NCT02763579/main/OS/primary');
+    await page.waitForFunction(()=>document.querySelector('#km-note')?.textContent.includes('2018-04-24'));
+    assert.equal((await chartData('#km-chart')).length,2);
+  },true);
+  await check('oncology/os-test-history-and-audit',async()=>{
+    await page.goto(url(path).href);
+    await page.locator('html[data-oncology="ready"]').waitFor();
+    await page.locator('#maturity-trial').selectOption('NCT06396065/main|Full ITT||438');
+    await waitTrace('#maturity-chart','2026-06-30');
+    const os=(await chartData('#maturity-chart')).find(r=>r.name==='OS');
+    assert.deepEqual(os.y,[.79,.78,.76]);
+    assert.match(await page.locator('#maturity-table').innerText(),/正式检验 · 未达预设终点/);
+    assert.match(await page.locator('#maturity-table').innerText(),/324／/);
+    await page.locator('#survival-audit summary').click();
+    await page.locator('#audit-table tbody tr').first().waitFor();
+    assert.match(await page.locator('#audit-table').innerText(),/9\.11.*9\.82/);
+    await page.locator('#km-curve').selectOption('NCT06396065/main/OS/june26');
+    await page.waitForFunction(()=>document.querySelector('#km-note')?.textContent.includes('2026-06-30'));
+    assert.equal((await chartData('#km-chart')).length,2);
+  },true);
+  await check('oncology/survival-lab-scope-export-and-sales-backfill',async()=>{
+    await page.locator('#lab-analysis').selectOption('NCT05499390/main/PFS/ia');
+    await page.waitForFunction(()=>document.querySelector('#lab-info')?.textContent.includes('0.53'));
+    assert.equal((await chartData('#lab-chart')).length,4);
+    const dl=Promise.all([page.waitForEvent('download'),page.locator('#lab-export button').filter({hasText:/CSV/}).click()]);
+    const csv=await readFile(await (await dl)[0].path(),'utf8');
+    assert.match(csv,/原图数字化/);
+    assert.match(csv,/重构估算/);
+    await page.locator('#lab-view').selectOption('hazard');
+    await page.waitForFunction(()=>document.querySelector('#lab-chart')?.data?.some(t=>t.yaxis==='y2'));
+    const res=await page.evaluate(()=>fetch('research.json').then(r=>r.json()));
+    for(const [product,value] of [['opdivo',2693],['opdivo-qvantig',133],['yervoy',810]]){
+      assert.equal(res.product_sales.find(r=>r.product_id===product&&r.period==='2025Q4'&&r.window==='quarter'&&r.region==='world').million,value);
+    }
+  },true);
 }

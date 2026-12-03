@@ -60,6 +60,9 @@ def validate_oncology(ids):
             raise ValueError(f"Invalid oncology control: {comparison['id']}")
         if comparison.get("randomized") and not control:
             raise ValueError(f"Randomized comparison lacks its control: {comparison['id']}")
+        indication = ids["treatment_settings"][comparison["setting_id"]]["indication_id"]
+        if indication not in ids["trials"][comparison["trial_id"]]["indication_ids"]:
+            raise ValueError(f"Treatment setting and trial refer to different tumors: {comparison['id']}")
 
     analyses = ids["survival_analyses"]
     for row in analyses.values():
@@ -77,6 +80,10 @@ def validate_oncology(ids):
             raise ValueError(f"Malformed HR interval: {row['id']}")
         if row["result_status"] in {"met", "failed"} and not row.get("formal_test"):
             raise ValueError(f"Formal result status missing prespecified test: {row['id']}")
+        if row["result_status"] in {"immature", "undisclosed"} and row.get("formal_test"):
+            raise ValueError(f"Immature or undisclosed threshold marked as tested: {row['id']}")
+        if row.get("planned_events") is not None and (not isinstance(row["planned_events"], int) or row["planned_events"] <= 0):
+            raise ValueError(f"Invalid planned events: {row['id']}")
         if row.get("subgroup_id") and ids["biomarker_subgroups"][row["subgroup_id"]]["comparison_id"] != row["comparison_id"]:
             raise ValueError(f"Subgroup belongs to another comparison: {row['id']}")
 

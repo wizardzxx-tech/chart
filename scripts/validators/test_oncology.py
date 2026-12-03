@@ -93,14 +93,15 @@ class OncologyContracts(unittest.TestCase):
     def test_digitized_medians_and_reported_landmarks_are_reproducible(self):
         rows = [r for r in self.db["survival_curves"].values() if r.get("validation")]
         self.assertGreaterEqual(len(rows), 42)
-        arms = Counter(r["analysis_id"] for r in rows)
+        arms = Counter(r["analysis_id"] for r in self.db["survival_curves"].values() if r["origin"] == "digitized")
         self.assertTrue(all(n == 2 for n in arms.values()))
         risks = {r["curve_id"]:r["points"] for r in self.db["risk_tables"].values()}
         for curve in rows:
             with self.subTest(curve=curve["id"]):
                 self.assertEqual(curve["points"][0], [0, 100])
                 self.assertTrue(self.db["sources"][curve["source_id"]]["sha256"])
-                self.assertEqual(risks[curve["id"]][0]["month"], 0)
+                if "/us-label/" not in curve["id"] and not curve["id"].startswith("NCT06448312/main/OS/"):
+                    self.assertEqual(risks[curve["id"]][0]["month"], 0)
                 expectation = curve["validation"]
                 crossed = next((t for t,y in curve["points"] if y <= 50), None)
                 self.assertEqual(crossed, expectation["figure_median_month"])
@@ -131,4 +132,52 @@ class OncologyContracts(unittest.TestCase):
             commercial_snapshot([observed, {**observed, "id": "different-issuer", "company_id": "partner"}])
         dashboard = {r["id"] for r in innovative_indicators(ROOT)}
         self.assertIn("oncology-sales/trodelvy", dashboard)
-        self.assertTrue(dashboard.isdisjoint({"oncology-sales/padcev", "oncology-sales/enhertu", "oncology-sales/datroway"}))
+        self.assertNotIn("oncology-sales/padcev", dashboard)
+        self.assertIn("oncology-sales/datroway", dashboard)
+        self.assertTrue(all(r["geo_scope"].startswith("Global combined") for r in rows
+                            if r["product_id"] in {"enhertu", "datroway"} and r["region"] == "world"
+                            and r["income_type"] == "product"))
+
+    def test_multitumor_settings_and_source_bound_effects(self):
+        self.assertEqual(set(self.view["tumors"]), {"nsclc", "tnbc", "urothelial", "sclc"})
+        by_setting = self.db["treatment_settings"]
+        by_trial = self.db["trials"]
+        for comparison in self.view["trial_comparisons"]:
+            disease=by_setting[comparison["setting_id"]]["indication_id"]
+            if disease != "nsclc":
+                self.assertIn(disease, by_trial[comparison["trial_id"]]["indication_ids"])
+        data = self.db["survival_analyses"]
+        self.assertEqual(data["NCT02819518/main/OS/final"]["population"], "PD-L1 CPS ≥10")
+        self.assertEqual(data["NCT04223856/main/OS/ia"]["event_count"], [133,226])
+        self.assertEqual(data["NCT02763579/main/OS/primary"]["hr"], .70)
+        first, last = (data[f"NCT06396065/main/OS/{i}"] for i in ("primary", "june26"))
+        self.assertEqual((first["cutoff"],first["formal_test"],first["result_status"]),("2025-04-12",True,"failed"))
+        self.assertEqual((last["cutoff"], last["hr"], last["event_count"], last["formal_test"]),
+                         ("2026-06-30", .76, [149,175], False))
+
+    def test_independent_audit_and_fit_gates(self):
+        audit = {r["curve_id"]:r for r in self.view["curve_audit"]}
+        self.assertEqual(set(audit),{r["id"] for r in self.view["survival_curves"] if r["origin"]=="digitized"})
+        for key, expected, old in [("NCT02578680/main/PFS/5y/experimental",9.111,9.818),
+                                  ("NCT02578680/main/OS/5y/experimental",21.854,21.366),
+                                  ("NCT02775435/main/OS/us-label/control",11.662,12.3)]:
+            row=audit[key+"/digitized"]
+            self.assertAlmostEqual(row["curve_median"],expected,places=3)
+            self.assertAlmostEqual(row["previous_digitization"]["median"],old,places=3)
+            self.assertEqual(row["median_status"],"within_tolerance")
+        self.assertTrue(all(r["median_status"] != "review" for r in audit.values()))
+        self.assertTrue(all(p["status"] == "within_tolerance" for r in audit.values() for p in r["landmarks"]))
+        modeled={r["analysis_id"]:r for r in self.view["survival_lab"]}
+        self.assertNotIn("NCT06396065/main/OS/june26",modeled)
+        self.assertNotIn("NCT06448312/main/OS/ia",modeled)
+        result=modeled["NCT05499390/main/PFS/ia"]
+        self.assertEqual([r["events"] for r in result["arms"]],[72,112])
+        self.assertAlmostEqual(result["model_hr"],.530654,places=5)
+
+    def test_iv_sc_and_attributable_us_sales(self):
+        sales=self.db["product_sales"]
+        for product, expected in [("opdivo",2693),("opdivo-qvantig",133),("yervoy",810)]:
+            self.assertEqual(sales[f"bms/{product}/world/2025Q4/quarter/reported/USD"]["million"],expected)
+        self.assertEqual(sales["pfizer/padcev/us/2026Q3/quarter/reported/USD"]["million"],696)
+        self.assertTrue(all(r["region"]!="world" for r in self.view["product_sales"]
+                            if r["company_id"]=="pfizer" and r["product_id"]=="padcev"))

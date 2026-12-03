@@ -7,6 +7,8 @@ from innovative.model import key, source
 
 CT_API = "https://clinicaltrials.gov/api/v2"
 ACTIVE = {"RECRUITING", "ACTIVE_NOT_RECRUITING", "NOT_YET_RECRUITING", "ENROLLING_BY_INVITATION"}
+ONCOLOGY_CONDITIONS = {"nsclc": "NSCLC", "tnbc": '"Triple Negative Breast Cancer"',
+                      "urothelial": '"Urothelial Carcinoma"', "sclc": '"Small Cell Lung Cancer"'}
 FIELDS = ("NCTId,BriefTitle,OverallStatus,Phase,LeadSponsorName,OrgStudyId,SecondaryId,Condition,"
           "InterventionName,InterventionOtherName,StartDate,PrimaryCompletionDate,PrimaryCompletionDateType,"
           "StudyFirstPostDate,LastUpdatePostDate,LocationCountry,StudyType")
@@ -19,6 +21,10 @@ def terms(molecule):
 def params(term):
     return {"query.intr": term, "pageSize": 80, "countTotal": "true", "fields": FIELDS,
             "query.term": "AREA[StudyType]INTERVENTIONAL"}
+
+
+def watch_conditions(molecule):
+    return set(molecule.get("watch_indications", [])) | ({"nsclc"} if molecule.get("watch_nsclc") else set())
 
 
 def pages(http, query):
@@ -57,6 +63,9 @@ def indication(conditions):
         ("mash", r"steatohepatitis|steatotic liver|nafld|nash|mash"),
         ("osa", r"obstructive sleep apn|\bosa\b"),
         ("nsclc", r"non[ -]small[ -]cell lung|\bnsclc\b"),
+        ("tnbc", r"triple[ -]negative breast|\btnbc\b"),
+        ("urothelial", r"urothelial|transitional cell carcinoma|bladder cancer"),
+        ("sclc", r"(?<!non )(?<!non-)(?<!non)\bsmall[ -]cell lung|\b(?:es-|ls-)?sclc\b"),
     ):
         if re.search(pattern, text):
             names.append(identifier)

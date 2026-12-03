@@ -4,7 +4,7 @@ import json
 import re
 
 from innovative.model import alias_index, key, read, source
-from innovative.registry import normalize, pages, params, terms
+from innovative.registry import ONCOLOGY_CONDITIONS, normalize, pages, params, terms, watch_conditions
 from innovative.oncology_sales import merck_reports, parse_merck
 from innovative.sales import FRED, NOVO, fx_quarters, novo_links, novo_report, period_end, product
 from research.checks import unit
@@ -25,13 +25,14 @@ def trial_versions(spec,http,start,end):
     record_units={}
     oncology=spec.get("scope")=="oncology"
     for molecule in read("molecules"):
-        if oncology and not molecule.get("watch_nsclc") or not oncology and molecule.get("topic")=="oncology":
+        watched = watch_conditions(molecule)
+        if (oncology and not watched) or (not oncology and molecule.get("topic")=="oncology"):
             continue
         identity=molecule["id"]
         try:
             query=params(terms(molecule))
             if oncology:
-                query["query.cond"]="NSCLC"
+                query["query.cond"]=" OR ".join(ONCOLOGY_CONDITIONS[k] for k in sorted(watched))
             query["query.term"]+=f" AND AREA[LastUpdatePostDate]RANGE[{since},{end}]"
             batch={}
             for pg in pages(http,query):
@@ -39,8 +40,9 @@ def trial_versions(spec,http,start,end):
                     row, src=normalize(trial,alias)
                     if row and row.get("updated") and since<=row["updated"]<=end:
                         if oncology:
+                            if not watched.intersection(row["indication_ids"]):
+                                continue
                             row["topic"]="oncology"
-                            row["indication_ids"]=sorted(set(row["indication_ids"])|{"nsclc"})
                         version=f'{row["id"]}/{row["updated"]}/{row["version"][:16]}'
                         batch[version]=packed(row,src,"ClinicalTrials.gov version",row["updated"],version)
             record_units.update({k:identity for k in batch if k not in found})

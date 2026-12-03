@@ -5,26 +5,30 @@ from urllib.parse import urlencode
 from bs4 import BeautifulSoup
 
 from innovative.model import alias_index, digest, read
-from innovative.registry import CT_API, normalize, pages, params, terms
+from innovative.registry import CT_API, ONCOLOGY_CONDITIONS, indication, normalize, pages, params, terms, watch_conditions
 from innovative.sales import LILLY
 from updaters.http import SourceUnavailable
 
 
 def oncology_notices(http,start,end):
     since=max(start,(date.fromisoformat(end)-timedelta(days=28)).isoformat())
-    scope=[m for m in read("molecules") if m.get("watch_nsclc") and m["mechanism"] not in {"pd1","pdl1","ctla4"}]
+    scope=[m for m in read("molecules") if watch_conditions(m) and
+           (m.get("watch_indications") or m["mechanism"] not in {"pd1","pdl1","ctla4"})]
     notices={}
     failures=[]
     successful=0
     for m in scope:
         try:
+            watched=watch_conditions(m)
             query=params(terms(m))
-            query["query.cond"]="NSCLC"
+            query["query.cond"]=" OR ".join(ONCOLOGY_CONDITIONS[k] for k in sorted(watched))
             query["query.term"]+=f" AND AREA[LastUpdatePostDate]RANGE[{since},{end}]"
             query["fields"]+=",ResultsFirstPostDate,ResultsFirstSubmitDate"
             for page in pages(http,query):
                 for item in page["studies"]:
                     p=item["protocolSection"]
+                    if not watched.intersection(indication(p.get("conditionsModule",{}).get("conditions",[]))):
+                        continue
                     nct=p["identificationModule"]["nctId"]
                     posted=p["statusModule"].get("studyFirstPostDateStruct",{}).get("date")
                     has_results=p["statusModule"].get("resultsFirstPostDateStruct",{}).get("date")
@@ -39,7 +43,7 @@ def oncology_notices(http,start,end):
                     # Hash content relevant to independent evidence review, excluding availability timestamps.
                     partial=record.get("resultsSection") if has_results else record["protocolSection"]
                     notices[nct]={"title":p["identificationModule"]["briefTitle"],"published":publish_day,"period":publish_day,
-                        "url":endpoint,"indicators":"NSCLC 组间结果、数据截止日及统计层级" if has_results else "NSCLC 新登记、方案及治疗场景",
+                        "url":endpoint,"indicators":"肿瘤组间结果、数据截止日及统计层级" if has_results else "肿瘤新登记、方案及治疗场景",
                         "dataset_checksum":digest(json.dumps(partial,sort_keys=True).encode())}
             successful+=1
         except (SourceUnavailable,KeyError,ValueError,TypeError) as error:

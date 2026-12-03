@@ -3,10 +3,12 @@ import {annotateReport} from '../clinical-report-layout.js';
 import {downloadControl,plotControl} from '../../assets/research-export.js';
 import {effectRetention,matchEndpoints,rank,salesKey,salesSeries} from './analytics.js';
 import {mountSurvival} from './survival-view.js';
+import {mountSurvivalResearch} from './survival-research.js';
 
 const mechanism={
   pd1:'PD-1',pdl1:'PD-L1',ctla4:'CTLA-4','pd1-vegf':'PD-1／VEGF','pdl1-vegf':'PD-L1／VEGF',
-  'trop2-adc':'TROP2 ADC','adc-io':'ADC＋IO','her3-adc':'HER3 ADC','her2-adc':'HER2 ADC','pd1-tigit':'PD-1／TIGIT'
+  'trop2-adc':'TROP2 ADC','adc-io':'ADC＋IO','her3-adc':'HER3 ADC','her2-adc':'HER2 ADC','pd1-tigit':'PD-1／TIGIT',
+  'nectin4-adc':'Nectin-4 ADC','b7h3-adc':'B7-H3 ADC','dll3-tce':'DLL3 T-cell engager','pdl1-antiangiogenic':'PD-L1＋抗血管生成'
 };
 const paths={io_baseline:'PD-(L)1 标准治疗基准',replace_pd1:'替换 PD-(L)1',replace_chemo:'替换化疗',keep_pd1_replace_chemo:'保留 PD-(L)1、替换化疗',
   add_io:'新增免疫治疗',add_adc:'在 PD-(L)1 方案中加入 ADC',earlier_line:'治疗前移',other:'其他方案改变',
@@ -19,7 +21,7 @@ const status={COMPLETED:'已完成',RECRUITING:'入组中',ACTIVE_NOT_RECRUITING
   ENROLLING_BY_INVITATION:'邀请入组',TERMINATED:'已终止',WITHDRAWN:'撤回',SUSPENDED:'暂停',UNKNOWN:'未知'};
 const color={pd1:'#264670','pd1-vegf':'#146d5d','pdl1-vegf':'#5e4ca0','trop2-adc':'#a65631','adc-io':'#217c94','her3-adc':'#884c78'};
 const region={world:'全球',us:'美国',intl:'国际',europe:'欧洲',japan:'日本','rest-of-world':'其余地区',emerging:'新兴市场',china:'中国',
-  'us-eu':'美国及欧洲',established:'成熟市场（包括欧洲及加拿大）'};
+  'us-eu':'美国及欧洲','established-row':'其他成熟市场',established:'成熟市场（包括欧洲及加拿大）'};
 const income={product:'产品销售',copromotion:'联合推广或分成收入',mixed:'含联合推广收入的公司口径'};
 const salesClasses={traditional:'传统 IO',nextio:'新一代 IO',adc:'ADC'};
 const commercialClass=m=>m?.mechanism.includes('adc')?'adc':['pd1','pdl1','ctla4'].includes(m?.mechanism)?'traditional':'nextio';
@@ -40,7 +42,7 @@ const pointKey=r=>[salesKey(r),r.period].join('|');
 const trialStatus=t=>t?.disposition||t?.status;
 const axis={gridcolor:'#e7eeee',zeroline:false,automargin:true};
 const hr=v=>Number.isFinite(v)?Number(v).toFixed(2):'未披露';
-const ci=r=>r.ci_low==null?'区间未披露':`95% CI ${hr(r.ci_low)}–${hr(r.ci_high)}`;
+const ci=r=>r.ci_low==null?'区间未披露':`${r.ci_level||95}% CI ${hr(r.ci_low)}–${hr(r.ci_high)}`;
 const med=(r,a)=>r[`median_${a}_status`]==='not_reached'?'未达到':fmt(r[`median_${a}`]);
 const labelFor=c=>mechanism[c.mechanism]||c.mechanism;
 const link=(data,id,label)=>sourceLink(data.source.get(id)?.url,label||data.source.get(id)?.title);
@@ -54,6 +56,7 @@ function makeIndex(raw){
     resultsByComparison:Map.groupBy(raw.survival_analyses,r=>r.comparison_id)};
 }
 const settingOptions=data=>data.treatment_settings.map(r=>[r.id,r.name]);
+const orderedFamilies=data=>data.tumor==='nsclc'?scope:[...new Set(data.treatment_settings.map(r=>r.family))];
 const title=(data,c)=>data.trial.get(c.trial_id)?.oncology_name||c.trial_id;
 const armName=(data,id)=>data.regimen.get(data.arm.get(id)?.regimen_id)?.name||'无对照组';
 const marketRegion=c=>c.region||'见原文';
@@ -70,7 +73,7 @@ function analysisExport(data,r){
     '实验组随机人数':data.arm.get(c.experimental_arm_id).n,'对照组随机人数':data.arm.get(c.control_arm_id)?.n,
     '分析集':r.population,'分析集人数':r.analysis_n,'截止日':r.cutoff,'随访（月）':r.followup_months,'终点':r.endpoint,
     '结果状态':states[r.result_status],'分析阶段':stage[r.analysis_stage]||r.analysis_stage,'评估方法':r.assessment,
-    '检验层级':r.hierarchy,'HR':r.hr,'CI 下限':r.ci_low,'CI 上限':r.ci_high,'P值':r.p_value,'单双侧':r.p_sidedness,'α界值':r.alpha_boundary,
+    '检验层级':r.hierarchy,'已正式检验':r.formal_test?'是':'否','HR':r.hr,'CI 置信水平':r.ci_level||95,'CI 下限':r.ci_low,'CI 上限':r.ci_high,'P值':r.p_value,'单双侧':r.p_sidedness,'α界值':r.alpha_boundary,
     '实验组中位数（月）':r.median_exp,'对照组中位数（月）':r.median_ctl,'实验组中位数状态':r.median_exp_status,
     '对照组中位数状态':r.median_ctl_status,'事件数':r.event_count?.join?.(' / ')??r.event_count,'原文说明':r.note,
     '来源类型':s?.kind,'原件':s?.url,'原件位置':s?.locator,'原件版本哈希':s?.sha256,'分析ID':r.id};
@@ -85,7 +88,7 @@ function showEvidence(data,id,rows,comparison){
     <p>${escape(armName(data,c.experimental_arm_id))}（n=${fmt(expr.n)}） / ${escape(armName(data,c.control_arm_id))}${ctrl?`（n=${fmt(ctrl.n)}）`:''}</p>
     <small>${escape([s.stage,s.drivers,s.prior_therapy,s.biomarker?`${s.biomarker.score} ${s.biomarker.operator} ${s.biomarker.threshold}%`:null].filter(Boolean).join(' · '))}</small>
     <small>${escape(c.design)} · ${escape(t?.protocol)} · ${link(data,t?.source_id,t?.registry_ids.join(' / '))}</small>
-    ${rowTable(['终点','分析集／阶段','截止日','HR（95% CI）','中位数（月）','状态及原件'],rows.map(r=>[
+    ${rowTable(['终点','分析集／阶段','截止日','HR 与原文 CI','中位数（月）','状态及原件'],rows.map(r=>[
       escape(r.endpoint),escape(`${r.population} · ${stage[r.analysis_stage]||r.analysis_stage} · ${r.assessment||'原文定义'}`),escape(r.cutoff||'未披露'),
       `${hr(r.hr)} · ${ci(r)}`,`${med(r,'exp')} / ${med(r,'ctl')}`,`${escape(states[r.result_status])}
       ${r.p_value?`· p ${escape(r.p_value)}`:''} ${r.alpha_boundary!=null?`· α ${fmt(r.alpha_boundary)}`:''}
@@ -102,20 +105,26 @@ function renderSnapshot(data){
     ...sales.map(r=>[`样本产品销售 · ${r.period}`,`${fmt(r.million/1000)} ${r.currency} 十亿`,
       `可比产品同比 ${pct(r.yoy)} · ${r.comparable_products.length}/${r.product_ids.length} 品牌及剂型`,r.source_ids]),
     ['近期重大临床结果',c?`${title(data,c)} ${newest.endpoint} HR ${hr(newest.hr)}`:'待披露',c?`${date||''} · ${data.setting.get(c.setting_id).name} · ${states[newest.result_status]}`:'',newest?[newest.source_id]:[]],
-    ['NSCLC 样本',`${data.trial_comparisons.length} 个试验比较`,`${data.active_trial_count} 项活跃登记 · ${data.survival_analyses.length} 条生存分析`,[]]];
+    [`${data.tumors[data.tumor]} 样本`,`${data.trial_comparisons.length} 个试验比较`,`${data.trials.filter(r=>['RECRUITING','ACTIVE_NOT_RECRUITING','NOT_YET_RECRUITING','ENROLLING_BY_INVITATION'].includes(trialStatus(r))).length} 项活跃登记 · ${data.survival_analyses.length} 条生存分析`,[]]];
   el('snapshot-stats').innerHTML=metrics.map(([k,v,d,src])=>`<article class="stat"><span>${escape(k)}</span><strong>${escape(v)}</strong>
     <small>${escape(d)}</small>${src.length?`<small>${src.map((id,i)=>link(data,id,src.length===1?'披露原件':`原件 ${i+1}`)).join(' · ')}</small>`:''}</article>`).join('');
 }
 
 function renderBattlefield(data){
-  const buckets=[['pd1','PD-(L)1 基准'],['pd1-vegf','PD-1／VEGF'],['pdl1-vegf','PD-L1／VEGF'],['trop2-adc','TROP2 ADC'],
-    ['adc-io','ADC＋IO'],['other','其他路线']];
+  const base=[['pd1','PD-(L)1 基准'],['pd1-vegf','PD-1／VEGF'],['pdl1-vegf','PD-L1／VEGF'],['trop2-adc','TROP2 ADC'],
+    ['adc-io','ADC＋IO']];
+  const buckets=data.tumor==='nsclc'?[...base,['other','其他路线']]:
+    [['pd1','PD-(L)1 基准'],...Object.entries(mechanism).filter(([id])=>!['pd1','pdl1'].includes(id)&&data.trial_comparisons.some(c=>c.mechanism===id)),['other','其他路线']];
   const byFamily=(id,f)=>data.setting.get(id).family===f;
-  const classOf=c=>buckets.slice(0,-1).some(([m])=>m===c.mechanism)?c.mechanism:'other';
+  const classOf=c=>{
+    const m=c.mechanism==='pdl1'?'pd1':c.mechanism;
+    return buckets.slice(0,-1).some(([id])=>id===m)?m:'other';
+  };
   function cell(family,column){
     const cs=data.trial_comparisons.filter(c=>classOf(c)===column&&byFamily(c.setting_id,family));
-    const approvals=data.regulatory_events.filter(r=>r.setting_id&&byFamily(r.setting_id,family)&&
-      (data.molecule.get(data.product.get(r.product_id)?.molecule_id)?.mechanism===column));
+    const approvals=data.regulatory_events.filter(r=>r.setting_id&&data.setting.has(r.setting_id)&&byFamily(r.setting_id,family)&&
+      ['indication_expansion','initial','approval'].includes(r.action_kind)&&
+      classOf({mechanism:r.mechanism||data.molecule.get(data.product.get(r.product_id)?.molecule_id)?.mechanism})===column);
     if(!cs.length&&!approvals.length)return '<span class="state-unknown">未知</span>';
     const lines=new Set();
     for(const a of approvals)lines.add(`已获批（${a.region}）`);
@@ -133,8 +142,14 @@ function renderBattlefield(data){
     const style=approvals.length?'approved':lines.has('III 期达预设终点')?'positive':lines.has('未达终点')?'failed':'active';
     return `<div class="battle-cell"><button type="button" class="state-${style}" data-cell="${family}/${column}">${escape([...lines].join(' · ')||'已登记')}</button><small>${cs.length} 个比较</small></div>`;
   }
-  el('battlefield-matrix').innerHTML=rowTable(['治疗场景',...buckets.map(x=>x[1])],scope.map(f=>[
+  el('battlefield-matrix').innerHTML=rowTable(['治疗场景',...buckets.map(x=>x[1])],orderedFamilies(data).map(f=>[
     `<a href="#comparisons" data-scope="${f}">${escape(data.setting.get(f).name)}</a>`,...buckets.map(([m])=>cell(f,m))]));
+  if(data.standard_of_care.length){
+    el('standard-summary').hidden=false;
+    el('standard-summary-table').innerHTML=rowTable(['治疗场景','治疗方案','地区及日期','依据'],data.standard_of_care.map(r=>[
+      escape(data.setting.get(r.setting_id)?.name),escape(data.regimen.get(r.regimen_id)?.name),
+      escape(`${r.region} · ${r.effective||'日期未披露'}`),link(data,r.source_id,r.basis||'原始来源')]));
+  }
   el('battlefield-matrix').addEventListener('click',e=>{
     const f=e.target.closest('[data-scope]')?.dataset.scope;
     if(f&&el('hr-setting')){
@@ -234,7 +249,8 @@ function mountSales(data){
 }
 
 function mountEndpoints(data){
-  const setting=data.setting.has(query.get('setting'))?query.get('setting'):'positive';
+  const setting=data.setting.has(query.get('setting'))?query.get('setting'):
+    data.tumor==='nsclc'?'positive':data.treatment_settings[0].id;
   el('hr-controls').innerHTML=[
     option('hr-setting','治疗场景',settingOptions(data),setting),
     option('hr-control','对照方案',[],null),
@@ -308,7 +324,7 @@ function mountEndpoints(data){
 function mountForest(data){
   const isPD=r=>data.regimen_components.some(part=>part.regimen_id===data.arm.get(r)?.regimen_id&&
     ['pd1','pdl1','pd1-vegf','pdl1-vegf','pd1-tigit'].includes(data.molecule.get(part.molecule_id)?.mechanism));
-  const eligible=data.trial_comparisons.filter(c=>c.randomized&&isPD(c.control_arm_id));
+  const eligible=data.trial_comparisons.filter(c=>c.randomized&&(data.tumor!=='nsclc'||isPD(c.control_arm_id)));
   const primary=(c,ep)=>(data.resultsByComparison.get(c.id)||[]).filter(a=>a.endpoint===ep&&a.chart_default).sort(rank)[0];
   el('forest-controls').innerHTML=[
     option('forest-endpoint','终点',[['PFS','PFS'],['OS','OS'],['EFS','EFS']],'PFS'),
@@ -316,7 +332,7 @@ function mountForest(data){
   async function render(){
     const ep=pick('forest-endpoint'),setting=pick('forest-setting');
     const candidates=eligible.filter(c=>setting==='all'||c.setting_id===setting)
-      .sort((a,b)=>scope.indexOf(data.setting.get(a.setting_id).family)-scope.indexOf(data.setting.get(b.setting_id).family)||
+      .sort((a,b)=>orderedFamilies(data).indexOf(data.setting.get(a.setting_id).family)-orderedFamilies(data).indexOf(data.setting.get(b.setting_id).family)||
         title(data,a).localeCompare(title(data,b)));
     const rows=candidates.flatMap(c=>{
       const r=(data.resultsByComparison.get(c.id)||[]).filter(x=>x.endpoint===ep&&x.chart_default&&x.hr!=null).sort(rank)[0];
@@ -360,7 +376,9 @@ const mountKM=data=>mountSurvival(data,{title,armName,stage});
 
 function mountSafety(data){
   const options=Object.entries(measures).filter(([id])=>data.trial_results.some(r=>safetyKey(r)===id));
-  el('safety-controls').innerHTML=option('safety-metric','指标',options,'grade3plus_trae')+
+  if(!options.length){el('safety').hidden=true;return;}
+  const initial=options.some(([id])=>id==='grade3plus_trae')?'grade3plus_trae':options[0][0];
+  el('safety-controls').innerHTML=option('safety-metric','指标',options,initial)+
     option('safety-setting','治疗场景',[all(),...settingOptions(data)],'all');
   async function render(){
     const m=pick('safety-metric'),setting=pick('safety-setting');
@@ -396,7 +414,7 @@ function mountHistory(data){
     const rows=data.survival_analyses.filter(r=>(k==='all'||r.result_status===k)&&
       (s==='all'||data.comparison.get(r.comparison_id).setting_id===s)).sort(rank);
     downloadControl(el('history-export'),'beyond-pd1-analysis-history.csv',()=>rows.map(r=>analysisExport(data,r)));
-    el('history-view').innerHTML=rowTable(['试验','终点','分析集与阶段','截止日','HR（95% CI）','统计结论','证据'],rows.map(r=>{
+    el('history-view').innerHTML=rowTable(['试验','终点','分析集与阶段','截止日','HR 与原文 CI','统计结论','证据'],rows.map(r=>{
       const c=data.comparison.get(r.comparison_id);
       return [`<button type="button" data-analysis="${escape(r.id)}">${escape(title(data,c))}</button>`,escape(r.endpoint),
         escape(`${r.population} · ${stage[r.analysis_stage]}`),escape(r.cutoff||'未披露'),`${hr(r.hr)} · ${ci(r)}`,
@@ -420,7 +438,7 @@ function mountHistory(data){
 
 function renderRaw(data){
   const segments=index(data.market_segments);
-  el('market-view').innerHTML=rowTable(['可治疗人群','地区','可治疗患者','路径','有证据的净价／疗程','模型收入'],data.market_model.map(r=>{
+  el('market-view').innerHTML=rowTable(['可治疗人群','地区','可治疗患者','路径','有证据的净价／疗程','模型收入'],data.market_model.filter(r=>data.setting.has(segments.get(r.segment_id)?.setting_id)).map(r=>{
     const s=segments.get(r.segment_id);
     return [escape(data.setting.get(s.setting_id).name),escape(s.region),s.eligible_patients==null?'待核实':fmt(s.eligible_patients),escape(paths[r.path]),'待核实',fmt(r.modeled_revenue)];
   }));
@@ -430,15 +448,45 @@ function renderRaw(data){
       escape(data.product.get(r.product_id)?.name),escape(r.region),escape(r.type),fmt(r.expiry_year),link(data,r.source_id,'原件')]))+
     '<h3 class="section-title">标准治疗及地区标签</h3>'+rowTable(['治疗场景','生效','地区','方案','证据'],data.standard_of_care.map(r=>[
       escape(data.setting.get(r.setting_id).name),escape(r.effective),escape(r.region),escape(data.regimen.get(r.regimen_id)?.name),link(data,r.source_id,r.basis)]))+
-    '<h3 class="section-title">可下载数据</h3><p><a href="research.json" download>当前已发布 NSCLC 与商业化样本 JSON</a> · <a href="../#datasets">创新药公共规范化数据</a></p>';
+    '<h3 class="section-title">可下载数据</h3><p><a href="research.json" download>当前已发布的多癌种与商业化样本 JSON</a> · <a href="../#datasets">创新药公共规范化数据</a></p>';
+}
+
+function byTumor(raw,tumor){
+  const settings=raw.treatment_settings.filter(r=>r.indication_id===tumor);
+  const settingIds=new Set(settings.map(r=>r.id));
+  const comparisons=raw.trial_comparisons.filter(r=>settingIds.has(r.setting_id));
+  const comparisonIds=new Set(comparisons.map(r=>r.id));
+  const arms=new Set(comparisons.flatMap(r=>[r.experimental_arm_id,r.control_arm_id]));
+  const trials=raw.trials.filter(r=>r.indication_ids.includes(tumor)||comparisons.some(c=>c.trial_id===r.id));
+  const analyses=raw.survival_analyses.filter(r=>comparisonIds.has(r.comparison_id));
+  const analysisIds=new Set(analyses.map(r=>r.id));
+  const curves=raw.survival_curves.filter(r=>analysisIds.has(r.analysis_id));
+  const curveIds=new Set(curves.map(r=>r.id));
+  const trialIds=new Set(trials.map(r=>r.id));
+  return {...raw,tumor,treatment_settings:settings,trial_comparisons:comparisons,trials,survival_analyses:analyses,
+    trial_results:raw.trial_results.filter(r=>arms.has(r.arm_id)),survival_curves:curves,
+    risk_tables:raw.risk_tables.filter(r=>curveIds.has(r.curve_id)),
+    curve_audit:raw.curve_audit.filter(r=>analysisIds.has(r.analysis_id)),
+    survival_lab:raw.survival_lab.filter(r=>analysisIds.has(r.analysis_id)),
+    regulatory_events:raw.regulatory_events.filter(r=>settingIds.has(r.setting_id)||(!r.setting_id&&(r.indication_id===tumor||tumor==='nsclc'))),
+    standard_of_care:raw.standard_of_care.filter(r=>settingIds.has(r.setting_id)),
+    catalysts:raw.catalysts.filter(r=>trialIds.has(r.trial_id))};
 }
 
 readAsset('beyond-pd1/research.json').then(raw=>{
-  const data=makeIndex(raw);
+  const tumor=Object.hasOwn(raw.tumors,query.get('tumor'))?query.get('tumor'):'nsclc';
+  el('tumor-nav').innerHTML=Object.entries(raw.tumors).map(([key,name])=>
+    `<a href="?tumor=${key}"${key===tumor?' aria-current="page"':''}>${escape(name)}</a>`).join('');
+  const data=makeIndex(byTumor(raw,tumor));
+  if(tumor!=='nsclc'){
+    el('head-to-head').querySelector('h3').textContent='同一癌种内的随机治疗比较';
+    el('market').hidden=true;
+  }
   renderSnapshot(data);renderBattlefield(data);mountSales(data);mountEndpoints(data);
   for(const [label,mount] of [['forest',mountForest],['km',mountKM],['safety',mountSafety]]){
     Promise.resolve().then(()=>mount(data)).catch(e=>{el(label+'-chart').textContent=e.message;});
   }
+  mountSurvivalResearch(data,{title,armName,states,stage,ci,link,analysisExport});
   mountHistory(data);renderRaw(data);
   document.documentElement.dataset.oncology='ready';
 }).catch(e=>{el('snapshot-stats').textContent='数据载入失败 · '+e.message;});

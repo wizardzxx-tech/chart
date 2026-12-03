@@ -12,11 +12,12 @@
 <header class="site-head"><nav class="wrap" aria-label="网站导航"><a href="../../">医药行业公开数据库</a><a href="../">创新药</a><a href="../../catalog/">数据目录</a></nav></header>
 <main class="wrap">
 <div class="title"><h1>后PD-1时代：肿瘤治疗新竞争格局</h1><p lang="en">Beyond PD-1: The Next Oncology Treatment Landscape</p></div>
-<nav class="jump" aria-label="章节导航"><a href="#snapshot">行业快照</a><a href="#battlefield">竞争矩阵</a><a href="#head-to-head">头对头比较</a><a href="#sales">商业化</a><a href="#comparisons">临床比较</a><a href="#km">生存曲线</a><a href="#history">管线与事件</a><a href="#sources">原始数据与来源</a></nav>
+<nav class="tumor-nav" id="tumor-nav" aria-label="癌种导航"></nav>
+<nav class="jump" aria-label="章节导航"><a href="#snapshot">行业快照</a><a href="#battlefield">竞争矩阵</a><a href="#head-to-head">头对头比较</a><a href="#sales">商业化</a><a href="#comparisons">临床比较</a><a href="#km">生存曲线</a><a href="#os-maturity">OS 成熟度</a><a href="#history">管线与事件</a><a href="#sources">原始数据与来源</a></nav>
 <section id="snapshot" aria-label="行业快照"><div class="grid summary" id="snapshot-stats" aria-live="polite"><p>正在读取已核实样本…</p></div></section>
 <section class="panel" id="battlefield"><h2>Oncology Battlefield</h2>
-<p class="muted">NSCLC 样本按具体治疗场景呈现。单元格列出已核实状态，监管状态注明地区。点击查看方案及原始记录。</p>
-<div id="battlefield-matrix"></div><div class="data-point" id="battlefield-detail" aria-live="polite"></div></section>
+<p class="muted">按癌种和具体治疗场景查看方案、临床结果和地区审批状态。</p>
+<div id="battlefield-matrix"></div><details id="standard-summary" hidden><summary>现行治疗与适用地区</summary><div id="standard-summary-table"></div></details><div class="data-point" id="battlefield-detail" aria-live="polite"></div></section>
 <section id="research"><h2 class="section-title">研究分析</h2>
 <article class="panel" id="head-to-head"><h3>与现行 PD-(L)1 方案的随机头对头比较</h3>
 <p class="muted">实心点为 HR，横线为已披露的 95% CI。颜色区分替换 PD-(L)1、保留 PD-(L)1 替换化疗、加入 ADC 及其他改变。效应保留为 ln(OS HR) / ln(PFS HR)，仅对同分析人群且 PFS HR 距 1 至少 0.10 的结果计算。</p>
@@ -34,6 +35,14 @@
 <p class="muted">阶梯线来自原始 KM 图，单点为原文报告的 Landmark。RMST 在所选曲线共有的观察期内计算。按风险集截断可以减少尾部少量患者对比较的影响。</p>
 <div id="km-controls" class="controls"></div><div class="km-arms" id="km-arm-picker"></div><div id="km-chart" class="chart"></div><div id="km-export" class="toolbar"></div>
 <div id="km-note" class="muted"></div><div id="km-summary"></div><details><summary>原文 Landmark 生存率</summary><div id="km-landmark"></div></details><details><summary>风险集、累计事件及删失</summary><div id="km-risk"></div></details></article>
+<article class="panel" id="os-maturity"><h3>OS 成熟度与 HR 历史</h3>
+<p class="muted">折线按试验、终点及同一分析集连接。实心点为正式检验，空心点为描述性或未成熟的分析。缺少精确截止日的记录保留在表格。</p>
+<div id="maturity-controls" class="controls"></div><div id="maturity-chart" class="chart"></div>
+<div id="maturity-export" class="toolbar"></div><div id="maturity-table"></div></article>
+<article class="panel" id="survival-lab"><h3>生存分析实验室</h3>
+<p class="muted">仅展示曲线、风险集、事件和已公布 HR 通过勾稽的重构。模型时点为近似值。</p>
+<div id="lab-controls" class="controls"></div><div id="lab-chart" class="chart"></div><div id="lab-export" class="toolbar"></div>
+<p id="lab-info"></p><div id="lab-table"></div><details><summary>重构、诊断与情景方法</summary><p id="lab-method"></p></details></article>
 <article class="panel" id="safety"><h3>疗效与安全性</h3>
 <p class="muted">安全性定义和分析人群随原文保留。只有同一比较、同一截止日同时报告该安全指标和 PFS HR 时才绘制散点。</p>
 <div id="safety-controls" class="controls"></div><div id="safety-chart" class="chart"></div><div id="safety-export" class="toolbar"></div><div id="safety-table"></div></article>
@@ -46,8 +55,9 @@
 </section>
 <section id="sources"><h2 class="section-title">原始数据与来源</h2>
 <article class="panel">
+<details id="survival-audit"><summary>原始 KM 曲线独立复算</summary><p id="audit-summary"></p><div id="audit-export" class="toolbar"></div><div id="audit-table"></div></details>
 <details id="evidence"><summary>获批适应症、专利、标准治疗及原始数据表</summary><div id="raw-tables"></div></details>
-<details><summary>统计口径</summary><p>首批为已核实的 NSCLC 和商业化品牌样本。HR 归属于试验组与对照组之间的比较。正式检验、探索性更新、未披露与尚不成熟独立显示。跨试验图仅用于描述，各试验之间的差异以原始方案与统计分析为准。</p></details>
+<details><summary>统计口径</summary><p>各癌种和治疗场景分别展示。HR 归属于试验组与对照组之间的比较。正式检验、探索性更新、未披露与尚不成熟分别列示。跨试验图仅用于描述，各试验之间的差异以原始方案与统计分析为准。</p></details>
 </article>
 </section>
 <footer class="footer"><a href="#top">返回顶部 ↑</a></footer>

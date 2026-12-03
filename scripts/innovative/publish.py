@@ -127,6 +127,8 @@ def build(site,today=None):
         old=trial_rows.get(k)
         if old is None or (item.get("updated") or "")>(old.get("updated") or ""):
             trial_rows[k]={**(old or {}),**item}
+            if old and old.get("topic") == "oncology":
+                trial_rows[k]["indication_ids"]=sorted(set(old.get("indication_ids", ())) | set(item.get("indication_ids", ())))
     db["trials"]=merge(trial_rows.values())
     # Preserve accepted curated trial IDs used by evidence blocks even when a registry duplicate was added.
     aliases={rid:r["id"] for r in db["trials"] for rid in r["registry_ids"]}

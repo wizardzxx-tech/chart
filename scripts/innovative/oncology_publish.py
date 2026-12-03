@@ -3,8 +3,10 @@ from collections import defaultdict
 
 from innovative.oncology import ONCOLOGY_TABLES, market_allocations
 from innovative.registry import ACTIVE
+from innovative.survival_analytics import build_survival_checks
 
 COMMERCIAL = {"pd1", "pdl1", "ctla4"}
+TUMORS = {"nsclc": "NSCLC", "tnbc": "三阴性乳腺癌", "urothelial": "尿路上皮癌", "sclc": "小细胞肺癌"}
 
 
 def oncology_view(ids, now):
@@ -19,7 +21,7 @@ def oncology_view(ids, now):
     commercial_ids = {r["id"] for r in products if ids["molecules"][r["molecule_id"]]["mechanism"] in COMMERCIAL}
     linked_trials = {r["trial_id"] for r in tables["trial_comparisons"]}
     trials = select("trials", lambda r: r["id"] in linked_trials or
-                    (bool(molecule_ids & set(r["molecule_ids"])) and "nsclc" in r["indication_ids"]))
+                    (bool(molecule_ids & set(r["molecule_ids"])) and bool(set(TUMORS) & set(r["indication_ids"]))))
     trial_ids = {r["id"] for r in trials}
     tables.update({
         "molecules": molecules, "products": products, "trials": trials,
@@ -34,13 +36,15 @@ def oncology_view(ids, now):
     for values in tables.values():
         values.sort(key=lambda r:r["id"])
     used = {r[field] for rows in tables.values() for r in rows
-            for field in ("source_id", "status_source_id", "baseline_source_id") if r.get(field)}
+            for field in ("source_id", "status_source_id", "baseline_source_id", "landmark_source_id") if r.get(field)}
     tables["sources"] = [ids["sources"][i] for i in sorted(used)]
     tables["companies"] = [ids["companies"][i] for i in sorted(
         {m["company_id"] for m in molecules if m.get("company_id")} |
         {r["company_id"] for r in tables["product_sales"]})]
+    audits, lab = build_survival_checks(tables["survival_analyses"], tables["survival_curves"], tables["risk_tables"])
     return {
         "as_of": now.isoformat(), **tables,
+        "tumors": TUMORS, "curve_audit": audits, "survival_lab": lab,
         "sales_snapshot": commercial_snapshot(r for r in tables["product_sales"] if r["product_id"] in commercial_ids),
         "market_model": market_allocations(tables["market_segments"], tables["treatment_displacement"]),
         "active_trial_count": sum((r.get("disposition") or r["status"]) in ACTIVE for r in trials),
