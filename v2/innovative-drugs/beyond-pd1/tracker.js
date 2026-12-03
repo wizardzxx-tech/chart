@@ -4,6 +4,7 @@ import {downloadControl,plotControl} from '../../assets/research-export.js';
 import {effectRetention,matchEndpoints,rank,salesKey,salesSeries} from './analytics.js';
 import {mountSurvival} from './survival-view.js';
 import {mountSurvivalResearch} from './survival-research.js';
+import {mountReadouts} from './readouts.js';
 
 const mechanism={
   pd1:'PD-1',pdl1:'PD-L1',ctla4:'CTLA-4','pd1-vegf':'PD-1／VEGF','pdl1-vegf':'PD-L1／VEGF',
@@ -475,13 +476,15 @@ function byTumor(raw,tumor){
 
 readAsset('beyond-pd1/research.json').then(raw=>{
   const tumor=Object.hasOwn(raw.tumors,query.get('tumor'))?query.get('tumor'):'nsclc';
+  const abbreviations={tnbc:'TNBC',urothelial:'UC',sclc:'SCLC'};
   el('tumor-nav').innerHTML=Object.entries(raw.tumors).map(([key,name])=>
-    `<a href="?tumor=${key}"${key===tumor?' aria-current="page"':''}>${escape(name)}</a>`).join('');
+    `<a href="?tumor=${key}"${key===tumor?' aria-current="page"':''}>${escape(abbreviations[key]||name)}${abbreviations[key]?` <span>${escape(name)}</span>`:''}</a>`).join('');
   const data=makeIndex(byTumor(raw,tumor));
   if(tumor!=='nsclc'){
     el('head-to-head').querySelector('h3').textContent='同一癌种内的随机治疗比较';
     el('market').hidden=true;
   }
+  mountReadouts(data,{title,armName,labelFor,ci,link,stage,states,measures,safetyKey});
   renderSnapshot(data);renderBattlefield(data);mountSales(data);mountEndpoints(data);
   for(const [label,mount] of [['forest',mountForest],['km',mountKM],['safety',mountSafety]]){
     Promise.resolve().then(()=>mount(data)).catch(e=>{el(label+'-chart').textContent=e.message;});
@@ -489,4 +492,4 @@ readAsset('beyond-pd1/research.json').then(raw=>{
   mountSurvivalResearch(data,{title,armName,states,stage,ci,link,analysisExport});
   mountHistory(data);renderRaw(data);
   document.documentElement.dataset.oncology='ready';
-}).catch(e=>{el('snapshot-stats').textContent='数据载入失败 · '+e.message;});
+}).catch(e=>{el('readout-count').textContent='数据载入失败 · '+e.message;});

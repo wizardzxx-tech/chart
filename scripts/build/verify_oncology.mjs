@@ -157,7 +157,7 @@ export async function verifyOncology(page,url,check){
     await page.goto(url(path).href);
     await page.locator('#tumor-nav a[href$="tumor=tnbc"]').click();
     await page.locator('html[data-oncology="ready"]').waitFor();
-    assert.equal(await page.locator('#tumor-nav [aria-current="page"]').innerText(),'三阴性乳腺癌');
+    assert.equal(await page.locator('#tumor-nav [aria-current="page"]').innerText(),'TNBC 三阴性乳腺癌');
     assert.match(await page.locator('#battlefield-matrix').innerText(),/CPS ≥10/);
     await page.locator('#km-curve').selectOption('NCT02819518/main/PFS/primary');
     await page.waitForFunction(()=>document.querySelector('#km-note')?.textContent.includes('2019-12-11'));
@@ -208,6 +208,68 @@ export async function verifyOncology(page,url,check){
     const res=await page.evaluate(()=>fetch('research.json').then(r=>r.json()));
     for(const [product,value] of [['opdivo',2693],['opdivo-qvantig',133],['yervoy',810]]){
       assert.equal(res.product_sales.find(r=>r.product_id===product&&r.period==='2025Q4'&&r.window==='quarter'&&r.region==='world').million,value);
+    }
+  },true);
+  await check('oncology/table-first-report-and-cohort-integrity',async()=>{
+    await page.goto(url(path).href);
+    await page.locator('html[data-oncology="ready"]').waitFor();
+    const panel=page.locator('#key-readouts');
+    assert.ok(await panel.evaluate(e=>e.nextElementSibling.id==='snapshot'));
+    assert.equal(await panel.locator('th').count(),11);
+    const rows=panel.locator('.readout-row');
+    const initial=await rows.count();
+    assert.ok(initial>=6&&initial<=12);
+    assert.match(await rows.first().innerText(),/KEYNOTE-024/);
+    const immature=rows.filter({hasText:'OptiTROP-Lung05'});
+    assert.match(await immature.locator('.readout-pfs-hr').innerText(),/0\.35\s+95% CI 0\.26–0\.47/);
+    assert.match(await immature.locator('.readout-os-hr').innerText(),/0\.55/);
+    assert.match(await immature.locator('.readout-state').innerText(),/尚不成熟/);
+    const global=rows.locator('xpath=self::tr[@data-comparison="NCT06396065/main"]');
+    assert.equal(await global.count(),2);
+    const pfs=global.filter({hasText:'PFS analysis set'}),os=global.filter({hasText:'Full ITT'});
+    assert.match(await pfs.locator('.readout-n').innerText(),/^345$/);
+    assert.match(await pfs.locator('.readout-pfs-hr').innerText(),/^0\.52/);
+    assert.equal(await pfs.locator('.readout-os-hr').innerText(),'—');
+    assert.match(await os.locator('.readout-n').innerText(),/^438/);
+    assert.equal(await os.locator('.readout-pfs-hr').innerText(),'—');
+    assert.match(await os.locator('.readout-os-hr').innerText(),/^0\.79/);
+    assert.match(await os.locator('.readout-state').innerText(),/未达预设终点/);
+    await page.locator('#readout-toggle-all').click();
+    assert.ok(await rows.count()>initial);
+    await page.locator('#readout-toggle-all').click();
+    assert.equal(await rows.count(),initial);
+  },true);
+  await check('oncology/readout-source-drilldown-and-km-link',async()=>{
+    const row=page.locator('#key-readouts tr[data-comparison="NCT06711900/main"]');
+    const toggle=row.getByRole('button',{name:'OptiTROP-Lung06'});
+    await toggle.focus();
+    await toggle.press('Enter');
+    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+    const detail=page.locator('#'+await toggle.getAttribute('aria-controls'));
+    assert.match(await detail.innerText(),/终点与随访[\s\S]*安全性[\s\S]*47\.6%[\s\S]*亚组/);
+    assert.ok(await detail.getByRole('link',{name:'结果原件'}).count()>0);
+    await detail.locator('a[data-km-analysis="NCT06711900/main/PFS/ia"]').click();
+    assert.equal(await page.locator('#km-curve').inputValue(),'NCT06711900/main/PFS/ia');
+    assert.ok(page.url().endsWith('#km'));
+    await toggle.press('Enter');
+    assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+  },true);
+  await check('oncology/report-cards-on-mobile-and-tumor-coverage',async()=>{
+    const viewport=page.viewportSize();
+    try {
+      await page.setViewportSize({width:390,height:840});
+      for(const [tumor,expected,counts] of [['tnbc','KEYNOTE-355',5],['urothelial','EV-302',4],['sclc','IMpower133',6]]){
+        await page.goto(url(path+'?tumor='+tumor).href);
+        await page.locator('html[data-oncology="ready"]').waitFor();
+        const rows=page.locator('#key-readouts .readout-row');
+        assert.equal(await rows.count(),counts);
+        assert.ok((await rows.first().innerText()).includes(expected));
+        assert.ok(await rows.first().evaluate(e=>getComputedStyle(e).display==='grid'&&e.scrollWidth<=e.clientWidth));
+        assert.equal(await rows.first().locator('.readout-arms').isVisible(),false);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      }
+    } finally {
+      if(viewport)await page.setViewportSize(viewport);
     }
   },true);
 }
