@@ -38,7 +38,8 @@ function mountHistory(data,ui){
     el('maturity-table').innerHTML=rowTable(['终点及分析','截止日','随访（月）','效应量','统计检验','事件／计划及成熟度','后续公开条件及来源'],
       rows.map(r=>{
         const events=eventTotal(r);
-        const progress=events!=null&&r.planned_events?fmt(events/r.planned_events*100)+'%':'—';
+        const fraction=r.information_fraction??(events!=null&&r.planned_events?events/r.planned_events:null);
+        const progress=fraction==null?'—':fmt(fraction*100)+'%';
         return [escape(r.endpoint+' · '+(ui.stage[r.analysis_stage]||r.analysis_stage)),escape(r.cutoff||'精确截止日未列明'),
           fmt(r.followup_months),r.hr==null?'未披露':escape(r.hr.toFixed(2)+' · '+ui.ci(r)),
           escape((r.formal_test?'正式检验 · ':'')+ui.states[r.result_status]),
@@ -46,7 +47,7 @@ function mountHistory(data,ui){
           [escape(r.next_analysis_trigger||r.company_readout_guidance||r.note||'未披露'),ui.link(data,r.source_id,'原件')].join(' ')];
       }));
     downloadControl(el('maturity-export'),'oncology-hr-history.csv',()=>rows.map(r=>({...ui.analysisExport(data,r),
-      '计划事件':r.planned_events,'已发生事件':eventTotal(r),'未来公开条件':r.next_analysis_trigger||r.company_readout_guidance})));
+      '计划事件':r.planned_events,'已发生事件':eventTotal(r),'信息成熟度':r.information_fraction,'未来公开条件':r.next_analysis_trigger||r.company_readout_guidance})));
     plotControl(el('maturity-export'),graph,'oncology-hr-history',Boolean(traces.length));
   }
   function update(){queue=queue.then(render).catch(e=>{el('maturity-table').textContent=e.message;});}
