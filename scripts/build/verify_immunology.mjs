@@ -60,6 +60,35 @@ export async function verifyImmunology(page,url,check){
     assert(shared,'Placebo-adjusted reference is not the published endpoint');
     return 'SOLO 1 at 16 weeks: 51.3% vs 14.7%';
   },true);
+  await check('Immunology corrected Heads Up analysis and version history',async()=>{
+    const identifier='NCT03738397/drug-vs-dup/easi75/16';
+    const readout=page.locator(`#readout-table [data-comparison="${identifier}"]`);
+    const contents=await readout.textContent();
+    assert(contents.includes('342 / 331')&&contents.includes('72.4% vs 62.6%')&&contents.includes('+9.7 pp'),
+      'The table does not use the corrected analysis population and adjusted difference');
+    assert(!contents.includes('348 / 344'),'Superseded analysis population entered the main table');
+    await readout.getByRole('button',{name:'Heads Up'}).click();
+    const detail=page.locator('#readout-detail');
+    const current=await detail.locator('.detail > p').allTextContents();
+    assert(current.some(t=>t.includes('673 人')&&t.includes('19 名'))&&
+           current.some(t=>t.includes('95% CI 2.6 至 16.7 pp')&&t.includes('P = 0.007')),
+           'Current formal inference or cohort revision missing');
+    const old=detail.locator('details');
+    assert(!await old.locator('li').first().isVisible(),'Historical analysis is visible by default');
+    await old.locator('summary').click();
+    assert((await old.textContent()).includes('692 人 · P = 0.006'),'Superseded result not preserved');
+    assert(await detail.getByRole('link',{name:'期刊更正'}).getAttribute('href')==='https://pubmed.ncbi.nlm.nih.gov/38353964/',
+      'Corrigendum link differs');
+    const present=()=>page.locator('#benchmark-plot').evaluate((plot,key)=>
+      plot.data?.some(series=>series.customdata?.includes(key)),identifier);
+    assert(!await present(),'Active comparator appears in placebo-adjusted graph');
+    await page.selectOption('#bench-scale','absolute');
+    await page.waitForFunction(key=>document.querySelector('#benchmark-plot').data?.some(series=>series.customdata?.includes(key)),identifier);
+    await page.selectOption('#bench-scale','pp');
+    await page.waitForFunction(()=>document.querySelector('#benchmark-plot')._fullLayout?.yaxis?.title?.text?.includes('百分点'));
+    assert(!await present(),'Active comparison persisted after switching back to placebo-adjusted graph');
+    return 'N=673 corrected primary analysis retained; superseded result is historical only';
+  },true);
   await check('Immunology independent curves, filtered CSV and plot PNG',async()=>{
     await page.selectOption('#bench-route','口服');
     await page.waitForFunction(()=>document.querySelector('#benchmark-plot').data?.every(t=>t.name!=='注射'));

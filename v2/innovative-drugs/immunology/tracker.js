@@ -40,7 +40,8 @@ function source(id,title){
   return `<a href="${safe(url.href)}" target="_blank" rel="noopener">${safe(title||s.title)}</a>`;
 }
 function phase(r){return r.phase?.map(x=>x.replace(/^PHASE(\d+)$/,'Phase $1')).join(' / ')||'—';}
-function formatDifference(r){return `${signed(r.difference_pp)} pp`;}
+function sampleBasis(r){return r.active.n_basis==='corrected_analysis'?'更正后分析人数':'随机化人数';}
+function formatDifference(r){return `${signed(r.formal_test?.revision?r.formal_test.effect_pp:r.difference_pp)} pp`;}
 function drawMap(){
   const lane=val('map-lane');
   const mode=val('map-view');
@@ -166,9 +167,9 @@ function renderReadouts(){
         `<strong>${safe(r.molecule)}</strong><small>${safe(r.company)} · ${safe(r.mechanism)}</small>`,
         `<button class="readout-button" type="button" data-readout="${safe(r.id)}">${safe(r.trial)}</button><small>${safe(phase(r))} · ${safe(r.registry_ids[0])} · ${clinical}</small>`,
         `${safe(r.active.label)} vs ${safe(r.control.label)}<small>${safe(r.background)}</small>`,
-        clinicalCell('随机化人数',`${num(r.active.n,0)} / ${num(r.control.n,0)}<small>实验组 / 对照组</small>`),
+        clinicalCell(sampleBasis(r),`${num(r.active.n,0)} / ${num(r.control.n,0)}<small>${r.active.n_basis==='corrected_analysis'?'更正后分析集':'实验组 / 对照组'}</small>`),
         clinicalCell('终点与周数',`${safe(endpoints.get(r.endpoint_id).name)}<small>第 ${r.week} 周</small>`),
-        clinicalCell('应答率及差值',`<span class="numeric strong">${num(r.value)}% vs ${num(r.control_value)}%</span><small><span class="heat">${formatDifference(r)}</span></small>`),
+        clinicalCell('应答率及差值',`<span class="numeric strong">${num(r.value)}% vs ${num(r.control_value)}%</span><small><span class="heat">${formatDifference(r)}</span>${r.formal_test?.revision?' 调整后':''}</small>`),
         clinicalCell('维持方案',`${safe(r.route)}<small>${safe(r.dosing?.maintenance||'—')}</small>`),
         clinicalCell('已核实安全性',safety?safe(safety):'—')
       ],`data-comparison="${safe(r.id)}"`));
@@ -178,13 +179,19 @@ function renderReadouts(){
 }
 function comparisonDetail(r,host){
   const t=r.formal_test;
+  const revision=t?.revision;
+  const prior=revision?t.previous_versions.map(v=>`<li>早期版本 · 分析 ${num(v.analysis_n,0)} 人 · P = ${safe(v.p)} · ${source(v.source_id,'登记存档')}</li>`).join(''):'';
   const safety=r.safety.map(a=>`<p>${safe(a.outcome)} · ${num(a.active)}% vs ${num(a.control)}% · ${a.window_weeks} 周
     · ${source(a.source_id,'安全性原件')}</p>`).join('');
   host.innerHTML=`<div class="detail">
     <h4>${safe(r.trial)} · ${safe(endpoints.get(r.endpoint_id).name)} · 第 ${r.week} 周</h4>
     <p>${safe(r.population)} · ${safe(r.background)} · ${safe(r.window)} · ${safe(r.analysis)}</p>
-    <p>${safe(r.active.label)} ${num(r.value)}% vs ${safe(r.control.label)} ${num(r.control_value)}% · 同试验原始比例差 ${formatDifference(r)} · ${r.origin==='digitized'?`原图数字化（差值读取误差约 ±${num(r.error_pp)} pp）`:'原文披露数值'}</p>
-    ${t?`<p>${safe(testNames[t.test])} · ${safe(t.detail)}${t.p?' · P '+safe(t.p):''} · ${source(t.source_id,'检验原件')}</p>`:''}
+    <p>${safe(r.active.label)} ${num(r.value)}%${revision?`（n=${r.active.n}）`:''} vs ${safe(r.control.label)} ${num(r.control_value)}%${revision?`（n=${r.control.n}）`:''}
+      · ${revision?'调整后差值':'同试验原始比例差'} ${formatDifference(r)} · ${r.origin==='digitized'?`原图数字化（差值读取误差约 ±${num(r.error_pp)} pp）`:'原文披露数值'}</p>
+    ${t?`<p>${safe(testNames[t.test])} · ${safe(t.detail)}${t.ci?` · ${t.ci_level||95}% CI ${num(t.ci[0])} 至 ${num(t.ci[1])} pp`:''}
+      ${t.p?` · P ${t.p.startsWith('<')?'':'= '}${safe(t.p)}`:''} · ${source(t.source_id,'检验原件')}</p>`:''}
+    ${revision?`<p>${safe(revision.reason)} 更正后分析 ${num(revision.analysis_n,0)} 人。 · ${source(revision.source_id,'期刊更正')}</p>
+      <details><summary>历史版本</summary><ul>${prior}</ul></details>`:''}
     ${safety}
     <p>${source(r.source_id,'结果原件')} · ${safe(r.locator)} · ${r.registry_ids.filter(x=>x.startsWith('NCT')).map(x=>`<a href="https://clinicaltrials.gov/study/${safe(x)}">${safe(x)}</a>`).join(' · ')}</p></div>`;
 }
@@ -213,10 +220,14 @@ function getBenchmark(){
   return {metric,adjusted,candidates,curves};
 }
 function exportRow(r,kind,adjusted){
+  const test=r.formal_test;
   return {series:kind,disease:db.diseases[r.indication_id],trial:r.trial,registry:r.registry_ids.join(' / '),drug:r.molecule,
     company:r.company,phase:phase(r),dose:r.active.dose,route:r.route,population:r.population,background:r.background,
     analysis:r.analysis,window:r.window,endpoint:endpoints.get(r.endpoint_id).name,week:r.week,active_n:r.active.n,
-    control:r.control.label,control_n:r.control.n,active_pct:r.value,control_pct:r.control_value,
+    control:r.control.label,control_n:r.control.n,analysis_n_basis:sampleBasis(r),active_pct:r.value,control_pct:r.control_value,
+    adjusted_difference_pp:test?.effect_pp,adjusted_ci_level:test?.ci?(test.ci_level||95):null,
+    adjusted_ci_low:test?.ci?.[0],adjusted_ci_high:test?.ci?.[1],p_value:test?.p,
+    correction_source:test?.revision?db.sources[test.revision.source_id].url:null,
     value:adjusted?r.difference_pp:r.value,unit:adjusted?'pp':'%',origin:r.origin,reading_error_pp:adjusted?r.error_pp:r.error_pp/2||null,
     locator:r.locator,source:db.sources[r.source_id].url,source_sha256:db.sources[r.source_id].sha256??null};
 }
@@ -257,7 +268,7 @@ async function renderBenchmark(){
     if(!rows.length)continue;
     traces.push({type:'scatter',mode:'markers',name:route,x:rows.map(r=>r.week),y:rows.map(value),customdata:rows.map(r=>r.id),
       text:rows.map(r=>[r.molecule,r.active.dose,r.trial,phase(r),r.population,r.background,
-        `${r.active.n} / ${r.control.n} 随机`,`${num(r.value)}% vs ${num(r.control_value)}%`].map(safe).join('<br>')),
+        `${sampleBasis(r)} ${r.active.n} / ${r.control.n}`,`${num(r.value)}% vs ${num(r.control_value)}%`].map(safe).join('<br>')),
       marker:{color:route==='注射'?color.inject:color.oral,symbol:route==='注射'?'circle':'diamond',size:9,line:{color:'#fff',width:1}},
       hovertemplate:`%{text}<br>第 %{x} 周 · %{y:.1f}${unit}<extra></extra>`});
     rows.forEach(r=>plotRows.push(exportRow(r,'candidate',adjusted)));

@@ -77,11 +77,19 @@ def validate_immunology(ids):
             raise ValueError(f"Mixed visit or regimen curve {row['id']}")
     for row in ids.get("head_to_head_comparisons", {}).values():
         comparison = ids["immunology_comparisons"][row["comparison_id"]]
-        _, _, _, control = arms_and_results(ids, comparison)
+        _, _, active, control = arms_and_results(ids, comparison)
         if control["role"] != "active_control" or not row.get("test") or (
             row["test"] == "noninferiority" and row.get("margin_pp") is None
         ):
             raise ValueError(f"Invalid formal active comparison {row['id']}")
+        if revision := row.get("revision"):
+            history = row.get("previous_versions", ())
+            if (revision["status"] != "current" or revision["analysis_n"] != active["n"] + control["n"]
+                    or any(a.get("n_basis") != "corrected_analysis" for a in (active, control))
+                    or not history or history[-1]["analysis_n"] - revision["excluded_n"] != revision["analysis_n"]
+                    or any(r["status"] != "superseded" for r in history)
+                    or any(r["source_id"] not in ids["sources"] for r in (revision, *history))):
+                raise ValueError(f"Invalid corrected clinical analysis {row['id']}")
 
 
 def arms_and_results(ids, row):
@@ -110,6 +118,8 @@ def view(ids, now, layout):
         safety_rows = [s for s in safety[row["trial_id"]] if s["active_arm_id"] == a["id"] and s["control_arm_id"] == c["id"]]
         required_sources.update(r["source_id"] for r in (a, c, active, control, trial, dose, test, *safety_rows)
                                 if r and r.get("source_id"))
+        if test and test.get("revision"):
+            required_sources.update(v["source_id"] for v in (test["revision"], *test["previous_versions"]))
         comparisons[row["id"]] = {
             **row, "trial": trial.get("short_name", trial["title"]), "registry_ids": trial["registry_ids"],
             "phase": trial["phases"], "molecule": mol["name"], "molecule_id": mol["id"], "route": mol["route"],

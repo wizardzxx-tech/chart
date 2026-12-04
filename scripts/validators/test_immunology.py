@@ -52,7 +52,25 @@ class ImmunologyEvidenceTest(unittest.TestCase):
         week52 = h2h["NCT03478787/drug-vs-sec/pasi90/52"]
         self.assertEqual((week16["test"], week16["margin_pp"], week16["ci_level"]), ("noninferiority", -12, 96.25))
         self.assertEqual((week52["test"], week52["effect_pp"], week52["ci"]), ("superiority", 29.8, [20.8, 38.8]))
-        self.assertEqual(h2h["NCT03738397/drug-vs-dup/easi75/16"]["effect_pp"], 9.7)
+    def test_heads_up_corrected_primary_analysis(self):
+        identifier = "NCT03738397/drug-vs-dup/easi75/16"
+        comparison = self.ids["immunology_comparisons"][identifier]
+        formal = self.ids["head_to_head_comparisons"][identifier]
+        active_result = self.ids["trial_results"][comparison["active_result_id"]]
+        control_result = self.ids["trial_results"][comparison["control_result_id"]]
+        active, control = (self.ids["trial_arms"][r["arm_id"]] for r in (active_result, control_result))
+        self.assertEqual((active["n"], control["n"], control["role"]), (342, 331, "active_control"))
+        self.assertEqual((active_result["value"], control_result["value"]), (72.4, 62.6))
+        self.assertEqual((formal["effect_pp"], formal["ci"], formal["p"], formal["test"]),
+                         (9.7, [2.6, 16.7], "0.007", "superiority"))
+        self.assertEqual((formal["revision"]["analysis_n"], formal["revision"]["excluded_n"]), (673, 19))
+        old, = formal["previous_versions"]
+        self.assertEqual((old["analysis_n"], old["p"], old["status"]), (692, "0.006", "superseded"))
+        self.assertTrue(self.ids["sources"][formal["revision"]["source_id"]]["url"].endswith("/38353964/"))
+        self.assertEqual(sum(r["trial_id"] == "NCT03738397" and r["endpoint_id"] == "easi75"
+                             and self.ids["trial_results"][r["active_result_id"]]["week"] == 16
+                             for r in self.ids["immunology_comparisons"].values()), 1)
+
 
     def test_issuer_sales_scope_and_regions(self):
         rows = [r for r in self.ids["product_sales"].values() if r.get("topic") == "immunology"]
