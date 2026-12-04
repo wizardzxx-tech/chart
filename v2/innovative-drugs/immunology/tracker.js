@@ -89,7 +89,8 @@ function selectNode(id){
   el('node-evidence').innerHTML=`<h4>${safe(n.label)}</h4><p>${safe(n.description)}</p>${sourceLinks}
     <div class="node-columns"><div><h4>直接相邻的上游与下游</h4><ul>${items(relationsList.map(e=>{
       const from=e.from_id===id, other=from?e.to_id:e.from_id;
-      return `${from?'下游 →':'上游 ←'} <button type="button" data-focus-node="${safe(other)}">${safe(nodes.get(other).label)}</button>
+      const connection=e.relation==='synergy'?'协同 ↔':from?'下游 →':'上游 ←';
+      return `${connection} <button type="button" data-focus-node="${safe(other)}">${safe(nodes.get(other).label)}</button>
         · ${safe(relations[e.relation])} · ${direct.has(e.relation)?'分子作用':'细胞 / 组织关系'}
         <small>${safe(db.pathway_context.find(c=>c.id===e.context_id)?.tissue)} · ${safe(e.evidence)}
         · ${source(e.source_id,'原件')}</small>`;

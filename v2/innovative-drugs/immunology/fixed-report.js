@@ -40,7 +40,7 @@ export function renderFixed(host,comparisons,filters,{name,mobile,config,onselec
     .map(([label,key,color,data])=>({type:'bar',orientation:'h',name:label,x:data.map(r=>r[key]),y:data.map(r=>r.id),
       text:data.map(r=>percent(r[key])),textposition:'outside',cliponaxis:false,marker:{color},
       textfont:{size:mobile?9:11},customdata:data.map(r=>r.id),
-      hovertext:data.map(r=>`${clean(r.trial)} · ${clean(key==='value'?r.active.label:r.control.label)}<br>${clean(r.population)} · ${clean(r.analysis)}`),
+      hovertext:data.map(r=>`${clean(r.trial)} · ${clean(key==='value'?r.active.label:r.control.label)}<br>${clean(r.population)} · ${clean(r.analysis)}<br>${percent(r.value)} vs ${percent(r.control_value)} · 原始差值 ${r.difference_pp>0?'+':''}${r.difference_pp.toFixed(1)} pp`),
       hovertemplate:'%{hovertext}<br>%{x:.1f}%<extra>%{fullData.name}</extra>'}));
   P.react(host,traces,{barmode:'group',bargap:.25,height:Math.max(340,order.length*(mobile?43:36)+100),
     margin:{l:mobile?150:Math.min(405,Math.max(245,host.clientWidth*.31)),r:mobile?16:44,b:65,t:25},

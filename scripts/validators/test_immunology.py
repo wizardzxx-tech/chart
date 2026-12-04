@@ -98,9 +98,16 @@ class ImmunologyEvidenceTest(unittest.TestCase):
             if row["value_basis"] == "net_product_sales" and row["window"] == "quarter" and row["region"] == "world":
                 global_quarters.setdefault(row["product_id"], set()).add(row["period"])
         for product in ("humira", "rinvoq", "skyrizi", "dupixent", "cosentyx"):
-            periods = sorted(global_quarters[product])
+            periods = sorted(p for p in global_quarters[product] if product != "humira" or p >= "2014Q4")
             ordinals = [int(p[:4]) * 4 + int(p[-1]) for p in periods]
             self.assertEqual(ordinals, list(range(ordinals[0], ordinals[-1] + 1)))
         vk = {r["region"]: r for r in rows if r["product_id"] == "vyvgart" and r["period"] == "2026Q3"}
         self.assertEqual((vk["world"]["million"], vk["Greater_China"]["million"]), (1721, 24.1))
         self.assertNotEqual(vk["world"]["company_id"], vk["Greater_China"]["company_id"])
+
+    def test_early_abbvie_percent_columns(self):
+        sales = self.ids["product_sales"]
+        self.assertEqual(sales["immunology/humira/world/2010"]["million"], 6508)
+        for period, yoy, cer in (("2014Q4", 10.6, 14.4), ("2019Q4", 0, 0.5), ("2020Q1", 5.8, 6.4)):
+            r = sales[f"immunology/humira/world/{period}"]
+            self.assertEqual((r["reported_yoy"], r["cer_yoy"]), (yoy, cer))
