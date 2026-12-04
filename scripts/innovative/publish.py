@@ -108,7 +108,7 @@ def events(trials,today):
     return sorted(result,key=lambda x:(x["period"],x["id"]))
 
 
-def build(site,today=None):
+def build(site,today=None,review_tasks=None):
     now=today or datetime.now(ZoneInfo("Asia/Shanghai")).date()
     folder=site/OUT
     data=folder/"data"
@@ -187,7 +187,7 @@ def build(site,today=None):
     }
     oncology=folder/"beyond-pd1"
     if oncology.is_dir():
-        put(oncology/"research.json",oncology_view(ids,now))
+        put(oncology/"research.json",oncology_view(ids,now,review_tasks))
     put(folder/"summary.json",summary)
     return summary
 

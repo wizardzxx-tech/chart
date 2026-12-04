@@ -13,14 +13,19 @@
 <main class="wrap">
 <div class="title"><h1>后PD-1时代：肿瘤治疗新竞争格局</h1><p lang="en">Beyond PD-1: The Next Oncology Treatment Landscape</p></div>
 <nav class="tumor-nav" id="tumor-nav" aria-label="癌种导航"></nav>
-<nav class="jump" aria-label="章节导航"><a href="#key-readouts">关键临床结果</a><a href="#snapshot">行业快照</a><a href="#battlefield">竞争矩阵</a><a href="#head-to-head">头对头比较</a><a href="#sales">商业化</a><a href="#comparisons">临床比较</a><a href="#km">生存曲线</a><a href="#os-maturity">OS 成熟度</a><a href="#history">管线与事件</a><a href="#sources">原始数据与来源</a></nav>
+<nav class="jump" aria-label="章节导航"><a href="#key-readouts">关键临床结果</a><a href="#snapshot">行业快照</a><a href="#battlefield">竞争矩阵</a><a href="#head-to-head">头对头比较</a><a href="#displacement">方案替代关系</a><a href="#upcoming-phase3">III 期读出</a><a href="#sales">商业化</a><a href="#comparisons">临床比较</a><a href="#km">生存曲线</a><a href="#os-maturity">OS 成熟度</a><a href="#history">管线与事件</a><a href="#sources">原始数据与来源</a></nav>
 <section class="panel" id="key-readouts" aria-labelledby="readout-heading">
 <div class="readout-header">
   <div><h2 id="readout-heading">关键临床结果</h2><p id="readout-count" class="muted" aria-live="polite">正在读取已核实结果…</p></div>
-  <button type="button" id="readout-toggle-all" aria-controls="readout-content" aria-pressed="false" hidden>查看全部结果</button>
+  <div class="readout-actions">
+    <label>归组 <select id="readout-group"><option value="setting">By Treatment Setting · 治疗场景</option><option value="asset">By Asset · 药物及企业</option></select></label>
+    <button type="button" id="readout-toggle-all" aria-controls="readout-content" aria-pressed="false" hidden>查看全部结果</button>
+    <button type="button" id="readout-xlsx" disabled>下载 Excel</button><button type="button" id="readout-png" disabled>导出高清 PNG</button>
+  </div>
 </div>
 <div id="readout-content"></div>
-<p class="readout-method muted" id="readout-method">精选优先纳入标准治疗基准及关键随机试验。每行限同一分析集，优先展示预设检验，随访更新见详情。中位数按实验组／对照组排列，NR 为未达到，— 为未披露。</p>
+<p class="readout-method muted" id="readout-method">精选优先纳入标准治疗基准及关键随机试验。每行限同一分析集，优先展示预设检验。浅蓝对应 HR &lt;1，浅橙对应 HR &gt;1，越远离 1 颜色越深。检验状态另列。中位数按实验组／对照组排列，NR 为未达到，— 为未披露。</p>
+<details id="readout-review"><summary>精选审核与候选</summary><p id="readout-review-note" class="muted"></p><div id="readout-review-table"></div></details>
 </section>
 <section id="snapshot" aria-label="行业快照"><div class="grid summary" id="snapshot-stats" aria-live="polite"><p>正在读取已核实样本…</p></div></section>
 <section class="panel" id="battlefield"><h2>Oncology Battlefield</h2>
@@ -28,12 +33,17 @@
 <div id="battlefield-matrix"></div><details id="standard-summary" hidden><summary>现行治疗与适用地区</summary><div id="standard-summary-table"></div></details><div class="data-point" id="battlefield-detail" aria-live="polite"></div></section>
 <section id="research"><h2 class="section-title">研究分析</h2>
 <article class="panel" id="head-to-head"><h3>与现行 PD-(L)1 方案的随机头对头比较</h3>
-<p class="muted">实心点为 HR，横线为已披露的 95% CI。颜色区分替换 PD-(L)1、保留 PD-(L)1 替换化疗、加入 ADC 及其他改变。效应保留为 ln(OS HR) / ln(PFS HR)，仅对同分析人群且 PFS HR 距 1 至少 0.10 的结果计算。</p>
+<p class="muted">圆点为 PFS HR，菱形为 OS HR，横线为原文置信区间。实心点为正式检验，空心点为其余披露。颜色区分替换 PD-(L)1、保留 PD-(L)1 替换化疗、加入 ADC 及其他改变。效应保留为 ln(OS HR) / ln(PFS HR)，仅对同分析人群且 PFS HR 距 1 至少 0.10 的结果计算。</p>
 <div id="forest-controls" class="controls"></div><div id="forest-chart" class="chart"></div><div id="forest-export" class="toolbar"></div><div id="forest-detail" class="data-point"></div><div id="forest-table"></div></article>
 
+<article class="panel" id="displacement"><h3>治疗方案替代关系</h3>
+<p class="muted">按精选试验的实验组与对照组归类。治疗前移表示研究的用药场景。</p><div id="displacement-view"></div></article>
+<article class="panel" id="upcoming-phase3"><h3>未来 III 期读出</h3>
+<p class="muted">覆盖未来 24 个月。公司读出指引和登记预计主要完成日期分列。</p><div id="phase3-view"></div></article>
 <article class="panel" id="sales"><h3>传统免疫治疗、新一代免疫治疗及 ADC 商业化</h3>
 <p class="muted">收入覆盖各品牌在所列地区的全部适应症。产品销售、联合推广分成和混合披露分别筛选。币种、地区、公司和剂型独立列示。TTM 使用连续四季的同口径数据。</p>
 <div class="controls" id="sales-controls"></div><div class="chart" id="sales-chart"></div><div class="toolbar" id="sales-export"></div><p class="muted" id="sales-note"></p><div class="data-point" id="sales-detail"></div></article>
+<details class="panel" id="advanced-research"><summary>高级研究工具</summary>
 <article class="panel" id="comparisons"><h3>PFS HR 与 OS HR</h3>
 <p class="muted">Report View 默认限制至同一治疗场景及相近对照。每项点使用同一组间比较和同一分析人群；PFS 与 OS 的不同截止日分别保留。</p>
 <div class="controls" id="hr-controls"></div><div id="hr-chart" class="chart"></div><div id="hr-export" class="toolbar"></div>
@@ -51,6 +61,7 @@
 <p class="muted">仅展示曲线、风险集、事件和已公布 HR 通过勾稽的重构。模型时点为近似值。</p>
 <div id="lab-controls" class="controls"></div><div id="lab-chart" class="chart"></div><div id="lab-export" class="toolbar"></div>
 <p id="lab-info"></p><div id="lab-table"></div><details><summary>重构、诊断与情景方法</summary><p id="lab-method"></p></details></article>
+</details>
 <article class="panel" id="safety"><h3>疗效与安全性</h3>
 <p class="muted">安全性定义和分析人群随原文保留。只有同一比较、同一截止日同时报告该安全指标和 PFS HR 时才绘制散点。</p>
 <div id="safety-controls" class="controls"></div><div id="safety-chart" class="chart"></div><div id="safety-export" class="toolbar"></div><div id="safety-table"></div></article>

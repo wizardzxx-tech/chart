@@ -6,6 +6,10 @@ export async function verifyOncology(page,url,check){
   const chartData=id=>page.locator(id).evaluate(el=>el.data);
   const waitTrace=(id,x)=>page.waitForFunction(([selector,expected])=>
     document.querySelector(selector)?.data?.some(d=>d.x.includes(expected)),[id,x]);
+  async function showAdvanced(){
+    const tools=page.locator('#advanced-research');
+    if(!await tools.evaluate(e=>e.open))await tools.locator(':scope > summary').click();
+  }
   await check('oncology/navigation-and-actual-sales',async()=>{
     await page.goto(url('innovative-drugs/').href);
     await page.locator('a[href="beyond-pd1/"]').click();
@@ -25,6 +29,7 @@ export async function verifyOncology(page,url,check){
     assert.ok(!trace.x.includes('2025Q1'));
   },true);
   await check('oncology/forest-and-reported-comparability',async()=>{
+    await showAdvanced();
     await waitTrace('#hr-chart',.51);
     assert.match(await page.locator('#hr-note').innerText(),/[1-9]\d* 个.*截止日不同/);
     assert.match((await chartData('#hr-chart')).flatMap(r=>r.text).join(' '),/2024-01-29.*2026-08-20/);
@@ -32,6 +37,7 @@ export async function verifyOncology(page,url,check){
     await waitTrace('#hr-chart',.46);
     assert.match(await page.locator('#pfs-only').innerText(),/HARMONi.*345/s);
     assert.ok(!(await chartData('#hr-chart')).flatMap(r=>r.x).includes(.52));
+    await page.locator('#forest-controls summary').click();
     await page.locator('#forest-endpoint').selectOption('OS');
     await waitTrace('#forest-chart',.73);
     assert.match(await page.locator('#forest-table').innerText(),/替换 PD-\(L\)1/);
@@ -69,7 +75,7 @@ export async function verifyOncology(page,url,check){
     await page.goto(url(path).href);
     await page.locator('html[data-oncology="ready"]').waitFor();
     assert.equal(await page.locator('#battlefield + #research > article').first().getAttribute('id'),'head-to-head');
-    await page.locator('#forest-endpoint').selectOption('PFS');
+    assert.equal(await page.locator('#forest-endpoint').inputValue(),'both');
     await waitTrace('#forest-chart',.35);
     await waitTrace('#forest-chart',.49);
     const table=page.locator('#forest-table');
@@ -81,6 +87,7 @@ export async function verifyOncology(page,url,check){
     assert.match(await table.locator('tr').filter({hasText:'EVOKE-03'}).first().innerText(),/未达预设终点/);
   },true);
   await check('oncology/km-multi-trial-and-risk-truncation',async()=>{
+    await showAdvanced();
     await page.locator('#km-curve').selectOption('NCT05499390/main/PFS/ia');
     await page.locator('#km-mode').selectOption('control');
     const addition=page.locator('#km-arm-picker input[data-km-analysis="NCT06448312/main/PFS/ia"]');
@@ -144,7 +151,7 @@ export async function verifyOncology(page,url,check){
     const viewport=page.viewportSize();
     try {
       await page.setViewportSize({width:390,height:840});
-      await page.goto(url(path).href);
+      await page.goto(url(path+'#comparisons').href);
       await waitTrace('#hr-chart',.51);
       await page.waitForFunction(()=>document.querySelector('#hr-chart')?.layout?.annotations?.some(a=>a.text.includes('HARMONi-2')));
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -159,13 +166,14 @@ export async function verifyOncology(page,url,check){
     await page.locator('html[data-oncology="ready"]').waitFor();
     assert.equal(await page.locator('#tumor-nav [aria-current="page"]').innerText(),'TNBC 三阴性乳腺癌');
     assert.match(await page.locator('#battlefield-matrix').innerText(),/CPS ≥10/);
+    await showAdvanced();
     await page.locator('#km-curve').selectOption('NCT02819518/main/PFS/primary');
     await page.waitForFunction(()=>document.querySelector('#km-note')?.textContent.includes('2019-12-11'));
     assert.equal((await chartData('#km-chart')).length,2);
     assert.doesNotMatch(await page.locator('#battlefield-matrix').innerText(),/EGFR/);
     await page.locator('#standard-summary summary').click();
     assert.match(await page.locator('#standard-summary-table').innerText(),/2026-06-24/);
-    await page.goto(url(path+'?tumor=urothelial').href);
+    await page.goto(url(path+'?tumor=urothelial#os-maturity').href);
     await page.locator('html[data-oncology="ready"]').waitFor();
     await page.locator('#maturity-trial').selectOption('NCT04223856/main|ITT||ITT');
     await waitTrace('#maturity-chart','2023-08-08');
@@ -173,14 +181,14 @@ export async function verifyOncology(page,url,check){
     await page.locator('#km-curve').selectOption('NCT04223856/main/OS/ia');
     await page.waitForFunction(()=>document.querySelector('#km-chart')?.data?.length===2);
     assert.match(await page.locator('#km-summary').innerText(),/31\.51/);
-    await page.goto(url(path+'?tumor=sclc').href);
+    await page.goto(url(path+'?tumor=sclc#km').href);
     await page.locator('html[data-oncology="ready"]').waitFor();
     await page.locator('#km-curve').selectOption('NCT02763579/main/OS/primary');
     await page.waitForFunction(()=>document.querySelector('#km-note')?.textContent.includes('2018-04-24'));
     assert.equal((await chartData('#km-chart')).length,2);
   },true);
   await check('oncology/os-test-history-and-audit',async()=>{
-    await page.goto(url(path).href);
+    await page.goto(url(path+'#os-maturity').href);
     await page.locator('html[data-oncology="ready"]').waitFor();
     await page.locator('#maturity-trial').selectOption('NCT06396065/main|Full ITT||438');
     await waitTrace('#maturity-chart','2026-06-30');
@@ -215,7 +223,7 @@ export async function verifyOncology(page,url,check){
     await page.locator('html[data-oncology="ready"]').waitFor();
     const panel=page.locator('#key-readouts');
     assert.ok(await panel.evaluate(e=>e.nextElementSibling.id==='snapshot'));
-    assert.equal(await panel.locator('th').count(),11);
+    assert.equal(await panel.locator('#readout-content > table > thead th').count(),11);
     const rows=panel.locator('.readout-row');
     const initial=await rows.count();
     assert.ok(initial>=6&&initial<=12);
@@ -231,7 +239,8 @@ export async function verifyOncology(page,url,check){
     assert.match(await pfs.locator('.readout-pfs-hr').innerText(),/^0\.52/);
     assert.equal(await pfs.locator('.readout-os-hr').innerText(),'—');
     assert.match(await os.locator('.readout-n').innerText(),/^438/);
-    assert.equal(await os.locator('.readout-pfs-hr').innerText(),'—');
+    assert.equal(await os.locator('.readout-pfs-hr .readout-value').innerText(),'—');
+    assert.match(await os.locator('.readout-pfs-hr').innerText(),/未披露/);
     assert.match(await os.locator('.readout-os-hr').innerText(),/^0\.79/);
     assert.match(await os.locator('.readout-state').innerText(),/未达预设终点/);
     await page.locator('#readout-toggle-all').click();
@@ -271,5 +280,79 @@ export async function verifyOncology(page,url,check){
     } finally {
       if(viewport)await page.setViewportSize(viewport);
     }
+  },true);
+  await check('oncology/report-groupings-effect-colors-and-followup',async()=>{
+    await page.goto(url(path).href);
+    const report=page.locator('#key-readouts');
+    await report.locator('.readout-row').first().waitFor();
+    assert.equal(await report.locator('#readout-group').inputValue(),'setting');
+    assert.match(await report.locator('.readout-group-heading').first().innerText(),/高表达/);
+    const grouped=await report.locator('.readout-row').count();
+    const failure=report.locator('tr[data-comparison="NCT05609968/main"]');
+    assert.match(await failure.locator('.readout-pfs-hr').innerText(),/—\s*未达预设终点/);
+    assert.equal(await failure.locator('.readout-pfs-hr').evaluate(e=>e.style.getPropertyValue('--hr-bg')),'');
+    const h=report.locator('tr[data-comparison="NCT06396065/main"][data-population="Full ITT"]');
+    assert.match(await h.locator('.readout-os-hr').innerText(),/0\.79[\s\S]*随访 0\.76 · 描述性/);
+    const tinted=report.locator('tr[data-comparison="NCT06448312/main"] .readout-pfs-hr');
+    assert.match(await tinted.evaluate(e=>e.style.getPropertyValue('--hr-bg')),/^rgb\(/);
+    await report.locator('#readout-group').selectOption('asset');
+    assert.match(await report.locator('.readout-group-heading').first().innerText(),/Pembrolizumab.*Merck/);
+    assert.equal(await report.locator('.readout-row').count(),grouped);
+  },true);
+  await check('oncology/report-forest-displacement-and-review',async()=>{
+    const forest=page.locator('#forest-chart');
+    await page.waitForFunction(()=>document.querySelector('#forest-chart')?.data?.length===2);
+    assert.deepEqual((await forest.evaluate(e=>e.data.map(t=>t.name))),['PFS','OS']);
+    assert.equal(await page.locator('#forest-endpoint').inputValue(),'both');
+    assert.match(await page.locator('#forest-table').innerText(),/EVOKE-03[\s\S]*未达预设终点/);
+    await page.locator('#forest-controls summary').click();
+    await page.locator('#forest-endpoint').selectOption('PFS');
+    await page.waitForFunction(()=>document.querySelector('#forest-chart')?.data?.length===1);
+    assert.equal((await forest.evaluate(e=>e.data[0].name)),'PFS');
+    const matrix=page.locator('#displacement-view');
+    assert.match(await matrix.innerText(),/替代 PD-\(L\)1/);
+    assert.match(await matrix.locator('tr').filter({hasText:'OptiTROP-Lung06'}).innerText(),/保留/);
+    const upcoming=await page.locator('#phase3-view').innerText();
+    assert.match(upcoming,/公司读出指引[\s\S]*登记预计主要完成日[\s\S]*20[2-3]\d-/);
+    await page.locator('#readout-review summary').click();
+    assert.match(await page.locator('#readout-review-note').innerText(),/下次审核 \d{4}-\d{2}-\d{2}/);
+  },true);
+  await check('oncology/advanced-research-deeplinks-and-report-downloads',async()=>{
+    const advanced=page.locator('#advanced-research');
+    assert.equal(await advanced.evaluate(e=>e.open),false);
+    await page.locator('.jump a[href="#km"]').click();
+    await page.waitForFunction(()=>document.getElementById('advanced-research').open&&location.hash==='#km');
+    await page.goto(url(path+'#survival-lab').href);
+    await page.locator('html[data-oncology="ready"]').waitFor();
+    assert.equal(await advanced.evaluate(e=>e.open),true);
+    await page.locator('#readout-group').selectOption('setting');
+    const [xlsx]=await Promise.all([page.waitForEvent('download'),page.locator('#readout-xlsx').click()]);
+    const file=await readFile(await xlsx.path());
+    assert.match(xlsx.suggestedFilename(),/nsclc-setting-featured\.xlsx$/);
+    assert.equal(file.subarray(0,4).toString('hex'),'504b0304');
+    assert.match(file.toString(),/xl\/worksheets\/sheet2\.xml[\s\S]*NCT05609968/);
+    assert.match(file.toString(),/https:\/\//);
+    const [image]=await Promise.all([page.waitForEvent('download'),page.locator('#readout-png').click()]);
+    const png=await readFile(await image.path());
+    assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+    assert.ok(png.readUInt32BE(16)>=3000&&png.readUInt32BE(20)>=900);
+  },true);
+  await check('oncology/report-desktop-and-mobile-rendered-screenshots',async()=>{
+    const viewport=page.viewportSize();
+    try{
+      for(const [width,height,tumor] of [[1440,920,'nsclc'],[390,844,'tnbc']]){
+        await page.setViewportSize({width,height});
+        await page.goto(url(path+'?tumor='+tumor+'#key-readouts').href);
+        const report=page.locator('#key-readouts');
+        await report.locator('.readout-row').first().waitFor();
+        const layout=await report.evaluate(e=>({height:e.getBoundingClientRect().height,width:e.getBoundingClientRect().width,
+          page:document.documentElement.scrollWidth,rows:e.querySelectorAll('.readout-group-heading').length}));
+        assert.ok(layout.height>height/2&&layout.width<=width&&layout.page<=width&&layout.rows>1);
+        if(width===390)await report.locator('.readout-row').first().getByRole('button').click();
+        const png=await page.screenshot();
+        assert.equal(png.readUInt32BE(16),width);
+        assert.equal(png.readUInt32BE(20),height);
+      }
+    } finally {if(viewport)await page.setViewportSize(viewport);}
   },true);
 }

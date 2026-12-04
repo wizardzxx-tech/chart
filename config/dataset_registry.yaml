@@ -2468,7 +2468,7 @@ datasets:
   max_rows_per_check: 12000
 - dataset_id: innovative.oncology-discovery
   topic: innovative-drugs
-  label: NSCLC 新试验与临床结果待审
+  label: 肿瘤新试验与临床结果待审
   source_name: ClinicalTrials.gov
   source_url: https://clinicaltrials.gov/api/v2
   source_format: JSON

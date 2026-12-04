@@ -27,7 +27,8 @@ def oncology_notices(http,start,end):
             for page in pages(http,query):
                 for item in page["studies"]:
                     p=item["protocolSection"]
-                    if not watched.intersection(indication(p.get("conditionsModule",{}).get("conditions",[]))):
+                    indications=indication(p.get("conditionsModule",{}).get("conditions",[]))
+                    if not watched.intersection(indications):
                         continue
                     nct=p["identificationModule"]["nctId"]
                     posted=p["statusModule"].get("studyFirstPostDateStruct",{}).get("date")
@@ -39,11 +40,15 @@ def oncology_notices(http,start,end):
                     record=json.loads(raw)
                     if has_results and not record.get("resultsSection"):
                         raise ValueError(f"{nct}: registry reported posted results with no results payload")
-                    publish_day=record["protocolSection"]["statusModule"]["lastUpdatePostDateStruct"]["date"]
+                    protocol=record["protocolSection"]
+                    design=protocol.get("designModule",{})
+                    phase_iii=has_results and "PHASE3" in design.get("phases",[]) and design.get("designInfo",{}).get("allocation")=="RANDOMIZED"
+                    publish_day=protocol["statusModule"]["lastUpdatePostDateStruct"]["date"]
                     # Hash content relevant to independent evidence review, excluding availability timestamps.
                     partial=record.get("resultsSection") if has_results else record["protocolSection"]
                     notices[nct]={"title":p["identificationModule"]["briefTitle"],"published":publish_day,"period":publish_day,
                         "url":endpoint,"indicators":"肿瘤组间结果、数据截止日及统计层级" if has_results else "肿瘤新登记、方案及治疗场景",
+                        "featured_review_candidate":bool(phase_iii),"oncology_indications":sorted(indications),
                         "dataset_checksum":digest(json.dumps(partial,sort_keys=True).encode())}
             successful+=1
         except (SourceUnavailable,KeyError,ValueError,TypeError) as error:

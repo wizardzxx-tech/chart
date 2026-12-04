@@ -1,4 +1,4 @@
-function download(name, raw, mime) {
+export function download(name, raw, mime) {
   const url = URL.createObjectURL(new Blob([raw], {type: mime}));
   const link = document.createElement('a');
   link.href = url;

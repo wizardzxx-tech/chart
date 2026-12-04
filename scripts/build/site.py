@@ -48,7 +48,7 @@ def build(destination):
     (destination / "v2/update-center/trade-review.json").write_text(json.dumps(summary, ensure_ascii=False) + "\n")
     financial_coverage(ROOT,destination)
     operating_coverage(ROOT,destination)
-    innovative_drugs(destination)
+    innovative_drugs(destination,review_tasks=tasks)
     dashboard(ROOT, destination)
     diagnostics(ROOT, destination)
     ivd_views(destination)

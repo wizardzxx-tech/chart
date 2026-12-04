@@ -4,7 +4,8 @@ import {downloadControl,plotControl} from '../../assets/research-export.js';
 import {effectRetention,matchEndpoints,rank,salesKey,salesSeries} from './analytics.js';
 import {mountSurvival} from './survival-view.js';
 import {mountSurvivalResearch} from './survival-research.js';
-import {mountReadouts} from './readouts.js';
+import {groupReadouts,mountReadouts} from './readouts.js';
+import {initAdvancedResearch,mountReportContext} from './report-context.js';
 
 const mechanism={
   pd1:'PD-1',pdl1:'PD-L1',ctla4:'CTLA-4','pd1-vegf':'PD-1／VEGF','pdl1-vegf':'PD-L1／VEGF',
@@ -175,6 +176,7 @@ function renderBattlefield(data){
     if(!c)return;
     el('hr-setting').value=c.setting_id;el('hr-setting').dispatchEvent(new Event('change',{bubbles:true}));
     showEvidence(data,'hr-detail',data.resultsByComparison.get(c.id)||[],c);
+    el('advanced-research').open=true;
     el('comparisons').scrollIntoView();
   });
 }
@@ -326,51 +328,65 @@ function mountForest(data){
   const isPD=r=>data.regimen_components.some(part=>part.regimen_id===data.arm.get(r)?.regimen_id&&
     ['pd1','pdl1','pd1-vegf','pdl1-vegf','pd1-tigit'].includes(data.molecule.get(part.molecule_id)?.mechanism));
   const eligible=data.trial_comparisons.filter(c=>c.randomized&&(data.tumor!=='nsclc'||isPD(c.control_arm_id)));
-  const primary=(c,ep)=>(data.resultsByComparison.get(c.id)||[]).filter(a=>a.endpoint===ep&&a.chart_default).sort(rank)[0];
-  el('forest-controls').innerHTML=[
-    option('forest-endpoint','终点',[['PFS','PFS'],['OS','OS'],['EFS','EFS']],'PFS'),
-    option('forest-setting','治疗场景',[all(),...settingOptions(data)],'all')].join('');
+  el('forest-controls').innerHTML=[option('forest-setting','治疗场景',[all(),...settingOptions(data)],'all'),
+    '<details><summary>高级终点筛选</summary>'+option('forest-endpoint','终点',[['both','PFS 与 OS'],['PFS','PFS'],['OS','OS'],['EFS','EFS']],'both')+'</details>'].join('');
+  let queue=Promise.resolve();
   async function render(){
-    const ep=pick('forest-endpoint'),setting=pick('forest-setting');
+    const ep=pick('forest-endpoint'),setting=pick('forest-setting'),endpoints=ep==='both'?['PFS','OS']:[ep];
     const candidates=eligible.filter(c=>setting==='all'||c.setting_id===setting)
       .sort((a,b)=>orderedFamilies(data).indexOf(data.setting.get(a.setting_id).family)-orderedFamilies(data).indexOf(data.setting.get(b.setting_id).family)||
         title(data,a).localeCompare(title(data,b)));
-    const rows=candidates.flatMap(c=>{
-      const r=(data.resultsByComparison.get(c.id)||[]).filter(x=>x.endpoint===ep&&x.chart_default&&x.hr!=null).sort(rank)[0];
-      return r?[r]:[];
+    const reported=candidates.flatMap(c=>{
+      if(ep==='EFS'){
+        const efs=(data.resultsByComparison.get(c.id)||[]).filter(r=>r.endpoint==='EFS'&&r.chart_default&&!r.subgroup_id).sort(rank)[0];
+        return efs?[{comparison:c,efs}]:[];
+      }
+      return groupReadouts(data,c).filter(r=>endpoints.some(key=>r[key.toLowerCase()]));
     });
-    const labels=rows.map(r=>title(data,data.comparison.get(r.comparison_id)));
-    const traces=rows.length?[{type:'scatter',mode:'markers',x:rows.map(r=>r.hr),y:rows.map((_,i)=>i),customdata:rows.map(r=>r.id),
-      text:rows.map((r,i)=>`${labels[i]} · ${hr(r.hr)} · ${ci(r)}`),hovertemplate:'%{text}<extra></extra>',
-      marker:{size:10,color:rows.map(r=>pathColors[data.comparison.get(r.comparison_id).displacement]||pathColors.other)},
-      error_x:errorArray(rows)}]:[];
-    const g=await chart('forest-chart',traces,{height:Math.max(270,rows.length*42+120),showlegend:false,
-      margin:{l:120,r:30,t:22,b:64},xaxis:{...axis,title:ep+' HR',range:[0,Math.max(1.3,...rows.map(r=>r.ci_high??r.hr))+.1]},
-      yaxis:{...axis,tickmode:'array',tickvals:rows.map((_,i)=>i),ticktext:labels,range:[rows.length-.5,-.5]},
+    const displayed=reported.map(r=>({...r,ratio:effectRetention(r.pfs,r.os)}));
+    const plotted=displayed.filter(row=>endpoints.some(key=>Number.isFinite(row[key.toLowerCase()]?.hr)));
+    const marker={PFS:'circle',OS:'diamond',EFS:'square'};
+    const traces=endpoints.map(key=>{
+      const records=plotted.flatMap((r,i)=>Number.isFinite(r[key.toLowerCase()]?.hr)?[{result:r[key.toLowerCase()],row:r,i}]:[]);
+      const results=records.map(r=>r.result);
+      return {type:'scatter',mode:'markers',name:key,x:results.map(r=>r.hr),
+        y:records.map(({i})=>i+(ep==='both'?(key==='PFS'?-.15:.15):0)),customdata:records.map(({i})=>i),
+        text:records.map(({result:r,row})=>`${escape(title(data,row.comparison))} · ${escape(r.population)} · ${hr(r.hr)} · ${ci(r)} · ${states[r.result_status]}`),
+        hovertemplate:'%{text}<extra>%{fullData.name}</extra>',marker:{size:9,symbol:results.map(r=>marker[key]+(r.formal_test?'':'-open')),
+          color:records.map(({row})=>pathColors[row.comparison.displacement]||pathColors.other)},error_x:errorArray(results)};
+    }).filter(t=>t.x.length);
+    const shortState={met:'达标',failed:'未达标',descriptive:'描述性',immature:'未成熟',undisclosed:'未披露'};
+    const labels=plotted.map(r=>{
+      const population=(r.pfs||r.os||r.efs).population;
+      const statuses=endpoints.map(key=>key+' '+shortState[r[key.toLowerCase()]?.result_status||'undisclosed']).join(' · ');
+      return `${escape(title(data,r.comparison))}<br><sup>${escape(population)}</sup><br><sup>${escape(statuses)}</sup>`;
+    });
+    const maximum=Math.max(1.3,...plotted.flatMap(r=>endpoints.map(key=>r[key.toLowerCase()]).filter(Boolean).map(r=>r.ci_high??r.hr??0)));
+    const g=await chart('forest-chart',traces,{height:Math.max(270,plotted.length*44+120),showlegend:ep==='both',
+      margin:{l:116,r:25,t:20,b:70},xaxis:{...axis,title:ep==='both'?'HR':ep+' HR',range:[0,maximum+.08]},
+      yaxis:{...axis,tickmode:'array',tickvals:plotted.map((_,i)=>i),ticktext:labels,range:[plotted.length-.5,-.5],tickfont:{size:10}},
       shapes:[{type:'line',x0:1,x1:1,y0:0,y1:1,yref:'paper',line:{color:'#8fa0a7',dash:'dot'}}]});
-    const displayed=candidates.map(c=>{
-      const pfs=primary(c,'PFS'),os=primary(c,'OS');
-      return {c,pfs,os,ratio:effectRetention(pfs,os)};
-    });
-    const exportRows=displayed.flatMap(({c,pfs,os,ratio})=>[pfs,os].filter(Boolean).map(r=>({
+    const exportRows=displayed.flatMap(({comparison:c,pfs,os,efs,ratio})=>endpoints.map(key=>({PFS:pfs,OS:os,EFS:efs})[key]).filter(Boolean).map(r=>({
       ...analysisExport(data,r),'统计状态':states[r.result_status],'治疗路径':paths[c.displacement],
       'ln(OS HR) / ln(PFS HR)':ratio,'PFS 截止':pfs?.cutoff,'OS 截止':os?.cutoff
     })));
     exportPlot('forest-export','beyond-pd1-head-to-head',exportRows,g);
     handlePoint(g,p=>{
-      const c=data.comparison.get(data.analysis.get(p.customdata).comparison_id);
-      showEvidence(data,'forest-detail',[primary(c,'PFS'),primary(c,'OS')].filter(Boolean),c);
+      const r=plotted[p.customdata];
+      showEvidence(data,'forest-detail',[r.pfs,r.os,r.efs].filter(Boolean),r.comparison);
     });
     const outcome=r=>r?`${r.hr==null?'':`<strong>${hr(r.hr)}</strong> · ${ci(r)}<br>`}${states[r.result_status]}
       <small>${escape(r.cutoff||'截止日未披露')}</small> ${link(data,r.source_id,'原件')}`:'未披露';
-    el('forest-table').innerHTML=rowTable(['场景','试验','治疗路径','实验组','对照组','PFS HR／状态','OS HR／状态','效应保留'],displayed.map(({c,pfs,os,ratio})=>
-      [escape(data.setting.get(c.setting_id).name),link(data,c.source_id,title(data,c)),
-        `<span class="path-badge" style="--path:${pathColors[c.displacement]||pathColors.other}">${escape(paths[c.displacement])}</span>`,
-        escape(armName(data,c.experimental_arm_id)),escape(armName(data,c.control_arm_id)),outcome(pfs),outcome(os),
-        ratio==null?'—':`${fmt(ratio)}${pfs.cutoff!==os.cutoff?'<small>截止日不同</small>':''}`]));
-
+    const forestHeaders=['场景','试验／分析人群','治疗路径','实验组','对照组',...endpoints.map(key=>key+' HR／状态')];
+    if(ep==='both')forestHeaders.push('效应保留');
+    el('forest-table').innerHTML=rowTable(forestHeaders,displayed.map(({comparison:c,pfs,os,efs,ratio})=>[
+      escape(data.setting.get(c.setting_id).name),link(data,c.source_id,title(data,c))+`<small>${escape((pfs||os||efs).population)}</small>`,
+      `<span class="path-badge" style="--path:${pathColors[c.displacement]||pathColors.other}">${escape(paths[c.displacement])}</span>`,
+      escape(armName(data,c.experimental_arm_id)),escape(armName(data,c.control_arm_id)),...endpoints.map(key=>outcome({PFS:pfs,OS:os,EFS:efs}[key])),
+      ...(ep==='both'?[ratio==null?'—':`${fmt(ratio)}${pfs.cutoff!==os.cutoff?'<small>截止日不同</small>':''}`]:[])]));
   }
-  el('forest-controls').addEventListener('change',render);return render();
+  const update=()=>{queue=queue.then(render).catch(error=>{el('forest-table').textContent=error.message;});};
+  el('forest-controls').addEventListener('change',update);update();
 }
 
 const mountKM=data=>mountSurvival(data,{title,armName,stage});
@@ -484,7 +500,9 @@ readAsset('beyond-pd1/research.json').then(raw=>{
     el('head-to-head').querySelector('h3').textContent='同一癌种内的随机治疗比较';
     el('market').hidden=true;
   }
+  initAdvancedResearch();
   mountReadouts(data,{title,armName,labelFor,ci,link,stage,states,measures,safetyKey});
+  mountReportContext(data,{title,armName,link});
   renderSnapshot(data);renderBattlefield(data);mountSales(data);mountEndpoints(data);
   for(const [label,mount] of [['forest',mountForest],['km',mountKM],['safety',mountSafety]]){
     Promise.resolve().then(()=>mount(data)).catch(e=>{el(label+'-chart').textContent=e.message;});

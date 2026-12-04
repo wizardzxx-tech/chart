@@ -3,13 +3,14 @@ from collections import defaultdict
 
 from innovative.oncology import ONCOLOGY_TABLES, market_allocations
 from innovative.registry import ACTIVE
+from innovative.oncology_report import report_review
 from innovative.survival_analytics import build_survival_checks
 
 COMMERCIAL = {"pd1", "pdl1", "ctla4"}
 TUMORS = {"nsclc": "NSCLC", "tnbc": "三阴性乳腺癌", "urothelial": "尿路上皮癌", "sclc": "小细胞肺癌"}
 
 
-def oncology_view(ids, now):
+def oncology_view(ids, now, review_tasks=None):
     def select(name, condition):
         return [r for r in ids[name].values() if condition(r)]
 
@@ -45,6 +46,7 @@ def oncology_view(ids, now):
     return {
         "as_of": now.isoformat(), **tables,
         "tumors": TUMORS, "curve_audit": audits, "survival_lab": lab,
+        "report_review": report_review(tables, ids["trials"], ids["sources"], review_tasks or {}, now),
         "sales_snapshot": commercial_snapshot(r for r in tables["product_sales"] if r["product_id"] in commercial_ids),
         "market_model": market_allocations(tables["market_segments"], tables["treatment_displacement"]),
         "active_trial_count": sum((r.get("disposition") or r["status"]) in ACTIVE for r in trials),

@@ -1,0 +1,40 @@
+{
+  "reviewed_on": "2026-12-04",
+  "review_interval_days": 90,
+  "selection": {
+    "nsclc": [
+      "NCT02142738/main",
+      "NCT02578680/main",
+      "NCT02775435/main",
+      "NCT05499390/main",
+      "NCT06448312/main",
+      "NCT06711900/main",
+      "NCT05840016/main",
+      "NCT05899608/squamous",
+      "NCT06396065/main",
+      "NCT04656652/main",
+      "NCT05609968/main"
+    ],
+    "tnbc": [
+      "NCT02819518/main",
+      "NCT05382286/main",
+      "NCT05382299/main",
+      "NCT05374512/main",
+      "NCT02574455/main"
+    ],
+    "urothelial": [
+      "NCT04223856/main",
+      "NCT03036098/main",
+      "NCT02256436/main",
+      "NCT03474107/main"
+    ],
+    "sclc": [
+      "NCT02763579/main",
+      "NCT03043872/main",
+      "NCT04234607/main",
+      "NCT06211036/main",
+      "NCT05740566/main",
+      "NCT05280470/main"
+    ]
+  }
+}
