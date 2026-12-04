@@ -15501,6 +15501,58 @@
       "topic": "innovative-drugs",
       "first_seen": "2026-12-04T08:14:16+00:00",
       "status": "open"
+    },
+    "4e7e894424a5b83f148b5c19": {
+      "title": "中检院生物制品批签发信息公示表(签发日期:2026年11月16日至2026年11月22日)",
+      "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611231746182297600.html",
+      "published": "2026-11-23",
+      "period": "2026-11-22",
+      "indicators": "血制品批签发",
+      "revision": true,
+      "supersedes": "06cfe3523f84be383bdaebd1de244c59671cd7965571c3092535550311a8ea47",
+      "dataset_id": "blood.lot-release",
+      "topic": "blood-products",
+      "first_seen": "2026-12-04T11:35:54+00:00",
+      "status": "open"
+    },
+    "7feaed66fecd23189f066894": {
+      "title": "中检院生物制品批签发信息公示表(签发日期:2026年11月9日至2026年11月15日)",
+      "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611171327242289260.html",
+      "published": "2026-11-17",
+      "period": "2026-11-15",
+      "indicators": "血制品批签发",
+      "revision": true,
+      "supersedes": "96d47a3987dd1e1437aa34040a3517ab8d36113eb6c895a2091cbaad9e381da2",
+      "dataset_id": "blood.lot-release",
+      "topic": "blood-products",
+      "first_seen": "2026-12-04T11:35:54+00:00",
+      "status": "open"
+    },
+    "ca1304ed577138db2abd785f": {
+      "title": "中检院生物制品批签发信息公示表(签发日期:2026年11月16日至2026年11月22日)",
+      "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611231746182297600.html",
+      "published": "2026-11-23",
+      "period": "2026-11-22",
+      "indicators": "全国疫苗批签发",
+      "revision": true,
+      "supersedes": "59db0a879689bfa707fa57a07b3631830d29f3e6bab26c33b73d5203a2c4fb9c",
+      "dataset_id": "vax.lot-release",
+      "topic": "vaccines",
+      "first_seen": "2026-12-04T11:35:54+00:00",
+      "status": "open"
+    },
+    "cb82dd2efdc2ca1732867994": {
+      "title": "中检院生物制品批签发信息公示表(签发日期:2026年11月9日至2026年11月15日)",
+      "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611171327242289260.html",
+      "published": "2026-11-17",
+      "period": "2026-11-15",
+      "indicators": "全国疫苗批签发",
+      "revision": true,
+      "supersedes": "cfc6d336ecf796bec3190a91f144d1b62af535ec61ca2e44844b2bc064c58c6a",
+      "dataset_id": "vax.lot-release",
+      "topic": "vaccines",
+      "first_seen": "2026-12-04T11:35:54+00:00",
+      "status": "open"
     }
   }
 }
