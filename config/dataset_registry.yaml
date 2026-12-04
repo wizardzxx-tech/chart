@@ -2558,6 +2558,19 @@ datasets:
   check_frequency: manual
   latest_data_period: 2026Q3
   local_data_path: v2/innovative-drugs/evidence/immunology.json
+  related_paths:
+  - v2/innovative-drugs/data/dosing_regimens.json
+  - v2/innovative-drugs/data/drug_target_actions.json
+  - v2/innovative-drugs/data/head_to_head_comparisons.json
+  - v2/innovative-drugs/data/immunology_comparisons.json
+  - v2/innovative-drugs/data/immunology_endpoints.json
+  - v2/innovative-drugs/data/pathway_context.json
+  - v2/innovative-drugs/data/pathway_edges.json
+  - v2/innovative-drugs/data/pathway_nodes.json
+  - v2/innovative-drugs/data/responder_curves.json
+  - v2/innovative-drugs/data/safety_analyses.json
+  - v2/innovative-drugs/data/target_disease_evidence.json
+  - v2/innovative-drugs/data/treatment_withdrawal.json
   updater_script: null
   automation_level: manual_or_ai_review
   validation_rules:
