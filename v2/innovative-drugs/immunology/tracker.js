@@ -1,4 +1,6 @@
 import {pathway,legend,relations,direct} from './pathway.js';
+import {renderFixed, fixedConfig} from './fixed-report.js';
+import {marketSeries, convertUSD} from './commercial.js';
 import {download,exportCsv} from '../../assets/research-export.js';
 import {annotateReport, reportFont, reportHeight} from '../clinical-report-layout.js';
 
@@ -14,11 +16,11 @@ const statuses={approved:'已获批',phase3_success:'III期成功',phase3_ongoin
   early:'早期探索',failed:'未达终点',safety_limit:'疗效 / 安全性限制',mechanistic:'机制关联'};
 const actionNames={blockade:'阻断',inhibition:'抑制',agonism:'激动',depletion:'耗竭',
   igg_reduction:'降低循环 IgG',cell_therapy:'细胞治疗'};
-const regions={CN:'中国',US:'美国',EU:'欧洲',ROW:'其他地区',world:'全球'};
+const regions={CN:'中国',US:'美国',EU:'欧洲',ROW:'其他地区',world:'全球',Greater_China:'大中华区',ex_US:'美国以外',AZ_ex_US:'AstraZeneca 美国以外',amgen_US_CA:'Amgen 美国及加拿大',US_exports:'美国出口',AZ:'AstraZeneca 合作业务'};
 const testNames={superiority:'优效',noninferiority:'非劣效',equivalence:'等效',failed:'未达终点'};
-const diseaseEndpoint={ad:'easi75',pso:'pasi90'};
+const diseaseEndpoint={ad:'easi75',pso:'pasi90',uc:'uc-remission'};
 let db,nodes,comparisons,endpoints;
-let disease='ad',selectedNode=null,readoutRows=[],plotRows=[],salesRows=[],renderSeq=0;
+let disease='ad',selectedNode=null,readoutRows=[],plotRows=[],fixedRows=[],salesRows=[],marketRows=[],renderSeq=0;
 const chosenCurves=new Map();
 const mobile=matchMedia('(max-width: 700px)');
 
@@ -40,19 +42,21 @@ function source(id,title){
   return `<a href="${safe(url.href)}" target="_blank" rel="noopener">${safe(title||s.title)}</a>`;
 }
 function phase(r){return r.phase?.map(x=>x.replace(/^PHASE(\d+)$/,'Phase $1')).join(' / ')||'—';}
-function sampleBasis(r){return r.active.n_basis==='corrected_analysis'?'更正后分析人数':'随机化人数';}
+function sampleBasis(r){return ({corrected_analysis:'更正后分析人数',source_analysis:'原件分析人数'})[r.active.n_basis]||'随机化人数';}
 function formatDifference(r){return `${signed(r.formal_test?.revision?r.formal_test.effect_pp:r.difference_pp)} pp`;}
 function drawMap(){
   const lane=val('map-lane');
   const mode=val('map-view');
   el('map-disease-control').hidden=mode!=='disease';
-  const counts=pathway(el('immune-map'),db,{mode,lane,selected:selectedNode,advanced:el('map-detail').checked,
+  const counts=pathway(el('immune-map'),db,{mode,lane,selected:selectedNode,advanced:val('map-level')==='detail',
     narrow:mobile.matches,disease:val('map-disease'),onselect:selectNode});
-  el('map-count').textContent=`${counts.nodes} 节点 · ${counts.edges} 条关系 · ${lane?'泳道详情':'六层总图'}`;
+  const map=el('immune-map');
+  map.style.setProperty('--map-scale',val('map-zoom')+'%');
+  el('map-count').textContent=`${counts.nodes} 节点 · ${counts.edges} 条关系 · ${val('map-level')==='detail'?'详细机制':'总览'}`;
 }
 function latestSales(filter=()=>true){
   const result=new Map();
-  for(const r of db.sales.filter(x=>x.window==='quarter'&&x.region==='world'&&filter(x))){
+  for(const r of db.sales.filter(x=>x.window==='quarter'&&x.region==='world'&&x.value_basis==='net_product_sales'&&filter(x))){
     if(!result.has(r.brand)||result.get(r.brand).period<r.period)result.set(r.brand,r);
   }
   return [...result.values()].sort((a,b)=>a.brand.localeCompare(b.brand));
@@ -99,7 +103,7 @@ function selectNode(id){
 function matrix(){
   const region=val('matrix-region');
   const ids=(val('matrix-group')==='all'?Object.keys(db.diseases):
-    ['ad','pso','asthma','copd','crohns','axspa','sle','gmg']).filter(k=>db.diseases[k]);
+    ['ad','pso','asthma','copd','crohns','uc','axspa','sle','gmg']).filter(k=>db.diseases[k]);
   const evidence=db.target_disease_evidence.filter(r=>r.status!=='approved'||region==='all'||r.region===region);
   const targets=[...new Set(db.target_disease_evidence.map(r=>r.target_id))].sort((a,b)=>nodes.get(a).layer-nodes.get(b).layer);
   el('matrix-table').innerHTML=makeTable(['靶点 / 机制',...ids.map(id=>db.diseases[id])],targets.map(t=>
@@ -133,11 +137,12 @@ function report(d){
   for(const [id,field] of [['bench-context','background'],['bench-mechanism','mechanism'],['bench-population','population'],['bench-window','window']]){
     option(id,selectOptions(rows.map(r=>r[field])),'all');
   }
-  el('benchmark-title').textContent=d==='ad'?'AD 疗效参照图':'银屑病疗效参照图';
+  el('benchmark-title').textContent=({ad:'AD 疗效参照图',pso:'银屑病疗效参照图',uc:'溃疡性结肠炎诱导缓解'})[d];
   el('benchmark-note').textContent=d==='ad'?'对照内应答率百分点差保留随机化。SOLO 参照曲线来自说明书中的实际访视，部分读数为数字化。':
+    d==='uc'?'显示随机诱导期临床缓解。不同 Mayo 定义和诱导时长在试验详情中标注。':
     '同一试验的访视用线连接。绝对值可以展示主动药对照组，安慰剂调整模式仅使用同试验安慰剂组。';
   const curves=db.responder_curves.filter(c=>c.indication_id===d);
-  const explicit=['solo-1','erasure-pasi90','immerge-pasi90'];
+  const explicit=['solo-1','erasure-pasi90','eclipse-pasi90','immerge-pasi90'];
   el('bench-curves').innerHTML=curves.map(c=>{
     if(!chosenCurves.has(c.id))chosenCurves.set(c.id,explicit.includes(c.id));
     return `<label class="check"><input type="checkbox" data-curve="${safe(c.id)}" ${chosenCurves.get(c.id)?'checked':''}> ${safe(c.name)}</label>`;
@@ -145,6 +150,11 @@ function report(d){
   el('readout-detail').replaceChildren();
   el('bench-detail').replaceChildren();
   renderReadouts();
+  option('fixed-endpoint',fixedConfig[d].metrics.filter(m=>rows.some(r=>r.endpoint_id===m)).map(m=>[m,endpoints.get(m).name]),diseaseEndpoint[d]);
+  option('fixed-visit',fixedConfig[d].visits,fixedConfig[d].visits[0][0]);
+  option('fixed-context',selectOptions(rows.map(r=>r.background)),'all');
+  el('fixed-comparator').value=d==='ad'?'placebo':'all';
+  drawFixed();
   renderFormal();
   renderWithdrawal();
   renderBenchmark();
@@ -180,7 +190,7 @@ function renderReadouts(){
 function comparisonDetail(r,host){
   const t=r.formal_test;
   const revision=t?.revision;
-  const prior=revision?t.previous_versions.map(v=>`<li>早期版本 · 分析 ${num(v.analysis_n,0)} 人 · P = ${safe(v.p)} · ${source(v.source_id,'登记存档')}</li>`).join(''):'';
+  const prior=revision?t.previous_versions.map(v=>`<li>早期版本 · 分析 ${num(v.analysis_n,0)} 人 · P = ${safe(v.p)}${v.active_pct!=null?` · ${num(v.active_pct)}% vs ${num(v.control_pct)}% · 调整后 ${signed(v.effect_pp)} pp · 95% CI ${num(v.ci[0])} 至 ${num(v.ci[1])} pp`:''} · ${source(v.source_id,'登记存档')}</li>`).join(''):'';
   const safety=r.safety.map(a=>`<p>${safe(a.outcome)} · ${num(a.active)}% vs ${num(a.control)}% · ${a.window_weeks} 周
     · ${source(a.source_id,'安全性原件')}</p>`).join('');
   host.innerHTML=`<div class="detail">
@@ -247,18 +257,20 @@ async function renderBenchmark(){
   const seriesColors=['#166d90','#2d7958','#93702d','#6e537a'];
   curves.forEach((curve,index)=>{
     const ref=curve.comparison_ids.map(id=>comparisons.get(id));
-    const drawn=curve.id==='immerge-pasi90'?['active','control']:['active'];
+    const drawn=curve.choice==='active'?['active','control']:['active'];
     drawn.forEach(arm=>{
       const hue=seriesColors[(index+(arm==='control'?2:0))%seriesColors.length];
-      const name=arm==='control'?'Secukinumab 300 mg · IMMerge':curve.name.split(' / ')[0]+(curve.id==='immerge-pasi90'?' · IMMerge':'');
+      const name=curve.choice==='active'?`${ref[0][arm].label} · ${ref[0].trial}`:curve.name;
+      const landmarks=curve.choice==='active'&&(curve.observation_type==='landmarks'||ref.length===2);
       const participants=ref.map(r=>arm==='control'?r.control_value:value(r));
-      traces.push({x:ref.map(r=>r.week),y:participants,type:'scatter',mode:'lines+markers',
-        name:name+(curve.id.startsWith('solo')?' · 含数字化读数':''),line:{color:hue,dash:'dash',width:2.3},
+      traces.push({x:ref.map(r=>r.week),y:participants,type:'scatter',mode:landmarks?'markers':'lines+markers',
+        name:name+(landmarks?' · 里程碑':'')+(curve.id.startsWith('solo')?' · 含数字化读数':''),line:{color:hue,dash:'dash',width:2.3},
         marker:{color:hue,size:5,symbol:ref.map(r=>r.origin==='digitized'?'circle-open':'circle')},customdata:ref.map(r=>r.id),
         text:ref.map(r=>`${r.trial} · ${r.origin==='digitized'?'原图数字化':'原文访视'}${r.error_pp?`（±${num(adjusted?r.error_pp:r.error_pp/2)}${adjusted?' pp':' pp 读数'}）`:''}`),
         hovertemplate:`%{text}<br>第 %{x} 周 · %{y:.1f}${unit}<extra>${safe(name)}</extra>`});
       ref.forEach((r,i)=>{
         const exportData=exportRow(r,`${curve.id}/${arm}`,adjusted);
+        exportData.observation_type=landmarks?'landmark':'visit';
         plotRows.push({...exportData,value:participants[i],display_arm:arm==='control'?r.control.label:r.active.label});
       });
     });
@@ -318,6 +330,43 @@ async function renderBenchmark(){
   });
   await place();
 }
+function drawFixed(){
+  const choice={metric:val('fixed-endpoint'),visit:val('fixed-visit'),context:val('fixed-context'),comparator:val('fixed-comparator')};
+  const result=renderFixed(el('fixed-plot'),db.comparisons.filter(r=>r.indication_id===disease),choice,{
+    name:endpoints.get(choice.metric).name,mobile:mobile.matches,config:plotConfig(),onselect:r=>comparisonDetail(r,el('fixed-detail'))
+  });
+  fixedRows=result.map(r=>exportRow(r,'fixed_visit',false));
+  el('fixed-numbers').innerHTML=result.length?makeTable(['试验与方案','实验组','对照组','原始差值'],result.map(r=>row([
+    `<button type="button" data-fixed-readout="${safe(r.id)}">${safe(r.trial)}</button><small>${safe(r.active.label)} · W${r.week}</small>`,
+    num(r.value)+'%',num(r.control_value)+'%<small>'+safe(r.control.label)+'</small>',signed(r.difference_pp)+' pp'
+  ]))):'';
+  el('fixed-status').textContent=result.length
+    ?`${result.length} 组试验内配对结果。原始百分点差可随表下载，正式调整后差值及统计检验见试验详情。`
+    :'当前条件暂无对应结果。';
+  el('fixed-csv').disabled=!result.length;
+  el('fixed-png').disabled=!result.length||!globalThis.Plotly;
+}
+function drawMarket(){
+  const scope=val('market-scope'),metric=val('market-metric'),result=marketSeries(db,scope,metric);
+  const host=el('market-chart');
+  marketRows=result.points;
+  const fx=db.commercial.fx_source_id;
+  el('market-note').innerHTML=result.points.length
+    ?`${safe(result.periods[0])}–${safe(result.periods.at(-1))} · ${safe(result.names.join('、'))}。欧元销售额按 ECB 季度日度参考汇率均值折算。 ${source(fx,'ECB 汇率原件')}`
+    :'当前样本尚无完整可比的季度组合。';
+  el('market-csv').disabled=!result.points.length;
+  el('market-png').disabled=!result.points.length||!globalThis.Plotly;
+  if(!globalThis.Plotly||!result.points.length){if(host.data)globalThis.Plotly.purge(host);return;}
+  globalThis.Plotly.react(host,result.traces,{
+    height:mobile.matches?420:455,font:{family:reportFont,color:'#173143',size:12},
+    margin:{l:mobile.matches?51:80,r:15,b:88,t:36},yaxis:{title:metric==='share'?'已覆盖样本份额（%）':'全球净销售额（百万美元）',
+      gridcolor:'#e6edef',rangemode:'tozero'},
+    xaxis:{type:'category',tickangle:-45,nticks:12},legend:{orientation:'h',y:-.26},hovermode:'x unified'},plotConfig());
+}
+function imageExport(id,filename){
+  const plot=el(id);
+  return globalThis.Plotly?.downloadImage(plot,{format:'png',filename,width:Math.max(740,plot.clientWidth),height:plot.clientHeight,scale:3});
+}
 function renderDosing(){
   const rows=[...Map.groupBy(db.comparisons.filter(r=>r.indication_id===disease&&r.week===16&&r.dosing&&
     r.endpoint_id===diseaseEndpoint[disease]&&r.control.role==='placebo'),r=>r.molecule_id).values()].map(group=>group[0]);
@@ -345,9 +394,12 @@ function quarterOrdinal(period){
 function quarterLabel(n){return `${Math.floor(n/4)}Q${n%4+1}`;}
 function renderSalesTrends(){
   const brand=val('sales-brand'),metric=val('sales-metric');
-  const relevant=db.sales.filter(r=>r.product_id===brand).sort((a,b)=>a.period.localeCompare(b.period)||a.region.localeCompare(b.region));
+  const observations=db.sales.filter(r=>r.product_id===brand);
+  const regionsForBrand=[...new Set(observations.map(r=>r.region))].sort((a,b)=>Number(b==='world')-Number(a==='world')||a.localeCompare(b));
+  option('sales-region',regionsForBrand.map(r=>[r,regions[r]||r]));
+  const relevant=observations.filter(r=>r.region===val('sales-region')).sort((a,b)=>a.period.localeCompare(b.period));
   const latest=relevant.at(-1);
-  const quarterly=relevant.filter(r=>r.window==='quarter'&&r.region==='world');
+  const quarterly=relevant.filter(r=>r.window==='quarter'&&r.value_basis==='net_product_sales');
   const quarter=new Map(quarterly.map(r=>[quarterOrdinal(r.period),r]));
   const min=quarterOrdinal(quarterly[0]?.period),max=quarterOrdinal(quarterly.at(-1)?.period);
   const periods=min==null?[]:Array.from({length:max-min+1},(_,n)=>min+n);
@@ -358,31 +410,41 @@ function renderSalesTrends(){
       const inputs=[0,1,2,3].map(i=>quarter.get(n-i));
       return inputs.every(x=>x?.currency===r.currency)?inputs.reduce((sum,x)=>sum+x.million,0):null;
     }
-    if(metric==='absolute')return r.million;
+    if(metric==='absolute-usd')return convertUSD(r,db.commercial);
+    if(metric==='absolute'||metric==='launch'||metric==='biosimilar')return r.million;
     const previous=quarter.get(n-4);
     return r.reported_yoy??(previous?.currency===r.currency&&previous.million>0?(r.million/previous.million-1)*100:null);
   });
   const plot=el('sales-plot');
-  const label=metric==='growth'?'同比（%）':`${latest?.currency||''} 百万`;
-  if(globalThis.Plotly&&points.some(v=>v!=null))globalThis.Plotly.react(plot,[{type:'scatter',mode:'lines+markers',
-    x:periods.map(quarterLabel),y:points,connectgaps:false,line:{color:color.inject},hovertemplate:`%{x} · %{y:.2f} ${label}<extra></extra>`}],
+  const label=metric==='growth'?'同比（%）':`${metric==='absolute-usd'?'USD':latest?.currency||''} 百万`;
+  const launch=db.commercial.launches?.[brand];
+  const launchOrdinal=launch?quarterOrdinal(launch):null;
+  const biosim=db.commercial.biosimilar?.[brand];
+  const event=metric==='launch'?launchOrdinal:metric==='biosimilar'&&biosim?quarterOrdinal(biosim.period):null;
+  const x=event!==null?periods.map(n=>n-event+(metric==='launch'?1:0)):periods.map(quarterLabel);
+  const hasValues=points.some(v=>v!=null)&&(!['launch','biosimilar'].includes(metric)||event!==null);
+  el('sales-reference').innerHTML=metric==='biosimilar'&&biosim?
+    `${safe(biosim.label)} · 以所选地区的原币销售额观察趋势 ${source(biosim.source_id,'企业披露')}`:
+    metric==='launch'&&launch?`以所收录首批批准季度 ${safe(launch)} 为第 1 季。图表从首个已披露销售季度起。`:'';
+  if(globalThis.Plotly&&hasValues)globalThis.Plotly.react(plot,[{type:'scatter',mode:'lines+markers',
+    x,y:points,connectgaps:false,line:{color:color.inject},hovertemplate:`%{x} · %{y:.2f} ${label}<extra></extra>`}],
     {height:320,title:{text:`${safe(latest.brand)} · ${label}`,x:.07},yaxis:{title:label,zerolinecolor:'#718690'},
-      margin:{l:74,r:23,t:55,b:40},font:{family:reportFont,size:12}},plotConfig());
+      xaxis:{title:metric==='launch'?'批准首季起的季度数':metric==='biosimilar'?'距离事件的季度数（事件季为 0）':''},shapes:metric==='biosimilar'?[{type:'line',xref:'x',x0:0,x1:0,yref:'paper',y0:0,y1:1,line:{dash:'dot',color:'#a86d3a'}}]:[],margin:{l:74,r:23,t:55,b:55},font:{family:reportFont,size:12}},plotConfig());
   else{
     if(plot.data)globalThis.Plotly.purge(plot);
     plot.textContent='该指标目前没有可比观测。';
   }
-  const computed=new Map(periods.map((n,i)=>[quarterLabel(n),points[i]]));
+  const computed=new Map(hasValues?periods.map((n,i)=>[quarterLabel(n),points[i]]):[]);
   salesRows=relevant.map(r=>({product:r.brand,period:r.period,period_basis:r.window,region:r.region,currency:r.currency,
-    net_sales_million:r.million,reported_yoy:r.reported_yoy,cer_yoy:r.cer_yoy,series_metric:metric,
-    series_value:r.region==='world'&&r.window==='quarter'?computed.get(r.period):null,source:db.sources[r.source_id].url}));
-  el('sales-history').innerHTML=makeTable(['统计期','地区','口径','原币净销售额','报告同比','固定汇率同比','原件'],relevant.toReversed().map(r=>row([
-    safe(r.period),safe(regions[r.region]||r.region),r.window==='annual'?'全年':'单季',`${num(r.million,0)} ${safe(r.currency)} 百万`,
+    amount_million:r.million,value_basis:r.value_basis,scope:r.scope,amount_usd_million:convertUSD(r,db.commercial),reported_yoy:r.reported_yoy,cer_yoy:r.cer_yoy,series_metric:metric,
+    series_value:r.window==='quarter'&&r.value_basis==='net_product_sales'?computed.get(r.period):null,source:db.sources[r.source_id].url}));
+  el('sales-history').innerHTML=makeTable(['统计期','地区','口径','原币金额','报告同比','固定汇率同比','原件'],relevant.toReversed().map(r=>row([
+    safe(r.period),safe(regions[r.region]||r.region),safe(({annual:'全年',quarter:'单季',half:'半年',ytd:'年初至报告期末'})[r.window]||r.window),`${num(r.million,0)} ${safe(r.currency)} 百万<small>${safe(r.scope||'产品净销售额')}</small>`,
     r.reported_yoy==null?'—':signed(r.reported_yoy)+'%',r.cer_yoy==null?'—':signed(r.cer_yoy)+'%',source(r.source_id,'披露原件')])));
 }
 function showApprovals(){
   el('approvals-table').innerHTML=makeTable(['日期','产品','地区','适应症','类型','申请号','原件'],
-    [...db.approvals].sort((a,b)=>b.period.localeCompare(a.period)).map(r=>row([safe(r.period),safe(r.brand||r.product_id),
+    [...db.approvals].sort((a,b)=>b.period.localeCompare(a.period)).map(r=>row([`${safe(r.period)}${r.date_basis&&r.date_basis!=='exact'?`<small>${safe(r.date_basis)}</small>`:''}`,safe(r.brand||r.product_id),
       safe(regions[r.region]),safe(db.diseases[r.indication_id]||'申请元数据，适应症待核'),safe(r.action_kind),safe(r.application||'—'),
       source(r.source_id,'监管原件')])));
 }
@@ -431,13 +493,12 @@ async function mapPNG(){
   }finally{URL.revokeObjectURL(url);}
 }
 function installEvents(){
-  ['map-view','map-detail','map-disease'].forEach(id=>el(id).addEventListener('change',drawMap));
+  ['map-view','map-level','map-zoom','map-disease'].forEach(id=>el(id).addEventListener('change',drawMap));
   el('map-lane').addEventListener('change',()=>{
     if(selectedNode&&val('map-lane')&&nodes.get(selectedNode).lane!==val('map-lane')){
       selectedNode=null;
       el('node-evidence').innerHTML='<p class="muted">选择一个节点查看证据。</p>';
     }
-    el('map-detail').checked=!!val('map-lane');
     drawMap();
   });
   el('map-reset').addEventListener('click',()=>{
@@ -448,6 +509,18 @@ function installEvents(){
   el('map-svg').addEventListener('click',()=>download('immune-signaling.svg',svgFile(),'image/svg+xml;charset=utf-8'));
   el('map-png').addEventListener('click',()=>mapPNG().catch(err=>{el('load-status').textContent='PNG 导出失败 · '+err.message;}));
   ['matrix-region','matrix-group'].forEach(id=>el(id).addEventListener('change',matrix));
+  ['fixed-endpoint','fixed-visit','fixed-context','fixed-comparator'].forEach(id=>el(id).addEventListener('change',()=>{
+    if(id==='fixed-visit'&&disease==='pso')el('fixed-comparator').value=val('fixed-visit')==='long'?'active_control':'all';
+    el('fixed-detail').replaceChildren();
+    drawFixed();
+  }));
+  el('fixed-csv').addEventListener('click',()=>exportCsv(`immunology-fixed-${disease}.csv`,fixedRows));
+  el('fixed-png').addEventListener('click',()=>imageExport('fixed-plot',`immunology-fixed-${disease}`));
+  ['market-scope','market-metric'].forEach(id=>el(id).addEventListener('change',drawMarket));
+  el('market-csv').addEventListener('click',()=>exportCsv('immunology-sales-by-mechanism.csv',marketRows.map(r=>({
+    ...r,source:db.sources[r.source_id].url,fx_source:r.fx_source_id?db.sources[r.fx_source_id].url:null
+  }))));
+  el('market-png').addEventListener('click',()=>imageExport('market-chart','immunology-sales-by-mechanism'));
   el('readout-group').addEventListener('change',renderReadouts);
   el('readouts-csv').addEventListener('click',()=>exportCsv(`immunology-${disease}-readouts.csv`,readoutRows.map(r=>exportRow(r,'selected',false))));
   el('bench-csv').addEventListener('click',()=>exportCsv(`immunology-${disease}-benchmark.csv`,plotRows));
@@ -461,14 +534,19 @@ function installEvents(){
     if(event.target.dataset.curve){chosenCurves.set(event.target.dataset.curve,event.target.checked);renderBenchmark();}
   });
   el('sales-trends').addEventListener('toggle',()=>{if(el('sales-trends').open)renderSalesTrends();});
-  ['sales-brand','sales-metric'].forEach(id=>el(id).addEventListener('change',renderSalesTrends));
+  ['sales-brand','sales-metric','sales-region'].forEach(id=>el(id).addEventListener('change',event=>{
+    if(event.target.id==='sales-brand')el('sales-region').replaceChildren();
+    renderSalesTrends();
+  }));
   el('sales-csv').addEventListener('click',()=>exportCsv('immunology-product-sales.csv',salesRows));
   el('approval-evidence').addEventListener('toggle',()=>{if(el('approval-evidence').open)showApprovals();});
   el('dosing').addEventListener('toggle',()=>{if(el('dosing').open)renderDosing();});
   el('pipeline').addEventListener('toggle',()=>{if(el('pipeline').open&&!el('pipeline-table').children.length)pipeline();});
   el('source-tables').addEventListener('toggle',()=>{if(el('source-tables').open&&!el('raw-links').children.length)rawSources();});
-  mobile.addEventListener('change',()=>{setMapLanes();drawMap();renderBenchmark();});
+  mobile.addEventListener('change',()=>{setMapLanes();drawMap();drawFixed();drawMarket();renderBenchmark();});
   document.addEventListener('click',event=>{
+    const fixedReadout=event.target.closest('[data-fixed-readout]');
+    if(fixedReadout){comparisonDetail(comparisons.get(fixedReadout.dataset.fixedReadout),el('fixed-detail'));return;}
     const control=event.target.closest('[data-disease],[data-jump-disease],[data-cell],[data-focus-node],[data-jump-node],[data-readout]');
     if(!control)return;
     const x=control.dataset;
@@ -481,6 +559,7 @@ function installEvents(){
     else if(x.focusNode||x.jumpNode){
       const id=x.focusNode||x.jumpNode;
       if(mobile.matches||val('map-lane'))el('map-lane').value=nodes.get(id).lane;
+      if(!db.overview.nodes.some(n=>n.id===id))el('map-level').value='detail';
       selectNode(id);
       if(x.jumpNode)el('signaling').scrollIntoView();
     }else if(x.readout)comparisonDetail(comparisons.get(x.readout),el('readout-detail'));
@@ -501,11 +580,15 @@ async function init(){
   option('map-disease',Object.entries(db.diseases),'ad');
   legend(el('map-legend'));
   installEvents();
-  if(nodes.has(params.get('target')))selectNode(params.get('target'));
+  if(nodes.has(params.get('target'))){
+    if(!db.overview.nodes.some(n=>n.id===params.get('target')))el('map-level').value='detail';
+    selectNode(params.get('target'));
+  }
   else drawMap();
   matrix();
   signalTable();
   sales();
+  drawMarket();
   const products=new Map(db.sales.map(r=>[r.product_id,r.brand]));
   option('sales-brand',[...products],params.get('product')||'dupixent');
   if(products.has(params.get('product')))el('sales-trends').open=true;

@@ -143,4 +143,81 @@ export async function verifyImmunology(page,url,check){
     await page.setViewportSize({width:1280,height:850});
     return 'Single mobile lane and Sanofi Q3 2026 sales';
   },true);
+  await check('Immunology overview and detailed map geometry',async()=>{
+    await page.setViewportSize({width:1480,height:1000});
+    await page.goto(url(path).href);
+    await page.locator('#immune-map [data-node=il4]').waitFor();
+    const mustInclude=['il4','il13','il4ra','il4-type1','il4-type2','il12p35','il12p40','il23p19','il23r','tyk2','th17-cell','innate17','il17af','tnfa','il2r','treg-cell','costim-off'];
+    assert(mustInclude.every(n=>db.overview.nodes.some(x=>x.id===n)),'Missing critical node');
+    for(const [level,count,edges] of [['overview',40,36],['detail',87,97]]){
+      await page.selectOption('#map-level',level);
+      const report=await page.locator('#immune-map svg').evaluate(svg=>{
+        const nodes=[...svg.querySelectorAll('[data-node]')];
+        const edges=[...svg.querySelectorAll('[data-edge]')];
+        const boxes=nodes.map(g=>g.querySelector('rect').getBBox());
+        const overflow=nodes.flatMap((g,i)=>[...g.querySelectorAll('text')].filter(t=>{
+          const box=boxes[i],b=t.getBBox(),pad=1;
+          return b.x<box.x-pad||b.y<box.y-pad||b.x+b.width>box.x+box.width+pad||b.y+b.height>box.y+box.height+pad;
+        }).map(t=>t.textContent));
+        const bad=edges.filter(edge=>{
+          const points=[...edge.getAttribute('d').matchAll(/[ML]([\d.]+) ([\d.]+)/g)].map(([,x,y])=>[Number(x),Number(y)]);
+          if(points.length<2)return true;
+          return points.slice(1).some(([x,y],i)=>{
+            const [a,b]=points[i],e=.1;
+            if(a===x)return boxes.some(r=>x>r.x+e&&x<r.x+r.width-e&&Math.max(y,b)>r.y+e&&Math.min(y,b)<r.y+r.height-e);
+            if(b===y)return boxes.some(r=>y>r.y+e&&y<r.y+r.height-e&&Math.max(x,a)>r.x+e&&Math.min(x,a)<r.x+r.width-e);
+            return true;
+          });
+        }).map(e=>e.dataset.edge);
+        return {nodeCount:nodes.length,edgeCount:edges.length,overflow,bad};
+      });
+      assert(report.nodeCount===count&&report.edgeCount===edges&&report.overflow.length===0&&report.bad.length===0,
+        'Map geometry differs: '+JSON.stringify(report));
+    }
+    await page.selectOption('#map-level','overview');
+    assert(await page.locator('[data-edge="ctla4-immune--costim-off"][data-relation="suppression"]').count()===1,
+      'CTLA-4 must inhibit positive CD28 costimulation');
+    assert(await page.locator('[data-edge="il17af--tnfa"]:not([marker-end])').count()===1,'Synergy cannot imply activation direction');
+    assert(await page.locator('[data-node=il4ra] [data-drug-label]').count()>0,'Representative therapies missing');
+    return '40/36 and 87/97; zero intersections and overflowing labels';
+  },true);
+  await check('Immunology report visits, archived analysis and actual ECLIPSE arms',async()=>{
+    await page.waitForFunction(()=>document.querySelector('#fixed-plot').data?.length>1);
+    assert(await page.locator('#fixed-visit').inputValue()==='16','AD fixed report did not choose Week 16');
+    assert(await page.locator('#fixed-endpoint').inputValue()==='easi75','AD fixed report default endpoint');
+    assert((await page.locator('#fixed-numbers').textContent()).includes('+36.6 pp'),'Paired difference missing');
+    const archived=db.comparisons.find(r=>r.trial==='Heads Up'&&r.endpoint_id==='easi75'&&r.week===16);
+    assert(archived.formal_test.previous_versions[0].active_pct===71&&archived.formal_test.previous_versions[0].control_pct===61.1,
+      'Superseded analysis arms were not retained');
+    await page.click('[data-disease=pso]');
+    await page.selectOption('#fixed-visit','long');
+    await page.selectOption('#fixed-comparator','active_control');
+    await page.waitForFunction(()=>document.querySelector('#fixed-plot').data?.some(t=>t.name==='主动对照组'));
+    assert((await page.locator('#fixed-numbers').textContent()).includes('W52'),'Missing 52-week active result');
+    await page.waitForFunction(()=>document.querySelector('#benchmark-plot').data?.filter(t=>t.name.includes('ECLIPSE')).length===2);
+    const curves=await page.locator('#benchmark-plot').evaluate(p=>p.data.filter(t=>t.name.includes('ECLIPSE')||t.name.includes('IMMerge'))
+      .map(t=>[t.name,t.mode,t.x]));
+    assert(curves.filter(([n,,x])=>n.includes('ECLIPSE')&&x.length===15&&x.includes(32)).length===2,'ECLIPSE dual measured curves incomplete');
+    assert(curves.filter(([n,m,x])=>n.includes('IMMerge')&&m==='markers'&&x.length===2).length===2,'IMMerge landmarks joined or missing');
+    await page.click('[data-disease=uc]');
+    await page.waitForFunction(()=>document.querySelector('#fixed-plot').data?.[0]?.x.length===3);
+    return 'AD pair, both ECLIPSE arms, observed IMMerge landmarks and three week-12 UC comparisons';
+  },true);
+  await check('Immunology regional approvals and like-for-like market history',async()=>{
+    assert(new Set(db.approvals.filter(r=>r.region==='CN').map(r=>r.product_id)).size>=10,'China coverage insufficient');
+    const host=page.locator('#market-chart');
+    await page.waitForFunction(()=>document.querySelector('#market-chart').data?.length>=5);
+    const state=await host.evaluate(p=>p.data.map(t=>[t.name,t.x,t.y]));
+    const [names,periods]=[state.map(x=>x[0]),state[0][1]];
+    assert(new Set(names).size===5&&periods.at(-1)==='2026Q3','Unexpected core basket');
+    assert(periods.length>=20&&periods.slice(1).every((q,i)=>Number(q.slice(0,4))*4+Number(q.slice(-1))-
+      Number(periods[i].slice(0,4))*4-Number(periods[i].slice(-1))===1),'Quarter missing in core basket');
+    await page.selectOption('#market-scope','type2');
+    await page.waitForFunction(()=>document.querySelector('#market-chart').data?.length===2);
+    assert(!await host.evaluate(p=>p.data.some(t=>t.name==='TSLP')),'Partial AZ Tezspire revenue incorrectly included');
+    await page.selectOption('#market-scope','core');
+    assert((await page.locator('#market-note').getByRole('link',{name:'ECB 汇率原件'}).getAttribute('href')).includes('ecb.europa.eu'),
+      'Missing official exchange-rate source');
+    return periods[0]+'–'+periods.at(-1)+' shared coverage and separate China approvals';
+  },true);
 }

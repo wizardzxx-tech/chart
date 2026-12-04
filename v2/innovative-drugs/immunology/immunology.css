@@ -20,7 +20,8 @@ main button:hover,main button[aria-pressed=true]{background:#e7f2f3;border-color
 .section-heading .toolbar{flex-shrink:0}
 .map-toolbar{margin-bottom:10px}
 #immune-map{border:1px solid var(--ii-border);border-radius:5px;background:white}
-#immune-map svg{display:block;width:100%;height:auto}
+#immune-map{overflow:auto}
+#immune-map svg{display:block;width:var(--map-scale,100%);height:auto;max-width:none}
 #immune-map .node{cursor:pointer}
 #immune-map .node:focus rect,#immune-map .node:hover rect{stroke:#1e6470;stroke-width:2}
 .legend{display:flex;flex-wrap:wrap;gap:7px 14px;color:var(--ii-muted);font-size:12px;margin:6px 0 10px}

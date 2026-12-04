@@ -79,3 +79,28 @@ class ImmunologyEvidenceTest(unittest.TestCase):
         self.assertEqual({r["company_id"] for r in dup}, {"sanofi"})
         self.assertEqual(sum(r["million"] for r in dup if r["region"] != "world"), 5687)
         self.assertEqual(next(r for r in dup if r["region"] == "world")["reported_yoy"], 36.8)
+
+    def test_dual_arm_eclipse_visits_and_immerge_landmarks(self):
+        curves = self.ids["responder_curves"]
+        visits = curves["eclipse-pasi90"]["comparison_ids"]
+        self.assertEqual(len(visits), 15)
+        comparison = self.ids["immunology_comparisons"][next(v for v in visits if v.endswith("/32"))]
+        results = self.ids["trial_results"]
+        self.assertTrue(all(results[comparison[f"{group}_result_id"]]["week"] == 32
+                            for group in ("active", "control")))
+        self.assertEqual(curves["immerge-pasi90"]["observation_type"], "landmarks")
+        self.assertEqual([int(v.rsplit("/", 1)[1]) for v in curves["immerge-pasi90"]["comparison_ids"]], [16, 52])
+
+    def test_pharma_sales_consecutive_and_partner_scope(self):
+        rows = [r for r in self.ids["product_sales"].values() if r.get("topic") == "immunology"]
+        global_quarters = {}
+        for row in rows:
+            if row["value_basis"] == "net_product_sales" and row["window"] == "quarter" and row["region"] == "world":
+                global_quarters.setdefault(row["product_id"], set()).add(row["period"])
+        for product in ("humira", "rinvoq", "skyrizi", "dupixent", "cosentyx"):
+            periods = sorted(global_quarters[product])
+            ordinals = [int(p[:4]) * 4 + int(p[-1]) for p in periods]
+            self.assertEqual(ordinals, list(range(ordinals[0], ordinals[-1] + 1)))
+        vk = {r["region"]: r for r in rows if r["product_id"] == "vyvgart" and r["period"] == "2026Q3"}
+        self.assertEqual((vk["world"]["million"], vk["Greater_China"]["million"]), (1721, 24.1))
+        self.assertNotEqual(vk["world"]["company_id"], vk["Greater_China"]["company_id"])

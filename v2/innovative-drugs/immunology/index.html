@@ -21,7 +21,8 @@
 <div class="toolbar map-toolbar"><label for="map-view">通路视图<select id="map-view"><option value="biology">Biology · 生物学</option><option value="drug">Drug · 药物</option><option value="disease">Disease · 适应症</option><option value="signal">Signal transduction · 信号转导</option></select></label>
 <label for="map-lane">机制泳道<select id="map-lane"></select></label>
 <label id="map-disease-control" hidden for="map-disease">疾病<select id="map-disease"></select></label>
-<label class="check"><input id="map-detail" type="checkbox"> 展开受体、反馈及跨通路关系</label></div>
+<label for="map-level">图谱层级<select id="map-level"><option value="overview">Overview Map · 总览</option><option value="detail">Detailed Mechanism · 详细机制</option></select></label>
+<label for="map-zoom">放大<select id="map-zoom"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label></div>
 <div id="map-legend" class="legend" aria-label="关系线图例"></div>
 <div id="immune-map" aria-live="off" aria-label="免疫通路图"></div>
 <div class="toolbar with-meta"><span class="muted" id="map-count"></span><button type="button" id="map-svg">SVG</button><button type="button" id="map-png">高清 PNG</button><button type="button" id="map-reset">清除高亮</button></div>
@@ -39,10 +40,24 @@
 <section id="clinical"><h2>疾病研究</h2>
 <nav class="toolbar disease-nav" aria-label="疾病研究">
 <button type="button" data-disease="ad" aria-pressed="true">AD · 特应性皮炎</button>
-<button type="button" data-disease="pso" aria-pressed="false">PsO · 银屑病</button></nav>
+<button type="button" data-disease="pso" aria-pressed="false">PsO · 银屑病</button>
+<button type="button" data-disease="uc" aria-pressed="false">UC · 溃疡性结肠炎</button></nav>
 <section id="readouts" class="panel"><div class="section-heading"><div><h3>关键临床结果</h3><p class="muted">精选随机试验，按人群与背景治疗解读。点开试验查看分析口径、给药及已入库安全性。</p></div>
 <div class="toolbar"><label for="readout-group">归组<select id="readout-group"><option value="setting">按人群与方案</option><option value="asset">按药物</option></select></label><button type="button" id="readouts-csv">下载 CSV</button></div></div>
 <div id="readout-table"></div><div id="readout-detail" aria-live="polite"></div></section>
+
+<section id="fixed-report" class="panel"><div class="section-heading"><div>
+<h3>固定周数疗效比较</h3>
+<p id="fixed-description" class="muted">每条结果对应同一试验内的两组人群。不同试验、背景治疗与统计口径可分别查看。</p></div>
+<div class="toolbar"><button type="button" id="fixed-csv">下载 CSV</button><button type="button" id="fixed-png">高清 PNG</button></div></div>
+<div class="toolbar">
+<label for="fixed-endpoint">终点<select id="fixed-endpoint"></select></label>
+<label for="fixed-visit">访视<select id="fixed-visit"></select></label>
+<label for="fixed-context">背景治疗<select id="fixed-context"></select></label>
+<label for="fixed-comparator">对照<select id="fixed-comparator"><option value="placebo">安慰剂</option><option value="active_control">主动药对照</option><option value="all">全部</option></select></label>
+</div>
+<div id="fixed-plot" class="research-plot" aria-label="固定周数双组疗效比较图"></div>
+<p id="fixed-status" class="muted" aria-live="polite"></p><div id="fixed-detail"></div><details><summary>双组数值与差值</summary><div id="fixed-numbers"></div></details></section>
 
 <section id="benchmark" class="panel"><div class="section-heading"><div><h3 id="benchmark-title">疗效参照图</h3><p id="benchmark-note" class="muted"></p></div>
 <div class="toolbar"><button type="button" id="bench-csv">下载 CSV</button><button type="button" id="bench-png">高清 PNG</button></div></div>
@@ -69,13 +84,22 @@
 <div id="dosing-plot" class="research-plot"></div><div id="dosing-table"></div></details>
 <details id="withdrawal" class="panel" hidden><summary>停药与维持证据</summary><div id="withdrawal-table"></div></details>
 </section>
-<section id="sales"><h2>产品净销售额</h2><div class="panel"><p class="muted">企业披露原币，覆盖各产品合并适应症。合作方利润分成及授权收入排除。同比保留企业的报告值与固定汇率值。</p><div id="sales-table"></div><details id="sales-trends"><summary>产品历史与地区拆分</summary>
+<section id="sales"><h2>产品净销售额</h2><div class="panel"><p class="muted">企业披露原币，覆盖各产品合并适应症。合作方利润分成及授权收入排除。同比保留企业的报告值与固定汇率值。</p><div id="sales-table"></div>
+<section id="market-history" aria-label="自免技术路线销售历史"><div class="section-heading sales-mechanisms"><div><h3>自免技术路线销售历史</h3>
+<p class="muted">样本产品全球净销售额，按机制合计。组合只显示各产品均有同季披露的期间。</p></div>
+<div class="toolbar"><button type="button" id="market-csv">下载 CSV</button><button type="button" id="market-png">高清 PNG</button></div></div>
+<div class="toolbar">
+<label for="market-scope">固定样本<select id="market-scope"><option value="core">跨机制核心产品</option><option value="type2">Type 2 炎症</option></select></label>
+<label for="market-metric">指标<select id="market-metric"><option value="amount">美元净销售额</option><option value="share">样本销售份额</option></select></label>
+</div><div id="market-chart" class="research-plot"></div><p id="market-note" class="muted"></p></section>
+<details id="sales-trends"><summary>产品历史与地区拆分</summary>
 <div class="toolbar"><label for="sales-brand">产品<select id="sales-brand"></select></label>
-<label for="sales-metric">指标<select id="sales-metric"><option value="growth">报告同比</option><option value="absolute">单季原币净销售额</option><option value="ttm">TTM 原币净销售额</option></select></label>
+<label for="sales-region">地区或披露范围<select id="sales-region"></select></label>
+<label for="sales-metric">指标<select id="sales-metric"><option value="growth">报告同比</option><option value="absolute">单季原币净销售额</option><option value="absolute-usd">单季美元净销售额</option><option value="ttm">TTM 原币净销售额</option><option value="launch">上市初期季度放量</option><option value="biosimilar">生物类似药竞争前后</option></select></label>
 <button type="button" id="sales-csv">下载 CSV</button></div>
-<div class="research-plot" id="sales-plot"></div><div id="sales-history"></div></details></div></section>
+<p id="sales-reference" class="muted"></p><div class="research-plot" id="sales-plot"></div><div id="sales-history"></div></details></div></section>
 <section id="sources"><h2>原始数据与来源</h2>
-<details id="source-tables" class="panel"><summary>共享数据表与统计定义</summary><div id="raw-links" class="toolbar"></div><div id="definitions"></div><p class="muted">疾病报告首批选择特应性皮炎与银屑病，其他疾病的图谱或审批条目是已收录证据。图中多条曲线跨试验展示，正式比较以各试验自身的设计和检验为准。</p></details>
+<details id="source-tables" class="panel"><summary>共享数据表与统计定义</summary><div id="raw-links" class="toolbar"></div><div id="definitions"></div><p class="muted">疾病报告覆盖特应性皮炎、银屑病及首批溃疡性结肠炎诱导期试验，其他疾病的图谱或审批条目是已收录证据。图中多条曲线跨试验展示，正式比较以各试验自身的设计和检验为准。</p></details>
 <details id="pipeline" class="panel"><summary>临床试验登记与覆盖</summary><div id="pipeline-table"></div></details>
 <details id="approval-evidence" class="panel"><summary>监管审批动作</summary><div id="approvals-table"></div></details>
 </section>

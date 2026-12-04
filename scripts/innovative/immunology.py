@@ -145,6 +145,9 @@ def view(ids, now, layout):
     extra = [*comparisons.values(), *sales, *approvals, *trials, *(x for group in output.values() for x in group)]
     required_sources.update(x["source_id"] for x in extra if x.get("source_id"))
     required_sources.update(r["source_id"] for r in layout["signals"])
+    if fx_source := layout.get("commercial", {}).get("fx_source_id"):
+        required_sources.add(fx_source)
+    required_sources.update(row["source_id"] for row in layout.get("commercial", {}).get("biosimilar", {}).values())
     return {**output, **layout, "as_of": now.isoformat(), "diseases": diseases, "comparisons": list(comparisons.values()),
             "molecules": {k: {**r, "company": ids["companies"][r["company_id"]]["name"]}
                           for k, r in ids["molecules"].items() if r.get("topic") == "immunology"},

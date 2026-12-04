@@ -36,7 +36,8 @@ class InnovativeDataTests(unittest.TestCase):
         sales=self.rows["product_sales"]
         for name,total in (("novo",60895),("lilly",17163)):
             quarter=[r for r in sales.values() if r["company_id"]==name and r["period"]=="2026Q3"
-                     and r["region"]=="world" and r["window"]=="quarter" and r["basis"]=="reported"]
+                     and r["region"]=="world" and r["window"]=="quarter" and r["basis"]=="reported"
+                     and self.rows["products"][r["product_id"]].get("topic") not in {"immunology", "oncology"}]
             self.assertEqual(sum(r["million"] for r in quarter),total)
         item=sales["lilly/mounjaro/world/2026Q3/quarter/reported"]
         us=sales["lilly/mounjaro/us/2026Q3/quarter/reported"]["million"]
