@@ -15469,6 +15469,38 @@
       "topic": "innovative-drugs",
       "first_seen": "2026-12-03T23:26:25+00:00",
       "status": "open"
+    },
+    "f01e59f45318d50d431e5eb6": {
+      "title": "A Study to Assess Targeted Therapies for Treatment of Adults With Moderate to Severe Psoriasis",
+      "published": "2026-11-12",
+      "period": "2026-11-12",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT07933536",
+      "indicators": "自免新登记、药物及适应症",
+      "featured_review_candidate": false,
+      "immunology_indications": [
+        "pso"
+      ],
+      "dataset_checksum": "4104b5aa153512b931ba3cbc434454144f6663be8a51073bf841056a15347291",
+      "dataset_id": "innovative.immunology-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-04T08:14:16+00:00",
+      "status": "open"
+    },
+    "53ea9aaaa118115f01da0c3c": {
+      "title": "A Study to Evaluate the Efficacy and Safety of Bimekizumab in Chinese Adult Study Participants With Moderate to Severe Plaque Psoriasis",
+      "published": "2026-11-18",
+      "period": "2026-11-18",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT06011733",
+      "indicators": "自免随机组应答、安全性与分析人群",
+      "featured_review_candidate": true,
+      "immunology_indications": [
+        "pso"
+      ],
+      "dataset_checksum": "0b47698b8c4124326df7d93829d4e83ea4837981f1a98c7fb205b2950916c18b",
+      "dataset_id": "innovative.immunology-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-04T08:14:16+00:00",
+      "status": "open"
     }
   }
 }
