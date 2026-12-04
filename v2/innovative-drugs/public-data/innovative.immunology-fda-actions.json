@@ -1,6 +1,6 @@
 {
   "dataset_id": "innovative.immunology-fda-actions",
-  "updated_at": "2026-12-04T08:14:16+00:00",
+  "updated_at": "2026-12-04T10:31:32+00:00",
   "source_files": [
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22ABROCITINIB%22&limit=100&skip=0",
@@ -13,6 +13,12 @@
       "sha256": "4a64f8bbefed7859ed075662cc447aa0692b48e730c9a73fc198e502c43ff1c6",
       "bytes": 55069,
       "etag": "W/\"d71d-rrfQHP/1fvHINg0aIp6BsEePWYg\""
+    },
+    {
+      "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22BRODALUMAB%22&limit=100&skip=0",
+      "sha256": "0c501bcba5c88c1699cf22a8e22a9b20efaac7b05655d9278725dac0b96baa80",
+      "bytes": 10520,
+      "etag": "W/\"2918-A+Pc0e1Z0N8QbJCBxpbOlPxn0jI\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22DEUCRAVACITINIB%22&limit=100&skip=0",
@@ -31,6 +37,12 @@
       "sha256": "6812d6f1c8f3880bcb8044235d290244d0a3d339322401dd2c3d3b4c2a13a691",
       "bytes": 15970,
       "etag": "W/\"3e62-T4k6z4i1fGgg9grlx2quYiR1Xuo\""
+    },
+    {
+      "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22IXEKIZUMAB%22&limit=100&skip=0",
+      "sha256": "a8d13edc40bc49492dd73a1f2b716a3c0a8d6228815dee2afe8e389b86bad551",
+      "bytes": 15008,
+      "etag": "W/\"3aa0-ccn3ePYP4gblXB/W4zMJIhuUTp4\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22SECUKINUMAB%22&limit=100&skip=0",
@@ -70,9 +82,9 @@
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22RISANKIZUMAB-RZAA%22&limit=100&skip=0",
-      "sha256": "453e9584091ffa5fa1dfca656dca6717e95d8b4fc08f14d9e33022f4fd11f786",
+      "sha256": "4d7b6406a1368d0289284418af2c863ebdb5e9f83c6020605b491c51f6df52e1",
       "bytes": 36189,
-      "etag": "W/\"8d5d-Y9xggm9Y8hp253Wq1elfkysxbbE\""
+      "etag": "W/\"8d5d-3f3faZwZU0IJzMKh132xMBygqj4\""
     }
   ],
   "records": [
@@ -542,6 +554,37 @@
       }
     },
     {
+      "id": "BLA125521/ORIG/1/2016-03-22",
+      "period": "2016-03-22",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125521/ORIG/1/2016-03-22",
+        "application": "BLA125521",
+        "submission": "1",
+        "period": "2016-03-22",
+        "source_id": "612e197a0f706fae4578",
+        "brand": "TALTZ",
+        "product_id": "taltz",
+        "molecule_ids": [
+          "ixekizumab"
+        ],
+        "region": "US",
+        "action_kind": "initial",
+        "category": "labelled brand",
+        "scope": "Type 1 - New Molecular Entity",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "612e197a0f706fae4578",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+        "title": "Drugs@FDA BLA125521",
+        "sha256": "75d0ecd7a7362204b88ca8e2c5cf10bc8b24d6c0daf0b2c849007bea381a0a2e",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
       "id": "BLA125057/SUPPL/397/2016-06-30",
       "period": "2016-06-30",
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125057",
@@ -661,6 +704,37 @@
         "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125261",
         "title": "Drugs@FDA BLA125261",
         "sha256": "2fd73c8d7f60fc335f587857b50ad7ab9ab978275d199481353f770cb5ad915c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA761032/ORIG/1/2017-02-15",
+      "period": "2017-02-15",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA761032/ORIG/1/2017-02-15",
+        "application": "BLA761032",
+        "submission": "1",
+        "period": "2017-02-15",
+        "source_id": "13a3d1c7f84a7f10d517",
+        "brand": "SILIQ",
+        "product_id": "siliq",
+        "molecule_ids": [
+          "brodalumab"
+        ],
+        "region": "US",
+        "action_kind": "initial",
+        "category": "labelled brand",
+        "scope": "Type 1 - New Molecular Entity",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "13a3d1c7f84a7f10d517",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+        "title": "Drugs@FDA BLA761032",
+        "sha256": "6816001515fcc9c7ce59c7e0071c32278b6bd74b7d15f483b0ee969a93a07796",
         "kind": "fda_registry",
         "locator": "Drugs@FDA application submission metadata"
       }
@@ -790,6 +864,68 @@
       }
     },
     {
+      "id": "BLA761032/SUPPL/1/2017-06-08",
+      "period": "2017-06-08",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA761032/SUPPL/1/2017-06-08",
+        "application": "BLA761032",
+        "submission": "1",
+        "period": "2017-06-08",
+        "source_id": "13a3d1c7f84a7f10d517",
+        "brand": "SILIQ",
+        "product_id": "siliq",
+        "molecule_ids": [
+          "brodalumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "REMS",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "13a3d1c7f84a7f10d517",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+        "title": "Drugs@FDA BLA761032",
+        "sha256": "6816001515fcc9c7ce59c7e0071c32278b6bd74b7d15f483b0ee969a93a07796",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA125521/SUPPL/3/2017-07-05",
+      "period": "2017-07-05",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125521/SUPPL/3/2017-07-05",
+        "application": "BLA125521",
+        "submission": "3",
+        "period": "2017-07-05",
+        "source_id": "612e197a0f706fae4578",
+        "brand": "TALTZ",
+        "product_id": "taltz",
+        "molecule_ids": [
+          "ixekizumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "612e197a0f706fae4578",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+        "title": "Drugs@FDA BLA125521",
+        "sha256": "75d0ecd7a7362204b88ca8e2c5cf10bc8b24d6c0daf0b2c849007bea381a0a2e",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
       "id": "BLA761061/ORIG/1/2017-07-13",
       "period": "2017-07-13",
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761061",
@@ -878,6 +1014,37 @@
         "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125261",
         "title": "Drugs@FDA BLA125261",
         "sha256": "2fd73c8d7f60fc335f587857b50ad7ab9ab978275d199481353f770cb5ad915c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA125521/SUPPL/4/2017-12-01",
+      "period": "2017-12-01",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125521/SUPPL/4/2017-12-01",
+        "application": "BLA125521",
+        "submission": "4",
+        "period": "2017-12-01",
+        "source_id": "612e197a0f706fae4578",
+        "brand": "TALTZ",
+        "product_id": "taltz",
+        "molecule_ids": [
+          "ixekizumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "612e197a0f706fae4578",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+        "title": "Drugs@FDA BLA125521",
+        "sha256": "75d0ecd7a7362204b88ca8e2c5cf10bc8b24d6c0daf0b2c849007bea381a0a2e",
         "kind": "fda_registry",
         "locator": "Drugs@FDA application submission metadata"
       }
@@ -976,6 +1143,37 @@
       }
     },
     {
+      "id": "BLA761032/SUPPL/4/2018-01-26",
+      "period": "2018-01-26",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA761032/SUPPL/4/2018-01-26",
+        "application": "BLA761032",
+        "submission": "4",
+        "period": "2018-01-26",
+        "source_id": "13a3d1c7f84a7f10d517",
+        "brand": "SILIQ",
+        "product_id": "siliq",
+        "molecule_ids": [
+          "brodalumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "REMS",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "13a3d1c7f84a7f10d517",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+        "title": "Drugs@FDA BLA761032",
+        "sha256": "6816001515fcc9c7ce59c7e0071c32278b6bd74b7d15f483b0ee969a93a07796",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
       "id": "BLA125261/SUPPL/141/2018-02-16",
       "period": "2018-02-16",
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125261",
@@ -1007,6 +1205,37 @@
       }
     },
     {
+      "id": "BLA125521/SUPPL/11/2018-03-16",
+      "period": "2018-03-16",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125521/SUPPL/11/2018-03-16",
+        "application": "BLA125521",
+        "submission": "11",
+        "period": "2018-03-16",
+        "source_id": "612e197a0f706fae4578",
+        "brand": "TALTZ",
+        "product_id": "taltz",
+        "molecule_ids": [
+          "ixekizumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "612e197a0f706fae4578",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+        "title": "Drugs@FDA BLA125521",
+        "sha256": "75d0ecd7a7362204b88ca8e2c5cf10bc8b24d6c0daf0b2c849007bea381a0a2e",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
       "id": "BLA761055/SUPPL/3/2018-04-10",
       "period": "2018-04-10",
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761055",
@@ -1033,6 +1262,68 @@
         "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761055",
         "title": "Drugs@FDA BLA761055",
         "sha256": "ab1adb854b2df1eb7d03dc72439524fae8b32aeae502a49fe7d164a0fc058958",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA125521/SUPPL/2/2018-04-19",
+      "period": "2018-04-19",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125521/SUPPL/2/2018-04-19",
+        "application": "BLA125521",
+        "submission": "2",
+        "period": "2018-04-19",
+        "source_id": "612e197a0f706fae4578",
+        "brand": "TALTZ",
+        "product_id": "taltz",
+        "molecule_ids": [
+          "ixekizumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": null,
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "612e197a0f706fae4578",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+        "title": "Drugs@FDA BLA125521",
+        "sha256": "75d0ecd7a7362204b88ca8e2c5cf10bc8b24d6c0daf0b2c849007bea381a0a2e",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA125521/SUPPL/9/2018-05-17",
+      "period": "2018-05-17",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125521/SUPPL/9/2018-05-17",
+        "application": "BLA125521",
+        "submission": "9",
+        "period": "2018-05-17",
+        "source_id": "612e197a0f706fae4578",
+        "brand": "TALTZ",
+        "product_id": "taltz",
+        "molecule_ids": [
+          "ixekizumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "612e197a0f706fae4578",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+        "title": "Drugs@FDA BLA125521",
+        "sha256": "75d0ecd7a7362204b88ca8e2c5cf10bc8b24d6c0daf0b2c849007bea381a0a2e",
         "kind": "fda_registry",
         "locator": "Drugs@FDA application submission metadata"
       }
@@ -1157,6 +1448,37 @@
         "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125057",
         "title": "Drugs@FDA BLA125057",
         "sha256": "992ca755c6307b0a61d435b10cba57fab11a5ab961bff0358071af35d56a739b",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA761032/SUPPL/5/2018-10-09",
+      "period": "2018-10-09",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA761032/SUPPL/5/2018-10-09",
+        "application": "BLA761032",
+        "submission": "5",
+        "period": "2018-10-09",
+        "source_id": "13a3d1c7f84a7f10d517",
+        "brand": "SILIQ",
+        "product_id": "siliq",
+        "molecule_ids": [
+          "brodalumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "REMS",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "13a3d1c7f84a7f10d517",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+        "title": "Drugs@FDA BLA761032",
+        "sha256": "6816001515fcc9c7ce59c7e0071c32278b6bd74b7d15f483b0ee969a93a07796",
         "kind": "fda_registry",
         "locator": "Drugs@FDA application submission metadata"
       }
@@ -1472,6 +1794,37 @@
       }
     },
     {
+      "id": "BLA125521/SUPPL/16/2019-08-23",
+      "period": "2019-08-23",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125521/SUPPL/16/2019-08-23",
+        "application": "BLA125521",
+        "submission": "16",
+        "period": "2019-08-23",
+        "source_id": "612e197a0f706fae4578",
+        "brand": "TALTZ",
+        "product_id": "taltz",
+        "molecule_ids": [
+          "ixekizumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "612e197a0f706fae4578",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+        "title": "Drugs@FDA BLA125521",
+        "sha256": "75d0ecd7a7362204b88ca8e2c5cf10bc8b24d6c0daf0b2c849007bea381a0a2e",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
       "id": "BLA125261/SUPPL/152/2019-10-18",
       "period": "2019-10-18",
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125261",
@@ -1720,6 +2073,37 @@
       }
     },
     {
+      "id": "BLA125521/SUPPL/20/2020-03-26",
+      "period": "2020-03-26",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125521/SUPPL/20/2020-03-26",
+        "application": "BLA125521",
+        "submission": "20",
+        "period": "2020-03-26",
+        "source_id": "612e197a0f706fae4578",
+        "brand": "TALTZ",
+        "product_id": "taltz",
+        "molecule_ids": [
+          "ixekizumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "612e197a0f706fae4578",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+        "title": "Drugs@FDA BLA125521",
+        "sha256": "75d0ecd7a7362204b88ca8e2c5cf10bc8b24d6c0daf0b2c849007bea381a0a2e",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
       "id": "BLA125261/SUPPL/153/2020-04-06",
       "period": "2020-04-06",
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125261",
@@ -1808,6 +2192,37 @@
         "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761055",
         "title": "Drugs@FDA BLA761055",
         "sha256": "ab1adb854b2df1eb7d03dc72439524fae8b32aeae502a49fe7d164a0fc058958",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA125521/SUPPL/19/2020-05-29",
+      "period": "2020-05-29",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125521/SUPPL/19/2020-05-29",
+        "application": "BLA125521",
+        "submission": "19",
+        "period": "2020-05-29",
+        "source_id": "612e197a0f706fae4578",
+        "brand": "TALTZ",
+        "product_id": "taltz",
+        "molecule_ids": [
+          "ixekizumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "612e197a0f706fae4578",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+        "title": "Drugs@FDA BLA125521",
+        "sha256": "75d0ecd7a7362204b88ca8e2c5cf10bc8b24d6c0daf0b2c849007bea381a0a2e",
         "kind": "fda_registry",
         "locator": "Drugs@FDA application submission metadata"
       }
@@ -2216,6 +2631,37 @@
       }
     },
     {
+      "id": "BLA761032/SUPPL/8/2021-01-22",
+      "period": "2021-01-22",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA761032/SUPPL/8/2021-01-22",
+        "application": "BLA761032",
+        "submission": "8",
+        "period": "2021-01-22",
+        "source_id": "13a3d1c7f84a7f10d517",
+        "brand": "SILIQ",
+        "product_id": "siliq",
+        "molecule_ids": [
+          "brodalumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "REMS",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "13a3d1c7f84a7f10d517",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+        "title": "Drugs@FDA BLA761032",
+        "sha256": "6816001515fcc9c7ce59c7e0071c32278b6bd74b7d15f483b0ee969a93a07796",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
       "id": "BLA125057/SUPPL/417/2021-02-24",
       "period": "2021-02-24",
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125057",
@@ -2242,6 +2688,37 @@
         "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125057",
         "title": "Drugs@FDA BLA125057",
         "sha256": "992ca755c6307b0a61d435b10cba57fab11a5ab961bff0358071af35d56a739b",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA125521/SUPPL/14/2021-03-10",
+      "period": "2021-03-10",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125521/SUPPL/14/2021-03-10",
+        "application": "BLA125521",
+        "submission": "14",
+        "period": "2021-03-10",
+        "source_id": "612e197a0f706fae4578",
+        "brand": "TALTZ",
+        "product_id": "taltz",
+        "molecule_ids": [
+          "ixekizumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "612e197a0f706fae4578",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+        "title": "Drugs@FDA BLA125521",
+        "sha256": "75d0ecd7a7362204b88ca8e2c5cf10bc8b24d6c0daf0b2c849007bea381a0a2e",
         "kind": "fda_registry",
         "locator": "Drugs@FDA application submission metadata"
       }
@@ -2836,6 +3313,37 @@
       }
     },
     {
+      "id": "BLA125521/SUPPL/23/2022-05-04",
+      "period": "2022-05-04",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125521/SUPPL/23/2022-05-04",
+        "application": "BLA125521",
+        "submission": "23",
+        "period": "2022-05-04",
+        "source_id": "612e197a0f706fae4578",
+        "brand": "TALTZ",
+        "product_id": "taltz",
+        "molecule_ids": [
+          "ixekizumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "612e197a0f706fae4578",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+        "title": "Drugs@FDA BLA125521",
+        "sha256": "75d0ecd7a7362204b88ca8e2c5cf10bc8b24d6c0daf0b2c849007bea381a0a2e",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
       "id": "BLA761055/SUPPL/40/2022-05-20",
       "period": "2022-05-20",
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761055",
@@ -2898,6 +3406,37 @@
       }
     },
     {
+      "id": "BLA761032/SUPPL/10/2022-06-14",
+      "period": "2022-06-14",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA761032/SUPPL/10/2022-06-14",
+        "application": "BLA761032",
+        "submission": "10",
+        "period": "2022-06-14",
+        "source_id": "13a3d1c7f84a7f10d517",
+        "brand": "SILIQ",
+        "product_id": "siliq",
+        "molecule_ids": [
+          "brodalumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "REMS",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "13a3d1c7f84a7f10d517",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+        "title": "Drugs@FDA BLA761032",
+        "sha256": "6816001515fcc9c7ce59c7e0071c32278b6bd74b7d15f483b0ee969a93a07796",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
       "id": "BLA761105/SUPPL/16/2022-06-16",
       "period": "2022-06-16",
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761105",
@@ -2955,6 +3494,37 @@
         "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761262",
         "title": "Drugs@FDA BLA761262",
         "sha256": "61483f7703d9649f0aeadea42b65297b6a30bf37f60c27d084c3d3b71075c782",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA125521/SUPPL/24/2022-07-27",
+      "period": "2022-07-27",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125521/SUPPL/24/2022-07-27",
+        "application": "BLA125521",
+        "submission": "24",
+        "period": "2022-07-27",
+        "source_id": "612e197a0f706fae4578",
+        "brand": "TALTZ",
+        "product_id": "taltz",
+        "molecule_ids": [
+          "ixekizumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "612e197a0f706fae4578",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+        "title": "Drugs@FDA BLA125521",
+        "sha256": "75d0ecd7a7362204b88ca8e2c5cf10bc8b24d6c0daf0b2c849007bea381a0a2e",
         "kind": "fda_registry",
         "locator": "Drugs@FDA application submission metadata"
       }
@@ -3487,6 +4057,37 @@
       }
     },
     {
+      "id": "BLA761032/SUPPL/11/2023-07-19",
+      "period": "2023-07-19",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA761032/SUPPL/11/2023-07-19",
+        "application": "BLA761032",
+        "submission": "11",
+        "period": "2023-07-19",
+        "source_id": "13a3d1c7f84a7f10d517",
+        "brand": "SILIQ",
+        "product_id": "siliq",
+        "molecule_ids": [
+          "brodalumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "REMS",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "13a3d1c7f84a7f10d517",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+        "title": "Drugs@FDA BLA761032",
+        "sha256": "6816001515fcc9c7ce59c7e0071c32278b6bd74b7d15f483b0ee969a93a07796",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
       "id": "BLA125504/SUPPL/54/2023-07-24",
       "period": "2023-07-24",
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125504",
@@ -3575,6 +4176,37 @@
         "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125504",
         "title": "Drugs@FDA BLA125504",
         "sha256": "5f85431147168b208334d6ee806abc790b9b741c38ac0cbda6f112f83d7aa29b",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA125521/SUPPL/28/2023-09-13",
+      "period": "2023-09-13",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125521/SUPPL/28/2023-09-13",
+        "application": "BLA125521",
+        "submission": "28",
+        "period": "2023-09-13",
+        "source_id": "612e197a0f706fae4578",
+        "brand": "TALTZ",
+        "product_id": "taltz",
+        "molecule_ids": [
+          "ixekizumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "612e197a0f706fae4578",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+        "title": "Drugs@FDA BLA125521",
+        "sha256": "75d0ecd7a7362204b88ca8e2c5cf10bc8b24d6c0daf0b2c849007bea381a0a2e",
         "kind": "fda_registry",
         "locator": "Drugs@FDA application submission metadata"
       }
@@ -4355,6 +4987,68 @@
       }
     },
     {
+      "id": "BLA761032/SUPPL/16/2024-07-02",
+      "period": "2024-07-02",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA761032/SUPPL/16/2024-07-02",
+        "application": "BLA761032",
+        "submission": "16",
+        "period": "2024-07-02",
+        "source_id": "13a3d1c7f84a7f10d517",
+        "brand": "SILIQ",
+        "product_id": "siliq",
+        "molecule_ids": [
+          "brodalumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "13a3d1c7f84a7f10d517",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+        "title": "Drugs@FDA BLA761032",
+        "sha256": "6816001515fcc9c7ce59c7e0071c32278b6bd74b7d15f483b0ee969a93a07796",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA761032/SUPPL/14/2024-08-12",
+      "period": "2024-08-12",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA761032/SUPPL/14/2024-08-12",
+        "application": "BLA761032",
+        "submission": "14",
+        "period": "2024-08-12",
+        "source_id": "13a3d1c7f84a7f10d517",
+        "brand": "SILIQ",
+        "product_id": "siliq",
+        "molecule_ids": [
+          "brodalumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "13a3d1c7f84a7f10d517",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+        "title": "Drugs@FDA BLA761032",
+        "sha256": "6816001515fcc9c7ce59c7e0071c32278b6bd74b7d15f483b0ee969a93a07796",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
       "id": "BLA761390/ORIG/1/2024-08-12",
       "period": "2024-08-12",
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761390",
@@ -4443,6 +5137,37 @@
         "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761349",
         "title": "Drugs@FDA BLA761349",
         "sha256": "3117ee08beca914ed482924e5afcd4c30db8b5e9753d1aca1a03d0eaa4d09613",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA125521/SUPPL/32/2024-08-20",
+      "period": "2024-08-20",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA125521/SUPPL/32/2024-08-20",
+        "application": "BLA125521",
+        "submission": "32",
+        "period": "2024-08-20",
+        "source_id": "612e197a0f706fae4578",
+        "brand": "TALTZ",
+        "product_id": "taltz",
+        "molecule_ids": [
+          "ixekizumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "612e197a0f706fae4578",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521",
+        "title": "Drugs@FDA BLA125521",
+        "sha256": "75d0ecd7a7362204b88ca8e2c5cf10bc8b24d6c0daf0b2c849007bea381a0a2e",
         "kind": "fda_registry",
         "locator": "Drugs@FDA application submission metadata"
       }
@@ -6091,6 +6816,37 @@
       }
     },
     {
+      "id": "BLA761032/SUPPL/20/2026-02-27",
+      "period": "2026-02-27",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA761032/SUPPL/20/2026-02-27",
+        "application": "BLA761032",
+        "submission": "20",
+        "period": "2026-02-27",
+        "source_id": "13a3d1c7f84a7f10d517",
+        "brand": "SILIQ",
+        "product_id": "siliq",
+        "molecule_ids": [
+          "brodalumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "REMS",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "13a3d1c7f84a7f10d517",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+        "title": "Drugs@FDA BLA761032",
+        "sha256": "6816001515fcc9c7ce59c7e0071c32278b6bd74b7d15f483b0ee969a93a07796",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
       "id": "BLA761105/SUPPL/42/2026-03-06",
       "period": "2026-03-06",
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761105",
@@ -6551,6 +7307,37 @@
         "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761055",
         "title": "Drugs@FDA BLA761055",
         "sha256": "ab1adb854b2df1eb7d03dc72439524fae8b32aeae502a49fe7d164a0fc058958",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA761032/SUPPL/21/2026-05-07",
+      "period": "2026-05-07",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA761032/SUPPL/21/2026-05-07",
+        "application": "BLA761032",
+        "submission": "21",
+        "period": "2026-05-07",
+        "source_id": "13a3d1c7f84a7f10d517",
+        "brand": "SILIQ",
+        "product_id": "siliq",
+        "molecule_ids": [
+          "brodalumab"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "REMS",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "13a3d1c7f84a7f10d517",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032",
+        "title": "Drugs@FDA BLA761032",
+        "sha256": "6816001515fcc9c7ce59c7e0071c32278b6bd74b7d15f483b0ee969a93a07796",
         "kind": "fda_registry",
         "locator": "Drugs@FDA application submission metadata"
       }

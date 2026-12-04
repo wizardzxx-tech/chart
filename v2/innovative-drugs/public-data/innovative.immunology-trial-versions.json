@@ -1,6 +1,6 @@
 {
   "dataset_id": "innovative.immunology-trial-versions",
-  "updated_at": "2026-12-04T08:14:16+00:00",
+  "updated_at": "2026-12-04T10:31:32+00:00",
   "source_files": [
     {
       "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Dupilumab+OR+REGN668+OR+SAR231893&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=%22Atopic+Dermatitis%22",
@@ -115,6 +115,42 @@
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
       "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Ixekizumab+OR+LY2439821&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "sha256": "5c176edde862f4a7a8e42b727979553c3f5cf16df98d3ca6b89dff1dbdecdbda",
+      "bytes": 2066,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tildrakizumab+OR+MK-3222+OR+SCH+900222&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Brodalumab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=SHR-1819&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=%22Atopic+Dermatitis%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=KT-621&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=%22Atopic+Dermatitis%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Zasocitinib+OR+TAK-279+OR+NDI-034858&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-06%2C2026-12-04%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "sha256": "7a152b15a26912fbcff59c9b701871a7f524317047048f234d7b4d669ff6ba22",
+      "bytes": 10437,
+      "etag": "\"0/0.34.1/mx7dvpmw-gzip\""
     }
   ],
   "records": [
@@ -211,6 +247,64 @@
         "url": "https://clinicaltrials.gov/study/NCT05268107",
         "title": "ClinicalTrials.gov NCT05268107",
         "sha256": "6111e19fc9cc94fc8cb95a7af101b67cba7b32f522790f794d40f9baac7c35fa",
+        "published": "2026-11-16",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07250802/2026-11-16/6e2d3809f1ed6b6a",
+      "period": "2026-11-16",
+      "source": "https://clinicaltrials.gov/study/NCT07250802",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07250802",
+        "registry_ids": [
+          "NCT07250802"
+        ],
+        "protocol": "TAK-279-PsO-3006",
+        "secondary_ids": [
+          "2025-522567-15-00",
+          "jRCT2071250114"
+        ],
+        "title": "A Long-Term Study of Zasocitinib in Children and Teenagers With Plaque Psoriasis",
+        "molecule_ids": [
+          "zasocitinib"
+        ],
+        "sponsor": "Takeda",
+        "indication_ids": [
+          "pso"
+        ],
+        "conditions": [
+          "Plaque Psoriasis"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "China",
+          "Germany",
+          "Italy",
+          "Japan",
+          "Poland",
+          "Spain",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-11-26",
+        "start": "2025-12-04",
+        "primary_completion": "2034-07-03",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-16",
+        "source_id": "7990599eb687665b14f0",
+        "version": "6e2d3809f1ed6b6a03ca60b01cc5416a9c27545ed97766edb3c1f0d4730fcc71",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "7990599eb687665b14f0",
+        "url": "https://clinicaltrials.gov/study/NCT07250802",
+        "title": "ClinicalTrials.gov NCT07250802",
+        "sha256": "6e2d3809f1ed6b6a03ca60b01cc5416a9c27545ed97766edb3c1f0d4730fcc71",
         "published": "2026-11-16",
         "kind": "registry",
         "locator": "protocolSection (selected fields)"
@@ -393,6 +487,59 @@
         "url": "https://clinicaltrials.gov/study/NCT05735483",
         "title": "ClinicalTrials.gov NCT05735483",
         "sha256": "0f4f0ab0c02353361b089245cbd7027b073614161fa61e4be4187e4a4f9f3b26",
+        "published": "2026-11-24",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06857942/2026-11-24/e8912b425a4ca836",
+      "period": "2026-11-24",
+      "source": "https://clinicaltrials.gov/study/NCT06857942",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06857942",
+        "registry_ids": [
+          "NCT06857942"
+        ],
+        "protocol": "27319",
+        "secondary_ids": [
+          "I1F-MC-RHDD"
+        ],
+        "title": "A Study to Investigate the Effectiveness of Tirzepatide (LY3298176) Following Initiation of Ixekizumab (LY2439821) in Participants With Moderate-to-Severe Plaque PsO and Obesity or Overweight in Clinical Practice (TOGETHER AMPLIFY-PsO)",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "pso",
+          "obesity"
+        ],
+        "conditions": [
+          "Psoriasis",
+          "Overweight or Obesity"
+        ],
+        "phases": [
+          "PHASE4"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-03-05",
+        "start": "2025-03-19",
+        "primary_completion": "2028-05",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-24",
+        "source_id": "4dae1e35fc7ad731a7fd",
+        "version": "e8912b425a4ca8364e665f009a2822b282813d1f5f35af07ad806d33ff408136",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "4dae1e35fc7ad731a7fd",
+        "url": "https://clinicaltrials.gov/study/NCT06857942",
+        "title": "ClinicalTrials.gov NCT06857942",
+        "sha256": "e8912b425a4ca8364e665f009a2822b282813d1f5f35af07ad806d33ff408136",
         "published": "2026-11-24",
         "kind": "registry",
         "locator": "protocolSection (selected fields)"
