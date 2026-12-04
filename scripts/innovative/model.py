@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import unicodedata
+from innovative.immunology import IMMUNOLOGY_TABLES, evidence, merged, validate_immunology
 from innovative.oncology import ONCOLOGY_TABLES, validate_oncology
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,6 +28,7 @@ TABLES = {
     "catalysts": {"trial_id": "trials", "molecule_id": "molecules"},
     "sources": {},
     **ONCOLOGY_TABLES,
+    **IMMUNOLOGY_TABLES,
 }
 
 
@@ -47,10 +49,10 @@ def source(url, title, *, raw=None, published=None, period=None, kind="primary",
 
 def read(name):
     path = DATA / f"{name}.json"
-    payload = json.loads(path.read_text())
-    if "parts" in payload:
-        return [r for part in payload["parts"] for r in json.loads(path.with_name(part).read_text())["records"]]
-    return payload["records"]
+    payload = json.loads(path.read_text()) if path.is_file() else {"records": []}
+    records = ([r for part in payload["parts"] for r in json.loads(path.with_name(part).read_text())["records"]]
+               if "parts" in payload else payload["records"])
+    return merged(records, evidence(DATA).get(name, ()))
 
 
 def write(name, rows):
@@ -80,7 +82,7 @@ def validate(db):
     alias_index(db["molecules"])
     registry_ids = set()
     for name, links in TABLES.items():
-        for row in db[name]:
+        for row in db.get(name, ()):
             for field, table in {**links, "source_id": "sources", "fx_source_id": "sources",
                                  "status_source_id": "sources", "baseline_source_id": "sources",
                                  "development_source_id": "sources"}.items():
@@ -109,4 +111,5 @@ def validate(db):
                 if row["origin"] == "digitized" and (not row.get("locator") or row.get("error_pp") is None):
                     raise ValueError(f"Digitized point is missing figure coordinates or error for {row['id']}")
     validate_oncology(by_id)
+    validate_immunology(by_id)
     return by_id

@@ -9,6 +9,7 @@ CT_API = "https://clinicaltrials.gov/api/v2"
 ACTIVE = {"RECRUITING", "ACTIVE_NOT_RECRUITING", "NOT_YET_RECRUITING", "ENROLLING_BY_INVITATION"}
 ONCOLOGY_CONDITIONS = {"nsclc": "NSCLC", "tnbc": '"Triple Negative Breast Cancer"',
                       "urothelial": '"Urothelial Carcinoma"', "sclc": '"Small Cell Lung Cancer"'}
+IMMUNOLOGY_CONDITIONS = {"ad": '"Atopic Dermatitis"', "pso": '"Plaque Psoriasis" OR "Psoriasis"'}
 FIELDS = ("NCTId,BriefTitle,OverallStatus,Phase,LeadSponsorName,OrgStudyId,SecondaryId,Condition,"
           "InterventionName,InterventionOtherName,StartDate,PrimaryCompletionDate,PrimaryCompletionDateType,"
           "StudyFirstPostDate,LastUpdatePostDate,LocationCountry,StudyType")
@@ -56,6 +57,8 @@ def indication(conditions):
     text = " ".join(conditions).lower()
     names = []
     for identifier, pattern in (
+        ("ad", r"atopic dermatitis|atopic eczema"),
+        ("pso", r"\bpsoriasis\b"),
         ("obesity", r"obes|overweight|weight management"),
         ("t2d", r"type\s*(?:2|ii)\s+diabetes|diabetes mellitus, type 2|t2d"),
         ("cvd", r"cardiovascular|heart failure|coronary|atheroscler"),

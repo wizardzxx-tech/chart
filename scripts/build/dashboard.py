@@ -244,12 +244,13 @@ def innovative_indicators(site):
     base = site / "v2/innovative-drugs/data"
     products = {r["id"]:r for r in table(base/"products.json")}
     selected = defaultdict(list)
+    sources = {r["id"]:r["url"] for r in table(base/"sources.json")}
     for r in table(base/"product_sales.json"):
-        if ((r["product_id"] in ("wegovy","mounjaro","zepbound") or r.get("topic")=="oncology") and r["region"]=="world"
+        if ((r["product_id"] in ("wegovy","mounjaro","zepbound") or r.get("topic") in {"oncology","immunology"}) and r["region"]=="world"
                 and r["window"]=="quarter" and r["basis"]=="reported" and r.get("income_type","product")=="product"):
-            selected[(r["product_id"],r["currency"])].append(point(r["period"],r["million"],r["source"],confidence=1,
+            selected[(r["product_id"],r["currency"])].append(point(r["period"],r["million"],r.get("source") or sources[r["source_id"]],confidence=1,
                 yoy=r.get("reported_yoy"),yoy_kind="公司公布同比" if r.get("reported_yoy") is not None else None))
-    return [series(("oncology-sales/" if products[pid].get("topic")=="oncology" else "drug-sales/")+pid,products[pid]["name"]+" · 全球产品收入",currency+" 百万","季度",
+    return [series(({"oncology":"oncology-sales/","immunology":"immunology-sales/"}.get(products[pid].get("topic"),"drug-sales/"))+pid,products[pid]["name"]+" · 全球产品收入",currency+" 百万","季度",
                    "公司财报报告口径 · 已核实披露", "innovative-drugs", points,comparable=True)
             for (pid,currency),points in sorted(selected.items())]
 

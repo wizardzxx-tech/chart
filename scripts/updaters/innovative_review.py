@@ -5,23 +5,28 @@ from urllib.parse import urlencode
 from bs4 import BeautifulSoup
 
 from innovative.model import alias_index, digest, read
-from innovative.registry import CT_API, ONCOLOGY_CONDITIONS, indication, normalize, pages, params, terms, watch_conditions
+from innovative.registry import CT_API, IMMUNOLOGY_CONDITIONS, ONCOLOGY_CONDITIONS, indication, normalize, pages, params, terms, watch_conditions
 from innovative.sales import LILLY
 from updaters.http import SourceUnavailable
 
 
-def oncology_notices(http,start,end):
+def clinical_notices(http,start,end,topic="oncology"):
     since=max(start,(date.fromisoformat(end)-timedelta(days=28)).isoformat())
-    scope=[m for m in read("molecules") if watch_conditions(m) and
-           (m.get("watch_indications") or m["mechanism"] not in {"pd1","pdl1","ctla4"})]
+    if topic=="immunology":
+        conditions=IMMUNOLOGY_CONDITIONS
+        scope=[m for m in read("molecules") if m.get("watch_immunology")]
+    else:
+        conditions=ONCOLOGY_CONDITIONS
+        scope=[m for m in read("molecules") if watch_conditions(m) and
+               (m.get("watch_indications") or m["mechanism"] not in {"pd1","pdl1","ctla4"})]
     notices={}
     failures=[]
     successful=0
     for m in scope:
         try:
-            watched=watch_conditions(m)
+            watched=set(m["watch_immunology"]) if topic=="immunology" else watch_conditions(m)
             query=params(terms(m))
-            query["query.cond"]=" OR ".join(ONCOLOGY_CONDITIONS[k] for k in sorted(watched))
+            query["query.cond"]=" OR ".join(conditions[k] for k in sorted(watched))
             query["query.term"]+=f" AND AREA[LastUpdatePostDate]RANGE[{since},{end}]"
             query["fields"]+=",ResultsFirstPostDate,ResultsFirstSubmitDate"
             for page in pages(http,query):
@@ -46,21 +51,26 @@ def oncology_notices(http,start,end):
                     publish_day=protocol["statusModule"]["lastUpdatePostDateStruct"]["date"]
                     # Hash content relevant to independent evidence review, excluding availability timestamps.
                     partial=record.get("resultsSection") if has_results else record["protocolSection"]
+                    indicators=("自免随机组应答、安全性与分析人群" if has_results else "自免新登记、药物及适应症") if topic=="immunology" else ("肿瘤组间结果、数据截止日及统计层级" if has_results else "肿瘤新登记、方案及治疗场景")
                     notices[nct]={"title":p["identificationModule"]["briefTitle"],"published":publish_day,"period":publish_day,
-                        "url":endpoint,"indicators":"肿瘤组间结果、数据截止日及统计层级" if has_results else "肿瘤新登记、方案及治疗场景",
-                        "featured_review_candidate":bool(phase_iii),"oncology_indications":sorted(indications),
+                        "url":endpoint,"indicators":indicators,
+                        "featured_review_candidate":bool(phase_iii),f"{topic}_indications":sorted(indications),
                         "dataset_checksum":digest(json.dumps(partial,sort_keys=True).encode())}
             successful+=1
         except (SourceUnavailable,KeyError,ValueError,TypeError) as error:
             failures.append(f'{m["id"]}: {error}')
     if failures and not successful:
-        raise SourceUnavailable("Oncology registry checks unavailable: "+"; ".join(failures))
+        raise SourceUnavailable(f"{topic} registry checks unavailable: "+"; ".join(failures))
     return {"notices":list(notices.values()),"warnings":failures}
 
 
+def oncology_notices(http,start,end):
+    return clinical_notices(http,start,end)
+
+
 def collect(spec,http,start,end):
-    if spec["feed"]=="oncology-notices":
-        return oncology_notices(http,start,end)
+    if spec["feed"] in {"oncology-notices","immunology-notices"}:
+        return clinical_notices(http,start,end,spec["feed"].removesuffix("-notices"))
     if spec["feed"]=="new-trials":
         since=max(start,(date.fromisoformat(end)-timedelta(days=28)).isoformat())
         query=params('"GLP-1 receptor agonist" OR "amylin receptor agonist" OR "glucagon receptor agonist"')

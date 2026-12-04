@@ -2484,3 +2484,83 @@ datasets:
   - 候选按原始版本哈希进入审核。
   review_required: true
   section: datasets
+- dataset_id: innovative.immunology-trial-versions
+  topic: innovative-drugs
+  label: 自免临床登记版本
+  source_name: ClinicalTrials.gov
+  source_url: https://clinicaltrials.gov/api/v2
+  source_format: JSON
+  data_frequency: irregular
+  check_frequency: weekly
+  latest_data_period: —
+  local_data_path: v2/innovative-drugs/public-data/innovative.immunology-trial-versions.json
+  updater_script: scripts/updaters/innovative.py
+  adapter: innovative
+  feed: trials
+  scope: immunology
+  automation_level: fully_automated
+  validation_rules:
+  - 源文件哈希、标识唯一、可核查统计期、量纲与证据关联。
+  review_required: false
+  section: datasets
+  view: records
+  chart_binding: true
+  incremental_start: '2015-01-01'
+  max_rows_per_check: 12000
+- dataset_id: innovative.immunology-fda-actions
+  topic: innovative-drugs
+  label: 自免 FDA 审批动作
+  source_name: Drugs@FDA
+  source_url: https://api.fda.gov/drug/drugsfda.json
+  source_format: JSON
+  data_frequency: irregular
+  check_frequency: weekly
+  latest_data_period: —
+  local_data_path: v2/innovative-drugs/public-data/innovative.immunology-fda-actions.json
+  updater_script: scripts/updaters/innovative.py
+  adapter: innovative
+  feed: fda
+  scope: immunology
+  automation_level: fully_automated
+  validation_rules:
+  - 源文件哈希、标识唯一、可核查统计期、量纲与证据关联。
+  review_required: false
+  section: datasets
+  view: records
+  chart_binding: true
+  incremental_start: '2014-01-01'
+  max_rows_per_check: 12000
+- dataset_id: innovative.immunology-discovery
+  topic: innovative-drugs
+  label: 自免新试验与临床结果待审
+  source_name: ClinicalTrials.gov
+  source_url: https://clinicaltrials.gov/api/v2
+  source_format: JSON
+  data_frequency: irregular
+  check_frequency: weekly
+  latest_data_period: —
+  local_data_path: v2/innovative-drugs/evidence/immunology.json
+  updater_script: scripts/updaters/innovative_review.py
+  adapter: innovative_review
+  feed: immunology-notices
+  automation_level: manual_or_ai_review
+  validation_rules:
+  - 候选按原始版本哈希进入审核。
+  review_required: true
+  section: datasets
+- dataset_id: innovative.immunology-evidence
+  topic: innovative-drugs
+  label: 自免信号图谱及已核对临床证据
+  source_name: Reactome、ClinicalTrials.gov、监管原件及原始论文
+  source_url: https://reactome.org/
+  source_format: JSON
+  data_frequency: irregular
+  check_frequency: manual
+  latest_data_period: 2026Q3
+  local_data_path: v2/innovative-drugs/evidence/immunology.json
+  updater_script: null
+  automation_level: manual_or_ai_review
+  validation_rules:
+  - 通路方向与证据来源、组间试验人群及访视、药物净销售及合作收入分别核对。
+  review_required: true
+  section: datasets

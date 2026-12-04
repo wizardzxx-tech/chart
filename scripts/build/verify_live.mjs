@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {readFile,writeFile,appendFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
 import {verifyInnovative} from './verify_innovative.mjs';
+import {verifyImmunology} from './verify_immunology.mjs';
 import {verifyOncology} from './verify_oncology.mjs';
 import {verifyDashboard} from './verify_dashboard.mjs';
 import {verifyIVD} from './verify_ivd.mjs';
@@ -179,6 +180,7 @@ try {
   if (manifest.post_audit) await verifyPostAudit(page,url,check);
   if (manifest.innovative) await verifyInnovative(page,url,check);
   if (manifest.oncology) await verifyOncology(page,url,check);
+  if (manifest.immunology) await verifyImmunology(page,url,check);
   if (manifest.research_standard) await verifyStandardization(page,url,check);
   await browser.close();
 }

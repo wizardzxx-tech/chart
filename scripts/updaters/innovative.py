@@ -4,7 +4,7 @@ import json
 import re
 
 from innovative.model import alias_index, key, read, source
-from innovative.registry import ONCOLOGY_CONDITIONS, normalize, pages, params, terms, watch_conditions
+from innovative.registry import IMMUNOLOGY_CONDITIONS, ONCOLOGY_CONDITIONS, normalize, pages, params, terms, watch_conditions
 from innovative.oncology_sales import merck_reports, parse_merck
 from innovative.sales import FRED, NOVO, fx_quarters, novo_links, novo_report, period_end, product
 from research.checks import unit
@@ -23,26 +23,27 @@ def trial_versions(spec,http,start,end):
     found={}
     checked=[]
     record_units={}
-    oncology=spec.get("scope")=="oncology"
+    scope=spec.get("scope")
+    conditions={"oncology": ONCOLOGY_CONDITIONS, "immunology": IMMUNOLOGY_CONDITIONS}.get(scope)
     for molecule in read("molecules"):
-        watched = watch_conditions(molecule)
-        if (oncology and not watched) or (not oncology and molecule.get("topic")=="oncology"):
+        watched=set(molecule.get("watch_immunology", ())) if scope=="immunology" else watch_conditions(molecule)
+        if ((conditions and not watched) or (not conditions and molecule.get("topic") in {"oncology","immunology"})):
             continue
         identity=molecule["id"]
         try:
             query=params(terms(molecule))
-            if oncology:
-                query["query.cond"]=" OR ".join(ONCOLOGY_CONDITIONS[k] for k in sorted(watched))
+            if conditions:
+                query["query.cond"]=" OR ".join(conditions[k] for k in sorted(watched))
             query["query.term"]+=f" AND AREA[LastUpdatePostDate]RANGE[{since},{end}]"
             batch={}
             for pg in pages(http,query):
                 for trial in pg["studies"]:
                     row, src=normalize(trial,alias)
                     if row and row.get("updated") and since<=row["updated"]<=end:
-                        if oncology:
+                        if conditions:
                             if not watched.intersection(row["indication_ids"]):
                                 continue
-                            row["topic"]="oncology"
+                            row["topic"]=scope
                         version=f'{row["id"]}/{row["updated"]}/{row["version"][:16]}'
                         batch[version]=packed(row,src,"ClinicalTrials.gov version",row["updated"],version)
             record_units.update({k:identity for k in batch if k not in found})
@@ -66,6 +67,10 @@ def fda_actions(spec,http,start,end):
         compounds=("pembrolizumab","nivolumab","atezolizumab","durvalumab","cemiplimab-rwlc",
                    "ipilimumab","tislelizumab-jsgr","toripalimab-tpzi","datopotamab deruxtecan-dlnk",
                    "sacituzumab govitecan-hziy","trastuzumab deruxtecan-nxki","relatlimab-rmbw")
+    if spec.get("scope")=="immunology":
+        medicines={p["molecule_id"] for p in by_id.values() if p.get("topic")=="immunology"}
+        compounds=tuple(next((a for a in m["aliases"] if re.search(r"-[a-z]{4}$",a)),m["name"])
+                        for m in read("molecules") if m["id"] in medicines and m.get("watch_immunology"))
     for compound in sorted(set(compounds)):
         try:
             name=compound.upper()
@@ -112,7 +117,7 @@ def fda_application(app,known_products,aliases):
     brands=sorted({p["brand_name"] for p in app.get("products",[]) if p.get("brand_name")})
     active={aliases[key(i["name"])] for p in app.get("products",[]) for i in p.get("active_ingredients",[])
             if key(i["name"]) in aliases}
-    products_by_name={key(r["name"]):r["id"] for r in known_products.values() if r.get("topic")=="oncology"}
+    products_by_name={key(r["name"]):r["id"] for r in known_products.values() if r.get("topic") in {"oncology","immunology"}}
     mapped={product(b) or products_by_name.get(key(b)) or (key(b) if key(b) in known_products else None) for b in brands}
     mapped.discard(None)
     if not active and not mapped:

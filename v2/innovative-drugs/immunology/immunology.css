@@ -1,0 +1,78 @@
+:root{--ii-ink:#173143;--ii-muted:#567080;--ii-border:#d9e2e6;--ii-accent:#145e68;--ii-blue:#285d92}
+main.wrap{width:min(1520px,calc(100% - 48px));max-width:none}
+.title{margin:28px 0 18px}
+.title h1{font-size:clamp(30px,4vw,47px);letter-spacing:.01em}
+section{scroll-margin-top:18px}
+main>section{margin:25px 0 33px}
+main h2{color:var(--ii-ink);font-size:24px;margin:0 0 8px}
+main h3{color:var(--ii-ink);margin:0 0 8px;font-size:19px}
+main p{margin:0 0 11px}
+main .panel{padding:17px;margin:10px 0 15px}
+main .jump{gap:7px 18px}
+.toolbar{align-items:end;gap:9px 13px}
+.toolbar label{display:flex;flex-direction:column;gap:4px;color:var(--ii-muted);font-size:13px}
+.toolbar .check{flex-direction:row;align-items:center;align-self:center;gap:5px}
+.toolbar [hidden]{display:none!important}
+.toolbar select,main button{min-height:35px;max-width:100%;font:inherit;font-size:13px}
+main button{border:1px solid #cddce0;border-radius:5px;background:#fff;color:var(--ii-accent);padding:5px 10px;cursor:pointer}
+main button:hover,main button[aria-pressed=true]{background:#e7f2f3;border-color:#68a1a3}
+.section-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.section-heading .toolbar{flex-shrink:0}
+.map-toolbar{margin-bottom:10px}
+#immune-map{border:1px solid var(--ii-border);border-radius:5px;background:white}
+#immune-map svg{display:block;width:100%;height:auto}
+#immune-map .node{cursor:pointer}
+#immune-map .node:focus rect,#immune-map .node:hover rect{stroke:#1e6470;stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:7px 14px;color:var(--ii-muted);font-size:12px;margin:6px 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.with-meta{margin:8px 0}
+.with-meta span{flex:1;min-width:210px}
+.node-evidence{margin-top:12px;padding-top:12px;border-top:1px solid var(--ii-border)}
+.node-evidence h4,.detail h4{font-size:16px;margin:0 0 5px}
+.node-columns{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.node-columns ul{margin:4px 0;padding-left:19px}
+.node-columns li{margin-bottom:7px}
+#kinase-matrix{margin:10px 0}
+details>summary{cursor:pointer;font-weight:650;color:var(--ii-accent)}
+details[open]>summary{margin-bottom:10px}
+.research-plot{width:100%;min-width:0}
+.table-wrap{overflow:auto}
+.ii-table{width:100%;border-collapse:collapse;font-size:13px;color:var(--ii-ink)}
+.ii-table th,.ii-table td{padding:7px 9px;border-bottom:1px solid #e6edf0;vertical-align:top;text-align:left}
+.ii-table thead th{color:#496370;background:#f3f7f8;font-weight:650;vertical-align:bottom}
+.ii-table small{display:block;color:var(--ii-muted);line-height:1.45;margin-top:2px}
+.ii-table .group th{background:#edf4f5;color:var(--ii-accent);font-size:12px;letter-spacing:.01em}
+.ii-table .numeric{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ii-table .heat{border-radius:4px;background:#e9f4f1;padding:2px 5px;white-space:nowrap}
+.ii-table .matrix-cell{min-width:72px;line-height:1.35}
+.ii-table .matrix-cell button{min-height:27px;padding:2px 4px;margin:2px 1px 1px 0;font-size:11px}
+.ii-table .status-failed,.ii-table .status-safety_limit{color:#8f4b27;background:#faefe7}
+.ii-table .status-approved{color:#285e48;background:#e8f4ee}
+.ii-table .status-phase3_success{color:#26588a;background:#edf3f9}
+.readout-button{padding:0;color:var(--ii-accent);background:none;border:none;text-align:left;min-height:24px}
+.detail{margin:10px 0 0;padding:11px;border-left:3px solid #7aa5ae;background:#f5f9fa}
+.detail p:last-child{margin-bottom:0}
+.stack{display:grid;gap:4px}
+.clinical-mobile-label{display:none}
+.ii-table .strong{font-weight:700}
+.joined-status{font-size:12px;line-height:1.4}
+.disease-nav button{min-height:39px;font-weight:650}
+#source-tables .toolbar a{ margin-right:10px}
+#definitions li{margin-bottom:4px}
+#dosing,#source-tables,#pipeline{padding:12px 16px}
+@media (max-width:700px){
+  main.wrap{width:calc(100% - 24px)}
+  .title{margin:19px 0 12px}
+  main>section{margin:18px 0 26px}
+  main .panel{padding:10px;margin:8px 0 12px}
+  main h2{font-size:21px}
+  .node-columns{grid-template-columns:1fr;gap:8px}
+  .ii-table th,.ii-table td{padding:6px}
+  .clinical-table thead{display:none}
+  .clinical-table,.clinical-table tbody,.clinical-table tr,.clinical-table td,.clinical-table th{display:block}
+  .clinical-table tr:not(.group){display:grid;grid-template-columns:1fr 1fr;gap:3px 6px;border-bottom:1px solid var(--ii-border);padding:6px 0}
+  .clinical-table td{padding:4px 5px;border-bottom:none}
+  .clinical-table td:first-child,.clinical-table td:nth-child(2),.clinical-table td:nth-child(3){grid-column:1 / -1}
+  .clinical-mobile-label{display:block;color:var(--ii-muted);font-size:11px}
+  .bench-toolbar select{max-width:155px}
+}

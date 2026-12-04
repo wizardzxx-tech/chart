@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自免及炎症性疾病 · 创新药研究平台</title>
+<link rel="stylesheet" href="../platform.css">
+<link rel="stylesheet" href="immunology.css">
+<script defer src="../../dashboard/vendor/plotly-basic-2.35.2.min.js"></script>
+<script type="module" src="tracker.js"></script>
+</head>
+<body id="top">
+<header class="site-head"><nav class="wrap" aria-label="站点导航"><a href="../../">医药行业公开数据库</a><a href="../">创新药研究平台</a><a href="../../catalog/">数据目录</a><a href="../../update-center/">数据更新中心</a></nav></header>
+<main class="wrap">
+<div class="title"><h1>自免及炎症性疾病</h1><p>Immunology &amp; Inflammation · 免疫机制、药物靶点与临床竞争</p></div>
+<nav class="jump" aria-label="章节导航"><a href="#signaling">免疫通路</a><a href="#target-matrix">靶点 × 适应症</a><a href="#clinical">疾病研究</a><a href="#sales">产品销售</a><a href="#sources">原始数据与来源</a></nav>
+<section id="signaling">
+<h2>免疫信号与治疗靶点</h2>
+<p class="muted">选择节点查看直接相邻关系、药物与临床证据。横排按生物学功能分层，回路可以跨层或连接不同机制。</p>
+<div class="panel map-panel">
+<div class="toolbar map-toolbar"><label for="map-view">通路视图<select id="map-view"><option value="biology">Biology · 生物学</option><option value="drug">Drug · 药物</option><option value="disease">Disease · 适应症</option><option value="signal">Signal transduction · 信号转导</option></select></label>
+<label for="map-lane">机制泳道<select id="map-lane"></select></label>
+<label id="map-disease-control" hidden for="map-disease">疾病<select id="map-disease"></select></label>
+<label class="check"><input id="map-detail" type="checkbox"> 展开受体、反馈及跨通路关系</label></div>
+<div id="map-legend" class="legend" aria-label="关系线图例"></div>
+<div id="immune-map" aria-live="off" aria-label="免疫通路图"></div>
+<div class="toolbar with-meta"><span class="muted" id="map-count"></span><button type="button" id="map-svg">SVG</button><button type="button" id="map-png">高清 PNG</button><button type="button" id="map-reset">清除高亮</button></div>
+<div id="node-evidence" class="node-evidence" aria-live="polite"><p class="muted">选择一个节点查看证据。</p></div>
+</div>
+<details id="kinase-matrix"><summary>细胞因子 × 受体 × JAK / STAT</summary><div id="signals-table"></div><p class="muted">● 主要 · ○ 辅助或情境相关。IL-17 主要经 ACT1/TRAF6。IL-1、IL-33 主要经 MyD88/IRAK。TNF 主要经 TNFR 及 NF-κB/MAPK 等。生化、细胞功能与临床剂量下的药物选择性分别判断。</p></details>
+</section>
+
+<section id="target-matrix"><h2>靶点 × 适应症</h2>
+<div class="panel"><div class="toolbar"><label for="matrix-region">监管地区<select id="matrix-region"><option value="all">全部地区</option><option value="CN">中国</option><option value="US">美国</option><option value="EU">欧洲</option></select></label>
+<label for="matrix-group">疾病范围<select id="matrix-group"><option value="core">重点疾病</option><option value="all">全部已收录疾病</option></select></label></div>
+<p class="muted">监管地区筛选适用于已获批条目。研究证据按原试验展示。空格表示本期证据库暂未纳入相应记录。</p>
+<div id="matrix-table"></div><div id="matrix-evidence" aria-live="polite"></div></div></section>
+
+<section id="clinical"><h2>疾病研究</h2>
+<nav class="toolbar disease-nav" aria-label="疾病研究">
+<button type="button" data-disease="ad" aria-pressed="true">AD · 特应性皮炎</button>
+<button type="button" data-disease="pso" aria-pressed="false">PsO · 银屑病</button></nav>
+<section id="readouts" class="panel"><div class="section-heading"><div><h3>关键临床结果</h3><p class="muted">精选随机试验，按人群与背景治疗解读。点开试验查看分析口径、给药及已入库安全性。</p></div>
+<div class="toolbar"><label for="readout-group">归组<select id="readout-group"><option value="setting">按人群与方案</option><option value="asset">按药物</option></select></label><button type="button" id="readouts-csv">下载 CSV</button></div></div>
+<div id="readout-table"></div><div id="readout-detail" aria-live="polite"></div></section>
+
+<section id="benchmark" class="panel"><div class="section-heading"><div><h3 id="benchmark-title">疗效参照图</h3><p id="benchmark-note" class="muted"></p></div>
+<div class="toolbar"><button type="button" id="bench-csv">下载 CSV</button><button type="button" id="bench-png">高清 PNG</button></div></div>
+<div class="toolbar bench-toolbar">
+<label for="bench-endpoint">疗效终点<select id="bench-endpoint"></select></label>
+<label for="bench-scale">纵轴<select id="bench-scale"><option value="pp">安慰剂调整后</option><option value="absolute">绝对应答率</option></select></label>
+<label for="bench-route">给药途径<select id="bench-route"><option value="all">全部途径</option><option>口服</option><option>注射</option></select></label>
+<label for="bench-context">背景治疗<select id="bench-context"></select></label>
+</div>
+<details><summary>高级筛选与参照曲线</summary><div class="toolbar">
+<label for="bench-mechanism">机制<select id="bench-mechanism"></select></label>
+<label for="bench-population">人群<select id="bench-population"></select></label>
+<label for="bench-window">观察阶段<select id="bench-window"></select></label>
+<label class="check"><input id="bench-all" type="checkbox"> 全部剂量与访视点</label>
+<label class="check"><input id="bench-labels" type="checkbox" checked> 显示研究标签</label></div>
+<div id="bench-curves" class="toolbar" aria-label="参照曲线"></div></details>
+<div id="benchmark-plot" class="research-plot" aria-label="疗效参照交互图"></div>
+<p class="muted" id="benchmark-coverage" aria-live="polite"></p><div id="bench-detail"></div></section>
+
+<section id="head-to-head" class="panel"><h3>主动药对照</h3><p class="muted">按原试验的检验界值、置信水平和终点展示正式检验。描述性应答率差和调整后检验估计分别列出。</p><div id="h2h-table"></div></section>
+
+<details id="dosing" class="panel"><summary>疗效 × 维持给药频率</summary>
+<p class="muted">仅展示有第 16 周主要应答指标及已核实维持频率的方案。年给药次数为 365.25 ÷ 每次给药间隔天数。口服与注射分别编码，频次不代表治疗负担的高低。</p>
+<div id="dosing-plot" class="research-plot"></div><div id="dosing-table"></div></details>
+<details id="withdrawal" class="panel" hidden><summary>停药与维持证据</summary><div id="withdrawal-table"></div></details>
+</section>
+<section id="sales"><h2>产品净销售额</h2><div class="panel"><p class="muted">企业披露原币，覆盖各产品合并适应症。合作方利润分成及授权收入排除。同比保留企业的报告值与固定汇率值。</p><div id="sales-table"></div><details id="sales-trends"><summary>产品历史与地区拆分</summary>
+<div class="toolbar"><label for="sales-brand">产品<select id="sales-brand"></select></label>
+<label for="sales-metric">指标<select id="sales-metric"><option value="growth">报告同比</option><option value="absolute">单季原币净销售额</option><option value="ttm">TTM 原币净销售额</option></select></label>
+<button type="button" id="sales-csv">下载 CSV</button></div>
+<div class="research-plot" id="sales-plot"></div><div id="sales-history"></div></details></div></section>
+<section id="sources"><h2>原始数据与来源</h2>
+<details id="source-tables" class="panel"><summary>共享数据表与统计定义</summary><div id="raw-links" class="toolbar"></div><div id="definitions"></div><p class="muted">疾病报告首批选择特应性皮炎与银屑病，其他疾病的图谱或审批条目是已收录证据。图中多条曲线跨试验展示，正式比较以各试验自身的设计和检验为准。</p></details>
+<details id="pipeline" class="panel"><summary>临床试验登记与覆盖</summary><div id="pipeline-table"></div></details>
+<details id="approval-evidence" class="panel"><summary>监管审批动作</summary><div id="approvals-table"></div></details>
+</section>
+<footer class="footer"><a href="#top">返回顶部 ↑</a></footer>
+<p id="load-status" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>

@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 import json
 
 from innovative.model import TABLES, validate, source
+from innovative.immunology import evidence, merged, view as immunology_view
 from innovative.registry import ACTIVE, merge
 from innovative.oncology_publish import oncology_view
 
@@ -16,6 +17,12 @@ TRIALS="innovative.trial-versions"
 ONC_TRIALS="innovative.oncology-trial-versions"
 ONC_SALES="innovative.oncology-sales"
 ONC_FDA="innovative.oncology-fda-actions"
+II_TRIALS="innovative.immunology-trial-versions"
+II_FDA="innovative.immunology-fda-actions"
+
+
+def glp_topic(record):
+    return record.get("topic") not in {"oncology", "immunology"}
 CMS="innovative.cms-partd"
 NOVO="innovative.novo-sales"
 LILLY="innovative.lilly-sales"
@@ -56,7 +63,8 @@ def previous(period):
 def latest_sales(by_id):
     # Compare only replicated product groups and the same quarter; latest launch is not assumed to be zero.
     global_sales=[r for r in by_id["product_sales"].values()
-                  if r["region"]=="world" and r["window"]=="quarter" and r["basis"]=="reported"]
+                  if r["region"]=="world" and r["window"]=="quarter" and r["basis"]=="reported"
+                  and glp_topic(by_id["products"][r["product_id"]])]
     groups=defaultdict(dict)
     for r in global_sales:
         groups[(r["company_id"],r["period"])][r["product_id"]]=r
@@ -112,11 +120,12 @@ def build(site,today=None,review_tasks=None):
     now=today or datetime.now(ZoneInfo("Asia/Shanghai")).date()
     folder=site/OUT
     data=folder/"data"
-    db={name:rows(data/f"{name}.json") for name in TABLES}
+    seeds=evidence(data)
+    db={name:merged(rows(data/f"{name}.json"),seeds.get(name,())) for name in TABLES}
     updates=folder/"public-data"
     src=index(db["sources"])
     future_trial={}
-    for r in (r for feed in (TRIALS, ONC_TRIALS) for r in rows(updates/f"{feed}.json")):
+    for r in (r for feed in (TRIALS, ONC_TRIALS, II_TRIALS) for r in rows(updates/f"{feed}.json")):
         item=r["item"]
         previous_row=future_trial.get(item["id"])
         if not previous_row or (item.get("updated") or "")>(previous_row.get("updated") or ""):
@@ -127,8 +136,10 @@ def build(site,today=None,review_tasks=None):
         old=trial_rows.get(k)
         if old is None or (item.get("updated") or "")>(old.get("updated") or ""):
             trial_rows[k]={**(old or {}),**item}
-            if old and old.get("topic") == "oncology":
+            if old and old.get("topic") in {"oncology", "immunology"}:
                 trial_rows[k]["indication_ids"]=sorted(set(old.get("indication_ids", ())) | set(item.get("indication_ids", ())))
+            if old and old.get("short_name"):
+                trial_rows[k]["short_name"]=old["short_name"]
     db["trials"]=merge(trial_rows.values())
     # Preserve accepted curated trial IDs used by evidence blocks even when a registry duplicate was added.
     aliases={rid:r["id"] for r in db["trials"] for rid in r["registry_ids"]}
@@ -136,7 +147,7 @@ def build(site,today=None,review_tasks=None):
         arm["trial_id"]=aliases.get(arm["trial_id"],arm["trial_id"])
     for comparison in db["trial_comparisons"]:
         comparison["trial_id"]=aliases.get(comparison["trial_id"],comparison["trial_id"])
-    for name,feeds in (("product_sales",(NOVO,LILLY,ONC_SALES)),("regulatory_events",(APPROVALS,ONC_FDA)),("utilization_pricing",(CMS,))):
+    for name,feeds in (("product_sales",(NOVO,LILLY,ONC_SALES)),("regulatory_events",(APPROVALS,ONC_FDA,II_FDA)),("utilization_pricing",(CMS,))):
         combined=index(db[name])
         for feed in feeds:
             for r in rows(updates/f"{feed}.json"):
@@ -170,7 +181,7 @@ def build(site,today=None,review_tasks=None):
     clinical_sources.update(r["development_source_id"] for r in db["trial_results"] if r.get("development_source_id"))
     sales_sources={r["source_id"] for r in db["product_sales"]}
     target_ids={r["trial_id"] for r in db["trial_arms"]}
-    clinical_trials=[{**r,"short":short_title(r,db["trial_arms"],db["trial_results"],src)} for r in db["trials"] if r["id"] in target_ids]
+    clinical_trials=[{**r,"short":short_title(r,db["trial_arms"],db["trial_results"],src)} for r in db["trials"] if r["id"] in target_ids and r.get("topic")!="immunology"]
     summary={"as_of":now.isoformat(),"tracked_molecules":len(db["molecules"]),"trial_count":len(db["trials"]),
              "active_molecules":len({m for t in active for m in t["molecule_ids"]}),"active_trials":len(active),
              "active_china":sum(china_site(t) for t in active),"fda_initial":len(first_approvals),
@@ -179,15 +190,17 @@ def build(site,today=None,review_tasks=None):
              "sources":{s:src[s] for s in clinical_sources},"sales_sources":{s:src[s] for s in sales_sources},
              "table_counts":{name:len(records) for name,records in db.items()},
              **{k:db[k] for k in ("molecules","products","companies","indications")}}
-    glp_active=[r for r in active if any(ids["molecules"][m].get("topic")!="oncology" for m in r["molecule_ids"])]
+    glp_active=[r for r in active if any(glp_topic(ids["molecules"][m]) for m in r["molecule_ids"])]
     summary["glp1"]={
-        "active_molecules":len({m for r in glp_active for m in r["molecule_ids"] if ids["molecules"][m].get("topic")!="oncology"}),
+        "active_molecules":len({m for r in glp_active for m in r["molecule_ids"] if glp_topic(ids["molecules"][m])}),
         "active_trials":len(glp_active), "active_china":sum(china_site(t) for t in glp_active),
-        "next_catalyst":next((r for r in db["catalysts"] if ids["molecules"][r["molecule_id"]].get("topic")!="oncology"),None),
+        "next_catalyst":next((r for r in db["catalysts"] if glp_topic(ids["molecules"][r["molecule_id"]])),None),
     }
     oncology=folder/"beyond-pd1"
     if oncology.is_dir():
         put(oncology/"research.json",oncology_view(ids,now,review_tasks))
+    if seeds.get("pathway_nodes"):
+        put(folder/"immunology/research.json",immunology_view(ids,now,seeds["layout"]))
     put(folder/"summary.json",summary)
     return summary
 

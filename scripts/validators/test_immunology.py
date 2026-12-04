@@ -1,0 +1,63 @@
+from copy import deepcopy
+import unittest
+
+from innovative.immunology import gap, validate_immunology
+from innovative.model import TABLES, read, validate
+
+
+class ImmunologyEvidenceTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.ids = validate({name: read(name) for name in TABLES})
+
+    def test_receptor_composition_and_independent_il17(self):
+        edges = self.ids["pathway_edges"]
+        for edge in ("il12p40--il12complex", "il12p40--il23-complex", "il4ra--il4-type1", "il4ra--il4-type2"):
+            self.assertEqual(edges[edge]["relation"], "shared")
+        self.assertNotIn("il13--il4-type1", edges)
+        self.assertEqual(edges["innate17--il17af"]["relation"], "context")
+        self.assertEqual(edges["il17af--act1"]["relation"], "activation")
+        self.assertNotIn("il17af--tyk2", edges)
+
+    def test_agonism_failures_and_regulatory_evidence(self):
+        self.assertEqual(self.ids["drug_target_actions"]["aldesleukin/il2r"]["action"], "agonism")
+        self.assertEqual(self.ids["drug_target_actions"]["efgartigimod/fcrn"]["action"], "igg_reduction")
+        self.assertEqual(self.ids["drug_target_actions"]["rituximab/b-cells"]["action"], "depletion")
+        items = self.ids["target_disease_evidence"]
+        self.assertEqual(items["il23/axspa/failure"]["status"], "failed")
+        self.assertTrue(any(r["indication_id"] == "crohns" and r["status"] in {"failed", "safety_limit"}
+                            and r["target_id"] == "il17af" for r in items.values()))
+        self.assertTrue(any(r["indication_id"] == "ad" and r.get("region") == "CN" and r.get("regulatory_event_id")
+                            for r in items.values()))
+
+    def test_numeric_evidence_and_digitized_visits(self):
+        results = self.ids["trial_results"]
+        self.assertEqual(gap(results["NCT02277743/drug-vs-pbo/easi75/16/a"]["value"],
+                             results["NCT02277743/drug-vs-pbo/easi75/16/c"]["value"]), 36.6)
+        self.assertEqual(results["NCT02277743/drug-vs-pbo/easi75/8/a"]["origin"], "digitized")
+        self.assertEqual(results["NCT02277743/drug-vs-pbo/easi75/16/a"]["origin"], "published")
+        self.assertEqual(results["NCT03624127/drug-vs-pbo/pasi90/16/a"]["value"], 35.5)
+        self.assertEqual(results["NCT03090100/drug-vs-sec/pasi90/48/a"]["value"], 84.5)
+        self.assertEqual(results["NCT03090100/drug-vs-sec/pasi90/48/c"]["value"], 70.0)
+
+    def test_comparison_rejects_mismatched_visit(self):
+        ids = deepcopy(self.ids)
+        ids["trial_results"]["NCT02277743/drug-vs-pbo/easi75/16/c"]["week"] = 12
+        with self.assertRaisesRegex(ValueError, "Mismatched clinical comparison"):
+            validate_immunology(ids)
+
+    def test_formal_noninferiority_and_superiority(self):
+        h2h = self.ids["head_to_head_comparisons"]
+        week16 = h2h["NCT03478787/drug-vs-sec/pasi90/16"]
+        week52 = h2h["NCT03478787/drug-vs-sec/pasi90/52"]
+        self.assertEqual((week16["test"], week16["margin_pp"], week16["ci_level"]), ("noninferiority", -12, 96.25))
+        self.assertEqual((week52["test"], week52["effect_pp"], week52["ci"]), ("superiority", 29.8, [20.8, 38.8]))
+        self.assertEqual(h2h["NCT03738397/drug-vs-dup/easi75/16"]["effect_pp"], 9.7)
+
+    def test_issuer_sales_scope_and_regions(self):
+        rows = [r for r in self.ids["product_sales"].values() if r.get("topic") == "immunology"]
+        self.assertEqual(len(rows), len({(r["product_id"], r["period"], r["window"], r["region"]) for r in rows}))
+        dup = [r for r in rows if r["product_id"] == "dupixent" and r["period"] == "2026Q3"]
+        self.assertEqual({r["company_id"] for r in dup}, {"sanofi"})
+        self.assertEqual(sum(r["million"] for r in dup if r["region"] != "world"), 5687)
+        self.assertEqual(next(r for r in dup if r["region"] == "world")["reported_yoy"], 36.8)
