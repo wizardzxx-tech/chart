@@ -1,3 +1,6 @@
+import {kineticsSummary,matchingAssociation} from './igg.js';
+import {setupImmuneReset,setupChinaLandscape} from './immune-reset.js';
+
 export const diseases={
   gmg:['gMG · 全身型重症肌无力','Generalized Myasthenia Gravis Report',
     'MG-ADL 为 0–24 分，QMG 为 0–39 分。分数下降表示改善。固定访视、周期应答、秩分析及多访视均值分别展示。'],
@@ -12,10 +15,13 @@ export const diseases={
 };
 const status={met:'主要终点达到',failed:'主要终点未达到',ongoing:'已登记 / 按原件追踪',noninferior:'药效学非劣效',secondary:'次要或亚组结果',descriptive:'描述性结果'};
 const design={randomized_placebo:'随机安慰剂对照',randomized_active:'随机主动对照',randomized_withdrawal:'应答者随机撤药',
-  single_arm:'开放标签 / 单臂',case_series:'病例系列',registry_only:'已登记'};
+  single_arm:'开放标签 / 单臂',pooled_analysis:'多臂合并分析',case_series:'病例系列',registry_only:'已登记'};
 const labels={
   mg_adl:'MG-ADL 变化',mg_adl_average:'MG-ADL 平均变化',mg_adl_rank:'最差秩 MG-ADL',qmg:'QMG 变化',qmg_average:'QMG 平均变化',
   mg_adl_response:'MG-ADL 应答率',qmg_response:'QMG 应答率',minimal_disease:'最小疾病表现',igg_total:'总 IgG',
+  mg_adl_per_10_pct_igg:'IgG 每下降 10% 的 MG-ADL 关联（分）',achr_ab:'AChR 自身抗体变化',
+  egfr_prespecified_slope:'W4 起算预设 eGFR 斜率',egfr_post_hoc_slope:'基线起算事后 eGFR 斜率',
+  egfr_time_weighted_delta:'时间加权平均 eGFR 变化',
   upcr_pct:'UPCR 较基线变化',upcr_ratio:'UPCR 较基线比值',egfr_total_slope:'总 eGFR 斜率',egfr_chronic_slope:'慢性 eGFR 斜率',
   egfr_pct:'eGFR 较基线变化',egfr_time_weighted_ratio:'时间加权 eGFR 比率',egfr_delta:'eGFR 变化',
   gdiga1_pct:'Gd-IgA1 变化',serum_iga_pct:'血清 IgA 变化',serum_igm_pct:'血清 IgM 变化',
@@ -23,19 +29,21 @@ const labels={
   low_steroid_crr:'低剂量激素下肾脏应答',cidp_eci:'确认临床改善',cidp_relapse_hr:'首次恶化 HR',
   cidp_relapse_pct:'aINCAT 恶化比例',platelet_sustained:'持续血小板应答'
 };
-const points=new Set(['mg_adl','mg_adl_average','qmg','qmg_average']);
+const points=new Set(['mg_adl','mg_adl_average','qmg','qmg_average','mg_adl_per_10_pct_igg']);
 const ratioReadings=new Set(['upcr_ratio','egfr_time_weighted_ratio','cidp_relapse_hr']);
-const percentChanges=new Set(['upcr_pct','egfr_pct','gdiga1_pct','serum_iga_pct','serum_igm_pct','igg_total']);
+const pdTypes={igg:['igg_total','总 IgG 较基线变化（%）'],achr:['achr_ab','抗 AChR 较基线变化（%）'],
+  'igg-absolute':['igg_absolute','总 IgG 浓度较基线变化（g/L）'],albumin:['albumin_pct','血清白蛋白较基线变化（%）']};
 const ratioResult=p=>p.statistic?.toLowerCase().includes('geometric');
 const palette={met:'#236e6a',failed:'#a04936',secondary:'#586b9b',noninferior:'#786037',descriptive:'#6b728c'};
 const qualifiers={randomized_placebo:'对安慰剂',randomized_active:'对主动药'};
 const renalUnit='mL/min/1.73 m²/年';
 function metricUnit(p){
-  if(ratioReadings.has(p.key))return '';
+  if(p.number_kind==='events')return ' 人';
+  if(ratioReadings.has(p.key)||p.key==='albumin')return '';
   if(points.has(p.key))return ' 分';
   if(p.key==='mg_adl_rank')return ' 秩';
   if(p.key.endsWith('_slope'))return ' '+renalUnit;
-  if(p.key==='egfr_delta')return ' mL/min/1.73 m²';
+  if(p.key==='egfr_delta'||p.key==='egfr_time_weighted_delta')return ' mL/min/1.73 m²';
   return '%';
 }
 export function proteinuriaEffect(row,outcome){
@@ -46,6 +54,10 @@ export function fixedMGEffect(row,p){
   return row.design==='randomized_placebo'&&p.key==='mg_adl'&&p.role==='primary'&&Number.isFinite(p.week)&&
     p.values.every(Number.isFinite)&&Number.isFinite(p.estimate)?p.estimate:null;
 }
+const evidenceStatus=r=>r.metrics.some(p=>p.values.some(Number.isFinite)||Number.isFinite(p.estimate))?'numeric':
+  r.status==='failed'?'failure_without_values':'registry_only';
+const evidenceLabel={numeric:'有数值',failure_without_values:'主要终点未达到 · 具体数值尚未收录',registry_only:'只有登记 · 暂无已收录结果'};
+const observedVisit=p=>p.visit||('W'+String(Math.round(p.week*100)/100));
 const visit=p=>p.week??(p.window.startsWith('M9')?9*365.25/12/7:null);
 
 export function setupAntibody(api){
@@ -77,14 +89,15 @@ export function setupAntibody(api){
   function display(r,p){
     const displayEffect=proteinuriaEffect(r,p);
     const pval=p.p?(' · P '+safe(p.p)):'';
+    const estimate=(p.number_kind==='events'||p.statistic==='HR'||p.statistic==='RR')?num(p.estimate,3):signed(p.estimate,3);
     const effect=p.estimate==null?'':displayEffect==null
-      ? `<small>${safe(p.statistic||'效应')} ${signed(p.estimate,3)}${ci(p)}${pval}</small>`
+      ? `<small>${safe(p.statistic||'效应')} ${estimate}${ci(p)}${pval}</small>`
       : `<small>相对安慰剂下降 ${num(displayEffect,1)}%${p.ci?` · ${p.ci_level}% CI ${num((1-p.ci[1])*100,1)}–${num((1-p.ci[0])*100,1)}%`:''}${pval}</small>`;
-    return `<div class="ab-outcome">${safe(labels[p.key]||p.label)} · <strong>${paired(p)}</strong><small>${safe(p.window)} · n=${nText(p.n)}</small>${effect}</div>`;
+    return `<div class="ab-outcome">${safe(labels[p.key]||p.label)} · <strong>${paired(p)}</strong><small>${safe(p.window)} · n=${nText(p.n)}${p.analysis_layer?' · '+safe(p.analysis_layer):''}</small>${effect}</div>`;
   }
   function detail(r){
     const basics=Object.entries(r.baseline||{}).map(([key,val])=>`<p>${safe(key)}基线 · ${safe(val)}</p>`).join('');
-    const measures=r.metrics.map(p=>`<p><strong>${safe(labels[p.key]||p.label)}</strong> · ${safe(p.label)}${p.definition?' · '+safe(p.definition):''} · ${source(p.source_id,'终点原件')}</p>`).join('');
+    const measures=r.metrics.map(p=>`<p><strong>${safe(labels[p.key]||p.label)}</strong> · ${safe(p.label)}${p.definition?' · '+safe(p.definition):''} · ${source(p.source_id,'终点原件')} ${(p.supporting_source_ids||[]).map(id=>source(id,'补充材料')).join(' ')}</p>`).join('');
     const harms=r.safety.map(p=>`<p>${safe(p.label)} · ${p.values.map((v,i)=>v+'/'+p.n[i]).join(' vs ')}
       <small>${safe(p.population)} · ${safe(p.window)} · ${safe(p.groups.join(' vs '))}</small>${source(p.source_id,'安全性原件')}</p>`).join('');
     return `<details><summary>定义、基线与安全性</summary>${basics}${r.notes?`<p>${safe(r.notes)}</p>`:''}${measures}${harms}</details>`;
@@ -92,7 +105,9 @@ export function setupAntibody(api){
   function csvRow(r,p){
     return {disease:r.indication_id,trial:r.label,nct:r.trial_id,drug:product(r).name,mechanism:product(r).mechanism,
       regimen:r.dose,route:r.route,retreatment:r.repeat,design:r.design,setting:r.setting,population:r.population,background:r.background,
-      status:r.status,control:r.control,endpoint:p?.key,name:p?.label,role:p?.role,window:p?.window,study_week:p?.week,
+      status:r.status,evidence_status:evidenceStatus(r),control:r.control,endpoint:p?.key,name:p?.label,role:p?.role,window:p?.window,study_week:p?.week,
+      visit_day:p?.visit_day,day_origin:p?.day_origin,plot_conversion:p?.plot_conversion,analysis_type:p?.analysis_type,analysis_layer:p?.analysis_layer,
+      start_week:p?.start_week,end_week:p?.end_week,number_kind:p?.number_kind,supporting_sources:p?.supporting_source_ids?.map(sourceUrl).join(' | '),
       active:p?.values?.[0],control_value:p?.values?.[1],n_active:p?.n?.[0],n_control:p?.n?.[1],statistic:p?.statistic,effect:p?.estimate,
       percent_placebo_adjusted:p?proteinuriaEffect(r,p):null,confidence_level:p?.ci_level,ci_lower:p?.ci?.[0],ci_upper:p?.ci?.[1],
       p_value:p?.p,definition:p?.definition,baseline:r.baseline?JSON.stringify(r.baseline):null,source:sourceUrl(p?.source_id||r.source_id),
@@ -111,19 +126,23 @@ export function setupAntibody(api){
     const out=[...groups].flatMap(([group,rs])=>[group,...rs.map(r=>{
       const a=metricsIn(r,p=>specific?order[0].includes(p.key):p.role==='primary'||p.role==='descriptive');
       const aa=new Set(a.map(p=>p.key));
-      const b=r.metrics.filter(p=>!aa.has(p.key)&&p.key);
+      const b=r.metrics.filter(p=>!aa.has(p.key)&&p.key&&p.number_kind!=='events');
       return [
         `<strong>${safe(product(r).name)}</strong><small>${safe(product(r).company)} · ${safe(product(r).mechanism)}<br>${safe(r.dose)}</small>`,
         `${safe(r.label)}<small>${safe(r.phase?'Phase '+r.phase:'')} · ${safe(design[r.design])}</small><a href="${trialUrl(r.trial_id)}">${safe(r.trial_id)}</a>`,
         `${safe(r.population)}<small>${safe(r.background||'')}${r.control?' · 对照 '+safe(r.control):''}</small>`,
         a.map(p=>display(r,p)).join('')||'—',b.map(p=>display(r,p)).join('')||'—',
-        `<strong class="${emphasize(r)}">${safe(status[r.status])}</strong><small>${safe(r.status==='ongoing'?r.trial_status:'')}</small>`+
+        `<strong class="${emphasize(r)}">${safe(status[r.status])}</strong><small>${safe(evidenceLabel[evidenceStatus(r)])}${r.trial_status?' · '+safe(r.trial_status):''}</small>`+
           source(r.source_id,'试验原件')+detail(r)
       ];
     })]);
     el('ab-table').innerHTML=table(headers,out,true);
     el('ab-note').textContent=`${new Set(shown.map(r=>r.trial_id)).size} 项登记试验 · ${shown.length} 组报告。 ${diseases[disease][2]}`;
     el('ab-csv').disabled=!shown.length;
+    const eventRows=shown.flatMap(r=>r.metrics.filter(p=>p.number_kind==='events').map(p=>[safe(r.label),
+      safe(p.label),display(r,p),safe(p.definition),source(p.source_id,'原件')]));
+    el('ab-kidney-events').hidden=disease!=='igan'||!eventRows.length;
+    el('ab-kidney-table').innerHTML=eventRows.length?table(['试验','长期临床事件','实验组 vs 对照','事件定义','原件'],eventRows,true):'';
     const molecules=new Set(shown.map(r=>r.molecule_id));
     const dosing=shown.filter(r=>r.route&&r.repeat).map(r=>[safe(product(r).name),safe(r.label),safe(r.dose),safe(r.repeat),source(r.source_id,'原件')]);
     const approvals=db.approvals.filter(r=>r.indication_id===disease&&molecules.has(r.molecule_id||r.molecule_ids?.[0]));
@@ -155,23 +174,48 @@ export function setupAntibody(api){
     if(!visible)return;
     const mode=el('ab-chart-mode').value;
     el('ab-additional').innerHTML='';
-    if(mode==='igg'||mode==='achr'){
-      el('ab-chart-title').textContent=mode==='igg'?'IgG Reduction & Recovery':'抗 AChR 自身抗体访视';
-      el('ab-chart-note').textContent='只连接同一登记序列的真实访视。图中的给药标记为试验方案时间；主要终点模型估计另列。';
-      const selected=new Set(shown.map(r=>r.trial_id));
-      const curves=(db.antibody_curves||[]).filter(c=>selected.has(c.trial_id)&&c.metric===(mode==='igg'?'igg_total':'achr_ab'));
-      chartRows=curves.flatMap(c=>c.points.map(p=>({trial:c.trial_id,cohort:c.population,metric:c.metric,origin:c.origin,dose:c.dose,...p,
-        dose_weeks:c.dose_weeks.join(' / '),source:sourceUrl(c.source_id)})));
+    const pdMode=pdTypes[mode];
+    el('ab-pd-population-label').hidden=!pdMode;
+    if(pdMode){
+      const [metric,ylabel]=pdMode,populationType=el('ab-pd-population').value;
+      el('ab-chart-title').textContent=mode==='igg'?'IgG Reduction & Recovery':ylabel;
+      el('ab-chart-note').textContent=populationType==='healthy'
+        ?'健康受试者单列。点为实际访视，折线只连接同一组原始观测。'
+        :'按试验和方案画实测访视。实测阈值取首次观测访视；共同期 AUC 采用观测范围内线性梯形积分。';
+      const comparisons=new Set(shown.map(r=>r.id));
+      const trials=new Set(shown.map(r=>r.trial_id));
+      const match=c=>c.metric===metric&&(c.population_type||'patient')===populationType&&
+        (populationType==='healthy'||(c.comparison_id?comparisons.has(c.comparison_id):trials.has(c.trial_id)));
+      const curves=(db.antibody_curves||[]).filter(match);
+      const points=(db.antibody_pd_landmarks||[]).filter(match);
+      const summaries=new Map(kineticsSummary(curves).map(x=>[x.curve.id,x]));
+      chartRows=curves.flatMap(c=>c.points.map(p=>{
+        const k=summaries.get(c.id);
+        return {trial:c.trial_id,cohort:c.population,population_type:populationType,metric:c.metric,origin:c.origin,dose:c.dose,cycle:c.cycle,...p,
+          dose_weeks:c.dose_weeks.join(' / '),source:sourceUrl(c.source_id),first_observed_50:k?.first?.week,
+          first_observed_recovery_90:k?.recovery?.week,common_auc:k?.auc,auc_start_week:k?.start,auc_end_week:k?.end};
+      })).concat(points.map(({source_id,...point})=>({...point,origin:'published_landmark',source:sourceUrl(source_id)})));
       const traces=curves.map(c=>({type:'scatter',mode:'lines+markers',x:c.points.map(p=>p.week),y:c.points.map(p=>p.value),
-        name:c.label,customdata:c.points.map(p=>[p.n??'—',c.population]),hovertemplate:'W%{x} · %{y:.1f}%<br>%{customdata[1]} · n=%{customdata[0]}<extra>%{fullData.name}</extra>'}));
-      const doses=[...new Set(curves.flatMap(x=>x.dose_weeks))];
-      plot(traces,{xaxis:{title:'从首剂起算的周数'},yaxis:{title:mode==='igg'?'总 IgG 较基线变化（%）':'抗 AChR 较基线变化（%）',zeroline:true},
+        name:c.label,customdata:c.points.map(p=>[p.n??'—',c.population,observedVisit(p),c.dose_weeks.join(' / ')]),
+        hovertemplate:'%{customdata[2]} · %{y:.2f}<br>%{customdata[1]} · n=%{customdata[0]}<br>方案给药周 %{customdata[3]}<extra>%{fullData.name}</extra>'}));
+      if(points.length)traces.push({type:'scatter',mode:'markers',x:points.map(p=>p.week),y:points.map(p=>p.value),
+        name:'独立访视或周期',marker:{symbol:'diamond-open',size:11},text:points.map(p=>p.label+' · '+p.visit),
+        hovertemplate:'%{text} · %{y:.2f}<extra></extra>'});
+      const schedules=[...new Set(curves.map(c=>c.dose_weeks.join(',')))];
+      const doses=schedules.length===1?curves[0].dose_weeks:[];
+      plot(traces,{xaxis:{title:'从首剂起算的周数'},yaxis:{title:ylabel,zeroline:true},
         shapes:doses.map(x=>({type:'line',x0:x,x1:x,y0:0,y1:.1,yref:'paper',line:{color:'#80959c',width:1,dash:'dash'}}))});
+      if(summaries.size)el('ab-additional').innerHTML=table(['试验及方案','实测降幅 ≥50%','降幅后实测恢复 ≥90% 基线','共同期 IgG 抑制 AUC（%·周）','原件'],
+        [...summaries.values()].map(k=>[safe(k.curve.label),k.first?safe(observedVisit(k.first)):'—',
+          k.recovery?safe(observedVisit(k.recovery)):'—',k.auc==null?'—':num(k.auc,2)+' · W'+num(k.start,2)+'–W'+num(k.end,2),
+          source(k.curve.source_id,'原件')]),true);
+      if(points.length)el('ab-additional').innerHTML+=table(['研究与人群','方案','观测及口径','原件'],points.map(p=>[
+        safe(p.label)+'<small>'+safe(p.population)+'</small>',safe(p.dose),num(p.value)+' · '+safe(p.visit)+'<small>'+safe(p.note||'')+'</small>',
+        source(p.source_id,'原件')]),true);
     }else if(mode==='igg-clinical'){
       el('ab-chart-title').textContent='IgG Reduction vs. Clinical Efficacy';
       el('ab-chart-note').textContent='使用研究登记按同一访视成对分析的系数。AChR 阳性亚组与总体重叠。系数代表该分析内关联。';
-      const selected=new Set(shown.map(r=>r.molecule_id));
-      const results=(db.antibody_igg_associations||[]).filter(r=>selected.has(r.molecule_id));
+      const results=(db.antibody_igg_associations||[]).filter(r=>matchingAssociation(shown,r));
       chartRows=results.map(r=>({...r,source:sourceUrl(r.source_id)}));
       plot(results.length?[{type:'bar',orientation:'h',x:results.map(r=>r.mg_adl_per_10_pct_igg),y:results.map(r=>r.population),
         name:'Vivacity-MG II 期 · D57',text:results.map(r=>`${r.mg_adl_per_10_pct_igg} · n=${r.n}`),textposition:'inside',marker:{color:'#336771'}}]:[],
@@ -184,7 +228,7 @@ export function setupAntibody(api){
       const matches=shown.flatMap(r=>r.metrics.filter(p=>fixedMGEffect(r,p)!=null).map(p=>({r,p})));
       const observations=matches.flatMap(({r,p})=>(absolute?p.values:[p.estimate]).map((v,i)=>({
         x:p.week,y:v,lo:absolute?null:p.ci?.[0],hi:absolute?null:p.ci?.[1],
-        label:`${r.label} · ${r.dose} · ${r.population} · W${p.week} · ${num(v,2)} 分`,
+        label:`${r.label} · ${r.dose} · ${r.population} · ${p.visit_day?'D'+p.visit_day+'（约 W'+p.week+'）':'W'+p.week} · ${num(v,2)} 分`,
         name:absolute?(i?'安慰剂':'实验组'):r.setting, color:absolute?(i?'#7d8b99':'#245a86'):r.setting==='单周期'?'#22695e':'#245a86'
       })));
       const traces=[...Map.groupBy(observations,r=>r.name)].map(([name,rows])=>marker(rows,rows[0].color,name));
@@ -202,13 +246,15 @@ export function setupAntibody(api){
         {xaxis:{title:'治疗周数（M9 按日历月近似）',rangemode:'tozero'},yaxis:{title:'相对安慰剂降低（%）',zeroline:true}});
       const slopes=shown.flatMap(r=>r.metrics.filter(p=>p.key.endsWith('_slope')).map(p=>({r,p})));
       el('ab-additional').innerHTML='<h4>长期 eGFR 斜率</h4>'+table(['试验 / 研究设计','斜率口径 / 观察期','实验组 vs 对照','出处'],slopes.map(({r,p})=>[
-        safe(r.label)+'<small>'+safe(design[r.design])+'</small>',safe(labels[p.key])+'<small>'+safe(p.window)+'</small>',display(r,p),source(p.source_id,'原件')]));
+        safe(r.label)+'<small>'+safe(design[r.design])+'</small>',safe(labels[p.key]||p.label)+'<small>'+safe(p.window)+'</small>',display(r,p),source(p.source_id,'原件')]));
     }
   }
   function render(){
     if(!disease)return;
     const criteria=[['ab-setting','setting'],['ab-mechanism','mechanism']];
-    const scoped=all.filter(r=>r.indication_id===disease&&(el('ab-scope').value==='all'||r.metrics.length));
+    const scope=el('ab-scope').value;
+    const scoped=all.filter(r=>r.indication_id===disease&&(scope==='all'||
+      (scope==='registered')===(evidenceStatus(r)==='registry_only')));
     for(const [id,field] of criteria){
       const options=[...new Set(scoped.map(r=>field==='mechanism'?product(r).mechanism:r[field]))];
       option(id,[['all','全部'],...options.map(t=>[t,t])]);
@@ -217,30 +263,13 @@ export function setupAntibody(api){
     renderTable();
     renderCharts();
   }
-  function resetPlot(){
-    const rows=db.immune_reset_cohorts.filter(r=>r.timeline.length);
-    if(!P||!rows.length)return;
-    const tracks=rows.map(r=>({type:'scatter',mode:'lines+markers',x:r.timeline.map(p=>p.day),y:r.timeline.map(()=>r.label),
-      name:design[r.design],text:r.timeline.map(p=>safe(p.event)),marker:{size:10},
-      hovertemplate:'%{y} · 第 %{x} 天<br>%{text}<extra>%{fullData.name}</extra>',showlegend:false}));
-    P.react(el('reset-plot'),tracks,{height:330,margin:{l:145,r:18,t:18,b:65},xaxis:{title:'治疗后天数 · 队列披露的实际访视或汇总时间'},
-      yaxis:{type:'category',autorange:'reversed',automargin:true},font:{size:11,color:'#16394c'}},plotConfig());
-  }
   nav.innerHTML=Object.entries(diseases).filter(([id])=>withResults.has(id)).map(([id,[caption]])=>
     `<button type="button" data-disease="${id}" aria-pressed="false">${safe(caption)}</button>`).join('');
-  const resetRows=db.immune_reset_cohorts||[];
-  el('immune-reset').hidden=!resetRows.some(r=>r.treated_n);
-  el('reset-table').innerHTML=table(['研究与设计','实际治疗及随访','终点和观察时长','免疫重建与安全性','来源'],
-    resetRows.map(r=>[`<strong>${safe(r.label)}</strong><small>${safe(r.mechanism)} · ${safe(design[r.design])}</small>`,
-      `${r.treated_n==null?'—':num(r.treated_n)+' 人'}<small>${r.indication_ids.map(id=>safe(db.diseases[id]||id)).join('、')} · ${safe(r.follow_up||'')}${r.regimen?' · '+safe(r.regimen):''}</small>`,
-      `${safe(r.result)}<small>${safe(r.definition)}</small>`,`${safe(r.recovery||'—')}<small>${safe(r.safety||'')}</small>`,source(r.source_id,'原件')]),true);
-  el('reset-csv').addEventListener('click',()=>exportCsv('immune-reset-cohorts.csv',resetRows.map(r=>({
-    ...r,timeline:JSON.stringify(r.timeline),indication_ids:r.indication_ids.join(' / '),source:sourceUrl(r.source_id)}))));
-  el('reset-analytics').addEventListener('toggle',()=>{if(el('reset-analytics').open)resetPlot();});
-  el('reset-png').addEventListener('click',()=>imageExport('reset-plot','immune-reset-cohort-timeline'));
+  setupImmuneReset(api,table);
+  setupChinaLandscape(api,table);
   el('ab-path-link').addEventListener('click',()=>{el('map-lane').value='antibody';el('map-lane').dispatchEvent(new Event('change'));});
   ['ab-scope','ab-setting','ab-mechanism'].forEach(id=>el(id).addEventListener('change',render));
-  el('ab-chart-mode').addEventListener('change',renderCharts);
+  for(const id of ['ab-chart-mode','ab-pd-population'])el(id).addEventListener('change',renderCharts);
   el('ab-csv').addEventListener('click',()=>exportCsv(disease+'-clinical.csv',shown.flatMap(r=>r.metrics.length?r.metrics.map(p=>csvRow(r,p)):[csvRow(r,null)])));
   el('ab-chart-csv').addEventListener('click',()=>exportCsv(disease+'-'+el('ab-chart-mode').value+'.csv',chartRows));
   el('ab-png').addEventListener('click',()=>imageExport('ab-plot',disease+'-'+el('ab-chart-mode').value));
@@ -252,7 +281,8 @@ export function setupAntibody(api){
     el('ab-scope').value='readouts';
     el('ab-setting').value='all';
     el('ab-mechanism').value='all';
-    const modes=disease==='gmg'?[['mg-gap','安慰剂调整后 MG-ADL'],['mg-absolute','各组绝对 MG-ADL'],['igg','IgG 下降与恢复'],['achr','抗 AChR 变化'],['igg-clinical','IgG 与临床的同访视分析']]:
+    el('ab-pd-population').value='patient';
+    const modes=disease==='gmg'?[['mg-gap','安慰剂调整后 MG-ADL'],['mg-absolute','各组绝对 MG-ADL'],['igg','IgG 下降与恢复'],['achr','抗 AChR 变化'],['igg-absolute','总 IgG 变化（g/L）'],['albumin','白蛋白变化'],['igg-clinical','IgG 与临床的同访视分析']]:
       disease==='igan'?[['upcr','相对安慰剂 UPCR 降幅']]:[];
     option('ab-chart-mode',modes,modes[0]?.[0]);
     render();

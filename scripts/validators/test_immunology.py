@@ -169,8 +169,53 @@ class ImmunologyEvidenceTest(unittest.TestCase):
         self.assertEqual(origin["metrics"][1]["values"], [-.6, -5.6])
         protect = readings["NCT03762850/igan/primary"]
         self.assertEqual(protect["control"], "Irbesartan 300 mg")
-        self.assertEqual([p["key"] for p in protect["metrics"][1:]], ["egfr_total_slope", "egfr_chronic_slope"])
+        self.assertEqual([p["key"] for p in protect["metrics"] if p["key"].endswith("_slope")], ["egfr_total_slope", "egfr_chronic_slope"])
         self.assertNotEqual(protect["metrics"][1]["ci"], protect["metrics"][2]["ci"])
+
+    def test_antibody_prespecified_and_post_hoc_renal_evidence(self):
+        rows = self.ids["antibody_comparisons"]
+        visionary = {p["key"]: p for p in rows["NCT05248646/igan/primary"]["metrics"]}
+        original = visionary["egfr_prespecified_slope"]
+        post_hoc = visionary["egfr_post_hoc_slope"]
+        self.assertEqual((original["start_week"], original["end_week"], original["estimate"], original["ci"]),
+                         (4, 104, 4.5, [3.6, 5.4]))
+        self.assertEqual((post_hoc["start_week"], post_hoc["end_week"], post_hoc["estimate"], post_hoc["ci"], post_hoc["p"]),
+                         (0, 104, 4.7, [3.8, 5.6], None))
+        origin = next(p for p in rows["NCT04716231/igan/primary"]["metrics"] if p["key"] == "kidney_composite")
+        self.assertEqual((origin["values"], origin["n"], origin["statistic"], origin["estimate"], origin["ci"]),
+                         ([11, 38], [214, 214], "HR", .24, [.12, .48]))
+        protect = next(p for p in rows["NCT03762850/igan/primary"]["metrics"] if p["key"] == "kidney_composite")
+        self.assertEqual((protect["values"], protect["statistic"]), ([18, 26], "RR"))
+        tampered = deepcopy(self.ids)
+        target = tampered["antibody_comparisons"]["NCT03762850/igan/primary"]["metrics"]
+        target.append(deepcopy(target[-1]))
+        with self.assertRaisesRegex(ValueError, "Duplicate antibody endpoint"):
+            validate_immunology(tampered)
+
+    def test_individual_immune_reset_and_exact_visit(self):
+        tracks = self.ids["immune_reset_patient_tracks"]
+        self.assertEqual(len(tracks), 24)
+        events = tracks["castle/1-SLE"]["events"]
+        self.assertEqual({x["event_type"]:x["day"] for x in events},
+                         {"infusion":0,"first_zero":7,"redetection":168,"last_measurement":168})
+        for row in tracks.values():
+            self.assertEqual(row["last_measured_day"], max(x["day"] for x in row["measurements"]))
+        castle = self.ids["immune_reset_cohorts"]["castle"]
+        self.assertEqual((castle["readouts"][0]["clinical_n"], castle["readouts"][0]["free_n"]), (9,9))
+        self.assertIsNone(castle["readouts"][1]["free_n"])
+        self.assertEqual(castle["overlap_group"], self.ids["immune_reset_cohorts"]["nejm-case-series-2024"]["overlap_group"])
+        mg = self.ids["antibody_comparisons"]["NCT03971422/gmg/sc-7"]["metrics"][0]
+        self.assertEqual((mg["visit_day"], mg["day_origin"], mg["week"]), (43,1,6))
+
+    def test_immunology_watchlist_conditions_and_trade_grain(self):
+        from innovative.registry import IMMUNOLOGY_CONDITIONS, indication
+        self.assertIn("igan", IMMUNOLOGY_CONDITIONS)
+        self.assertEqual(indication(["IgA Nephropathy", "Lupus Nephritis", "Generalized Myasthenia Gravis"]),
+                         ["gmg", "igan", "ln"])
+        self.assertEqual(self.ids["molecules"]["gb20"]["company_id"], "kexing-pharma")
+        cn = self.ids["product_sales"]["immunology/telitacicept/CN/2025"]
+        self.assertEqual((cn["million"], cn["currency"], cn["value_basis"]), (1420, "CNY", "issuer_product_revenue"))
+        self.assertEqual(self.ids["product_sales"]["immunology/trutakna/US/2026Q3"]["million"], 10.3)
 
     def test_antibody_separates_trial_design_safety_and_recovery(self):
         readings = self.ids["antibody_comparisons"]

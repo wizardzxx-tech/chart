@@ -117,3 +117,17 @@ details[open]>summary{margin-bottom:10px}
   #ab-table .ab-table td:nth-child(3),#reset-table .ab-table td:nth-child(3){grid-column:span 2}
   #resp-table .group th,#ab-table .group th{padding:8px 3px}
 }
+
+#china-landscape input[type=search]{
+  box-sizing:border-box;min-height:35px;max-width:100%;padding:6px 9px;
+  color:var(--ii-ink);border:1px solid var(--ii-border);border-radius:3px;background:#fff;
+}
+#china-landscape .toolbar label,#immune-reset .toolbar label{min-width:0;max-width:100%}
+#china-landscape .clinical-table td,#immune-reset .clinical-table td{overflow-wrap:anywhere}
+@media(max-width:700px){
+  #china-landscape .clinical-table tr:not(.group),#immune-reset .clinical-table tr:not(.group){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #china-landscape .clinical-table,#immune-reset .clinical-table{min-width:0;width:100%}
+}
+@media(min-width:701px){
+  #ab-kidney-table .clinical-table th:last-child,#ab-kidney-table .clinical-table td:last-child{min-width:4em;white-space:nowrap}
+}

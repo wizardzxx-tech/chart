@@ -80,9 +80,10 @@ export function renderDevelopment(api){
   function table(head,rows){return '<div class="table-wrap"><table class="ii-table"><thead><tr>'+head.map(x=>'<th>'+safe(x)+'</th>').join('')+
     '</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
   const amount=(r,key)=>r[key]==null?'—':safe(`${num(r[key],0)} ${r.currency}m`);
-  el('ibd-deal-table').innerHTML=table(['药物','交易结构 / 地区','首付款','收购对价','潜在里程碑','已披露实付','分成 / 备注','原件'],
+  el('ibd-deal-table').innerHTML=table(['药物','交易结构 / 地区','首付款','收购对价','收购净现金流出','认股权证公告值','潜在里程碑','已披露实付','分成 / 备注','原件'],
     dealRows.map(r=>[safe(r.program_label||(r.asset_ids||[r.molecule_id]).map(asset).join(' + ')),safe(r.structure+' · '+r.territory),
-      amount(r,'upfront_million'),amount(r,'acquisition_million'),amount(r,'combined_milestones_million'),
+      amount(r,'upfront_million'),amount(r,'acquisition_million'),amount(r,'net_acquisition_cash_outflow_million'),
+      amount(r,'equity_announced_million'),amount(r,'combined_milestones_million'),
       amount(r,'cash_received_million'),safe([r.note,r.royalty].filter(Boolean).join(' ')),source(r.source_id,'披露原件')]));
   el('ibd-catalyst-table').innerHTML=table(['药物 / 试验','事件','日期或期间','依据','来源'],events.map(r=>[
     safe((r.asset_ids||[r.molecule_id]).map(asset).join(' / ')+' · '+(r.trial_ids||[r.trial_id]).join(' / ')),safe(r.label||'登记主要完成'),safe(r.period),

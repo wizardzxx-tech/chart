@@ -368,6 +368,73 @@ export async function verifyImmunology(page,url,check){
     await page.setViewportSize({width:1480,height:1000});
     return 'Adjusted UPCR, separate eGFR and LN criteria, distinct trial stages, actual reset, mobile and PNG';
   },true);
+  await check('Immunology final renal estimands and observed event denominators',async()=>{
+    await page.goto(url(path+'?disease=igan#antibody-report').href);
+    await page.locator('#ab-table tbody').waitFor();
+    const table=await page.locator('#ab-additional').textContent();
+    assert(table.includes('W4–W104')&&table.includes('+4.5')&&table.includes('+4.7')&&table.includes('事后分析'),
+      'VISIONARY windows and tiers were not rendered separately');
+    await page.click('#ab-kidney-events summary');
+    const renal=await page.locator('#ab-kidney-table').textContent();
+    assert(renal.includes('11 人 vs 38 人')&&renal.includes('HR 0.24')&&renal.includes('HR 0.029')&&renal.includes('RR 0.7'),
+      'Missing actual renal event estimates');
+    const downloading=page.waitForEvent('download');
+    await page.click('#ab-csv');
+    const csv=await readFile(await (await downloading).path(),'utf8');
+    assert(csv.includes('egfr_prespecified_slope')&&csv.includes('egfr_post_hoc_slope')&&csv.includes('42911181'),
+      'Export lacks endpoint provenance');
+    return 'Confirmed VISIONARY windows, ORIGIN 3 event counts and PROTECT comparator';
+  },true);
+  await check('Immunology matched gMG filters and healthy pharmacodynamics',async()=>{
+    await page.goto(url(path+'?disease=gmg#antibody-report').href);
+    await page.waitForFunction(()=>document.querySelector('#ab-plot').data?.some(t=>t.text?.some(x=>x.includes('D43'))));
+    await page.selectOption('#ab-chart-mode','igg-clinical');
+    await page.waitForFunction(()=>document.querySelector('#ab-plot').data?.some(s=>s.x.includes(-.3)));
+    await page.selectOption('#ab-setting','连续给药');
+    await page.waitForFunction(()=>document.querySelector('#ab-plot').textContent.includes('暂无'));
+    await page.selectOption('#ab-setting','all');
+    await page.selectOption('#ab-chart-mode','albumin');
+    await page.selectOption('#ab-pd-population','healthy');
+    await page.waitForFunction(()=>document.querySelector('#ab-plot').data?.some(s=>s.y.includes(-14.64)));
+    assert(await page.locator('#ab-chart-note').textContent().then(t=>t.includes('健康受试者')),'Healthy population label missing');
+    await page.selectOption('#ab-scope','registered');
+    const contents=await page.locator('#ab-table').textContent();
+    assert(contents.includes('只有登记')&&!contents.includes('MycarinG'),'Registration and analyzed evidence mixed');
+    return 'D43 fixed week, no cross-regimen coefficient, original healthy albumin visits and registration-only scope';
+  },true);
+  await check('Immunology CASTLE individual evidence, overlaps and filtered downloads',async()=>{
+    await page.goto(url(path+'#immune-reset').href);
+    await page.locator('#reset-table tbody').waitFor();
+    await page.click('#reset-analytics summary');
+    await page.waitForFunction(()=>document.querySelector('#reset-plot').data?.some(s=>s.name?.includes('重新检出')));
+    assert(db.immune_reset_patient_tracks.length===24&&db.immune_reset_patient_tracks.every(t=>t.events.every(e=>e.day!==83)),
+      'Cohort median misrepresented as individual follow-up');
+    await page.selectOption('#reset-track-disease','sle');
+    await page.waitForFunction(()=>document.querySelector('#reset-plot').data?.[0]?.y.length===30);
+    const downloading=page.waitForEvent('download');
+    await page.click('#reset-track-csv');
+    const csv=await readFile(await (await downloading).path(),'utf8');
+    assert(csv.includes('1-SLE')&&!csv.includes('2-SSC')&&csv.includes('individual_observation'),'Patient download did not follow filter');
+    const timeline=db.immune_reset_cohorts.filter(c=>c.overlap_group==='YTB323-SLE');
+    assert(timeline.some(c=>c.version_parent==='ytb323-sle')&&timeline.length===2,'Longitudinal cohort version missing');
+    return '24 published track IDs, SLE-specific CSV, independently versioned disclosures';
+  },true);
+  await check('China immunology landscape, target filtering and region-safe sales',async()=>{
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(url(path+'#china-landscape').href);
+    await page.locator('#china-table tbody').waitFor();
+    await page.locator('#china-search').fill('科兴');
+    const battle=await page.locator('#china-table').textContent();
+    assert(battle.includes('GB20')&&!battle.includes('Picankibart'),'Company filter or GB20 owner incorrect');
+    await page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+1);
+    const c=db.sales.find(r=>r.id==='immunology/telitacicept/CN/2025'),us=db.sales.find(r=>r.id==='immunology/trutakna/US/2026Q3');
+    assert(c?.value_basis==='issuer_product_revenue'&&c.million===1420&&us?.region==='US'&&us.million===10.3,
+      'Commercial basis mixed across Chinese issuers or U.S. launch');
+    assert(db.sales.filter(r=>r.product_id==='ultomiris-voydeya').every(r=>r.value_basis==='family_net_product_sales'||r.scope.includes('Voydeya')),
+      'Ultomiris/Voydeya family misclassified');
+    await page.setViewportSize({width:1440,height:1000});
+    return 'Mobile and company filter; original-currency issuer and product net sales';
+  },true);
   await check('Respiratory table isolates asthma, COPD and OCS trial status',async()=>{
     await page.goto(url(path+'?disease=asthma#respiratory-report').href);
     await page.locator('#respiratory-report').waitFor();

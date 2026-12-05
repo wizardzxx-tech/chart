@@ -2548,6 +2548,24 @@ datasets:
   - 候选按原始版本哈希进入审核。
   review_required: true
   section: datasets
+- dataset_id: innovative.immunology-publications
+  topic: innovative-drugs
+  label: 抗体介导疾病与免疫重建论文待审
+  source_name: Europe PMC MED 引文索引
+  source_url: https://www.ebi.ac.uk/europepmc/webservices/rest/search
+  source_format: JSON
+  data_frequency: irregular
+  check_frequency: weekly
+  latest_data_period: —
+  local_data_path: v2/innovative-drugs/evidence/immunology.json
+  updater_script: scripts/updaters/innovative_review.py
+  adapter: innovative_review
+  feed: immunology-publications
+  automation_level: manual_or_ai_review
+  validation_rules:
+  - 候选仅按 PMID 和版本哈希进审核。终点、人群及重叠队列核实后才写入研究数据。
+  review_required: true
+  section: datasets
 - dataset_id: innovative.immunology-evidence
   topic: innovative-drugs
   label: 自免信号图谱及已核对临床证据
@@ -2556,7 +2574,7 @@ datasets:
   source_format: JSON
   data_frequency: irregular
   check_frequency: manual
-  latest_data_period: 2026Q3
+  latest_data_period: 2026Q4
   local_data_path: v2/innovative-drugs/evidence/immunology.json
   related_paths:
   - v2/innovative-drugs/data/dosing_regimens.json

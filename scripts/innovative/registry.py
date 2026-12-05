@@ -9,7 +9,17 @@ CT_API = "https://clinicaltrials.gov/api/v2"
 ACTIVE = {"RECRUITING", "ACTIVE_NOT_RECRUITING", "NOT_YET_RECRUITING", "ENROLLING_BY_INVITATION"}
 ONCOLOGY_CONDITIONS = {"nsclc": "NSCLC", "tnbc": '"Triple Negative Breast Cancer"',
                       "urothelial": '"Urothelial Carcinoma"', "sclc": '"Small Cell Lung Cancer"'}
-IMMUNOLOGY_CONDITIONS = {"ad": '"Atopic Dermatitis"', "pso": '"Plaque Psoriasis" OR "Psoriasis"'}
+IMMUNOLOGY_CONDITIONS = {
+    "ad": '"Atopic Dermatitis"', "pso": '"Plaque Psoriasis" OR "Psoriasis"',
+    "uc": '"Ulcerative Colitis"', "crohns": '"Crohn Disease"',
+    "asthma": 'Asthma', "copd": '"Chronic Obstructive Pulmonary Disease" OR COPD',
+    "gmg": '"Myasthenia Gravis"', "igan": '"IgA Nephropathy" OR "Glomerulonephritis IgA"',
+    "sle": '"Systemic Lupus Erythematosus"', "ln": '"Lupus Nephritis"',
+    "cidp": '"Chronic Inflammatory Demyelinating Polyneuropathy" OR CIDP',
+    "itp": '"Immune Thrombocytopenia" OR "Idiopathic Thrombocytopenic Purpura"',
+    "iim": '"Inflammatory Myopathy" OR "Dermatomyositis" OR "Polymyositis"',
+    "ssc": '"Systemic Sclerosis" OR "Scleroderma"', "ra": '"Rheumatoid Arthritis"',
+}
 FIELDS = ("NCTId,BriefTitle,OverallStatus,Phase,LeadSponsorName,OrgStudyId,SecondaryId,Condition,"
           "InterventionName,InterventionOtherName,StartDate,PrimaryCompletionDate,PrimaryCompletionDateType,"
           "StudyFirstPostDate,LastUpdatePostDate,LocationCountry,StudyType")
@@ -59,6 +69,19 @@ def indication(conditions):
     for identifier, pattern in (
         ("ad", r"atopic dermatitis|atopic eczema"),
         ("pso", r"\bpsoriasis\b"),
+        ("uc", r"ulcerative colitis"),
+        ("crohns", r"crohn(?:[’']?s)? disease"),
+        ("asthma", r"\basthma\b"),
+        ("copd", r"chronic obstructive pulmonary disease|\bcopd\b"),
+        ("gmg", r"myasthenia gravis"),
+        ("igan", r"iga nephropathy|glomerulonephritis,? iga|\bigan\b"),
+        ("sle", r"systemic lupus|\bsle\b"),
+        ("ln", r"lupus nephritis"),
+        ("cidp", r"chronic inflammatory demyelinating poly(?:radiculo)?neuropathy|\bcidp\b"),
+        ("itp", r"(?:immune|primary|idiopathic) thrombocytopeni[ac]|\bitp\b"),
+        ("iim", r"inflammatory myopath|dermatomyositis|polymyositis"),
+        ("ssc", r"systemic sclerosis|systemic scleroderma|diffuse cutaneous scleroderma"),
+        ("ra", r"rheumatoid arthritis"),
         ("obesity", r"obes|overweight|weight management"),
         ("t2d", r"type\s*(?:2|ii)\s+diabetes|diabetes mellitus, type 2|t2d"),
         ("cvd", r"cardiovascular|heart failure|coronary|atheroscler"),
