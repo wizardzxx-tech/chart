@@ -65,6 +65,12 @@ def validate_immunology(ids):
             raise ValueError(f"Mismatched clinical comparison {row['id']}")
         if any(r["unit"] != "%" or not 0 <= r["value"] <= 100 for r in (active, control)):
             raise ValueError(f"Invalid response rate {row['id']}")
+        if ibd := row.get("ibd"):
+            if (ibd["report_phase"] not in {"induction", "maintenance"} or not ibd["design"] or not ibd["cohort"]
+                    or (ibd["n_active"], ibd["n_control"]) != (a["n"], c["n"])
+                    or any(result.get("denominator") != arm["n"] or arm["n"] <= 0
+                           for result, arm in ((active, a), (control, c)))):
+                raise ValueError(f"Invalid IBD analysis cohort {row['id']}")
     for row in ids.get("responder_curves", {}).values():
         points = [ids["immunology_comparisons"][p] for p in row["comparison_ids"]]
         signatures = set()
@@ -90,6 +96,35 @@ def validate_immunology(ids):
                     or any(r["status"] != "superseded" for r in history)
                     or any(r["source_id"] not in ids["sources"] for r in (revision, *history))):
                 raise ValueError(f"Invalid corrected clinical analysis {row['id']}")
+
+    sales = ids.get("product_sales", {})
+    for row in sales.values():
+        if row.get("topic") != "immunology" or row.get("basis") != "derived_same_scope":
+            continue
+        evidence = row["derivation"]
+        rows = [sales[k] for k in evidence["operand_ids"]]
+        year = row["period"][:4]
+        compare = ("product_id", "company_id", "currency", "region", "value_basis", "scope")
+        if (row["period"] != year + "Q4"
+                or [r["period"] for r in rows] != [year, *(year + f"Q{i}" for i in range(1, 4))]
+                or any(any(r.get(k) != row.get(k) for k in compare) for r in rows)
+                or set(row["source_ids"]) != {r["source_id"] for r in rows}
+                or evidence["operands_million"] != [r["million"] for r in rows]
+                or abs(row["million"] - rows[0]["million"] + sum(r["million"] for r in rows[1:])) > 0.0001):
+            raise ValueError(f"Invalid immunology Q4 derivation {row['id']}")
+    for row in ids.get("licensing_deals", {}).values():
+        if row.get("topic") != "immunology":
+            continue
+        asset = row.get("molecule_id")
+        assets = row.get("asset_ids", [asset] if asset else [])
+        identified = (asset in assets if asset else row.get("program_label") and row.get("target_id") in ids["targets"])
+        if (not identified or len(set(assets)) != len(assets) or not all(a in ids["molecules"] for a in assets)
+                or (row.get("upfront_million") is not None and row.get("acquisition_million") is not None)):
+            raise ValueError(f"Invalid immunology deal grain {row['id']}")
+    for row in ids.get("catalysts", {}).values():
+        if row.get("topic") == "immunology" and (not row.get("published") or
+                any(row["molecule_id"] not in ids["trials"][trial]["molecule_ids"] for trial in row["trial_ids"])):
+            raise ValueError(f"Invalid immunology company guidance {row['id']}")
 
 
 def arms_and_results(ids, row):
@@ -139,6 +174,21 @@ def view(ids, now, layout):
     approvals = [r for r in ids["regulatory_events"].values()
                  if ids["products"].get(r.get("product_id"), {}).get("topic") == "immunology"]
     trials = [r for r in ids["trials"].values() if r.get("topic") == "immunology"]
+    drugs = {k: r for k, r in ids["molecules"].items() if r.get("topic") == "immunology"}
+    deals = [r for r in ids["licensing_deals"].values() if r.get("topic") == "immunology"]
+    catalysts = []
+    registry_events = {}
+    for row in ids["catalysts"].values():
+        if row.get("topic") == "immunology":
+            catalysts.append(row)
+        elif row["molecule_id"] in drugs and set(ids["trials"][row["trial_id"]]["indication_ids"]) & {"uc", "crohns"}:
+            key = row["trial_id"], row["period"]
+            event = registry_events.get(key)
+            if event:
+                event["asset_ids"].append(row["molecule_id"])
+            else:
+                registry_events[key] = {**row, "asset_ids": [row["molecule_id"]]}
+    catalysts = sorted([*catalysts, *registry_events.values()], key=lambda r: r["period"])
     output = {key: list(ids[key].values()) for key in (
         "pathway_nodes", "pathway_edges", "pathway_context", "drug_target_actions", "target_disease_evidence",
         "immunology_endpoints", "responder_curves", "treatment_withdrawal")}
@@ -148,9 +198,14 @@ def view(ids, now, layout):
     if fx_source := layout.get("commercial", {}).get("fx_source_id"):
         required_sources.add(fx_source)
     required_sources.update(row["source_id"] for row in layout.get("commercial", {}).get("biosimilar", {}).values())
+    required_sources.update(row["source_id"] for row in (
+        *layout.get("ibd_single_arm", ()), *layout.get("ibd_development", ()),
+        *layout.get("commercial", {}).get("launch_events", ()), *deals, *catalysts))
+    required_sources.update(source for row in sales for source in row.get("source_ids", ()))
+    required_sources.update(record["source_id"] for row in sales for record in row.get("previous_versions", ()))
     return {**output, **layout, "as_of": now.isoformat(), "diseases": diseases, "comparisons": list(comparisons.values()),
             "molecules": {k: {**r, "company": ids["companies"][r["company_id"]]["name"]}
-                          for k, r in ids["molecules"].items() if r.get("topic") == "immunology"},
+                          for k, r in drugs.items()},
             "targets": {a["target_id"]: ids["targets"][a["target_id"]] for a in actions},
-            "sales": sales, "approvals": approvals, "trials": trials,
+            "sales": sales, "approvals": approvals, "trials": trials, "deals": deals, "immunology_catalysts": catalysts,
             "sources": {k: ids["sources"][k] for k in required_sources}}

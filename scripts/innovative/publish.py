@@ -161,7 +161,8 @@ def build(site,today=None,review_tasks=None):
                 src[r["provenance"]["id"]]=r["provenance"]
         db[name]=list(combined.values())
     db["sources"]=list(src.values())
-    db["catalysts"]=events(db["trials"],now)
+    guidance = [r for r in seeds.get("catalysts", ()) if int(r["period"][:4]) in range(now.year, now.year+3)]
+    db["catalysts"]=sorted((*events(db["trials"],now), *guidance), key=lambda r:(r["period"],r["id"]))
     ids=validate(db)
     for name,records in db.items():
         write_table(data/f"{name}.json",records)

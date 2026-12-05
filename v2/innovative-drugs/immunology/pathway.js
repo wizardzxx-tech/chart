@@ -81,7 +81,8 @@ export function pathway(host,db,options){
     if(!drugNodes.has(a.node_id))drugNodes.set(a.node_id,[]);
     drugNodes.get(a.node_id).push(db.molecules[a.molecule_id].name);
   }
-  const lanes=db.lanes.filter(l=>!lane||l.id===lane);
+  const visibleLanes=new Set(db.pathway_nodes.filter(n=>expanded||positions.has(n.id)).map(n=>n.lane));
+  const lanes=db.lanes.filter(l=>(!lane||l.id===lane)&&visibleLanes.has(l.id));
   const signalNode=n=>n.kind==='receptor'||n.layer===3||n.layer===4;
   const w=narrow?360:1410;
   const x0=narrow?30:31, step=narrow?0:230, cellW=narrow?298:177;

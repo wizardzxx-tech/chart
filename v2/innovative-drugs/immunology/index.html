@@ -41,7 +41,19 @@
 <nav class="toolbar disease-nav" aria-label="疾病研究">
 <button type="button" data-disease="ad" aria-pressed="true">AD · 特应性皮炎</button>
 <button type="button" data-disease="pso" aria-pressed="false">PsO · 银屑病</button>
-<button type="button" data-disease="uc" aria-pressed="false">UC · 溃疡性结肠炎</button></nav>
+<button type="button" data-disease="uc" aria-pressed="false">UC · 溃疡性结肠炎</button>
+<button type="button" data-disease="crohns" aria-pressed="false">CD · 克罗恩病</button></nav>
+<section id="ibd-report" class="panel" hidden><div class="section-heading"><div><h3>IBD 临床竞争</h3><p class="muted" id="ibd-status" aria-live="polite"></p></div>
+<div class="toolbar"><button type="button" id="ibd-csv">下载 CSV</button></div></div>
+<div class="toolbar">
+<label for="ibd-view">临床分层<select id="ibd-view"><option value="induction">诱导疗效</option><option value="maintenance">维持疗效</option><option value="failure">既往先进治疗失败</option></select></label>
+<label for="ibd-week">访视<select id="ibd-week"></select></label>
+<label for="ibd-design">研究设计<select id="ibd-design"></select></label>
+<label for="ibd-metric">终点<select id="ibd-metric"></select></label></div>
+<div id="ibd-table"></div>
+<details id="ibd-plot-details"><summary>临床与内镜双终点</summary><div class="toolbar"><button type="button" id="ibd-png">高清 PNG</button></div><div class="research-plot" id="ibd-plot"></div></details>
+<details><summary>单臂研究与在研项目</summary><div id="ibd-context"></div></details>
+</section>
 <section id="readouts" class="panel"><div class="section-heading"><div><h3>关键临床结果</h3><p class="muted">精选随机试验，按人群与背景治疗解读。点开试验查看分析口径、给药及已入库安全性。</p></div>
 <div class="toolbar"><label for="readout-group">归组<select id="readout-group"><option value="setting">按人群与方案</option><option value="asset">按药物</option></select></label><button type="button" id="readouts-csv">下载 CSV</button></div></div>
 <div id="readout-table"></div><div id="readout-detail" aria-live="polite"></div></section>
@@ -86,20 +98,35 @@
 </section>
 <section id="sales"><h2>产品净销售额</h2><div class="panel"><p class="muted">企业披露原币，覆盖各产品合并适应症。合作方利润分成及授权收入排除。同比保留企业的报告值与固定汇率值。</p><div id="sales-table"></div>
 <section id="market-history" aria-label="自免技术路线销售历史"><div class="section-heading sales-mechanisms"><div><h3>自免技术路线销售历史</h3>
-<p class="muted">样本产品全球净销售额，按机制合计。组合只显示各产品均有同季披露的期间。</p></div>
+<p class="muted">样本产品全球净销售额，按机制合计。固定样本采用共同覆盖期间，年度切换使用年报或完整四个季度。</p></div>
 <div class="toolbar"><button type="button" id="market-csv">下载 CSV</button><button type="button" id="market-png">高清 PNG</button></div></div>
 <div class="toolbar">
-<label for="market-scope">固定样本<select id="market-scope"><option value="core">跨机制核心产品</option><option value="type2">Type 2 炎症</option></select></label>
+<label for="market-scope">固定样本<select id="market-scope"><option value="core">原有五品牌</option><option value="immune">TNF / IL-12/23 / IL-17 / IL-23 / JAK-TYK2</option><option value="type2plus">Type 2 炎症（含 Nucala）</option><option value="type2">原有 Type 2 双品牌样本</option><option value="bcell">B 细胞与抗体介导疾病</option><option value="continuous">连续全球样本</option></select></label>
+<label for="market-window">频率<select id="market-window"><option value="quarter">季度</option><option value="annual">年度</option></select></label>
 <label for="market-metric">指标<select id="market-metric"><option value="amount">美元净销售额</option><option value="share">样本销售份额</option></select></label>
 </div><div id="market-chart" class="research-plot"></div><p id="market-note" class="muted"></p></section>
+<section id="franchise" aria-label="AbbVie 产品组合变化">
+<div class="section-heading"><div><h3>专利到期与产品组合变化</h3><p class="muted">Humira、Skyrizi、Rinvoq 同口径销售。同比拆解为销售额变化，来自各产品的差值相加。患者转移比例需要独立证据。</p></div>
+<div class="toolbar"><button type="button" id="franchise-csv">下载 CSV</button><button type="button" id="franchise-png">高清 PNG</button></div></div>
+<div class="toolbar"><label for="franchise-region">地区<select id="franchise-region"><option value="world">全球</option><option value="US">美国</option><option value="ROW">美国以外</option></select></label>
+<label for="franchise-window">频率<select id="franchise-window"><option value="quarter">季度</option><option value="annual">年度</option></select></label>
+<label for="franchise-mode">展示<select id="franchise-mode"><option value="absolute">产品与组合收入</option><option value="changes">同比增减拆解</option></select></label></div>
+<div id="franchise-plot" class="research-plot"></div><p id="franchise-note" class="muted"></p></section>
+<details id="coverage"><summary>产品 × 季度覆盖</summary>
+<div class="toolbar"><label for="coverage-region">披露范围<select id="coverage-region"><option value="world">全球</option><option value="US">美国</option><option value="Greater_China">大中华区</option><option value="amgen_US_CA">Amgen 美国及加拿大</option><option value="AZ_ex_US">AstraZeneca 美国以外</option></select></label>
+<label for="coverage-window">季度<select id="coverage-window"><option value="12">近 12 季</option><option value="36">近 36 季</option><option value="all">全部入库区间</option></select></label>
+<button type="button" id="coverage-csv">下载 CSV</button></div><div id="coverage-table"></div></details>
 <details id="sales-trends"><summary>产品历史与地区拆分</summary>
 <div class="toolbar"><label for="sales-brand">产品<select id="sales-brand"></select></label>
 <label for="sales-region">地区或披露范围<select id="sales-region"></select></label>
 <label for="sales-metric">指标<select id="sales-metric"><option value="growth">报告同比</option><option value="absolute">单季原币净销售额</option><option value="absolute-usd">单季美元净销售额</option><option value="ttm">TTM 原币净销售额</option><option value="launch">上市初期季度放量</option><option value="biosimilar">生物类似药竞争前后</option></select></label>
 <button type="button" id="sales-csv">下载 CSV</button></div>
 <p id="sales-reference" class="muted"></p><div class="research-plot" id="sales-plot"></div><div id="sales-history"></div></details></div></section>
+<section id="ibd-deals"><h2>研发交易及催化剂</h2><div class="panel">
+<h3>授权与资产交易</h3><div id="ibd-deal-table"></div>
+<h3>关键临床与监管日程</h3><div id="ibd-catalyst-table"></div></div></section>
 <section id="sources"><h2>原始数据与来源</h2>
-<details id="source-tables" class="panel"><summary>共享数据表与统计定义</summary><div id="raw-links" class="toolbar"></div><div id="definitions"></div><p class="muted">疾病报告覆盖特应性皮炎、银屑病及首批溃疡性结肠炎诱导期试验，其他疾病的图谱或审批条目是已收录证据。图中多条曲线跨试验展示，正式比较以各试验自身的设计和检验为准。</p></details>
+<details id="source-tables" class="panel"><summary>共享数据表与统计定义</summary><div id="raw-links" class="toolbar"></div><div id="definitions"></div><p class="muted">疾病报告覆盖特应性皮炎、银屑病及溃疡性结肠炎与克罗恩病试验，其他疾病的图谱或审批条目是已收录证据。图中多条曲线跨试验展示，正式比较以各试验自身的设计和检验为准。</p></details>
 <details id="pipeline" class="panel"><summary>临床试验登记与覆盖</summary><div id="pipeline-table"></div></details>
 <details id="approval-evidence" class="panel"><summary>监管审批动作</summary><div id="approvals-table"></div></details>
 </section>

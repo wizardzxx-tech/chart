@@ -9,7 +9,7 @@ export async function verifyImmunology(page,url,check){
   await check('Immunology canonical evidence and provenance',async()=>{
     const target=await page.request.get(url('innovative-drugs/data/pathway_edges.json').href);
     const {records}=await target.json();
-    assert(records.length===db.pathway_edges.length&&db.lanes.length===6,'Six lanes or canonical relations are missing');
+    assert(records.length===db.pathway_edges.length&&db.lanes.length===7,'Seven lanes or canonical relations are missing');
     assert(db.pathway_edges.every(x=>db.sources[x.source_id]?.url&&x.locator&&x.context_id),'Untraceable relationship');
     assert(db.pathway_edges.some(x=>x.from_id==='innate17'&&x.to_id==='il17af'&&x.relation==='context'),'Independent IL-17 evidence absent');
     return `${records.length} curated relations`;
@@ -149,7 +149,7 @@ export async function verifyImmunology(page,url,check){
     await page.locator('#immune-map [data-node=il4]').waitFor();
     const mustInclude=['il4','il13','il4ra','il4-type1','il4-type2','il12p35','il12p40','il23p19','il23r','tyk2','th17-cell','innate17','il17af','tnfa','il2r','treg-cell','costim-off'];
     assert(mustInclude.every(n=>db.overview.nodes.some(x=>x.id===n)),'Missing critical node');
-    for(const [level,count,edges] of [['overview',40,36],['detail',87,97]]){
+    for(const [level,count,edges] of [['overview',43,40],['detail',102,109]]){
       await page.selectOption('#map-level',level);
       const report=await page.locator('#immune-map svg').evaluate(svg=>{
         const nodes=[...svg.querySelectorAll('[data-node]')];
@@ -179,7 +179,7 @@ export async function verifyImmunology(page,url,check){
       'CTLA-4 must inhibit positive CD28 costimulation');
     assert(await page.locator('[data-edge="il17af--tnfa"]:not([marker-end])').count()===1,'Synergy cannot imply activation direction');
     assert(await page.locator('[data-node=il4ra] [data-drug-label]').count()>0,'Representative therapies missing');
-    return '40/36 and 87/97; zero intersections and overflowing labels';
+    return '43/40 and 102/109; zero intersections and overflowing labels';
   },true);
   await check('Immunology report visits, archived analysis and actual ECLIPSE arms',async()=>{
     await page.waitForFunction(()=>document.querySelector('#fixed-plot').data?.length>1);
@@ -219,5 +219,79 @@ export async function verifyImmunology(page,url,check){
     assert((await page.locator('#market-note').getByRole('link',{name:'ECB 汇率原件'}).getAttribute('href')).includes('ecb.europa.eu'),
       'Missing official exchange-rate source');
     return periods[0]+'–'+periods.at(-1)+' shared coverage and separate China approvals';
+  },true);
+
+  await check('Immunology IBD stratification, primary evidence and CSV',async()=>{
+    await page.goto(url(path+'?disease=crohns#ibd-report').href);
+    await page.locator('#ibd-report').waitFor();
+    assert((await page.locator('#ibd-table').textContent()).includes('ADVANCE'),'Crohn induction results missing');
+    await page.selectOption('#ibd-view','maintenance');
+    const maintenance=await page.locator('#ibd-table').textContent();
+    assert(maintenance.includes('FORTIFY')&&maintenance.includes('诱导应答者再随机')&&maintenance.includes('基线随机连续治疗'),
+      'Withdrawal and treat-through evidence not presented in separate sections');
+    await page.selectOption('#ibd-view','failure');
+    const sequence=page.locator('#ibd-table tbody tr').filter({hasText:'SEQUENCE'}).first();
+    assert((await sequence.textContent()).includes('58.6% vs 39.5%')&&(await sequence.textContent()).includes('主动药对照'),
+      'SEQUENCE was omitted or treated as a placebo comparison');
+    assert((await sequence.getByRole('link',{name:'结果原件'}).getAttribute('href')).includes('39018531'),
+      'SEQUENCE missing primary source');
+    const target=page.waitForEvent('download');
+    await page.click('#ibd-csv');
+    const csv=await readFile(await (await target).path(),'utf8');
+    assert(csv.includes('NCT04524611')&&!csv.includes('FORTIFY')&&csv.includes('placebo_adjusted_pp'),
+      'Clinical CSV does not reflect the failure cohort');
+    await page.click('[data-disease=uc]');
+    await page.selectOption('#ibd-week','all');
+    assert((await page.locator('#ibd-table').textContent()).includes('LUCENT')&&
+      (await page.locator('#ibd-table').textContent()).includes('ELEVATE'),'UC induction evidence missing');
+    await page.selectOption('#ibd-view','failure');
+    assert((await page.locator('#ibd-table').textContent()).includes('45% vs 15%'),'UC prior therapy failure cohort missing');
+    await page.setViewportSize({width:390,height:844});
+    assert(await page.locator('#ibd-table tr:not(.group) td:nth-child(4) .clinical-mobile-label').first().isVisible(),
+      'Mobile IBD delta is outside the report card');
+    await page.setViewportSize({width:1480,height:1000});
+    return 'UC and Crohn, design strata, mobile cards, and exclusion of active controls from placebo deltas';
+  },true);
+  await check('Immunology TL1A sources and registry trial distinctions',async()=>{
+    await page.selectOption('#map-lane','ibd');
+    await page.locator('#immune-map [data-node=tl1a]').waitFor();
+    assert(await page.locator('[data-edge="dcr3--available-tl1a"][data-relation="suppression"]').count()===1,'DcR3 direction lost');
+    const fibrosis=db.pathway_edges.find(r=>r.id==='ibd-fibroblast--ibd-fibrosis');
+    assert(fibrosis.evidence.includes('临床前')&&db.sources[fibrosis.source_id].url.includes('33097818'),'Preclinical tissue evidence mislabeled');
+    const crohnTrial=db.trials.find(r=>r.id==='NCT06430801');
+    assert(crohnTrial.indication_ids.includes('crohns')&&!crohnTrial.indication_ids.includes('uc'),'ATLAS trial indication merged incorrectly');
+    assert(db.deals.filter(r=>r.asset_ids?.includes('hxn-1003')).length===1&&db.immunology_catalysts.every(e=>db.sources[e.source_id]),
+      'Portfolio deal duplicated or catalyst missing source');
+    assert(db.deals.find(r=>r.program_label?.includes('LEO Pharma'))?.cash_received_million===250&&
+           db.deals.find(r=>r.asset_ids?.includes('ati-052'))?.warrant_shares===14281985&&
+           db.immunology_catalysts.some(e=>e.molecule_id==='afimkibart'&&e.period==='2027'&&e.date_basis.startsWith('公司')),
+      'Cash/warrants or company readout guidance misclassified');
+    return 'DcR3, animal fibrosis, multi-asset deal grain and disclosed reading window';
+  },true);
+  await check('Immunology sales coverage, yearly composition and product attribution',async()=>{
+    await page.selectOption('#market-scope','bcell');
+    await page.waitForFunction(()=>document.querySelector('#market-chart').data?.some(t=>t.x.includes('2025')));
+    assert(await page.locator('#market-window').inputValue()==='annual','Sparse quarterly B-cell basket did not default to annual');
+    await page.selectOption('#market-scope','core');
+    await page.selectOption('#market-window','quarter');
+    const plot=page.locator('#franchise-plot');
+    await page.waitForFunction(()=>document.querySelector('#franchise-plot').data?.some(x=>x.name==='组合合计'));
+    const combination=await plot.evaluate(p=>{
+      const t=p.data.find(s=>s.name==='组合合计');
+      return t.y[t.x.indexOf('2026Q3')];
+    });
+    const reported=id=>db.sales.find(r=>r.product_id===id&&r.period==='2026Q3'&&r.region==='world').million;
+    assert(combination===reported('humira')+reported('skyrizi')+reported('rinvoq'),'Combination does not reconcile');
+    await page.selectOption('#franchise-mode','changes');
+    assert((await page.locator('#franchise-note').textContent()).includes('Amjevita'),'Verified launch marker missing');
+    const png=page.waitForEvent('download');
+    await page.click('#franchise-png');
+    assert((await readFile(await (await png).path())).subarray(1,4).toString()==='PNG','Franchise high-resolution export failed');
+    const coverage=page.locator('#coverage');
+    await coverage.locator('summary').click();
+    const vyvgart=coverage.locator('tr').filter({hasText:'Vyvgart'}).first();
+    assert((await vyvgart.textContent()).includes('19 季 · 0 缺口'),'Vyvgart continuous coverage incorrect');
+    assert((await vyvgart.locator('[data-period="2024Q2"] a').getAttribute('href')).includes('argenx.com'),'Missing signed issuer link');
+    return 'Net sales sum, annual B-cell fallback, actual launch, sales grid and PNG';
   },true);
 }

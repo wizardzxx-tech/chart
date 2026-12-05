@@ -1,6 +1,7 @@
 export const fixedConfig={
   ad:{metrics:['easi75','easi90','iga','itch4','easi100'],visits:[['16','第 16 周'],['12','第 12 周'],['24','第 24 周'],['long','长期随访'],['maintenance','再随机维持']]},
   pso:{metrics:['pasi90','pasi100','pasi75','spga'],visits:[['early','第 12 / 16 周'],['12','第 12 周'],['16','第 16 周'],['long','第 48 / 52 周'],['maintenance','长期维持']]},
+  crohns:{metrics:['crohns-cda'],visits:[['12','第 12 周']]},
   uc:{metrics:['uc-remission'],visits:[['12','第 12 周'],['8','第 8 周'],['10','第 10 周'],['6','第 6 周']]},
 };
 const percent=n=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:1})+'%';

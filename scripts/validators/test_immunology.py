@@ -111,3 +111,37 @@ class ImmunologyEvidenceTest(unittest.TestCase):
         for period, yoy, cer in (("2014Q4", 10.6, 14.4), ("2019Q4", 0, 0.5), ("2020Q1", 5.8, 6.4)):
             r = sales[f"immunology/humira/world/{period}"]
             self.assertEqual((r["reported_yoy"], r["cer_yoy"]), (yoy, cer))
+
+    def test_ibd_design_and_arm_denominators(self):
+        from innovative.immunology import arms_and_results
+
+        def readings(trial, metric):
+            return [(r, arms_and_results(self.ids, r))
+                    for r in self.ids["immunology_comparisons"].values()
+                    if r["trial_id"] == trial and r["endpoint_id"] == metric and r.get("ibd")]
+
+        fortify, (active, control, a, c) = next(
+            (row, evidence) for row, evidence in readings("NCT03105102", "crohns-cda")
+            if evidence[2]["n"] == 141)
+        self.assertEqual((active["week"], active["value"], control["value"], a["n"], c["n"]),
+                         (52, 52, 41, 141, 164))
+        self.assertEqual(fortify["ibd"]["design"], "诱导应答者再随机")
+        sequence, (active, control, a, c) = readings("NCT04524611", "crohns-cda")[0]
+        self.assertEqual((active["value"], control["value"], c["role"], a["n"], c["n"]),
+                         (58.6, 39.5, "active_control", 128, 137))
+        malformed = deepcopy(self.ids)
+        malformed["trial_results"][sequence["active_result_id"]]["denominator"] = 255
+        with self.assertRaisesRegex(ValueError, "Invalid IBD analysis cohort"):
+            validate_immunology(malformed)
+
+    def test_derived_sales_and_fx_evidence(self):
+        sales = self.ids["product_sales"]
+        q4 = sales["immunology/taltz/world/2025Q4"]
+        derivation = q4["derivation"]
+        self.assertEqual(q4["million"], 1052.0)
+        self.assertEqual(derivation["operands_million"], [3563, 761.9, 847.6, 901.5])
+        self.assertEqual(len({*q4["source_ids"]}), 4)
+        bad = deepcopy(self.ids)
+        bad["product_sales"][derivation["operand_ids"][1]]["currency"] = "EUR"
+        with self.assertRaisesRegex(ValueError, "Invalid immunology Q4 derivation"):
+            validate_immunology(bad)

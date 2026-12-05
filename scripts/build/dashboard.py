@@ -240,11 +240,12 @@ def new_topic_indicators(root):
 
 
 def innovative_indicators(site):
+    from innovative.immunology import evidence, merged
     from innovative.publish import rows as table
     base = site / "v2/innovative-drugs/data"
     products = {r["id"]:r for r in table(base/"products.json")}
     selected = defaultdict(list)
-    sources = {r["id"]:r["url"] for r in table(base/"sources.json")}
+    sources = {r["id"]:r["url"] for r in merged(table(base/"sources.json"), evidence(base).get("sources", ()))}
     for r in table(base/"product_sales.json"):
         if ((r["product_id"] in ("wegovy","mounjaro","zepbound") or r.get("topic") in {"oncology","immunology"}) and r["region"]=="world"
                 and r["window"]=="quarter" and r["basis"]=="reported" and r.get("income_type","product")=="product"):

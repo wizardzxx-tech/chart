@@ -1,6 +1,8 @@
 import {pathway,legend,relations,direct} from './pathway.js';
 import {renderFixed, fixedConfig} from './fixed-report.js';
 import {marketSeries, convertUSD} from './commercial.js';
+import {setupIBD} from './ibd.js';
+import {setupCommercial,renderDevelopment} from './commercial-view.js';
 import {download,exportCsv} from '../../assets/research-export.js';
 import {annotateReport, reportFont, reportHeight} from '../clinical-report-layout.js';
 
@@ -18,8 +20,8 @@ const actionNames={blockade:'阻断',inhibition:'抑制',agonism:'激动',deplet
   igg_reduction:'降低循环 IgG',cell_therapy:'细胞治疗'};
 const regions={CN:'中国',US:'美国',EU:'欧洲',ROW:'其他地区',world:'全球',Greater_China:'大中华区',ex_US:'美国以外',AZ_ex_US:'AstraZeneca 美国以外',amgen_US_CA:'Amgen 美国及加拿大',US_exports:'美国出口',AZ:'AstraZeneca 合作业务'};
 const testNames={superiority:'优效',noninferiority:'非劣效',equivalence:'等效',failed:'未达终点'};
-const diseaseEndpoint={ad:'easi75',pso:'pasi90',uc:'uc-remission'};
-let db,nodes,comparisons,endpoints;
+const diseaseEndpoint={ad:'easi75',pso:'pasi90',uc:'uc-remission',crohns:'crohns-cda'};
+let db,nodes,comparisons,endpoints,switchIBD;
 let disease='ad',selectedNode=null,readoutRows=[],plotRows=[],fixedRows=[],salesRows=[],marketRows=[],renderSeq=0;
 const chosenCurves=new Map();
 const mobile=matchMedia('(max-width: 700px)');
@@ -46,6 +48,7 @@ function sampleBasis(r){return ({corrected_analysis:'更正后分析人数',sour
 function formatDifference(r){return `${signed(r.formal_test?.revision?r.formal_test.effect_pp:r.difference_pp)} pp`;}
 function drawMap(){
   const lane=val('map-lane');
+  if(lane==='ibd')el('map-level').value='detail';
   const mode=val('map-view');
   el('map-disease-control').hidden=mode!=='disease';
   const counts=pathway(el('immune-map'),db,{mode,lane,selected:selectedNode,advanced:val('map-level')==='detail',
@@ -130,6 +133,8 @@ function signalTable(){
 }
 function report(d){
   disease=d;
+  switchIBD(d);
+  for(const id of ['readouts','fixed-report','benchmark','head-to-head','dosing'])el(id).hidden=d==='crohns';
   document.querySelectorAll('[data-disease]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.disease===d));
   const rows=db.comparisons.filter(r=>r.indication_id===d);
   const metrics=[...new Set(rows.filter(r=>r.plot).map(r=>r.endpoint_id))];
@@ -138,7 +143,7 @@ function report(d){
   for(const [id,field] of [['bench-context','background'],['bench-mechanism','mechanism'],['bench-population','population'],['bench-window','window']]){
     option(id,selectOptions(rows.map(r=>r[field])),'all');
   }
-  el('benchmark-title').textContent=({ad:'AD 疗效参照图',pso:'银屑病疗效参照图',uc:'溃疡性结肠炎诱导缓解'})[d];
+  el('benchmark-title').textContent=({ad:'AD 疗效参照图',pso:'银屑病疗效参照图',uc:'溃疡性结肠炎诱导缓解',crohns:'克罗恩病诱导缓解'})[d];
   el('benchmark-note').textContent=d==='ad'?'对照内应答率百分点差保留随机化。SOLO 参照曲线来自说明书中的实际访视，部分读数为数字化。':
     d==='uc'?'显示随机诱导期临床缓解。不同 Mayo 定义和诱导时长在试验详情中标注。':
     '同一试验的访视用线连接。绝对值可以展示主动药对照组，安慰剂调整模式仅使用同试验安慰剂组。';
@@ -348,19 +353,28 @@ function drawFixed(){
   el('fixed-png').disabled=!result.length||!globalThis.Plotly;
 }
 function drawMarket(){
-  const scope=val('market-scope'),metric=val('market-metric'),result=marketSeries(db,scope,metric);
+  const scope=val('market-scope'),metric=val('market-metric'),window=val('market-window'),result=marketSeries(db,scope,metric,window);
   const host=el('market-chart');
   marketRows=result.points;
   const fx=db.commercial.fx_source_id;
   el('market-note').innerHTML=result.points.length
-    ?`${safe(result.periods[0])}–${safe(result.periods.at(-1))} · ${safe(result.names.join('、'))}。欧元销售额按 ECB 季度日度参考汇率均值折算。 ${source(fx,'ECB 汇率原件')}`
-    :'当前样本尚无完整可比的季度组合。';
+    ?`${safe(result.periods[0])}–${safe(result.periods.at(-1))} · ${safe(result.names.join('、'))}。欧元与英镑按相同期间的 ECB 日度参考汇率均值折算。 ${source(fx,'ECB 汇率原件')}`
+    :'当前频率下暂无共同覆盖。可切换年度查看可核实的年度数据。';
   el('market-csv').disabled=!result.points.length;
   el('market-png').disabled=!result.points.length||!globalThis.Plotly;
   if(!globalThis.Plotly||!result.points.length){if(host.data)globalThis.Plotly.purge(host);return;}
+  let layer=0;
+  const total=result.traces.reduce((sum,t)=>sum+t.y.at(-1),0);
+  const annotations=result.traces.map(t=>{
+    const y=t.y.at(-1),middle=layer+y/2;
+    layer+=y;
+    const brands=result.points.filter(p=>p.period===result.periods.at(-1)&&p.mechanism===t.name).map(p=>p.product).join(' / ');
+    return {xref:'paper',x:1.015,y:middle,xanchor:'left',showarrow:false,
+      text:`${safe(t.name)} · ${num(y,0)}${metric==='share'?'%':'m'}<br>${safe(brands)}`,font:{size:10,color:t.line.color},visible:!mobile.matches&&y/total>.085};
+  });
   globalThis.Plotly.react(host,result.traces,{
-    height:mobile.matches?420:455,font:{family:reportFont,color:'#173143',size:12},
-    margin:{l:mobile.matches?51:80,r:15,b:88,t:36},yaxis:{title:metric==='share'?'已覆盖样本份额（%）':'全球净销售额（百万美元）',
+    annotations,height:mobile.matches?420:455,font:{family:reportFont,color:'#173143',size:12},
+    margin:{l:mobile.matches?51:80,r:mobile.matches?15:175,b:88,t:36},yaxis:{title:metric==='share'?'已覆盖样本份额（%）':'全球净销售额（百万美元）',
       gridcolor:'#e6edef',rangemode:'tozero'},
     xaxis:{type:'category',tickangle:-45,nticks:12},legend:{orientation:'h',y:-.26},hovermode:'x unified'},plotConfig());
 }
@@ -517,9 +531,12 @@ function installEvents(){
   }));
   el('fixed-csv').addEventListener('click',()=>exportCsv(`immunology-fixed-${disease}.csv`,fixedRows));
   el('fixed-png').addEventListener('click',()=>imageExport('fixed-plot',`immunology-fixed-${disease}`));
-  ['market-scope','market-metric'].forEach(id=>el(id).addEventListener('change',drawMarket));
+  ['market-scope','market-metric','market-window'].forEach(id=>el(id).addEventListener('change',()=>{
+    if(id==='market-scope'&&val(id)==='bcell')el('market-window').value='annual';
+    drawMarket();
+  }));
   el('market-csv').addEventListener('click',()=>exportCsv('immunology-sales-by-mechanism.csv',marketRows.map(r=>({
-    ...r,source:db.sources[r.source_id].url,fx_source:r.fx_source_id?db.sources[r.fx_source_id].url:null
+    ...r,source:r.source_ids.map(id=>db.sources[id]?.url).filter(Boolean).join(' | '),fx_source:r.fx_source_id?db.sources[r.fx_source_id].url:null
   }))));
   el('market-png').addEventListener('click',()=>imageExport('market-chart','immunology-sales-by-mechanism'));
   el('readout-group').addEventListener('change',renderReadouts);
@@ -581,6 +598,10 @@ async function init(){
   option('map-disease',Object.entries(db.diseases),'ad');
   legend(el('map-legend'));
   installEvents();
+  const hooks={el,safe,source,num,signed,option,exportCsv,plotConfig,imageExport,data:()=>db,endpoints:()=>endpoints};
+  switchIBD=setupIBD(hooks);
+  setupCommercial(hooks);
+  renderDevelopment(hooks);
   if(nodes.has(params.get('target'))){
     if(!db.overview.nodes.some(n=>n.id===params.get('target')))el('map-level').value='detail';
     selectNode(params.get('target'));

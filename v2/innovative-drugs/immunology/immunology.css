@@ -77,3 +77,15 @@ details[open]>summary{margin-bottom:10px}
   .clinical-mobile-label{display:block;color:var(--ii-muted);font-size:11px}
   .bench-toolbar select{max-width:155px}
 }
+#ibd-report .ibd-table { min-width: 725px; }
+#ibd-report summary { cursor: pointer; }
+#ibd-report td details p { max-width: 29rem; }
+#franchise { margin-top: 1.5rem; }
+.cover-matrix th, .cover-matrix td { white-space: nowrap; }
+.cover-matrix .cover-ok { background: #eaf3f3; }
+.cover-matrix .cover-gap { color: #53666e; background: #f6f8f9; }
+@media (max-width: 700px) {
+  #ibd-report .ibd-table { min-width: 0; }
+  #ibd-report .ibd-table td { min-width: 0; overflow-wrap: anywhere; }
+  #ibd-report .ibd-table td:last-child { grid-column: 1 / -1; }
+}

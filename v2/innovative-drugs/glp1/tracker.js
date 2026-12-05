@@ -205,7 +205,7 @@ async function mountMarket(summary){
     [escape(r.period),escape(p.get(r.product_id)?.name),escape(r.scope),fmt(r.spending),fmt(r.claims),fmt(r.doses),sourceLink(s.get(r.source_id)?.url)]))+
     '<h3>中国医保目录</h3>'+rowTable(['产品','范围','支付条件','生效','到期','原件'],spending.filter(r=>r.kind==='formulary').map(r=>
       [escape(p.get(r.product_id)?.name),escape(r.scope),escape(r.coverage),escape(r.effective_from),escape(r.effective_to),sourceLink(s.get(r.source_id)?.url)]))+
-    '<h3>授权交易</h3>'+rowTable(['公告','分子','区域','首付款','潜在总额','实收','原件'],deals.map(r=>
+    '<h3>授权交易</h3>'+rowTable(['公告','分子','区域','首付款','潜在总额','实收','原件'],deals.filter(r=>m.has(r.molecule_id)&&!['oncology','immunology'].includes(m.get(r.molecule_id).topic)).map(r=>
     [escape(r.period),escape(m.get(r.molecule_id)?.name),escape(r.territory),`${fmt(r.upfront_million)} ${escape(r.currency)} 百万`,
     fmt(r.potential_total_million),fmt(r.cash_received_million),sourceLink(s.get(r.source_id)?.url)]))+
     '<h3>专利及监管独占</h3><p class="muted">年份按公司定期报告所列保护类型及地区展示。</p>'+rowTable(['产品','地区','保护类型','到期年','原件'],patents.filter(r=>!['oncology','immunology'].includes(p.get(r.product_id)?.topic)).map(r=>
