@@ -2563,6 +2563,9 @@ datasets:
   - v2/innovative-drugs/data/drug_target_actions.json
   - v2/innovative-drugs/data/head_to_head_comparisons.json
   - v2/innovative-drugs/data/immunology_comparisons.json
+  - v2/innovative-drugs/data/ibd_safety.json
+  - v2/innovative-drugs/data/respiratory_comparisons.json
+  - v2/innovative-drugs/data/respiratory_subgroups.json
   - v2/innovative-drugs/data/immunology_endpoints.json
   - v2/innovative-drugs/data/pathway_context.json
   - v2/innovative-drugs/data/pathway_edges.json

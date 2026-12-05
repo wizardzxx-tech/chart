@@ -19,6 +19,10 @@ IMMUNOLOGY_TABLES = {
     "treatment_withdrawal": {"trial_id": "trials", "active_result_id": "trial_results", "control_result_id": "trial_results"},
     "safety_analyses": {"trial_id": "trials", "active_arm_id": "trial_arms", "control_arm_id": "trial_arms"},
     "head_to_head_comparisons": {"comparison_id": "immunology_comparisons"},
+    "ibd_safety": {"trial_id": "trials", "molecule_id": "molecules", "indication_id": "indications"},
+    "respiratory_comparisons": {"trial_id": "trials", "molecule_id": "molecules", "indication_id": "indications",
+                                "active_arm_id": "trial_arms", "control_arm_id": "trial_arms"},
+    "respiratory_subgroups": {"comparison_id": "respiratory_comparisons", "indication_id": "indications"},
 }
 
 RELATIONS = {
@@ -41,7 +45,7 @@ def merged(records, seeds):
 def validate_immunology(ids):
     for table in IMMUNOLOGY_TABLES:
         for row in ids.get(table, {}).values():
-            if not row.get("source_id") or not row.get("locator"):
+            if not row.get("source_id") or not (row.get("locator") or row.get("source_locator") or table == "respiratory_subgroups"):
                 raise ValueError(f"Missing immunology evidence locator for {row['id']}")
     for row in ids.get("pathway_edges", {}).values():
         if (row["relation"] not in RELATIONS or row["from_id"] == row["to_id"]
@@ -127,6 +131,49 @@ def validate_immunology(ids):
             raise ValueError(f"Invalid immunology company guidance {row['id']}")
 
 
+    validate_respiratory(ids)
+
+
+def validate_respiratory(ids):
+    """Validate endpoint units and the analysis denominator before publication."""
+    comparisons = ids.get("respiratory_comparisons", {})
+    for row in comparisons.values():
+        trial = ids["trials"][row["trial_id"]]
+        a, b = (ids["trial_arms"][row[f"{key}_arm_id"]] for key in ("active", "control"))
+        if (row["indication_id"] not in {"asthma", "copd"} or row["indication_id"] not in trial["indication_ids"]
+                or a["trial_id"] != row["trial_id"] or b["trial_id"] != row["trial_id"]
+                or a.get("molecule_id") != row["molecule_id"] or b.get("role") != "placebo"):
+            raise ValueError(f"Mismatched respiratory trial {row['id']}")
+        for item in row["exacerbations"]:
+            n = item.get("odds_ratio") if item.get("odds_ratio") is not None else item.get("estimate")
+            ci = item.get("ci")
+            rates = item.get("arm_values")
+            if (item["source_id"] not in ids["sources"] or (ci and (ci[0] <= 0 or n is None or not ci[0] <= n <= ci[1]
+                    or item.get("ci_level") not in (90, 95)))
+                    or (rates and (len(rates) != 2 or min(rates) < 0))
+                    or (rates and item["kind"].endswith("_pct") and max(rates) > 100)
+                    or (item["kind"].endswith("_pct") and item.get("estimate") is not None)
+                    or (item["kind"] == "first_exac_hr" and rates)):
+                raise ValueError(f"Invalid event measure {row['id']}")
+        for reading in row["fev1"]:
+            if (reading["measure"] not in {"pre_BD", "post_BD", "pre_BD_trough"}
+                    or not 0 < reading["week"] <= 104
+                    or reading["source_id"] not in ids["sources"]
+                    or (reading["analysis_population"] == row["analysis_population"] and reading["n"] != [a["n"],b["n"]])):
+                raise ValueError(f"Invalid respiratory FEV1 match {row['id']}")
+    for row in ids.get("respiratory_subgroups", {}).values():
+        low, high = row["low_inclusive"], row["high_exclusive"]
+        parent = comparisons[row["comparison_id"]]
+        if (row["indication_id"] != parent["indication_id"] or row["marker"] not in {"eos", "feno"}
+                or (low is not None and high is not None and low >= high)
+                or not 0 < row["ci"][0] <= row["rate_ratio"] <= row["ci"][1]):
+            raise ValueError(f"Invalid biomarker cut-off or estimate {row['id']}")
+    for row in ids.get("ibd_safety", {}).values():
+        for arm in (row["active"], row["control"]):
+            if arm["a"] is not None and (not arm["n"] or not 0 <= arm["a"] <= arm["n"]):
+                raise ValueError(f"Invalid IBD safety denominator {row['id']}")
+
+
 def arms_and_results(ids, row):
     active, control = (ids["trial_results"][row[f"{arm}_result_id"]] for arm in ("active", "control"))
     return active, control, ids["trial_arms"][active["arm_id"]], ids["trial_arms"][control["arm_id"]]
@@ -155,8 +202,10 @@ def view(ids, now, layout):
                                 if r and r.get("source_id"))
         if test and test.get("revision"):
             required_sources.update(v["source_id"] for v in (test["revision"], *test["previous_versions"]))
+        evidence_extension = layout.get("ibd_pairing_overrides", {}).get(row["id"])
+        record = {**row, "ibd": {**row.get("ibd", {}), **evidence_extension}} if evidence_extension else row
         comparisons[row["id"]] = {
-            **row, "trial": trial.get("short_name", trial["title"]), "registry_ids": trial["registry_ids"],
+            **record, "trial": trial.get("short_name", trial["title"]), "registry_ids": trial["registry_ids"],
             "phase": trial["phases"], "molecule": mol["name"], "molecule_id": mol["id"], "route": mol["route"],
             "company": ids["companies"][mol["company_id"]]["name"], "mechanism": mol["mechanism"],
             "active": a, "control": c, "value": active["value"], "control_value": control["value"],
@@ -189,10 +238,15 @@ def view(ids, now, layout):
             else:
                 registry_events[key] = {**row, "asset_ids": [row["molecule_id"]]}
     catalysts = sorted([*catalysts, *registry_events.values()], key=lambda r: r["period"])
+    respiratory = [{**r,
+        "active_n": ids["trial_arms"][r["active_arm_id"]]["n"], "control_n": ids["trial_arms"][r["control_arm_id"]]["n"],
+        "drug": drugs[r["molecule_id"]]["name"], "mechanism": drugs[r["molecule_id"]]["mechanism"],
+        "company": ids["companies"][drugs[r["molecule_id"]]["company_id"]]["name"],
+        } for r in ids["respiratory_comparisons"].values()]
     output = {key: list(ids[key].values()) for key in (
         "pathway_nodes", "pathway_edges", "pathway_context", "drug_target_actions", "target_disease_evidence",
-        "immunology_endpoints", "responder_curves", "treatment_withdrawal")}
-    extra = [*comparisons.values(), *sales, *approvals, *trials, *(x for group in output.values() for x in group)]
+        "immunology_endpoints", "responder_curves", "treatment_withdrawal", "ibd_safety", "respiratory_subgroups")}
+    extra = [*comparisons.values(), *sales, *respiratory, *approvals, *trials, *(x for group in output.values() for x in group)]
     required_sources.update(x["source_id"] for x in extra if x.get("source_id"))
     required_sources.update(r["source_id"] for r in layout["signals"])
     if fx_source := layout.get("commercial", {}).get("fx_source_id"):
@@ -203,9 +257,12 @@ def view(ids, now, layout):
         *layout.get("commercial", {}).get("launch_events", ()), *deals, *catalysts))
     required_sources.update(source for row in sales for source in row.get("source_ids", ()))
     required_sources.update(record["source_id"] for row in sales for record in row.get("previous_versions", ()))
+    required_sources.update(obs["source_id"] for row in respiratory for obs in (*row["exacerbations"], *row["fev1"]))
+    required_sources.update(r["source_id"] for tag in ("respiratory_development", "respiratory_regimens", "respiratory_biomarkers")
+                            for r in layout.get(tag, ()))
     return {**output, **layout, "as_of": now.isoformat(), "diseases": diseases, "comparisons": list(comparisons.values()),
             "molecules": {k: {**r, "company": ids["companies"][r["company_id"]]["name"]}
                           for k, r in drugs.items()},
             "targets": {a["target_id"]: ids["targets"][a["target_id"]] for a in actions},
-            "sales": sales, "approvals": approvals, "trials": trials, "deals": deals, "immunology_catalysts": catalysts,
+            "sales": sales, "respiratory_comparisons": respiratory, "approvals": approvals, "trials": trials, "deals": deals, "immunology_catalysts": catalysts,
             "sources": {k: ids["sources"][k] for k in required_sources}}

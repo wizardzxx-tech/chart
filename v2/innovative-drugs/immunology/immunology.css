@@ -89,3 +89,19 @@ details[open]>summary{margin-bottom:10px}
   #ibd-report .ibd-table td { min-width: 0; overflow-wrap: anywhere; }
   #ibd-report .ibd-table td:last-child { grid-column: 1 / -1; }
 }
+
+.resp-table{min-width:1040px}
+.resp-table td{vertical-align:top}
+.resp-table td:nth-child(3){max-width:235px}
+.resp-met{color:#23655a}
+.resp-failed,.resp-nominal{color:#9b4a39}
+#respiratory-report h4,#tl1a-landscape h4{margin:1rem 0 .45rem}
+#respiratory-report details{cursor:pointer}
+#tl1a-table td,#respiratory-report td{overflow-wrap:anywhere}
+@media(max-width:700px){
+  #respiratory-report .resp-table{min-width:0}
+  #respiratory-report .resp-table td{min-width:0;max-width:none}
+  #respiratory-report .resp-table td:last-child{grid-column:1 / -1}
+}
+
+#resp-chart{max-width:100%;overflow:hidden}

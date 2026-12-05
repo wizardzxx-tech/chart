@@ -42,7 +42,25 @@
 <button type="button" data-disease="ad" aria-pressed="true">AD · 特应性皮炎</button>
 <button type="button" data-disease="pso" aria-pressed="false">PsO · 银屑病</button>
 <button type="button" data-disease="uc" aria-pressed="false">UC · 溃疡性结肠炎</button>
-<button type="button" data-disease="crohns" aria-pressed="false">CD · 克罗恩病</button></nav>
+<button type="button" data-disease="crohns" aria-pressed="false">CD · 克罗恩病</button>
+<button type="button" data-disease="asthma" aria-pressed="false">Asthma · 哮喘</button>
+<button type="button" data-disease="copd" aria-pressed="false">COPD · 慢阻肺</button></nav>
+<section id="respiratory-report" class="panel" hidden>
+<div class="section-heading"><div><h3 id="resp-title"></h3><p class="muted" id="resp-status" aria-live="polite"></p></div><div class="toolbar"><button type="button" id="resp-csv">下载 CSV</button></div></div>
+<div class="toolbar"><label for="resp-mechanism">机制<select id="resp-mechanism"></select></label>
+<label for="resp-scope">结果范围<select id="resp-scope"><option value="all">全部已核实</option><option value="phase3">III 期</option><option value="failed">含阴性或名义结果</option></select></label></div>
+<div id="resp-table"></div>
+<div class="section-heading"><div><h4>急性加重与肺功能</h4><p class="muted" id="resp-chart-note"></p></div><div class="toolbar"><button type="button" id="resp-chart-csv">下载图表 CSV</button><button type="button" id="resp-png">高清 PNG</button></div></div>
+<div class="toolbar"><label for="resp-chart-kind">图表<select id="resp-chart-kind">
+<option value="forest">急性加重 Rate Ratio</option><option value="rates">双组年化急性加重率</option><option value="biomarkers">生物标志物 × 疗效</option>
+<option value="fev">肺功能 × 急性加重</option></select></label>
+<label for="resp-marker" id="resp-marker-field" hidden>分层指标<select id="resp-marker"><option value="eos">血嗜酸性粒细胞</option><option value="feno">FeNO</option></select></label></div>
+<div id="resp-chart" class="research-plot"></div><div id="resp-chart-detail"></div>
+<section id="resp-ocs"><h4>口服糖皮质激素减量</h4><div id="resp-ocs-table"></div></section>
+<details><summary>实际维持给药间隔</summary><div id="resp-dose"></div></details>
+<details><summary>中国相关药物及下一代临床</summary><div id="resp-development"></div></details>
+<details><summary>Type 2 通路与生物标志物</summary><div id="resp-science"></div><a href="#signaling" id="resp-type-map">打开 Type 2 通路</a></details>
+</section>
 <section id="ibd-report" class="panel" hidden><div class="section-heading"><div><h3>IBD 临床竞争</h3><p class="muted" id="ibd-status" aria-live="polite"></p></div>
 <div class="toolbar"><button type="button" id="ibd-csv">下载 CSV</button></div></div>
 <div class="toolbar">
@@ -53,6 +71,8 @@
 <div id="ibd-table"></div>
 <details id="ibd-plot-details"><summary>临床与内镜双终点</summary><div class="toolbar"><button type="button" id="ibd-png">高清 PNG</button></div><div class="research-plot" id="ibd-plot"></div></details>
 <details><summary>单臂研究与在研项目</summary><div id="ibd-context"></div></details>
+<section id="tl1a-landscape" aria-label="TL1A Competitive Landscape"><h4>TL1A 临床竞争格局</h4><p class="muted">各试验原有终点、统计状态及最近披露。安慰剂数值随原分析人群展示。</p><div id="tl1a-table"></div></section>
+<details id="ibd-safety"><summary>安全性与给药</summary><div id="ibd-safety-table"></div></details>
 </section>
 <section id="readouts" class="panel"><div class="section-heading"><div><h3>关键临床结果</h3><p class="muted">精选随机试验，按人群与背景治疗解读。点开试验查看分析口径、给药及已入库安全性。</p></div>
 <div class="toolbar"><label for="readout-group">归组<select id="readout-group"><option value="setting">按人群与方案</option><option value="asset">按药物</option></select></label><button type="button" id="readouts-csv">下载 CSV</button></div></div>

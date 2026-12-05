@@ -145,3 +145,33 @@ class ImmunologyEvidenceTest(unittest.TestCase):
         bad["product_sales"][derivation["operand_ids"][1]]["currency"] = "EUR"
         with self.assertRaisesRegex(ValueError, "Invalid immunology Q4 derivation"):
             validate_immunology(bad)
+
+    def test_respiratory_effect_grains_and_negative_trials(self):
+        rows = self.ids["respiratory_comparisons"]
+        boreas = next(r for r in rows.values() if r["label"] == "BOREAS")
+        rate, first_event = boreas["exacerbations"]
+        self.assertEqual((rate["kind"], rate["arm_values"], rate["estimate"], rate["ci"]),
+                         ("annual_rate", [0.78, 1.10], 0.71, [0.58, 0.86]))
+        self.assertEqual((first_event["kind"], first_event["estimate"]), ("first_exac_hr", 0.80))
+        course = next(r for r in rows.values() if r["label"] == "COURSE")
+        self.assertEqual((course["status"], course["exacerbations"][0]["ci_level"]), ("failed", 90))
+        source = next(r for r in rows.values() if r["label"] == "SOURCE")
+        self.assertEqual(source["status"], "failed")
+        self.assertEqual(source["exacerbations"], [])
+        self.assertIn("1.28", source["ocs"]["statistic"])
+        bad = deepcopy(self.ids)
+        bad["respiratory_comparisons"][boreas["id"]]["exacerbations"][1]["arm_values"] = [0.78, 1.10]
+        with self.assertRaisesRegex(ValueError, "Invalid event measure"):
+            validate_immunology(bad)
+
+    def test_respiratory_fev1_and_subgroup_cohorts(self):
+        rows = self.ids["respiratory_comparisons"]
+        notus = next(r for r in rows.values() if r["label"] == "NOTUS")
+        w12, w52 = notus["fev1"]
+        self.assertEqual((w12["week"], w12["measure"], w12["delta_ml"]), (12, "post_BD", 68))
+        self.assertEqual((w52["week"], w52["n"], w52["analysis_population"]), (52, [362, 359], "endpoint_specific"))
+        course = sorted((r for r in self.ids["respiratory_subgroups"].values()
+                         if r["comparison_id"].startswith("NCT04039113")),
+                        key=lambda r: r["low_inclusive"] or 0)
+        self.assertEqual([(r["low_inclusive"], r["high_exclusive"], r["rate_ratio"]) for r in course],
+                         [(None, 150, 1.19), (150, 300, 0.66), (300, None, 0.54)])

@@ -294,4 +294,78 @@ export async function verifyImmunology(page,url,check){
     assert((await vyvgart.locator('[data-period="2024Q2"] a').getAttribute('href')).includes('argenx.com'),'Missing signed issuer link');
     return 'Net sales sum, annual B-cell fallback, actual launch, sales grid and PNG';
   },true);
+
+  await check('Immunology IBD prespecified visits and multi-endoscopy pairing',async()=>{
+    await page.goto(url(path+'?disease=uc#ibd-report').href);
+    // The preceding scenario can leave the same URL with a different local selection.
+    await page.reload();
+    await page.locator('#ibd-report').waitFor();
+    await page.waitForFunction(()=>document.querySelector('#ibd-week').value==='primary');
+    const landscape=await page.locator('#tl1a-table').textContent();
+    assert(landscape.includes('ARTEMIS')&&landscape.includes('RELIEVE')&&landscape.includes('TUSCANY')&&
+      landscape.includes('总 Mayo')&&landscape.includes('未达显著性')&&landscape.includes('改良 Mayo'),'TL1A endpoint coverage is incomplete');
+    assert((await page.locator('#ibd-table').textContent()).includes('第 14 周'),'Week 14 primary results did not render');
+    await page.click('[data-disease=crohns]');
+    const row=page.locator('#ibd-table tbody tr').filter({hasText:'ADVANCE'}).first();
+    const content=await row.textContent();
+    assert(content.includes('内镜应答')&&content.includes('内镜缓解'),'Other eligible endoscopy endpoint lost');
+    assert(!(await page.locator('#ibd-table').textContent()).includes('TUSCANY'),'Cross-disease TL1A leaked');
+    await page.click('#ibd-safety summary');
+    assert((await page.locator('#ibd-safety-table').textContent()).includes('RELIEVE'),'Independent safety denominators missing');
+    return 'Actual induction weeks, Mayo definitions and separate matched endoscopy outcomes';
+  },true);
+  await check('Respiratory table isolates asthma, COPD and OCS trial status',async()=>{
+    await page.goto(url(path+'?disease=asthma#respiratory-report').href);
+    await page.locator('#respiratory-report').waitFor();
+    const asthma=await page.locator('#resp-table').textContent();
+    assert(asthma.includes('NAVIGATOR')&&asthma.includes('SOURCE')&&!asthma.includes('BOREAS'),'Wrong respiratory disease cohort');
+    const ocs=await page.locator('#resp-ocs-table').textContent();
+    assert(ocs.includes('70.1% vs 41.9%')&&ocs.includes('OR 1.28')&&ocs.includes('主要终点未达到'),'OCS metrics lost or mixed');
+    await page.click('[data-disease=copd]');
+    const boreas=page.locator('#resp-table tbody tr').filter({hasText:'BOREAS'});
+    const rendered=await boreas.textContent();
+    assert(rendered.includes('0.78 vs 1.1')&&rendered.includes('+29%')&&rendered.includes('74 mL')&&rendered.includes('79 mL'),'Rendered BOREAS rates or FEV1 differ');
+    assert(!await page.locator('#resp-ocs').isVisible()&&!(await page.locator('#resp-table').textContent()).includes('NAVIGATOR'),'Asthma data leaked into COPD');
+    await page.click('#resp-table tr:has-text("BOREAS") details summary');
+    assert((await boreas.textContent()).includes('0.8')&&(await boreas.textContent()).includes('HR'),'First event HR not displayed separately');
+    return 'Randomized disease samples and rate, HR, FEV1 and steroid units';
+  },true);
+  await check('Respiratory Forest, biomarker strata, FEV1 pairing and exports',async()=>{
+    const chart=page.locator('#resp-chart');
+    await page.waitForFunction(()=>document.querySelector('#resp-chart').data?.some(t=>t.x.includes(.83)));
+    assert(await chart.evaluate(p=>p.data.some(t=>t.customdata?.some(x=>x[0]===90))),'COURSE 90% CI relabeled');
+    await page.selectOption('#resp-chart-kind','biomarkers');
+    await page.waitForFunction(()=>document.querySelector('#resp-chart').data?.some(t=>t.x.includes('150–<300 cells/μL')));
+    assert(await chart.evaluate(p=>p.data.some(t=>t.y.includes(-19)&&t.mode==='markers')),'Low eosinophil subgroup or direction missing');
+    await page.selectOption('#resp-chart-kind','fev');
+    await page.waitForFunction(()=>document.querySelector('#resp-chart').data?.some(t=>t.y.includes(79)));
+    assert(!await chart.evaluate(p=>p.data.some(t=>t.y.includes(67)||t.y.includes(74))),'NOTUS subset or different FEV1 visit incorrectly joined');
+    await page.click('[data-disease=asthma]');
+    await page.selectOption('#resp-chart-kind','biomarkers');
+    await page.selectOption('#resp-marker','feno');
+    await page.waitForFunction(()=>document.querySelector('#resp-chart').data?.some(t=>t.x.includes('<25 ppb')));
+    const csvReady=page.waitForEvent('download');
+    await page.click('#resp-chart-csv');
+    const csv=await readFile(await (await csvReady).path(),'utf8');
+    assert(csv.includes('https://pmc.ncbi.nlm.nih.gov/articles/PMC10870853/')&&csv.includes('pooled_posthoc'),'Filtered biomarker CSV loses method or source');
+    const pngReady=page.waitForEvent('download');
+    await page.click('#resp-png');
+    assert((await readFile(await (await pngReady).path())).subarray(1,4).toString()==='PNG','Invalid high resolution chart PNG');
+    const errors=[];
+    const capture=error=>errors.push(error.message);
+    page.on('pageerror',capture);
+    try{
+      await page.goto(url(path+'?disease=asthma#respiratory-report').href);
+      await page.reload();
+      await page.locator('#resp-table tbody').waitFor();
+      await page.setViewportSize({width:390,height:844});
+      await page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+1);
+      assert(await page.locator('#resp-table td:nth-child(5) .clinical-mobile-label').first().isVisible()&&
+        await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Respiratory cards exceed the mobile viewport');
+      await page.setViewportSize({width:1480,height:1000});
+      await page.waitForFunction(()=>document.querySelector('#resp-chart').data?.length);
+      assert(errors.length===0,'Respiratory resize raised: '+errors.join(' | '));
+    }finally{page.off('pageerror',capture);}
+    return 'Forest, 90% vs 95% CI, real biomarker strata, cohort-matched FEV1, mobile, CSV and PNG';
+  },true);
 }
