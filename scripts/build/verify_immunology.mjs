@@ -356,6 +356,11 @@ export async function verifyImmunology(page,url,check){
     const chart=page.locator('#resp-chart');
     await page.waitForFunction(()=>document.querySelector('#resp-chart').data?.some(t=>t.x.includes(.83)));
     assert(await chart.evaluate(p=>p.data.some(t=>t.customdata?.some(x=>x[0]===90))),'COURSE 90% CI relabeled');
+    assert(await chart.evaluate(p=>{
+      const ids=p.data.flatMap(t=>t.y);
+      const labels=p.layout.yaxis.ticktext.filter(t=>t.includes('AERIFY-2'));
+      return ids.length===new Set(ids).size&&labels.length===2&&labels.some(t=>t.includes('Q2W'))&&labels.some(t=>t.includes('Q4W'));
+    }),'Two regimens with the same milligram dose overlapped in the forest chart');
     await page.selectOption('#resp-chart-kind','biomarkers');
     await page.waitForFunction(()=>document.querySelector('#resp-chart').data?.some(t=>t.x.includes('150–<300 cells/μL')));
     assert(await chart.evaluate(p=>p.data.some(t=>t.y.includes(-19)&&t.mode==='markers')),'Low eosinophil subgroup or direction missing');

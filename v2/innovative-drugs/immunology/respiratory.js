@@ -141,23 +141,27 @@ export function setupRespiratory(api){
     const selected=tableRows.map(r=>[r,annual(r)]).filter(([,x])=>mode==='rates'?x?.arm_values:x?.estimate!=null);
     chartRows=selected.map(([r,x])=>catalogRow(r,x));
     const short=mobile.matches;
-    const opts={height:Math.max(370,145+selected.length*25),margin:{l:short?108:247,r:22,t:24,b:64},
-      yaxis:{autorange:'reversed',type:'category',tickfont:{size:short?9:11}}};
-    const tag=r=>short?(r.label+' · '+r.dose.split(' ').slice(0,2).join(' ')):shortLabel(r)+' · '+r.dose.split(' ').slice(0,2).join(' ');
+    const dose=r=>r.dose.replace(/\s+(SC|IV)$/,'');
+    const labels=selected.map(([r])=>short?safe(r.label)+'<br>'+safe(dose(r)):safe(r.label+' · '+r.drug+' '+dose(r)));
+    const ids=selected.map(([r])=>r.id);
+    const opts={height:Math.max(370,145+selected.length*(short?34:25)),margin:{l:short?112:306,r:22,t:24,b:64},
+      yaxis:{autorange:'reversed',type:'category',categoryorder:'array',categoryarray:ids,
+        tickmode:'array',tickvals:ids,ticktext:labels,tickfont:{size:short?9:11}}};
     if(mode==='rates'){
       const traces=selected.length?['实验组','对照组'].map((name,i)=>({type:'bar',orientation:'h',name,
-        y:selected.map(([r])=>tag(r)),x:selected.map(([,x])=>x.arm_values[i]),marker:{color:i?'#839ca9':'#276d79'},
-        text:selected.map(([,x])=>num(x.arm_values[i],2)),textposition:'auto',hovertemplate:'%{y}<br>%{x:.2f} 次/人年<extra>%{fullData.name}</extra>'})):[];
+        y:ids,x:selected.map(([,x])=>x.arm_values[i]),marker:{color:i?'#839ca9':'#276d79'},
+        text:selected.map(([,x])=>num(x.arm_values[i],2)),customdata:selected.map(([r])=>safe(names(r))),
+        textposition:'auto',hovertemplate:'%{customdata}<br>%{x:.2f} 次/人年<extra>%{fullData.name}</extra>'})):[];
       chartConfig('每对条形为同一试验内披露的年化事件率。COPD 与哮喘各自独立筛选。',traces,
         {...opts,barmode:'group',xaxis:{title:'急性加重（次 / 人年）',rangemode:'tozero'}});
       return;
     }
     const traces=[...Map.groupBy(selected,([r])=>r.status)].map(([status,rows])=>({type:'scatter',mode:'markers',name:formal[status],
-      y:rows.map(([r])=>tag(r)),x:rows.map(([,x])=>x.estimate),marker:{size:9,color:colors[status]||'#496986'},
+      y:rows.map(([r])=>r.id),x:rows.map(([,x])=>x.estimate),marker:{size:9,color:colors[status]||'#496986'},
       error_x:{type:'data',symmetric:false,array:rows.map(([,x])=>x.ci?x.ci[1]-x.estimate:0),
         arrayminus:rows.map(([,x])=>x.ci?x.estimate-x.ci[0]:0)},
-      customdata:rows.map(([r,x])=>[x.ci_level??'—',x.ci?.join('–')??'—',reduction(x),r.p??'—']),
-      hovertemplate:'%{y}<br>RR %{x:.2f} · %{customdata[0]}% CI %{customdata[1]}<br>相对下降 %{customdata[2]}% · P %{customdata[3]}<extra>%{fullData.name}</extra>'}));
+      customdata:rows.map(([r,x])=>[x.ci_level??'—',x.ci?.join('–')??'—',reduction(x),r.p??'—',safe(names(r))]),
+      hovertemplate:'%{customdata[4]}<br>RR %{x:.2f} · %{customdata[0]}% CI %{customdata[1]}<br>相对下降 %{customdata[2]}% · P %{customdata[3]}<extra>%{fullData.name}</extra>'}));
     chartConfig('相对下降使用原文模型的 1 − Rate Ratio。首次加重 HR、期间事件率及患者比例保留在表内详情。置信水平随原文。',
       traces,{...opts,xaxis:{title:'Rate Ratio（实验组 / 对照组）'},shapes:[{type:'line',x0:1,x1:1,y0:0,y1:1,yref:'paper',line:{color:'#647982',dash:'dash'}}]});
   }
