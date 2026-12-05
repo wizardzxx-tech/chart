@@ -9,7 +9,7 @@ export async function verifyImmunology(page,url,check){
   await check('Immunology canonical evidence and provenance',async()=>{
     const target=await page.request.get(url('innovative-drugs/data/pathway_edges.json').href);
     const {records}=await target.json();
-    assert(records.length===db.pathway_edges.length&&db.lanes.length===7,'Seven lanes or canonical relations are missing');
+    assert(records.length===db.pathway_edges.length&&db.lanes.filter(r=>!r.local_only).length===7&&db.lanes.some(r=>r.id==='antibody'),'Seven base lanes, antibody lane or canonical relations are missing');
     assert(db.pathway_edges.every(x=>db.sources[x.source_id]?.url&&x.locator&&x.context_id),'Untraceable relationship');
     assert(db.pathway_edges.some(x=>x.from_id==='innate17'&&x.to_id==='il17af'&&x.relation==='context'),'Independent IL-17 evidence absent');
     return `${records.length} curated relations`;
@@ -314,6 +314,57 @@ export async function verifyImmunology(page,url,check){
     assert((await page.locator('#ibd-safety-table').textContent()).includes('RELIEVE'),'Independent safety denominators missing');
     return 'Actual induction weeks, Mayo definitions and separate matched endoscopy outcomes';
   },true);
+  await check('Antibody pathway keeps IgG recycling separate from IgA and B cell depletion',async()=>{
+    await page.goto(url(path+'?target=ab-fcrn#signaling').href);
+    await page.locator('#immune-map [data-node=ab-fcrn]').waitFor();
+    assert(await page.locator('#immune-map [data-edge="ab-fcrn--ab-igg"]').count()===1,'FcRn salvage edge missing');
+    assert(await page.locator('#immune-map [data-edge="ab-fcrn--ab-bcell"],#immune-map [data-edge="ab-april--ab-baffr"]').count()===0,'Incorrect FcRn or APRIL link');
+    assert(await page.locator('#immune-map [data-edge="ab-april--ab-bcma"],#immune-map [data-edge="ab-iga1--ab-iga-deposition"]').count()===2,'Important receptor or IgA path missing');
+    return 'Receptor-specific approved mechanism and distinct IgA deposition branch';
+  },true);
+  await check('gMG fixed-visit benchmark, observed IgG and matched registry analysis',async()=>{
+    await page.goto(url(path+'?disease=gmg#antibody-report').href);
+    await page.locator('#ab-table tbody').waitFor();
+    const table=await page.locator('#ab-table').textContent();
+    assert(table.includes('REGAIN')&&table.includes('最差秩 MG-ADL')&&table.includes('AChR 阴性')&&table.includes('药效学非劣效'),'MG outcomes mixed or missing');
+    const plot=page.locator('#ab-plot');
+    await page.waitForFunction(()=>document.querySelector('#ab-plot').data?.some(t=>t.y.includes(-1.46)));
+    assert(await plot.evaluate(p=>!p.data.some(t=>t.y.includes(-11.7)||t.text?.some(x=>x.includes('VIVACITY')))),'Ranks or visit-average entered fixed benchmark');
+    await page.selectOption('#ab-chart-mode','igg');
+    await page.waitForFunction(()=>document.querySelector('#ab-plot').data?.some(t=>t.x.includes(10)&&t.y.includes(7.8)));
+    await page.selectOption('#ab-chart-mode','igg-clinical');
+    await page.waitForFunction(()=>document.querySelector('#ab-plot').data?.some(t=>t.x.includes(-.30)));
+    const download=page.waitForEvent('download');
+    await page.click('#ab-chart-csv');
+    const csv=await readFile(await (await download).path(),'utf8');
+    assert(csv.includes('NCT03772587')&&csv.includes('mg_adl_per_10_pct_igg'),'Filtered paired analysis CSV missing evidence');
+    return 'Fixed visit, excluded rank/average, real Week 10 recovery and matched D57 analysis';
+  },true);
+  await check('Renal endpoint grains, CIDP withdrawal, ITP negative and Immune Reset evidence',async()=>{
+    await page.click('[data-disease=igan]');
+    await page.waitForFunction(()=>document.querySelector('#ab-plot').data?.some(t=>t.y.some(y=>Math.abs(y-41.8)<.001)));
+    assert(!await page.locator('#ab-plot').evaluate(p=>p.data.some(t=>t.text?.some(x=>x.includes('PROTECT')||x.includes('ADU-CL')))),'Active comparator or single arm entered placebo adjustment');
+    const renal=await page.locator('#ab-additional').textContent();
+    assert(renal.includes('总 eGFR 斜率')&&renal.includes('慢性 eGFR 斜率')&&renal.includes('3.55–6.45')&&renal.includes('3.6–5.4'),'Slope estimates or definitions missing');
+    const png=page.waitForEvent('download');
+    await page.click('#ab-png');
+    assert((await readFile(await (await png).path())).subarray(1,4).toString()==='PNG','IgAN PNG export failed');
+    await page.click('[data-disease=ln]');
+    let txt=await page.locator('#ab-table').textContent();
+    assert(txt.includes('PERR')&&txt.includes('UPCR≤0.5')&&txt.includes('85%'),'Trial-specific LN renal definitions not shown');
+    await page.click('[data-disease=cidp]');
+    txt=await page.locator('#ab-table').textContent();
+    assert(txt.includes('322')&&txt.includes('111 vs 110')&&txt.includes('应答者随机撤药'),'CIDP stages or denominator collapsed');
+    await page.click('[data-disease=itp]');
+    assert((await page.locator('#ab-table').textContent()).includes('主要终点未达到'),'Negative ADVANCE SC absent');
+    const reset=page.locator('#reset-table');
+    assert((await reset.textContent()).includes('24/24')&&(await reset.textContent()).includes('B 细胞缺如中位 83 天'),'Immune reset endpoints lost');
+    await page.setViewportSize({width:390,height:844});
+    await page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+1);
+    assert(await page.locator('#ab-table .clinical-mobile-label').first().isVisible(),'Mobile antibody outcome labels are hidden');
+    await page.setViewportSize({width:1480,height:1000});
+    return 'Adjusted UPCR, separate eGFR and LN criteria, distinct trial stages, actual reset, mobile and PNG';
+  },true);
   await check('Respiratory table isolates asthma, COPD and OCS trial status',async()=>{
     await page.goto(url(path+'?disease=asthma#respiratory-report').href);
     await page.locator('#respiratory-report').waitFor();
@@ -394,5 +445,24 @@ export async function verifyImmunology(page,url,check){
       assert(errors.length===0,'Respiratory resize raised: '+errors.join(' | '));
     }finally{page.off('pageerror',capture);}
     return 'Forest, 90% vs 95% CI, real biomarker strata, cohort-matched FEV1, mobile, CSV and PNG';
+  },true);
+  await check('Respiratory curated readouts and named regimen evidence',async()=>{
+    assert(await page.locator('#resp-scope').inputValue()==='key','Selected readouts are not the default');
+    const head=page.locator('#resp-table tr.group');
+    assert((await head.allTextContents()).some(x=>x.includes('口服激素减量')),'Treatment setting is not a visible grouping');
+    await page.selectOption('#resp-group','asset');
+    assert((await head.allTextContents()).some(x=>x==='Dupilumab'),'Drug grouping is missing');
+    const dose=page.locator('#resp-dose tr').filter({hasText:'Depemokimab'});
+    assert((await dose.textContent()).includes('SWIFT-1')&&(await dose.textContent()).includes('SWIFT-2')&&
+      (await dose.textContent()).includes('100 mg Q26W SC'),'Depemokimab evidence linked to wrong regimen');
+    const {regimenEvidence}=await page.evaluate(async()=>{
+      const mod=await import('./respiratory.js');
+      const data=await (await fetch('./research.json')).json();
+      const record=data.respiratory_regimens.find(r=>r.molecule_id==='depemokimab');
+      const bad={...record,evidence_links:[{...record.evidence_links[0],spacing_weeks:4}]};
+      return {regimenEvidence:mod.regimenEvidence(bad,data.respiratory_comparisons).length};
+    });
+    assert(regimenEvidence===0,'Different regimen interval accepted');
+    return 'Curated positive and negative evidence, alternate grouping, and strict regimen matches';
   },true);
 }

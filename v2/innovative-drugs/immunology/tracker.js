@@ -3,6 +3,7 @@ import {renderFixed, fixedConfig} from './fixed-report.js';
 import {marketSeries, convertUSD} from './commercial.js';
 import {setupIBD} from './ibd.js';
 import {setupRespiratory} from './respiratory.js';
+import {setupAntibody} from './antibody.js';
 import {setupCommercial,renderDevelopment} from './commercial-view.js';
 import {download,exportCsv} from '../../assets/research-export.js';
 import {annotateReport, reportFont, reportHeight} from '../clinical-report-layout.js';
@@ -23,7 +24,7 @@ const regions={CN:'中国',US:'美国',EU:'欧洲',ROW:'其他地区',world:'全
 const testNames={superiority:'优效',noninferiority:'非劣效',equivalence:'等效',failed:'未达终点'};
 const respiratoryDiseases=new Set(['asthma','copd']);
 const diseaseEndpoint={ad:'easi75',pso:'pasi90',uc:'uc-remission',crohns:'crohns-cda'};
-let db,nodes,comparisons,endpoints,switchIBD,switchRespiratory;
+let db,nodes,comparisons,endpoints,switchIBD,switchRespiratory,switchAntibody;
 let disease='ad',selectedNode=null,readoutRows=[],plotRows=[],fixedRows=[],salesRows=[],marketRows=[],renderSeq=0;
 const chosenCurves=new Map();
 const mobile=matchMedia('(max-width: 700px)');
@@ -50,7 +51,7 @@ function sampleBasis(r){return ({corrected_analysis:'更正后分析人数',sour
 function formatDifference(r){return `${signed(r.formal_test?.revision?r.formal_test.effect_pp:r.difference_pp)} pp`;}
 function drawMap(){
   const lane=val('map-lane');
-  if(lane==='ibd')el('map-level').value='detail';
+  if(lane==='ibd'||lane==='antibody')el('map-level').value='detail';
   const mode=val('map-view');
   el('map-disease-control').hidden=mode!=='disease';
   const counts=pathway(el('immune-map'),db,{mode,lane,selected:selectedNode,advanced:val('map-level')==='detail',
@@ -68,7 +69,7 @@ function latestSales(filter=()=>true){
 }
 function evidenceList(list){
   return list.length?`<ul>${items(list.map(r=>{
-    const trial=(r.indication_id in diseaseEndpoint||respiratoryDiseases.has(r.indication_id))?` · <a href="#clinical" data-jump-disease="${r.indication_id}">临床研究</a>`:'';
+    const trial=(r.indication_id in diseaseEndpoint||respiratoryDiseases.has(r.indication_id)||db.antibody_comparisons?.some(x=>x.indication_id===r.indication_id))?` · <a href="#clinical" data-jump-disease="${r.indication_id}">临床研究</a>`:'';
     return `<strong>${safe(statuses[r.status])}</strong> · ${safe(db.diseases[r.indication_id])}${r.region?' · '+safe(regions[r.region]):''}
       · ${safe(db.molecules[r.molecule_id]?.name||'')}<br>${safe(r.note)} · ${source(r.source_id,'证据原件')}${trial}`;
   }))}</ul>`:'<p class="muted">当前没有与此节点关联的已入库临床记录。</p>';
@@ -106,18 +107,19 @@ function selectNode(id){
     ${sales.length?`<h4>近期产品净销售额</h4><ul>${items(sales.map(r=>`${safe(r.brand)} · ${safe(r.period)} · ${num(r.million)} ${safe(r.currency)} 百万
       · ${source(r.source_id,'披露文件')}`))}</ul>`:''}</div></div>`;
 }
+const targetNode=id=>nodes.get(id)||db.pathway_nodes.find(n=>n.target_id===id);
 function matrix(){
   const region=val('matrix-region');
   const ids=(val('matrix-group')==='all'?Object.keys(db.diseases):
-    ['ad','pso','asthma','copd','crohns','uc','axspa','sle','gmg']).filter(k=>db.diseases[k]);
+    ['ad','pso','asthma','copd','crohns','uc','axspa','sle','gmg','igan','ln']).filter(k=>db.diseases[k]);
   const evidence=db.target_disease_evidence.filter(r=>r.status!=='approved'||region==='all'||r.region===region);
-  const targets=[...new Set(db.target_disease_evidence.map(r=>r.target_id))].sort((a,b)=>nodes.get(a).layer-nodes.get(b).layer);
+  const targets=[...new Set(db.target_disease_evidence.map(r=>r.target_id))].sort((a,b)=>(targetNode(a)?.layer??99)-(targetNode(b)?.layer??99));
   el('matrix-table').innerHTML=makeTable(['靶点 / 机制',...ids.map(id=>db.diseases[id])],targets.map(t=>
-    `<tr><th scope="row">${safe(nodes.get(t).label)}</th>${ids.map(d=>{
+    `<tr><th scope="row">${safe(targetNode(t)?.label||t)}</th>${ids.map(d=>{
       const records=evidence.filter(e=>e.target_id===t&&e.indication_id===d);
       const statusesHere=[...new Set(records.map(e=>e.status))];
       return `<td class="matrix-cell">${statusesHere.map(s=>`<button type="button" class="status-${s}" data-cell="${t}|${d}"
-        aria-label="${safe(nodes.get(t).label+' · '+db.diseases[d]+' · '+statuses[s])}">${statuses[s]}</button>`).join('')||'<span class="muted">—</span>'}</td>`;
+        aria-label="${safe((targetNode(t)?.label||t)+' · '+db.diseases[d]+' · '+statuses[s])}">${statuses[s]}</button>`).join('')||'<span class="muted">—</span>'}</td>`;
     }).join('')}</tr>`));
   el('matrix-evidence').replaceChildren();
 }
@@ -125,8 +127,8 @@ function showCell(key){
   const [target,d]=key.split('|'),region=val('matrix-region');
   const records=db.target_disease_evidence.filter(r=>r.target_id===target&&r.indication_id===d
     &&(r.status!=='approved'||region==='all'||r.region===region));
-  el('matrix-evidence').innerHTML=`<div class="detail"><h4>${safe(nodes.get(target).label)} · ${safe(db.diseases[d])}</h4>${evidenceList(records)}
-    <button type="button" data-jump-node="${safe(target)}">在通路图定位靶点</button></div>`;
+  el('matrix-evidence').innerHTML=`<div class="detail"><h4>${safe(targetNode(target)?.label||target)} · ${safe(db.diseases[d])}</h4>${evidenceList(records)}
+    ${targetNode(target)?`<button type="button" data-jump-node="${safe(targetNode(target).id)}">在通路图定位靶点</button>`:''}</div>`;
 }
 function signalTable(){
   const axis=['JAK1','JAK2','JAK3','TYK2','STAT1','STAT2','STAT3','STAT4','STAT5','STAT6'];
@@ -137,9 +139,10 @@ function report(d){
   disease=d;
   switchIBD(d);
   const isRespiratory=switchRespiratory(d);
-  for(const id of ['readouts','fixed-report','benchmark','head-to-head','dosing'])el(id).hidden=d==='crohns'||isRespiratory;
+  const isAntibody=switchAntibody(d);
+  for(const id of ['readouts','fixed-report','benchmark','head-to-head','dosing'])el(id).hidden=d==='crohns'||isRespiratory||isAntibody;
   document.querySelectorAll('[data-disease]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.disease===d));
-  if(isRespiratory){
+  if(isRespiratory||isAntibody){
     renderSeq++;
     el('withdrawal').hidden=true;
     return;
@@ -483,7 +486,8 @@ function rawSources(){
     ['target_disease_evidence','疾病证据'],['drug_target_actions','治疗靶点'],['immunology_comparisons','试验组比较'],
     ['immunology_endpoints','临床定义'],['responder_curves','参照曲线'],['safety_analyses','安全性分析'],
     ['head_to_head_comparisons','主动对照检验'],['dosing_regimens','维持方案'],['product_sales','共享产品销售'],
-    ['regulatory_events','共享审批'],['sources','共享原始来源']];
+    ['regulatory_events','共享审批'],['antibody_comparisons','抗体介导疾病比较'],['antibody_curves','抗体访视曲线'],
+    ['immune_reset_cohorts','免疫重建队列'],['sources','共享原始来源']];
   el('raw-links').innerHTML=files.map(([id,label])=>`<a href="../data/${id}.json" target="_blank">${label} JSON</a>`).join('');
   el('definitions').innerHTML=`<ul>${items([...endpoints.values()].map(r=>`<strong>${safe(r.name)}</strong> · ${safe(r.definition)}`))}</ul>`;
 }
@@ -574,7 +578,7 @@ function installEvents(){
     setMapLanes();
     drawMap();
     drawMarket();
-    if(!respiratoryDiseases.has(disease)){drawFixed();renderBenchmark();}
+    if(!el('fixed-report').hidden){drawFixed();renderBenchmark();}
   });
   document.addEventListener('click',event=>{
     const fixedReadout=event.target.closest('[data-fixed-readout]');
@@ -590,7 +594,7 @@ function installEvents(){
     }else if(x.cell)showCell(x.cell);
     else if(x.focusNode||x.jumpNode){
       const id=x.focusNode||x.jumpNode;
-      if(mobile.matches||val('map-lane'))el('map-lane').value=nodes.get(id).lane;
+      if(mobile.matches||val('map-lane')||nodes.get(id)?.lane==='antibody')el('map-lane').value=nodes.get(id).lane;
       if(!db.overview.nodes.some(n=>n.id===id))el('map-level').value='detail';
       selectNode(id);
       if(x.jumpNode)el('signaling').scrollIntoView();
@@ -615,6 +619,7 @@ async function init(){
   const hooks={el,safe,source,num,signed,option,exportCsv,plotConfig,imageExport,data:()=>db,endpoints:()=>endpoints};
   switchIBD=setupIBD(hooks);
   switchRespiratory=setupRespiratory(hooks);
+  switchAntibody=setupAntibody(hooks);
   setupCommercial(hooks);
   renderDevelopment(hooks);
   if(nodes.has(params.get('target'))){
@@ -630,7 +635,7 @@ async function init(){
   option('sales-brand',[...products],params.get('product')||'dupixent');
   if(products.has(params.get('product')))el('sales-trends').open=true;
   const requested=params.get('disease');
-  report(requested in diseaseEndpoint||respiratoryDiseases.has(requested)?requested:'ad');
+  report(requested in diseaseEndpoint||respiratoryDiseases.has(requested)||db.antibody_comparisons?.some(r=>r.indication_id===requested)?requested:'ad');
   el('load-status').textContent=`数据整理日期 ${db.as_of} · ${db.comparisons.length} 项配对观测`;
 }
 init().catch(error=>{el('load-status').textContent=`加载失败 · ${error.message}`;console.error(error);});

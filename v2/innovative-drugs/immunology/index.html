@@ -13,7 +13,7 @@
 <header class="site-head"><nav class="wrap" aria-label="站点导航"><a href="../../">医药行业公开数据库</a><a href="../">创新药研究平台</a><a href="../../catalog/">数据目录</a><a href="../../update-center/">数据更新中心</a></nav></header>
 <main class="wrap">
 <div class="title"><h1>自免及炎症性疾病</h1><p>Immunology &amp; Inflammation · 免疫机制、药物靶点与临床竞争</p></div>
-<nav class="jump" aria-label="章节导航"><a href="#signaling">免疫通路</a><a href="#target-matrix">靶点 × 适应症</a><a href="#clinical">疾病研究</a><a href="#sales">产品销售</a><a href="#sources">原始数据与来源</a></nav>
+<nav class="jump" aria-label="章节导航"><a href="#signaling">免疫通路</a><a href="#target-matrix">靶点 × 适应症</a><a href="#clinical">疾病研究</a><a href="#immune-reset">Immune Reset</a><a href="#sales">产品销售</a><a href="#sources">原始数据与来源</a></nav>
 <section id="signaling">
 <h2>免疫信号与治疗靶点</h2>
 <p class="muted">选择节点查看直接相邻关系、药物与临床证据。横排按生物学功能分层，回路可以跨层或连接不同机制。</p>
@@ -44,11 +44,30 @@
 <button type="button" data-disease="uc" aria-pressed="false">UC · 溃疡性结肠炎</button>
 <button type="button" data-disease="crohns" aria-pressed="false">CD · 克罗恩病</button>
 <button type="button" data-disease="asthma" aria-pressed="false">Asthma · 哮喘</button>
-<button type="button" data-disease="copd" aria-pressed="false">COPD · 慢阻肺</button></nav>
+<button type="button" data-disease="copd" aria-pressed="false">COPD · 慢阻肺</button>
+</nav>
+<div class="toolbar disease-nav" id="antibody-navigation" aria-label="抗体介导疾病"></div>
+<section id="antibody-report" class="panel" hidden>
+  <div class="section-heading"><div><h3 id="ab-title"></h3><p class="muted" id="ab-note"></p></div>
+    <div class="toolbar"><button type="button" id="ab-csv">下载筛选 CSV</button><a href="#signaling" id="ab-path-link">抗体通路</a></div></div>
+  <div class="toolbar">
+    <label for="ab-scope">证据范围<select id="ab-scope"><option value="readouts">已公布关键结果</option><option value="all">含在研登记</option></select></label>
+    <label for="ab-setting">人群或场景<select id="ab-setting"></select></label>
+    <label for="ab-mechanism">作用机制<select id="ab-mechanism"></select></label>
+  </div>
+  <div id="ab-table"></div>
+  <section id="ab-analysis" hidden><h4 id="ab-chart-title"></h4><p class="muted" id="ab-chart-note"></p>
+    <div class="toolbar"><label>图表<select id="ab-chart-mode"></select></label>
+      <button type="button" id="ab-chart-csv">下载图表 CSV</button><button type="button" id="ab-png">高清 PNG</button></div>
+    <div id="ab-plot" class="research-plot"></div><div id="ab-additional"></div>
+  </section>
+  <details><summary>给药、审批与原始来源</summary><div id="ab-regimen"></div></details>
+</section>
 <section id="respiratory-report" class="panel" hidden>
 <div class="section-heading"><div><h3 id="resp-title"></h3><p class="muted" id="resp-status" aria-live="polite"></p></div><div class="toolbar"><button type="button" id="resp-csv">下载 CSV</button></div></div>
 <div class="toolbar"><label for="resp-mechanism">机制<select id="resp-mechanism"></select></label>
-<label for="resp-scope">结果范围<select id="resp-scope"><option value="all">全部已核实</option><option value="phase3">III 期</option><option value="failed">含阴性或名义结果</option></select></label></div>
+<label for="resp-scope">结果范围<select id="resp-scope"><option value="key">精选 Key Clinical Readouts</option><option value="all">全部已核实</option><option value="phase3">III 期</option><option value="failed">含阴性或名义结果</option></select></label></div>
+<div class="toolbar"><label for="resp-group">归组<select id="resp-group"><option value="setting">按治疗场景</option><option value="asset">按药物</option></select></label></div>
 <div id="resp-table"></div>
 <div class="section-heading"><div><h4>急性加重与肺功能</h4><p class="muted" id="resp-chart-note"></p></div><div class="toolbar"><button type="button" id="resp-chart-csv">下载图表 CSV</button><button type="button" id="resp-png">高清 PNG</button></div></div>
 <div class="toolbar"><label for="resp-chart-kind">图表<select id="resp-chart-kind">
@@ -116,6 +135,12 @@
 <div id="dosing-plot" class="research-plot"></div><div id="dosing-table"></div></details>
 <details id="withdrawal" class="panel" hidden><summary>停药与维持证据</summary><div id="withdrawal-table"></div></details>
 </section>
+<section id="immune-reset" class="panel"><div class="section-heading"><div><h3>Immune Reset · 早期证据</h3>
+  <p class="muted">按病例系列、单臂试验与登记分开。队列图显示公开汇总事件及统计时间，不代表单个患者。</p></div>
+  <button type="button" id="reset-csv">下载 CSV</button></div>
+  <div id="reset-table"></div><details id="reset-analytics"><summary>队列随访时间图</summary>
+  <div class="toolbar"><button type="button" id="reset-png">高清 PNG</button></div><div id="reset-plot" class="research-plot"></div></details>
+</section>
 <section id="sales"><h2>产品净销售额</h2><div class="panel"><p class="muted">企业披露原币，覆盖各产品合并适应症。合作方利润分成及授权收入排除。同比保留企业的报告值与固定汇率值。</p><div id="sales-table"></div>
 <section id="market-history" aria-label="自免技术路线销售历史"><div class="section-heading sales-mechanisms"><div><h3>自免技术路线销售历史</h3>
 <p class="muted">样本产品全球净销售额，按机制合计。固定样本采用共同覆盖期间，年度切换使用年报或完整四个季度。</p></div>
@@ -146,7 +171,7 @@
 <h3>授权与资产交易</h3><div id="ibd-deal-table"></div>
 <h3>关键临床与监管日程</h3><div id="ibd-catalyst-table"></div></div></section>
 <section id="sources"><h2>原始数据与来源</h2>
-<details id="source-tables" class="panel"><summary>共享数据表与统计定义</summary><div id="raw-links" class="toolbar"></div><div id="definitions"></div><p class="muted">疾病报告覆盖特应性皮炎、银屑病及溃疡性结肠炎与克罗恩病试验，其他疾病的图谱或审批条目是已收录证据。图中多条曲线跨试验展示，正式比较以各试验自身的设计和检验为准。</p></details>
+<details id="source-tables" class="panel"><summary>共享数据表与统计定义</summary><div id="raw-links" class="toolbar"></div><div id="definitions"></div><p class="muted">疾病报告保留不同人群、分析分母及统计时间。详细试验定义可随筛选结果下载。图中多条曲线跨试验展示，正式比较以各试验自身的设计和检验为准。</p></details>
 <details id="pipeline" class="panel"><summary>临床试验登记与覆盖</summary><div id="pipeline-table"></div></details>
 <details id="approval-evidence" class="panel"><summary>监管审批动作</summary><div id="approvals-table"></div></details>
 </section>

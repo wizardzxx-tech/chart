@@ -2564,6 +2564,9 @@ datasets:
   - v2/innovative-drugs/data/head_to_head_comparisons.json
   - v2/innovative-drugs/data/immunology_comparisons.json
   - v2/innovative-drugs/data/ibd_safety.json
+  - v2/innovative-drugs/data/antibody_comparisons.json
+  - v2/innovative-drugs/data/antibody_curves.json
+  - v2/innovative-drugs/data/immune_reset_cohorts.json
   - v2/innovative-drugs/data/respiratory_comparisons.json
   - v2/innovative-drugs/data/respiratory_subgroups.json
   - v2/innovative-drugs/data/immunology_endpoints.json

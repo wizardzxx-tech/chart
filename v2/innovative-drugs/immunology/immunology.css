@@ -105,3 +105,15 @@ details[open]>summary{margin-bottom:10px}
 }
 
 #resp-chart{max-width:100%;overflow:hidden}
+
+#ab-table,#ab-plot,#reset-plot,#resp-chart{min-width:0;max-width:100%}
+.ab-outcome{margin-bottom:7px}
+.ab-outcome:last-child{margin-bottom:0}
+#ab-table details p{margin:6px 0;line-height:1.45}
+#ab-table .ab-table th:nth-child(3){width:18%}
+@media(max-width:700px){
+  #ab-analysis,#immune-reset{min-width:0;overflow:hidden}
+  #ab-table .ab-table td,#reset-table .ab-table td{width:auto}
+  #ab-table .ab-table td:nth-child(3),#reset-table .ab-table td:nth-child(3){grid-column:span 2}
+  #resp-table .group th,#ab-table .group th{padding:8px 3px}
+}

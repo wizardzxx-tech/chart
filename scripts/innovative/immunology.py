@@ -19,6 +19,9 @@ IMMUNOLOGY_TABLES = {
     "treatment_withdrawal": {"trial_id": "trials", "active_result_id": "trial_results", "control_result_id": "trial_results"},
     "safety_analyses": {"trial_id": "trials", "active_arm_id": "trial_arms", "control_arm_id": "trial_arms"},
     "head_to_head_comparisons": {"comparison_id": "immunology_comparisons"},
+    "antibody_comparisons": {"trial_id": "trials", "molecule_id": "molecules", "indication_id": "indications"},
+    "antibody_curves": {"trial_id": "trials", "molecule_id": "molecules", "indication_id": "indications"},
+    "immune_reset_cohorts": {"trial_id": "trials"},
     "ibd_safety": {"trial_id": "trials", "molecule_id": "molecules", "indication_id": "indications"},
     "respiratory_comparisons": {"trial_id": "trials", "molecule_id": "molecules", "indication_id": "indications",
                                 "active_arm_id": "trial_arms", "control_arm_id": "trial_arms"},
@@ -132,6 +135,44 @@ def validate_immunology(ids):
 
 
     validate_respiratory(ids)
+    validate_antibody(ids)
+
+
+def validate_antibody(ids):
+    def source_exists(obs):
+        return obs.get("source_id") in ids["sources"]
+
+    for row in ids.get("antibody_comparisons", {}).values():
+        d = row["indication_id"]
+        if d not in ids["trials"][row["trial_id"]]["indication_ids"]:
+            raise ValueError(f"Incorrect antibody disease cohort {row['id']}")
+        single = row["design"] == "single_arm"
+        placebo = row["design"] == "randomized_placebo"
+        if (single and row["control"]) or (placebo and row["control"] != "安慰剂"):
+            raise ValueError(f"Invalid antibody comparator {row['id']}")
+        for obs in row["metrics"]:
+            values, sizes, ci = obs["values"], obs.get("n"), obs.get("ci")
+            if (not source_exists(obs) or not obs["window"] or len(values) != 2
+                    or (single and values[1] is not None) or (sizes and len(sizes) != 2)
+                    or (ci and (obs["estimate"] is None or not ci[0] <= obs["estimate"] <= ci[1] or not obs["ci_level"]))):
+                raise ValueError(f"Invalid antibody outcome {row['id']}/{obs['key']}")
+            if obs["statistic"] and "geometric" in obs["statistic"].lower() and obs["estimate"] <= 0:
+                raise ValueError(f"Invalid geometric ratio {row['id']}")
+        for obs in row["safety"]:
+            if (not source_exists(obs) or not obs["window"] or not obs["population"]
+                    or len(obs["values"]) != 2 or len(obs["n"]) != 2
+                    or any(n <= 0 or not 0 <= k <= n for k, n in zip(obs["values"], obs["n"]))):
+                raise ValueError(f"Invalid antibody safety observation {row['id']}")
+    for curve in ids.get("antibody_curves", {}).values():
+        weeks = [p["week"] for p in curve["points"]]
+        if (weeks != sorted(set(weeks)) or len(weeks) < 2 or not curve["population"]
+                or curve["origin"] not in {"registry_observed", "published_observed", "digitized"}):
+            raise ValueError(f"Invalid antibody visit curve {curve['id']}")
+    for row in ids.get("immune_reset_cohorts", {}).values():
+        if ((row["design"] == "registry_only") != (row["treated_n"] is None)
+                or any(d not in ids["indications"] for d in row["indication_ids"])
+                or any(p["day"] < 0 for p in row["timeline"])):
+            raise ValueError(f"Invalid immune reset evidence {row['id']}")
 
 
 def validate_respiratory(ids):
@@ -174,7 +215,7 @@ def validate_respiratory(ids):
         parent = comparisons[row["comparison_id"]]
         if (row["indication_id"] != parent["indication_id"] or row["marker"] not in {"eos", "feno"}
                 or (low is not None and high is not None and low >= high)
-                or not 0 < row["ci"][0] <= row["rate_ratio"] <= row["ci"][1]):
+                or row["rate_ratio"] <= 0 or (row.get("ci") and not 0 < row["ci"][0] <= row["rate_ratio"] <= row["ci"][1])):
             raise ValueError(f"Invalid biomarker cut-off or estimate {row['id']}")
     for row in ids.get("ibd_safety", {}).values():
         for arm in (row["active"], row["control"]):
@@ -254,6 +295,8 @@ def view(ids, now, layout):
     output = {key: list(ids[key].values()) for key in (
         "pathway_nodes", "pathway_edges", "pathway_context", "drug_target_actions", "target_disease_evidence",
         "immunology_endpoints", "responder_curves", "treatment_withdrawal", "ibd_safety", "respiratory_subgroups")}
+    output.update({k: list(ids[k].values()) for k in ("antibody_comparisons", "antibody_curves", "immune_reset_cohorts")})
+    required_sources.update(obs["source_id"] for row in output["antibody_comparisons"] for obs in (*row["metrics"], *row["safety"]))
     extra = [*comparisons.values(), *sales, *respiratory, *approvals, *trials, *(x for group in output.values() for x in group)]
     required_sources.update(x["source_id"] for x in extra if x.get("source_id"))
     required_sources.update(r["source_id"] for r in layout["signals"])
@@ -268,7 +311,7 @@ def view(ids, now, layout):
     required_sources.update(obs["source_id"] for row in respiratory
                             for obs in (*row["exacerbations"], *row["fev1"], *row["safety"], *row["quality"])
                             if obs.get("source_id"))
-    required_sources.update(r["source_id"] for tag in ("respiratory_development", "respiratory_regimens", "respiratory_biomarkers")
+    required_sources.update(r["source_id"] for tag in ("respiratory_development", "respiratory_regimens", "respiratory_biomarkers", "antibody_igg_associations")
                             for r in layout.get(tag, ()))
     return {**output, **layout, "as_of": now.isoformat(), "diseases": diseases, "comparisons": list(comparisons.values()),
             "molecules": {k: {**r, "company": ids["companies"][r["company_id"]]["name"]}

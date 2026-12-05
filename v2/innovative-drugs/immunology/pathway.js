@@ -82,14 +82,14 @@ export function pathway(host,db,options){
     drugNodes.get(a.node_id).push(db.molecules[a.molecule_id].name);
   }
   const visibleLanes=new Set(db.pathway_nodes.filter(n=>expanded||positions.has(n.id)).map(n=>n.lane));
-  const lanes=db.lanes.filter(l=>(!lane||l.id===lane)&&visibleLanes.has(l.id));
+  const lanes=db.lanes.filter(l=>(lane?l.id===lane:!l.local_only)&&visibleLanes.has(l.id));
   const signalNode=n=>n.kind==='receptor'||n.layer===3||n.layer===4;
   const w=narrow?360:1410;
   const x0=narrow?30:31, step=narrow?0:230, cellW=narrow?298:177;
   const gap=expanded?10:11;
   function presentation(n){
     const position=positions.get(n.id);
-    const reps=position?.drugs||[];
+    const reps=position?.drugs||lanes.find(l=>l.id===n.lane)?.drugs?.[n.id]||[];
     const drugs=(mode==='drug'&&!reps.length?(drugNodes.get(n.id)||[]).slice(0,2):reps)
       .map(name=>db.molecules[name]?.name||name);
     const label=expanded?n.label:position?.label||n.label;
@@ -130,7 +130,7 @@ export function pathway(host,db,options){
     if(marker==='stop')make('path',{d:'M5 0 L5 8',stroke:color,'stroke-width':1.7},element);
     else make('path',{d:'M0 0 L6 4 L0 8 Z',fill:color},element);
   }
-  if(!narrow)(expanded?db.layers:overview.columns).forEach((name,i)=>{
+  if(!narrow)(lanes.length===1&&lanes[0].columns?lanes[0].columns:expanded?db.layers:overview.columns).forEach((name,i)=>{
     const x=x0+i*step;
     make('text',{x,y:26,fill:'#274653','font-weight':700,'font-size':15},svg,name);
     if(i)make('line',{x1:x-11,x2:x-11,y1:42,y2:lastY-8,stroke:'#e4ecee','stroke-dasharray':'2 5'},svg);

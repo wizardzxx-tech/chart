@@ -146,6 +146,48 @@ class ImmunologyEvidenceTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid immunology Q4 derivation"):
             validate_immunology(bad)
 
+    def test_antibody_pathway_receptor_specificity(self):
+        edges = self.ids["pathway_edges"]
+        self.assertIn("ab-baff--ab-baffr", edges)
+        self.assertIn("ab-april--ab-taci", edges)
+        self.assertIn("ab-april--ab-bcma", edges)
+        self.assertNotIn("ab-april--ab-baffr", edges)
+        self.assertNotIn("ab-fcrn--ab-bcell", edges)
+        self.assertNotIn("ab-fcrn--ab-iga1", edges)
+        self.assertEqual(edges["ab-fcrn--ab-igg"]["context_id"], "ab-igg")
+        self.assertIn("CD20⁻", self.ids["pathway_nodes"]["ab-llpc"]["label"])
+
+    def test_antibody_fixed_visit_and_renal_estimands(self):
+        readings = self.ids["antibody_comparisons"]
+        seron = readings["NCT06298552/gmg/primary"]
+        self.assertEqual((seron["metrics"][0]["week"], seron["metrics"][0]["estimate"]), (4, -1.46))
+        self.assertIn("三阴性", seron["population"])
+        regain = readings["NCT01997229/gmg/primary"]
+        self.assertEqual((regain["status"], regain["metrics"][0]["key"]), ("failed", "mg_adl_rank"))
+        origin = readings["NCT04716231/igan/primary"]
+        self.assertAlmostEqual(1 - origin["metrics"][0]["estimate"], .418)
+        self.assertEqual(origin["metrics"][1]["values"], [-.6, -5.6])
+        protect = readings["NCT03762850/igan/primary"]
+        self.assertEqual(protect["control"], "Irbesartan 300 mg")
+        self.assertEqual([p["key"] for p in protect["metrics"][1:]], ["egfr_total_slope", "egfr_chronic_slope"])
+        self.assertNotEqual(protect["metrics"][1]["ci"], protect["metrics"][2]["ci"])
+
+    def test_antibody_separates_trial_design_safety_and_recovery(self):
+        readings = self.ids["antibody_comparisons"]
+        adapt = readings["NCT03669588/gmg/primary"]
+        self.assertEqual(adapt["metrics"][0]["n"], [65, 64])
+        self.assertEqual(adapt["safety"][0]["n"], [84, 83])
+        self.assertIn("非首周期", adapt["safety"][0]["population"])
+        a, b = (readings[f"NCT04281472/cidp/{i}"] for i in ("primary", "withdrawal"))
+        self.assertEqual((a["design"], a["metrics"][0]["n"]), ("single_arm", [322, None]))
+        self.assertEqual((b["design"], b["metrics"][0]["n"]), ("randomized_withdrawal", [111, 110]))
+        flow = self.ids["antibody_curves"]["NCT04735432/igg/0"]
+        self.assertEqual([(p["week"], p["value"]) for p in flow["points"] if p["week"] in (4,10)], [(4,-64.7),(10,7.8)])
+        self.assertEqual(self.ids["immune_reset_cohorts"]["castle"]["treated_n"], 24)
+        self.assertIsNone(self.ids["immune_reset_cohorts"]["NCT05846347"]["treated_n"])
+        bd = self.ids["licensing_deals"]["remegen-vor-telitacicept"]
+        self.assertEqual((bd["cash_received_million"], bd["equity_announced_million"], bd["combined_milestones_million"]), (45,80,4105))
+
     def test_respiratory_effect_grains_and_negative_trials(self):
         rows = self.ids["respiratory_comparisons"]
         boreas = next(r for r in rows.values() if r["label"] == "BOREAS")

@@ -16,6 +16,14 @@ export function threshold(r){
   if(r.low_inclusive==null)return '<'+r.high_exclusive+' '+unit;
   return (r.high_exclusive==null?'≥'+r.low_inclusive:r.low_inclusive+'–<'+r.high_exclusive)+' '+unit;
 }
+export function regimenEvidence(dose, rows){
+  return (dose.evidence_links||[]).flatMap(reference=>{
+    const candidate=rows.find(r=>r.id===reference.comparison_id);
+    const actual=candidate?.regimen_signature;
+    return candidate?.molecule_id===dose.molecule_id&&candidate.indication_id===dose.indication&&actual&&
+      ['dose','unit','route','spacing_weeks'].every(field=>actual[field]===reference[field])?[candidate]:[];
+  });
+}
 const sortMarkers=(a,b)=>(a.low_inclusive??-1)-(b.low_inclusive??-1)||(a.high_exclusive??Infinity)-(b.high_exclusive??Infinity);
 
 export function setupRespiratory(api){
@@ -23,7 +31,7 @@ export function setupRespiratory(api){
   const data=api.data();
   const P=globalThis.Plotly;
   const mobile=matchMedia('(max-width: 700px)');
-  let disease,tableRows=[],chartRows=[];
+  let disease,tableRows=[],chartRows=[],readoutGroups;
   const url=id=>data.sources[id]?.url??'';
   const chart=el('resp-chart');
   const names=r=>r.label+' · '+r.drug+' '+r.dose;
@@ -32,7 +40,7 @@ export function setupRespiratory(api){
   const sourceTag=r=>source(r.source_id,'原始结果');
   const line=(label,value)=>`<span class="clinical-mobile-label">${safe(label)}</span>${value}`;
   const table=(head,body,cls='')=>`<div class="table-wrap"><table class="ii-table ${cls}"><thead><tr>${head.map(r=>'<th scope="col">'+safe(r)+'</th>').join('')}</tr></thead>
-    <tbody>${body.map(cols=>'<tr>'+cols.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+    <tbody>${body.map(cols=>typeof cols==='string'?'<tr class="group"><th colspan="'+head.length+'" scope="rowgroup">'+safe(cols)+'</th></tr>': '<tr>'+cols.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
   const catalogRow=(r,x,extra={})=>({disease:r.indication_id,trial:r.label,nct:r.trial_id,drug:r.drug,mechanism:r.mechanism,dose:r.dose,
     n_active:r.active_n,n_control:r.control_n,status:formal[r.status],enrollment:r.selection,background:r.background,weeks:x?.weeks??r.weeks,
     metric:x?.kind??null,definition:x?.definition??r.primary,active_value:x?.arm_values?.[0]??null,control_value:x?.arm_values?.[1]??null,
@@ -45,9 +53,12 @@ export function setupRespiratory(api){
     el('resp-title').textContent=labels[disease];
     el('resp-status').textContent=`${new Set(selected.map(r=>r.trial_id)).size} 项随机试验 · ${selected.length} 个剂量或分析人群。样本量及访视均为对应原文的分析口径。`;
     el('resp-csv').disabled=!selected.length;
+    const byAsset=el('resp-group').value==='asset';
+    const groups=Map.groupBy(selected,r=>byAsset?r.drug:
+      Object.entries(readoutGroups).find(([,labels])=>labels.includes(r.label))?.[0]||'其他已核实证据');
     el('resp-table').innerHTML=!selected.length?'<p class="muted">当前筛选没有已核实的临床数据。</p>':table(
       ['药物 / 机制','试验 / 阶段','入组人群及背景','样本 / 周数','年化率（实验 vs 对照）','Rate Ratio / 降幅',
-       'FEV₁ / OCS 或生活质量','正式统计状态 / 原件'],selected.map(r=>{
+       'FEV₁ / OCS 或生活质量','正式统计状态 / 原件'],[...groups].flatMap(([name,rows])=>[name,...rows.map(r=>{
         const e=annual(r);
         const reduced=reduction(e);
         const details=r.exacerbations.filter(x=>x.kind!=='annual_rate');
@@ -65,7 +76,7 @@ export function setupRespiratory(api){
           line('统计状态',`<strong class="resp-${safe(r.status)}">${safe(formal[r.status])}</strong><small>${safe(r.primary)}${r.p?' · P '+safe(r.p):''}</small>`)+
             sourceTag(r)+popover(r,details)
         ];
-      }),'clinical-table resp-table');
+      })]),'clinical-table resp-table');
     const ocs=selected.filter(r=>r.ocs);
     el('resp-ocs').hidden=disease!=='asthma'||!ocs.length;
     el('resp-ocs-table').innerHTML=table(['试验及剂量','基线 OCS / 主要终点','维持剂量减量','完全停用','保持控制时减量','统计结果 / 来源'],ocs.map(r=>[
@@ -109,20 +120,20 @@ export function setupRespiratory(api){
       const marker=el('resp-marker').value;
       const map=new Map(tableRows.map(r=>[r.id,r]));
       const sub=data.respiratory_subgroups.filter(r=>r.marker===marker&&map.has(r.comparison_id)).sort(sortMarkers);
-      const name=r=>r.kind==='pooled_posthoc'?'PATHWAY + NAVIGATOR · 合并':shortLabel(map.get(r.comparison_id));
+      const name=r=>r.basis_label||(r.kind==='pooled_posthoc'?'PATHWAY + NAVIGATOR · 合并':shortLabel(map.get(r.comparison_id)));
       chartRows=sub.map(s=>({...catalogRow(map.get(s.comparison_id),null),analysis_basis:s.kind,reported_analysis:name(s),marker,
         threshold:threshold(s),n_active:s.n?.[0]??null,n_control:s.n?.[1]??null,rate_ratio:s.rate_ratio,
-        ci_level:s.level,low:s.ci[0],high:s.ci[1],interaction_p:s.interaction_p,
+        ci_level:s.level,low:s.ci?.[0],high:s.ci?.[1],interaction_p:s.interaction_p,
         annual_active:s.rates?.[0]??null,annual_control:s.rates?.[1]??null,reduction_pct:reduction({estimate:s.rate_ratio}),source:url(s.source_id)}));
       const traces=[...Map.groupBy(sub,name)].map(([n,rows])=>({type:'scatter',mode:'markers',name:n,x:rows.map(threshold),
         y:rows.map(s=>reduction({estimate:s.rate_ratio})),customdata:rows.map(s=>[
-          s.rate_ratio,s.level,s.ci.join('–'),s.n?pair(s.n):'未披露',s.interaction_p??'未披露',s.kind==='pooled_posthoc'?'合并事后分析':'原试验分层']),
-        error_y:{type:'data',symmetric:false,array:rows.map(s=>(s.rate_ratio-s.ci[0])*100),arrayminus:rows.map(s=>(s.ci[1]-s.rate_ratio)*100)},
+          s.rate_ratio,s.level??'—',s.ci?.join('–')??'—',s.n?pair(s.n):'未披露',s.interaction_p??'未披露',s.kind==='pooled_posthoc'?'合并事后分析':'原试验分层']),
+        error_y:{type:'data',symmetric:false,array:rows.map(s=>s.ci?(s.rate_ratio-s.ci[0])*100:0),arrayminus:rows.map(s=>s.ci?(s.ci[1]-s.rate_ratio)*100:0)},
         hovertemplate:'%{x}<br>相对下降 %{y:.1f}%<br>RR %{customdata[0]} · %{customdata[1]}% CI %{customdata[2]}<br>n %{customdata[3]} · 交互 P %{customdata[4]}<br>%{customdata[5]}<extra>%{fullData.name}</extra>',marker:{size:10}}));
       el('resp-chart-detail').innerHTML=sub.length?`<details><summary>分层样本、交互检验及原件</summary>${table(
         ['研究分析','原阈值','Rate Ratio','组别样本量','交互 P 值','来源'],
         sub.map(s=>[safe(name(s)),safe(threshold(s)),numberCI(s.rate_ratio,s.ci,s.level),pair(s.n),safe(s.interaction_p??'—'),source(s.source_id,'原件')]))}</details>`:'';
-      chartConfig('横轴保留原研究阈值。重叠区间可同时显示，点之间无连线。误差线采用各原件置信水平。',
+      chartConfig('横轴保留原研究阈值。重叠区间可同时显示，点之间无连线。误差线采用各原件置信水平。未入库置信区间的观测只显示点估计。',
          traces,{height:400,xaxis:{type:'category',title:marker==='eos'?'基线血嗜酸性粒细胞':'基线 FeNO'},
            yaxis:{title:'急性加重率相对下降（%）',zeroline:true,zerolinecolor:'#596f78'}});
       return;
@@ -167,11 +178,17 @@ export function setupRespiratory(api){
   }
 
   function renderExtras(){
-    el('resp-dose').innerHTML=table(['药物','获批或在研状态','负荷方案','维持给药','约每年维持次数','原件'],
+    el('resp-dose').innerHTML=table(['药物','获批或在研状态','负荷方案','维持给药','约每年维持次数','同方案试验证据','方案原件'],
       data.respiratory_regimens.filter(r=>r.indication===disease).map(r=>{
-        const evidence=data.respiratory_comparisons.find(t=>t.molecule_id===r.molecule_id&&t.indication_id===disease&&annual(t)?.estimate!=null);
-        return [safe(data.molecules[r.molecule_id].name)+(evidence?'<small>'+safe(evidence.label)+' · '+signed(reduction(annual(evidence)))+'%</small>':''),
-          safe(r.status),safe(r.loading||'—'),safe(r.maintenance),r.spacing_weeks?String(Math.round(52/r.spacing_weeks)):'—',sourceTag(r)];
+        const evidence=regimenEvidence(r,data.respiratory_comparisons);
+        const readings=evidence.map(t=>{
+          const x=annual(t);
+          const result=x?.estimate!=null?`RR ${num(x.estimate,3)} · ${safe(formal[t.status])}`:
+            t.fev1.length?`FEV₁ ${signed(t.fev1[0].delta_ml)} mL`:'本方案已登记或结果待完整披露';
+          return `<div>${safe(t.label)} · ${safe(t.dose)} · ${result} · ${sourceTag(t)}</div>`;
+        }).join('');
+        return [safe(data.molecules[r.molecule_id].name),safe(r.status),safe(r.loading||'—'),safe(r.maintenance),
+          r.spacing_weeks?String(Math.round(52/r.spacing_weeks)):'—',readings||'—',sourceTag(r)];
       }));
     el('resp-development').innerHTML=data.respiratory_development.filter(r=>r.diseases.includes(disease)).map(r=>
       `<p><strong>${safe(data.molecules[r.molecule_id].name)}</strong> · ${safe(r.label)}。 ${safe(r.status)} ${source(r.source_id,'原件')}</p>`).join('');
@@ -180,15 +197,17 @@ export function setupRespiratory(api){
   function select(reset=false){
     if(!disease)return;
     const rows=data.respiratory_comparisons.filter(r=>r.indication_id===disease);
+    readoutGroups=data.respiratory_readouts?.[disease]||{};
     if(reset)option('resp-mechanism',[['all','全部机制'],...[...new Set(rows.map(r=>r.mechanism))].map(x=>[x,x])],'all');
     const mechanism=el('resp-mechanism').value,scope=el('resp-scope').value;
     tableRows=rows.filter(r=>(mechanism==='all'||r.mechanism===mechanism)&&
-      (scope==='all'||(scope==='phase3'?r.phase==='III':['failed','nominal'].includes(r.status))));
+      (scope==='all'||(scope==='key'?Object.values(readoutGroups).some(labels=>labels.includes(r.label)):
+        scope==='phase3'?r.phase==='III':['failed','nominal'].includes(r.status))));
     renderTable();
     renderChart();
   }
   mobile.addEventListener('change',()=>{if(disease)renderChart();});
-  for(const id of ['resp-mechanism','resp-scope'])el(id).addEventListener('change',()=>select());
+  for(const id of ['resp-mechanism','resp-scope','resp-group'])el(id).addEventListener('change',()=>select());
   for(const id of ['resp-chart-kind','resp-marker'])el(id).addEventListener('change',renderChart);
   el('resp-type-map').addEventListener('click',()=>{
     el('map-lane').value='type2';
@@ -206,7 +225,8 @@ export function setupRespiratory(api){
     disease=id in labels?id:null;
     el('respiratory-report').hidden=!disease;
     if(!disease)return false;
-    el('resp-scope').value='all';
+    el('resp-scope').value='key';
+    el('resp-group').value='setting';
     el('resp-chart-kind').value='forest';
     select(true);
     renderExtras();

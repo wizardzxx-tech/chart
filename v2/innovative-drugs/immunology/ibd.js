@@ -81,12 +81,12 @@ export function setupIBD(api){
     if(events.length)el('tl1a-table').insertAdjacentHTML('beforeend','<p class="muted">'+events.map(r=>
       safe(db.molecules[r.molecule_id].name)+' '+safe(r.period)+' · '+safe(r.date_basis==='registry estimated primary completion'?'登记预计完成':r.date_basis)+' '+source(r.source_id,'原件')).join(' ｜ ')+'</p>');
     const safety=db.ibd_safety.filter(r=>r.indication_id===disease);
-    el('ibd-safety-table').innerHTML=clinicalTable(api,['试验 / 阶段','实际试验方案','SAE（实验 / 对照）','因 AE 停药或退出（实验 / 对照）','安全性分析期间及来源'],
+    el('ibd-safety-table').innerHTML=clinicalTable(api,['试验 / 疗效阶段','实际试验方案','SAE（实验 / 对照）','因 AE 停药或退出（实验 / 对照）','安全性分析期间及来源'],
       safety.map(r=>[safe(r.label)+'<small>'+safe(heading[r.phase])+'</small>',safe(r.regimen),
         `${safe(r.active.group)} ${num(r.active.a,0)}/${num(r.active.n,0)}<br>${safe(r.control.group)} ${num(r.control.a,0)}/${num(r.control.n,0)}`,
         r.withdrawal?`${num(r.withdrawal.active.pct,1)}% vs ${num(r.withdrawal.control.pct,1)}%<small>因 AE 停药 · ${safe(r.withdrawal.window)}</small>`:
           r.study_withdrawal?`${r.study_withdrawal.values.map((x,i)=>x+'/'+r.study_withdrawal.n[i]).join(' vs ')}<small>因 AE 退出 · ${safe(r.study_withdrawal.window)}</small>`:'—',
-        safe(r.window)+' '+source(r.source_id,'安全性原件')]));
+        safe(r.window)+'<small>按原安全性观察窗口统计</small> '+source(r.source_id,'安全性原件')]));
     const secondary=db.ibd_single_arm?.filter(r=>r.indication_id===disease)||[];
     const development=(db.ibd_development||[]).filter(r=>r.indications.includes(disease));
     el('ibd-context').innerHTML=[...secondary.map(r=>`<p><strong>${safe(r.trial)}</strong> · 单臂 · ${safe(r.endpoint)} · 第 ${r.week} 周 ${num(r.value,2)}%（n=${r.n}） · ${source(r.source_id,'登记原件')}</p>`),
