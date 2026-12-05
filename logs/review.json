@@ -16014,6 +16014,54 @@
       "topic": "innovative-drugs",
       "first_seen": "2026-12-05T00:21:31+00:00",
       "status": "open"
+    },
+    "e03bb8c2814b1ff2be772ff1": {
+      "title": "Mechanisms of Benefit of IL4RA Inhibition in Aspirin-Exacerbated Respiratory Disease",
+      "published": "2026-11-13",
+      "period": "2026-11-13",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT05575037",
+      "indicators": "自免随机组应答、安全性与分析人群",
+      "featured_review_candidate": false,
+      "immunology_indications": [
+        "asthma"
+      ],
+      "dataset_checksum": "6a41b3a26405023883df40d85eb3e35957dc891c5ac6d42e423c385062c03d86",
+      "dataset_id": "innovative.immunology-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-05T13:52:10+00:00",
+      "status": "open"
+    },
+    "c9236fc025031be146a9df97": {
+      "title": "Efficacy and Safety of Benralizumab in Moderate to Very Severe Chronic Obstructive Pulmonary Disease (COPD) With a History of Frequent Exacerbations",
+      "published": "2026-11-20",
+      "period": "2026-11-20",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT04053634",
+      "indicators": "自免随机组应答、安全性与分析人群",
+      "featured_review_candidate": true,
+      "immunology_indications": [
+        "copd"
+      ],
+      "dataset_checksum": "f772baf1604dbef2633305d3e314bdac3cbc95afc8bc0c931dea7838ecbab0e0",
+      "dataset_id": "innovative.immunology-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-05T13:52:10+00:00",
+      "status": "open"
+    },
+    "35b1b88c250073580a2daec9": {
+      "title": "An Open-label Study to Evaluate the Long-Term Safety and Tolerability of Iptacopan in Patients With Complement Mediated Diseases.",
+      "published": "2026-12-04",
+      "period": "2026-12-04",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT07951190",
+      "indicators": "自免新登记、药物及适应症",
+      "featured_review_candidate": false,
+      "immunology_indications": [
+        "igan"
+      ],
+      "dataset_checksum": "af6418c7bddb119ef5b68dd80620c1765e7440552d2d5d9a9c8966828d128da8",
+      "dataset_id": "innovative.immunology-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-05T13:52:10+00:00",
+      "status": "open"
     }
   }
 }

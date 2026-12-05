@@ -1,15 +1,15 @@
 {
   "dataset_id": "innovative.immunology-trial-versions",
-  "updated_at": "2026-12-05T00:21:31+00:00",
+  "updated_at": "2026-12-05T13:52:10+00:00",
   "source_files": [
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Dupilumab+OR+REGN668+OR+SAR231893&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Atopic+Dermatitis%22",
-      "sha256": "49c20a29b43cafab232b64d91c744148f7fae3b73f8d167f7cb561d96d309556",
-      "bytes": 3305,
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Dupilumab+OR+REGN668+OR+SAR231893&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Atopic+Dermatitis%22+OR+Asthma+OR+%22Chronic+Obstructive+Pulmonary+Disease%22+OR+COPD",
+      "sha256": "cd398ad7a54a101cff54ca5fe849a0c27f8e1cbab4a34ada3aca9092802740b8",
+      "bytes": 12484,
       "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Stapokibart+OR+CM310&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Atopic+Dermatitis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Stapokibart+OR+CM310&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Atopic+Dermatitis%22+OR+Asthma",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
       "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
@@ -93,6 +93,54 @@
       "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tezepelumab+OR+tezepelumab-ekko&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=Asthma+OR+%22Chronic+Obstructive+Pulmonary+Disease%22+OR+COPD",
+      "sha256": "b0a0e78316e9fb85afb66e521a16b55646bfe56d2f491581aaeeb41b35bf7ee7",
+      "bytes": 12125,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Mepolizumab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=Asthma+OR+%22Chronic+Obstructive+Pulmonary+Disease%22+OR+COPD",
+      "sha256": "7eca3bda9d860e0e5e75d128e05c6d0ca07a2a6c077daaaacb52a0a4f905fbf0",
+      "bytes": 12153,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Benralizumab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=Asthma+OR+%22Chronic+Obstructive+Pulmonary+Disease%22+OR+COPD",
+      "sha256": "0ba27f075914f837c7e249b2f842dc59d8f43d257f47c256ff2752d0cd4a0227",
+      "bytes": 16810,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Anifrolumab+OR+anifrolumab-fnia&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "sha256": "c87367a05ea1af3c7fa4d582ba99d8713a9b2b24ca48e3a3c677ef848b9a444b",
+      "bytes": 16535,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Belimumab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "sha256": "bfe403793303083f9f073a0f7986d3becc98dfd1704977bdc308cae235ab08cb",
+      "bytes": 1518,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Telitacicept+OR+RC18&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Myasthenia+Gravis%22+OR+%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22+OR+%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Efgartigimod+OR+efgartigimod+alfa+OR+efgartigimod+alfa-fcab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Chronic+Inflammatory+Demyelinating+Polyneuropathy%22+OR+CIDP+OR+%22Myasthenia+Gravis%22+OR+%22Immune+Thrombocytopenia%22+OR+%22Idiopathic+Thrombocytopenic+Purpura%22",
+      "sha256": "c1ef8d9448e6af0402cf2b92c09deb9a2ad826e6c0758bb1135f37a70e6ec3ed",
+      "bytes": 5782,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Rozanolixizumab+OR+rozanolixizumab-noli&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Myasthenia+Gravis%22",
+      "sha256": "36fa1f7b40d74cc5e8ccf80c35a6fdfea694e6edd3c81c55921ee45dff0d841c",
+      "bytes": 2843,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
       "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Rocatinlimab+OR+KHK4083+OR+AMG+451&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Atopic+Dermatitis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
@@ -151,9 +199,499 @@
       "sha256": "7a152b15a26912fbcff59c9b701871a7f524317047048f234d7b4d669ff6ba22",
       "bytes": 10437,
       "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tulisokibart+OR+MK-7240+OR+PRA023&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Crohn+Disease%22+OR+%22Ulcerative+Colitis%22",
+      "sha256": "283a17ef0902cccc6704297877f518a15e94dc0adab5190dbb76d474f60280d1",
+      "bytes": 14500,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Duvakitug+OR+TEV-48574+OR+SAR447189&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Crohn+Disease%22+OR+%22Ulcerative+Colitis%22",
+      "sha256": "a6dec521588d014cdf257b7ab6d066fc70a846d1d92ef943a3d541bcb3a62068",
+      "bytes": 33207,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Afimkibart+OR+PF-06480605+OR+RVT-3101+OR+RO7790121&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Crohn+Disease%22+OR+%22Ulcerative+Colitis%22",
+      "sha256": "bfc4ab0b3e7190e31b186db0225f62de142650b3c332e06cde2eb1d883980cce",
+      "bytes": 26904,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=GB20&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Crohn+Disease%22+OR+%22Ulcerative+Colitis%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Nipocalimab+OR+Imaavy&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Myasthenia+Gravis%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "sha256": "335b66baf06ef174be7fd6b51f3c6b4373ceb01e101bcc8687d81a03668bf31a",
+      "bytes": 8777,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Batoclimab+OR+HBM9161+OR+IMVT-1401+OR+HL161&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Chronic+Inflammatory+Demyelinating+Polyneuropathy%22+OR+CIDP+OR+%22Myasthenia+Gravis%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=IMVT-1402&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Myasthenia+Gravis%22",
+      "sha256": "9b736478e618cb045bca75983638c1afca735f82541079a8113d8b58ae78da1e",
+      "bytes": 3408,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Atacicept+OR+Trutakna&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "sha256": "97be50a8ceb9bfc0e468166e96f6d10e9e9f0566bb696ab3c6148151f3486368",
+      "bytes": 836,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Sibeprenlimab+OR+Voyxact+OR+VIS649&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22",
+      "sha256": "6bf02566d1648bb8c13d7ef329b29eea08320afed6328bbc0bfb4857301f92ab",
+      "bytes": 2058,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Zigakibart+OR+BION-1301&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22",
+      "sha256": "b8901fe9bac502e5f4d323da67f51e8876fc097643150b313dd14e0d9fe290e8",
+      "bytes": 3556,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Iptacopan+OR+Fabhalta&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22",
+      "sha256": "09770cec0b958df4311dd2fe05866b36eef315d423028dbfaf2cb755ae605178",
+      "bytes": 7014,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Obinutuzumab+OR+Gazyva+OR+Gazyvaro&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Lupus+Nephritis%22",
+      "sha256": "2f2b4c4d8817e03bc49b464ebd59a4cbf758f9f4b8fc5904d4d642b1ed47ebfb",
+      "bytes": 2227,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Zorpocabtagene+autoleucel+OR+MB-CART19.1+OR+Zorpo-cel&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Inflammatory+Myopathy%22+OR+%22Dermatomyositis%22+OR+%22Polymyositis%22+OR+%22Systemic+Lupus+Erythematosus%22+OR+%22Systemic+Sclerosis%22+OR+%22Scleroderma%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=GC012F+OR+AZD0120&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "sha256": "2f9b46adaeac37a36a5fcd4f31b91180b54ef698be020491a7a16175ec60d5c7",
+      "bytes": 1449,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=KYV-101&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22+OR+%22Systemic+Sclerosis%22+OR+%22Scleroderma%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Rapcabtagene+autoleucel+OR+YTB323+OR+Rap-cel&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Resecabtagene+autoleucel+OR+CABA-201+OR+Rese-cel&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Myasthenia+Gravis%22+OR+%22Inflammatory+Myopathy%22+OR+%22Dermatomyositis%22+OR+%22Polymyositis%22+OR+%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22+OR+%22Systemic+Sclerosis%22+OR+%22Scleroderma%22",
+      "sha256": "abf91a97c5572b53614cd84296da4b22c204f394ef174e0c82815c8546dd4f53",
+      "bytes": 3795,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=ICG318&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "sha256": "e61e9afb400dbaf9ae2cd36d433f1bdc5ab49b0ff976de18e468ad0dfe3a0e53",
+      "bytes": 1098,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Teclistamab+OR+Tecvayli&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22+OR+%22Systemic+Sclerosis%22+OR+%22Scleroderma%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Blinatumomab+OR+Blincyto&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Rheumatoid+Arthritis%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Mosunetuzumab+OR+Lunsumio&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Systemic+Lupus+Erythematosus%22",
+      "sha256": "fbae48f65b77c4bcd35d2093c40377dac12fa1967c965d5530c20d091079b547",
+      "bytes": 1453,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=SIM0712&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Atopic+Dermatitis%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=ICP-332&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Atopic+Dermatitis%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=D-2570&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22+OR+%22Ulcerative+Colitis%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=YK012&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-07%2C2026-12-05%5D&query.cond=%22Systemic+Lupus+Erythematosus%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     }
   ],
   "records": [
+    {
+      "id": "NCT06023589/2026-11-10/6c01171e3de5838b",
+      "period": "2026-11-10",
+      "source": "https://clinicaltrials.gov/study/NCT06023589",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06023589",
+        "registry_ids": [
+          "NCT06023589"
+        ],
+        "protocol": "D5180C00016",
+        "secondary_ids": [],
+        "title": "A Study to Investigate the Efficacy and Safety of Tezepelumab Compared With Placebo in Children 5 to < 12 Years Old With Severe Asthma",
+        "molecule_ids": [
+          "tezepelumab"
+        ],
+        "sponsor": "AstraZeneca",
+        "indication_ids": [
+          "asthma"
+        ],
+        "conditions": [
+          "Asthma"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Brazil",
+          "Canada",
+          "China",
+          "Colombia",
+          "France",
+          "Hungary",
+          "Italy",
+          "Japan",
+          "Mexico",
+          "Netherlands",
+          "Philippines",
+          "Poland",
+          "Romania",
+          "South Africa",
+          "South Korea",
+          "Spain",
+          "Thailand",
+          "Turkey (Türkiye)",
+          "Ukraine",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2023-09-05",
+        "start": "2023-08-24",
+        "primary_completion": "2028-05-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-10",
+        "source_id": "53deafac77ec6a4581b3",
+        "version": "6c01171e3de5838b559bd6274a5e09064099f84045b678ba5b6bd28711aa42fe",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "53deafac77ec6a4581b3",
+        "url": "https://clinicaltrials.gov/study/NCT06023589",
+        "title": "ClinicalTrials.gov NCT06023589",
+        "sha256": "6c01171e3de5838b559bd6274a5e09064099f84045b678ba5b6bd28711aa42fe",
+        "published": "2026-11-10",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06041386/2026-11-10/08d7126d811c9d26",
+      "period": "2026-11-10",
+      "source": "https://clinicaltrials.gov/study/NCT06041386",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06041386",
+        "registry_ids": [
+          "NCT06041386"
+        ],
+        "protocol": "219871",
+        "secondary_ids": [
+          "2023-509026-21-00"
+        ],
+        "title": "REIMAGINE - Real World EvaluatIon of Mepolizumab in Severe Asthma achievinG on Treatment clinIcal remissioN, a prospEctive Study",
+        "molecule_ids": [
+          "mepolizumab"
+        ],
+        "sponsor": "GlaxoSmithKline",
+        "indication_ids": [
+          "asthma"
+        ],
+        "conditions": [
+          "Asthma"
+        ],
+        "phases": [
+          "PHASE4"
+        ],
+        "countries": [
+          "Belgium",
+          "Canada",
+          "France",
+          "Germany",
+          "Italy",
+          "Japan",
+          "Poland",
+          "Spain",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2023-09-18",
+        "start": "2024-03-20",
+        "primary_completion": "2026-02-12",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-11-10",
+        "source_id": "0bcce45b32fdf353ef06",
+        "version": "08d7126d811c9d26cdc6a69630bbf80a7ec119165daf34b239031d91bff02a73",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "0bcce45b32fdf353ef06",
+        "url": "https://clinicaltrials.gov/study/NCT06041386",
+        "title": "ClinicalTrials.gov NCT06041386",
+        "sha256": "08d7126d811c9d26cdc6a69630bbf80a7ec119165daf34b239031d91bff02a73",
+        "published": "2026-11-10",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06651281/2026-11-10/64ad10b595a41573",
+      "period": "2026-11-10",
+      "source": "https://clinicaltrials.gov/study/NCT06651281",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06651281",
+        "registry_ids": [
+          "NCT06651281"
+        ],
+        "protocol": "7240-011",
+        "secondary_ids": [
+          "2024-513533-20-00",
+          "U1111-1306-6970"
+        ],
+        "title": "Extension Study of Long-term Safety and Efficacy of Tulisokibart in Participants With Crohn's Disease or Ulcerative Colitis (MK-7240-011)",
+        "molecule_ids": [
+          "tulisokibart"
+        ],
+        "sponsor": "Merck Sharp & Dohme LLC",
+        "indication_ids": [
+          "crohns"
+        ],
+        "conditions": [
+          "Crohn Disease",
+          "Colitis, Ulcerative"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Czechia",
+          "France",
+          "Georgia",
+          "Hungary",
+          "Poland",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2024-10-21",
+        "start": "2024-11-25",
+        "primary_completion": "2037-12-17",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-10",
+        "source_id": "79d8d6c7fb4a89200b4e",
+        "version": "64ad10b595a415730928f812d62386c279208b9351b8812f532c81bac50e6e85",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "79d8d6c7fb4a89200b4e",
+        "url": "https://clinicaltrials.gov/study/NCT06651281",
+        "title": "ClinicalTrials.gov NCT06651281",
+        "sha256": "64ad10b595a415730928f812d62386c279208b9351b8812f532c81bac50e6e85",
+        "published": "2026-11-10",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07691970/2026-11-10/a4b62f7bf882df53",
+      "period": "2026-11-10",
+      "source": "https://clinicaltrials.gov/study/NCT07691970",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07691970",
+        "registry_ids": [
+          "NCT07691970"
+        ],
+        "protocol": "D346BC00004",
+        "secondary_ids": [],
+        "title": "Rollover Study for Participants Who Have Completed a Previous Clinical Study With Anifrolumab (Saphnelo) and Clinically Benefited From Continued Treatment",
+        "molecule_ids": [
+          "anifrolumab"
+        ],
+        "sponsor": "AstraZeneca",
+        "indication_ids": [
+          "sle",
+          "ssc"
+        ],
+        "conditions": [
+          "Systemic Sclerosis Cutaneous Lupus E Myopathies Systemic Lupus Erythematosus"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "Bulgaria",
+          "Canada",
+          "Chile",
+          "China",
+          "Colombia",
+          "Czechia",
+          "France",
+          "Germany",
+          "Greece",
+          "India",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Mexico",
+          "Netherlands",
+          "Philippines",
+          "Poland",
+          "Portugal",
+          "Romania",
+          "Serbia",
+          "Slovakia",
+          "South Africa",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "Thailand",
+          "Turkey (Türkiye)",
+          "United Kingdom",
+          "United States",
+          "Vietnam"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-07-09",
+        "start": "2026-08-31",
+        "primary_completion": "2032-12-30",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-10",
+        "source_id": "0c4ed54f4c69eedbc0f7",
+        "version": "a4b62f7bf882df5323ef93721d4bf894a874865d872fee9ffcdd259b7a8f2169",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "0c4ed54f4c69eedbc0f7",
+        "url": "https://clinicaltrials.gov/study/NCT07691970",
+        "title": "ClinicalTrials.gov NCT07691970",
+        "sha256": "a4b62f7bf882df5323ef93721d4bf894a874865d872fee9ffcdd259b7a8f2169",
+        "published": "2026-11-10",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT05668013/2026-11-12/5cad3c243e68a15a",
+      "period": "2026-11-12",
+      "source": "https://clinicaltrials.gov/study/NCT05668013",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT05668013",
+        "registry_ids": [
+          "NCT05668013"
+        ],
+        "protocol": "TV48574-IMM-20038",
+        "secondary_ids": [
+          "2022-002593-89",
+          "2024-515027-11-00"
+        ],
+        "title": "A Study to Evaluate the Long-Term Effect of TEV-48574 in Moderate to Severe Ulcerative Colitis or Crohn's Disease",
+        "molecule_ids": [
+          "duvakitug"
+        ],
+        "sponsor": "Teva Branded Pharmaceutical Products R&D LLC",
+        "indication_ids": [
+          "crohns"
+        ],
+        "conditions": [
+          "Crohn Disease",
+          "Colitis, Ulcerative"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "Austria",
+          "Bulgaria",
+          "Czechia",
+          "Georgia",
+          "Germany",
+          "Hungary",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Norway",
+          "Poland",
+          "Slovakia",
+          "Spain",
+          "Ukraine",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2022-12-29",
+        "start": "2023-01-11",
+        "primary_completion": "2026-01-05",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-11-12",
+        "source_id": "e34a9b04269f39e6f87c",
+        "version": "5cad3c243e68a15adc8abb56c83cb851c83703b0671003fa358a354c06b7cb1a",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "e34a9b04269f39e6f87c",
+        "url": "https://clinicaltrials.gov/study/NCT05668013",
+        "title": "ClinicalTrials.gov NCT05668013",
+        "sha256": "5cad3c243e68a15adc8abb56c83cb851c83703b0671003fa358a354c06b7cb1a",
+        "published": "2026-11-12",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
     {
       "id": "NCT07933536/2026-11-12/1c08c7f58ff0f231",
       "period": "2026-11-12",
@@ -204,6 +742,434 @@
       }
     },
     {
+      "id": "NCT03953300/2026-11-13/d7e662b26a8d4b41",
+      "period": "2026-11-13",
+      "source": "https://clinicaltrials.gov/study/NCT03953300",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT03953300",
+        "registry_ids": [
+          "NCT03953300"
+        ],
+        "protocol": "D3250C00059",
+        "secondary_ids": [
+          "2018-003391-13"
+        ],
+        "title": "Benralizumab Airway Remodeling Study in Severe Eosinophilic Asthmatics",
+        "molecule_ids": [
+          "benralizumab"
+        ],
+        "sponsor": "AstraZeneca",
+        "indication_ids": [
+          "asthma"
+        ],
+        "conditions": [
+          "Asthma"
+        ],
+        "phases": [
+          "PHASE4"
+        ],
+        "countries": [
+          "Canada",
+          "Denmark",
+          "Sweden",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "COMPLETED",
+        "first_posted": "2019-05-16",
+        "start": "2019-10-08",
+        "primary_completion": "2026-10-20",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-11-13",
+        "source_id": "829b994fa05c2e9e92e9",
+        "version": "d7e662b26a8d4b41ef2d5b183435b5fa5ee08828498205e0aaf07b34a07d1d7d",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "829b994fa05c2e9e92e9",
+        "url": "https://clinicaltrials.gov/study/NCT03953300",
+        "title": "ClinicalTrials.gov NCT03953300",
+        "sha256": "d7e662b26a8d4b41ef2d5b183435b5fa5ee08828498205e0aaf07b34a07d1d7d",
+        "published": "2026-11-13",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT05575037/2026-11-13/77763b81c6d8ae6f",
+      "period": "2026-11-13",
+      "source": "https://clinicaltrials.gov/study/NCT05575037",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT05575037",
+        "registry_ids": [
+          "NCT05575037"
+        ],
+        "protocol": "2022P002407",
+        "secondary_ids": [
+          "U19AI095219"
+        ],
+        "title": "Mechanisms of Benefit of IL4RA Inhibition in Aspirin-Exacerbated Respiratory Disease",
+        "molecule_ids": [
+          "dupilumab"
+        ],
+        "sponsor": "Brigham and Women's Hospital",
+        "indication_ids": [
+          "asthma"
+        ],
+        "conditions": [
+          "Nasal Polyps",
+          "Asthma, Aspirin-Induced",
+          "Aspirin-Exacerbated Respiratory Disease",
+          "Aspirin-Sensitive Asthma With Nasal Polyps"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2022-10-12",
+        "start": "2023-08-01",
+        "primary_completion": "2026-04-30",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-11-13",
+        "source_id": "e6723300261291dd92e6",
+        "version": "77763b81c6d8ae6f23a861bf15551173452e0153aac8b64255a8c31ac93d1205",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "e6723300261291dd92e6",
+        "url": "https://clinicaltrials.gov/study/NCT05575037",
+        "title": "ClinicalTrials.gov NCT05575037",
+        "sha256": "77763b81c6d8ae6f23a861bf15551173452e0153aac8b64255a8c31ac93d1205",
+        "published": "2026-11-13",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06154252/2026-11-13/5ce9ba8b05db7aaf",
+      "period": "2026-11-13",
+      "source": "https://clinicaltrials.gov/study/NCT06154252",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06154252",
+        "registry_ids": [
+          "NCT06154252"
+        ],
+        "protocol": "CAB-201-002",
+        "secondary_ids": [],
+        "title": "RESET-Myositis: An Open-Label Study to Evaluate the Safety and Efficacy of CABA-201 in Subjects With Active Idiopathic Inflammatory Myopathy or Juvenile Idiopathic Inflammatory Myopathy",
+        "molecule_ids": [
+          "rese-cel"
+        ],
+        "sponsor": "Cabaletta Bio",
+        "indication_ids": [
+          "iim"
+        ],
+        "conditions": [
+          "Idiopathic Inflammatory Myopathy",
+          "Dermatomyositis",
+          "Anti-Synthetase Syndrome",
+          "Immune-Mediated Necrotizing Myopathy",
+          "Juvenile Dermatomyositis",
+          "Juvenile Polymyositis",
+          "Juvenile Idiopathic Inflammatory Myopathy (JIIM)",
+          "Juvenile Myositis"
+        ],
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "countries": [
+          "Germany",
+          "Italy",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2023-12-04",
+        "start": "2023-12-20",
+        "primary_completion": "2028-07",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-13",
+        "source_id": "83e46d710c645ffd6d00",
+        "version": "5ce9ba8b05db7aafd0435f9a0dcb2ca6af500d2b040bc30362d9306bed1560d9",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "83e46d710c645ffd6d00",
+        "url": "https://clinicaltrials.gov/study/NCT06154252",
+        "title": "ClinicalTrials.gov NCT06154252",
+        "sha256": "5ce9ba8b05db7aafd0435f9a0dcb2ca6af500d2b040bc30362d9306bed1560d9",
+        "published": "2026-11-13",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06819878/2026-11-13/661a9b84c99f5f55",
+      "period": "2026-11-13",
+      "source": "https://clinicaltrials.gov/study/NCT06819878",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06819878",
+        "registry_ids": [
+          "NCT06819878"
+        ],
+        "protocol": "GA45331",
+        "secondary_ids": [
+          "2024-513053-69-00"
+        ],
+        "title": "A Study to Assess the Efficacy and Safety of Induction and Maintenance Therapy With Afimkibart (RO7790121) in Participants With Moderately to Severely Active Crohn's Disease",
+        "molecule_ids": [
+          "afimkibart"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "crohns"
+        ],
+        "conditions": [
+          "Moderately to Severely Active Crohns Disease"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "Bulgaria",
+          "Canada",
+          "Chile",
+          "China",
+          "Colombia",
+          "Croatia",
+          "Czechia",
+          "Denmark",
+          "Dominican Republic",
+          "France",
+          "Germany",
+          "Guatemala",
+          "Hungary",
+          "India",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Mexico",
+          "Netherlands",
+          "Panama",
+          "Poland",
+          "Portugal",
+          "Puerto Rico",
+          "Romania",
+          "Serbia",
+          "Slovakia",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "Thailand",
+          "United Arab Emirates",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-02-11",
+        "start": "2025-03-17",
+        "primary_completion": "2028-12-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-13",
+        "source_id": "700798f8356a1f901e56",
+        "version": "661a9b84c99f5f555cb9f6b5d11c80028bdba8acf4fb8ef895e4e8ec9365c79b",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "700798f8356a1f901e56",
+        "url": "https://clinicaltrials.gov/study/NCT06819878",
+        "title": "ClinicalTrials.gov NCT06819878",
+        "sha256": "661a9b84c99f5f555cb9f6b5d11c80028bdba8acf4fb8ef895e4e8ec9365c79b",
+        "published": "2026-11-13",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07020923/2026-11-13/f2e62f2d23df11ec",
+      "period": "2026-11-13",
+      "source": "https://clinicaltrials.gov/study/NCT07020923",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07020923",
+        "registry_ids": [
+          "NCT07020923"
+        ],
+        "protocol": "VT-001-0020",
+        "secondary_ids": [],
+        "title": "Monthly Dosing of Atacicept in IgAN",
+        "molecule_ids": [
+          "atacicept"
+        ],
+        "sponsor": "Vera Therapeutics, Inc.",
+        "indication_ids": [
+          "igan"
+        ],
+        "conditions": [
+          "IgA Nephropathy (IgAN)",
+          "Berger Disease"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2025-06-13",
+        "start": "2025-05-29",
+        "primary_completion": "2026-09-22",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-11-13",
+        "source_id": "ebb94ee9415cd778931a",
+        "version": "f2e62f2d23df11ec8b2b2d2d37fcede9d1881a4273f2c4fdffdb721bd926605b",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "ebb94ee9415cd778931a",
+        "url": "https://clinicaltrials.gov/study/NCT07020923",
+        "title": "ClinicalTrials.gov NCT07020923",
+        "sha256": "f2e62f2d23df11ec8b2b2d2d37fcede9d1881a4273f2c4fdffdb721bd926605b",
+        "published": "2026-11-13",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07430306/2026-11-13/8ee64555e52bc691",
+      "period": "2026-11-13",
+      "source": "https://clinicaltrials.gov/study/NCT07430306",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07430306",
+        "registry_ids": [
+          "NCT07430306"
+        ],
+        "protocol": "D3461C00040",
+        "secondary_ids": [],
+        "title": "A Study to Evaluate the Treatment Outcomes of Subcutaneous Anifrolumab in Immunosuppressant-naïve and Biologic-naïve Systemic Lupus Erythematosus",
+        "molecule_ids": [
+          "anifrolumab"
+        ],
+        "sponsor": "AstraZeneca",
+        "indication_ids": [
+          "sle"
+        ],
+        "conditions": [
+          "Systemic Lupus Erythematosus"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Canada",
+          "France",
+          "Germany",
+          "Italy",
+          "Mexico",
+          "Poland",
+          "Spain",
+          "Taiwan",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-02-24",
+        "start": "2026-04-13",
+        "primary_completion": "2029-01-26",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-13",
+        "source_id": "607c4c02dfca80729687",
+        "version": "8ee64555e52bc69148a12e36327b2cbe5ab5af08ccac4bb5fcd0ffcd72bc7b37",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "607c4c02dfca80729687",
+        "url": "https://clinicaltrials.gov/study/NCT07430306",
+        "title": "ClinicalTrials.gov NCT07430306",
+        "sha256": "8ee64555e52bc69148a12e36327b2cbe5ab5af08ccac4bb5fcd0ffcd72bc7b37",
+        "published": "2026-11-13",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07444567/2026-11-13/91e821a8a07587b1",
+      "period": "2026-11-13",
+      "source": "https://clinicaltrials.gov/study/NCT07444567",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07444567",
+        "registry_ids": [
+          "NCT07444567"
+        ],
+        "protocol": "D3250N00036",
+        "secondary_ids": [],
+        "title": "Roll-over Study for Participants Who Have Completed a Previous Clinical Study With Benralizumab (Fasenra) and Benefit From Continued Treatment",
+        "molecule_ids": [
+          "benralizumab"
+        ],
+        "sponsor": "AstraZeneca",
+        "indication_ids": [
+          "asthma"
+        ],
+        "conditions": [
+          "Asthma",
+          "Eosinophilic Granulomatosis With Polyangiitis (EGPA)",
+          "Hypereosinophilic Syndrome (HES)"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Austria",
+          "Belgium",
+          "Canada",
+          "France",
+          "India",
+          "Israel",
+          "Italy",
+          "Netherlands",
+          "Poland",
+          "South Korea",
+          "Turkey (Türkiye)",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-03-03",
+        "start": "2026-07-24",
+        "primary_completion": "2029-12-27",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-13",
+        "source_id": "85db414bdf15e86d0b3b",
+        "version": "91e821a8a07587b1f8c13b43a071fc14797ddfd1ce184280211dcc9aba0896a6",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "85db414bdf15e86d0b3b",
+        "url": "https://clinicaltrials.gov/study/NCT07444567",
+        "title": "ClinicalTrials.gov NCT07444567",
+        "sha256": "91e821a8a07587b1f8c13b43a071fc14797ddfd1ce184280211dcc9aba0896a6",
+        "published": "2026-11-13",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
       "id": "NCT05268107/2026-11-16/6111e19fc9cc94fc",
       "period": "2026-11-16",
       "source": "https://clinicaltrials.gov/study/NCT05268107",
@@ -247,6 +1213,163 @@
         "url": "https://clinicaltrials.gov/study/NCT05268107",
         "title": "ClinicalTrials.gov NCT05268107",
         "sha256": "6111e19fc9cc94fc8cb95a7af101b67cba7b32f522790f794d40f9baac7c35fa",
+        "published": "2026-11-16",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT05692180/2026-11-16/c8a1d4012ae524c1",
+      "period": "2026-11-16",
+      "source": "https://clinicaltrials.gov/study/NCT05692180",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT05692180",
+        "registry_ids": [
+          "NCT05692180"
+        ],
+        "protocol": "D3250C00024",
+        "secondary_ids": [],
+        "title": "A Multicentre, Randomised, Double-blind, Parallel Group, Placebo-controlled, Time-to-first Asthma Exacerbation Phase III Efficacy and Safety Study of Benralizumab in Paediatric Patients With Severe Eosinophilic Asthma",
+        "molecule_ids": [
+          "benralizumab"
+        ],
+        "sponsor": "AstraZeneca",
+        "indication_ids": [
+          "asthma"
+        ],
+        "conditions": [
+          "Asthma"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "France",
+          "Italy",
+          "Poland",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2023-01-20",
+        "start": "2023-04-05",
+        "primary_completion": "2026-12-23",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-16",
+        "source_id": "948161327b7cad697510",
+        "version": "c8a1d4012ae524c134edd4b84a29e5d3354c8b55b4468f825b8eb306c1d90fe9",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "948161327b7cad697510",
+        "url": "https://clinicaltrials.gov/study/NCT05692180",
+        "title": "ClinicalTrials.gov NCT05692180",
+        "sha256": "c8a1d4012ae524c134edd4b84a29e5d3354c8b55b4468f825b8eb306c1d90fe9",
+        "published": "2026-11-16",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06430801/2026-11-16/80cff47a34c00002",
+      "period": "2026-11-16",
+      "source": "https://clinicaltrials.gov/study/NCT06430801",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06430801",
+        "registry_ids": [
+          "NCT06430801"
+        ],
+        "protocol": "7240-008",
+        "secondary_ids": [
+          "MK-7240-008",
+          "2023-508636-61-00",
+          "U1111-1298-6080",
+          "jRCT2031240196"
+        ],
+        "title": "A Study to Evaluate the Efficacy and Safety of Tulisokibart (MK-7240) in Participants With Moderate to Severe Crohn's Disease (MK-7240-008)",
+        "molecule_ids": [
+          "tulisokibart"
+        ],
+        "sponsor": "Merck Sharp & Dohme LLC",
+        "indication_ids": [
+          "crohns"
+        ],
+        "conditions": [
+          "Crohn's Disease"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Australia",
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "Canada",
+          "Chile",
+          "China",
+          "Colombia",
+          "Croatia",
+          "Czechia",
+          "Denmark",
+          "Dominican Republic",
+          "Finland",
+          "France",
+          "Georgia",
+          "Germany",
+          "Greece",
+          "Hong Kong",
+          "Hungary",
+          "Ireland",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Latvia",
+          "Lithuania",
+          "Malaysia",
+          "Mexico",
+          "Netherlands",
+          "New Zealand",
+          "Peru",
+          "Poland",
+          "Portugal",
+          "Romania",
+          "Saudi Arabia",
+          "Serbia",
+          "Singapore",
+          "Slovakia",
+          "South Africa",
+          "South Korea",
+          "Spain",
+          "Sweden",
+          "Switzerland",
+          "Taiwan",
+          "Turkey (Türkiye)",
+          "Ukraine",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2024-05-28",
+        "start": "2024-06-05",
+        "primary_completion": "2028-10-30",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-16",
+        "source_id": "f2b4eb69be14d9c3bfc4",
+        "version": "80cff47a34c000026ab4f770920dcb1243fed6d78b0f90812c1d51401a449f35",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "f2b4eb69be14d9c3bfc4",
+        "url": "https://clinicaltrials.gov/study/NCT06430801",
+        "title": "ClinicalTrials.gov NCT06430801",
+        "sha256": "80cff47a34c000026ab4f770920dcb1243fed6d78b0f90812c1d51401a449f35",
         "published": "2026-11-16",
         "kind": "registry",
         "locator": "protocolSection (selected fields)"
@@ -311,6 +1434,120 @@
       }
     },
     {
+      "id": "NCT07598396/2026-11-16/deaecb3266b8c5c5",
+      "period": "2026-11-16",
+      "source": "https://clinicaltrials.gov/study/NCT07598396",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07598396",
+        "registry_ids": [
+          "NCT07598396"
+        ],
+        "protocol": "GA45799",
+        "secondary_ids": [
+          "2024-519930-22-00"
+        ],
+        "title": "A Study to Evaluate Mosunetuzumab in Participants With Systemic Lupus Erythematosus With or Without Active Lupus Nephritis",
+        "molecule_ids": [
+          "mosunetuzumab"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "sle",
+          "ln"
+        ],
+        "conditions": [
+          "Lupus",
+          "Systemic Lupus Erythematosus",
+          "Lupus Nephritis"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "Argentina",
+          "Brazil",
+          "Colombia",
+          "Italy",
+          "Mexico",
+          "South Africa"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-05-20",
+        "start": "2026-05-25",
+        "primary_completion": "2028-08-11",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-16",
+        "source_id": "1e8f68080505dc92b8e3",
+        "version": "deaecb3266b8c5c570040585169f8e6d5cc6615ecaa03e13c9710dcc44c187f3",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "1e8f68080505dc92b8e3",
+        "url": "https://clinicaltrials.gov/study/NCT07598396",
+        "title": "ClinicalTrials.gov NCT07598396",
+        "sha256": "deaecb3266b8c5c570040585169f8e6d5cc6615ecaa03e13c9710dcc44c187f3",
+        "published": "2026-11-16",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07665723/2026-11-17/d714388d949ae196",
+      "period": "2026-11-17",
+      "source": "https://clinicaltrials.gov/study/NCT07665723",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07665723",
+        "registry_ids": [
+          "NCT07665723"
+        ],
+        "protocol": "GA46438",
+        "secondary_ids": [
+          "2025-524060-38-00"
+        ],
+        "title": "An Early-Stage Study in Multiple Clinics of How Afimkibart May Affect the Body's Processing of Medicines That Rely on Cytochrome P450 Enzymes in Participants With Ulcerative Colitis",
+        "molecule_ids": [
+          "afimkibart"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "uc"
+        ],
+        "conditions": [
+          "Active Ulcerative Colitis"
+        ],
+        "phases": [
+          "PHASE1"
+        ],
+        "countries": [
+          "Belgium",
+          "Germany",
+          "Poland",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-06-24",
+        "start": "2026-06-29",
+        "primary_completion": "2027-07-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-17",
+        "source_id": "e02aae40cd08783d57e3",
+        "version": "d714388d949ae19662d5e2cdb944793be9f58007ba9c5b59a8baf94591fb0c5d",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "e02aae40cd08783d57e3",
+        "url": "https://clinicaltrials.gov/study/NCT07665723",
+        "title": "ClinicalTrials.gov NCT07665723",
+        "sha256": "d714388d949ae19662d5e2cdb944793be9f58007ba9c5b59a8baf94591fb0c5d",
+        "published": "2026-11-17",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
       "id": "NCT06011733/2026-11-18/d0eb2a805460ed66",
       "period": "2026-11-18",
       "source": "https://clinicaltrials.gov/study/NCT06011733",
@@ -356,6 +1593,277 @@
         "title": "ClinicalTrials.gov NCT06011733",
         "sha256": "d0eb2a805460ed66104b43ddb8266f09124f2127917bf798fa03c56d8fad78bb",
         "published": "2026-11-18",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07850752/2026-11-19/acb5758d3b9bb076",
+      "period": "2026-11-19",
+      "source": "https://clinicaltrials.gov/study/NCT07850752",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07850752",
+        "registry_ids": [
+          "NCT07850752"
+        ],
+        "protocol": "CFUB523A12303",
+        "secondary_ids": [],
+        "title": "A Study of the Efficacy and Safety of Zigakibart + Atrasentan in Adult Patients With Primary IgA Nephropathy",
+        "molecule_ids": [
+          "zigakibart"
+        ],
+        "sponsor": "Novartis Pharmaceuticals",
+        "indication_ids": [
+          "igan"
+        ],
+        "conditions": [
+          "IgA Nephropathy (IgAN)"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Australia",
+          "Israel",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-09-30",
+        "start": "2026-11-11",
+        "primary_completion": "2028-09-17",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-19",
+        "source_id": "d66b917e23e3315de86d",
+        "version": "acb5758d3b9bb076c1fb68e11e03919855b6c8f41cdc61e441b00c07d306c631",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "d66b917e23e3315de86d",
+        "url": "https://clinicaltrials.gov/study/NCT07850752",
+        "title": "ClinicalTrials.gov NCT07850752",
+        "sha256": "acb5758d3b9bb076c1fb68e11e03919855b6c8f41cdc61e441b00c07d306c631",
+        "published": "2026-11-19",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT04053634/2026-11-20/fc14d8fd427d08fb",
+      "period": "2026-11-20",
+      "source": "https://clinicaltrials.gov/study/NCT04053634",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT04053634",
+        "registry_ids": [
+          "NCT04053634"
+        ],
+        "protocol": "D3251C00014",
+        "secondary_ids": [
+          "2019-001800-39"
+        ],
+        "title": "Efficacy and Safety of Benralizumab in Moderate to Very Severe Chronic Obstructive Pulmonary Disease (COPD) With a History of Frequent Exacerbations",
+        "molecule_ids": [
+          "benralizumab"
+        ],
+        "sponsor": "AstraZeneca",
+        "indication_ids": [
+          "copd"
+        ],
+        "conditions": [
+          "Chronic Obstructive Pulmonary Disease"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "Bulgaria",
+          "Canada",
+          "Chile",
+          "China",
+          "Colombia",
+          "Czechia",
+          "Denmark",
+          "Germany",
+          "Greece",
+          "Hungary",
+          "India",
+          "Italy",
+          "Japan",
+          "Mexico",
+          "Netherlands",
+          "New Zealand",
+          "Philippines",
+          "Poland",
+          "South Korea",
+          "Spain",
+          "Sweden",
+          "Turkey (Türkiye)",
+          "United Kingdom",
+          "United States",
+          "Vietnam"
+        ],
+        "status": "COMPLETED",
+        "first_posted": "2019-08-12",
+        "start": "2019-08-26",
+        "primary_completion": "2025-07-28",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-11-20",
+        "source_id": "0be3c5bd9750d2946221",
+        "version": "fc14d8fd427d08fb38f2d821c62db8159867cc81b9c11cd430999cc44959351d",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "0be3c5bd9750d2946221",
+        "url": "https://clinicaltrials.gov/study/NCT04053634",
+        "title": "ClinicalTrials.gov NCT04053634",
+        "sha256": "fc14d8fd427d08fb38f2d821c62db8159867cc81b9c11cd430999cc44959351d",
+        "published": "2026-11-20",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT05835310/2026-11-20/4effb965e9cdfbae",
+      "period": "2026-11-20",
+      "source": "https://clinicaltrials.gov/study/NCT05835310",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT05835310",
+        "registry_ids": [
+          "NCT05835310"
+        ],
+        "protocol": "D3461C00030",
+        "secondary_ids": [
+          "2022-502289-25-00"
+        ],
+        "title": "An Efficacy and Safety Study of Intravenous Anifrolumab to Treat Systemic Lupus Erythematosus in Pediatric Participants",
+        "molecule_ids": [
+          "anifrolumab"
+        ],
+        "sponsor": "AstraZeneca",
+        "indication_ids": [
+          "sle"
+        ],
+        "conditions": [
+          "Systemic Lupus Erythematosus"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Brazil",
+          "Canada",
+          "China",
+          "Colombia",
+          "France",
+          "Germany",
+          "Italy",
+          "Japan",
+          "Mexico",
+          "Poland",
+          "Portugal",
+          "South Africa",
+          "Spain",
+          "Taiwan",
+          "Turkey (Türkiye)",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2023-04-28",
+        "start": "2024-03-14",
+        "primary_completion": "2028-10-05",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-20",
+        "source_id": "8efc85c09de4a0687f8c",
+        "version": "4effb965e9cdfbaeca077ca7e86ec7871ab1559c18dbf6ec16f29a60a707d2c6",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "8efc85c09de4a0687f8c",
+        "url": "https://clinicaltrials.gov/study/NCT05835310",
+        "title": "ClinicalTrials.gov NCT05835310",
+        "sha256": "4effb965e9cdfbaeca077ca7e86ec7871ab1559c18dbf6ec16f29a60a707d2c6",
+        "published": "2026-11-20",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06878261/2026-11-20/915a8abf991ff1c2",
+      "period": "2026-11-20",
+      "source": "https://clinicaltrials.gov/study/NCT06878261",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06878261",
+        "registry_ids": [
+          "NCT06878261"
+        ],
+        "protocol": "D5241C00007",
+        "secondary_ids": [
+          "2024-517457-27-00"
+        ],
+        "title": "A Study to Investigate the Efficacy and Safety of Tezepelumab in Adult Participants With Moderate to Very Severe COPD (D5241C00007)",
+        "molecule_ids": [
+          "tezepelumab"
+        ],
+        "sponsor": "AstraZeneca",
+        "indication_ids": [
+          "copd"
+        ],
+        "conditions": [
+          "Chronic Obstructive Pulmonary Disease (COPD)"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Belgium",
+          "Bulgaria",
+          "Colombia",
+          "Denmark",
+          "France",
+          "Greece",
+          "Hong Kong",
+          "Hungary",
+          "Israel",
+          "Japan",
+          "Netherlands",
+          "New Zealand",
+          "Peru",
+          "Romania",
+          "South Africa",
+          "Sweden",
+          "Thailand",
+          "Turkey (Türkiye)",
+          "United States",
+          "Vietnam"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-03-14",
+        "start": "2025-03-25",
+        "primary_completion": "2029-03-13",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-20",
+        "source_id": "6b99e62db40a1106577d",
+        "version": "915a8abf991ff1c2988b88246d7d30bc01ba1ca5c55295b92d98548de2dcefa1",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "6b99e62db40a1106577d",
+        "url": "https://clinicaltrials.gov/study/NCT06878261",
+        "title": "ClinicalTrials.gov NCT06878261",
+        "sha256": "915a8abf991ff1c2988b88246d7d30bc01ba1ca5c55295b92d98548de2dcefa1",
+        "published": "2026-11-20",
         "kind": "registry",
         "locator": "protocolSection (selected fields)"
       }
@@ -423,6 +1931,492 @@
         "title": "ClinicalTrials.gov NCT06979453",
         "sha256": "f80c1f8353f8adcebd66635f60cb3722ca01334a731edcbf3a3517fffc0197c6",
         "published": "2026-11-20",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07184931/2026-11-20/763e62b0d17f49d3",
+      "period": "2026-11-20",
+      "source": "https://clinicaltrials.gov/study/NCT07184931",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07184931",
+        "registry_ids": [
+          "NCT07184931"
+        ],
+        "protocol": "EFC18326",
+        "secondary_ids": [
+          "2025-521036-11",
+          "U1111-1314-5319"
+        ],
+        "title": "An Induction Study to Investigate the Efficacy and Safety of Duvakitug in Participants With Moderately to Severely Active Crohn's Disease",
+        "molecule_ids": [
+          "duvakitug"
+        ],
+        "sponsor": "Sanofi",
+        "indication_ids": [
+          "crohns"
+        ],
+        "conditions": [
+          "Crohn's Disease"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "Bulgaria",
+          "Canada",
+          "Chile",
+          "China",
+          "Colombia",
+          "Czechia",
+          "France",
+          "Georgia",
+          "Germany",
+          "Greece",
+          "Hungary",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Lithuania",
+          "Mexico",
+          "Moldova",
+          "Netherlands",
+          "New Zealand",
+          "Norway",
+          "Poland",
+          "Puerto Rico",
+          "Serbia",
+          "Slovakia",
+          "South Africa",
+          "South Korea",
+          "Spain",
+          "Switzerland",
+          "Taiwan",
+          "Turkey (Türkiye)",
+          "Ukraine",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-09-22",
+        "start": "2025-10-01",
+        "primary_completion": "2029-05-14",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-20",
+        "source_id": "6d516df390c4fc25fab0",
+        "version": "763e62b0d17f49d315a0f80e354495c46ed46b0c9f371ca0f862f0c9ec33624e",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "6d516df390c4fc25fab0",
+        "url": "https://clinicaltrials.gov/study/NCT07184931",
+        "title": "ClinicalTrials.gov NCT07184931",
+        "sha256": "763e62b0d17f49d315a0f80e354495c46ed46b0c9f371ca0f862f0c9ec33624e",
+        "published": "2026-11-20",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07184944/2026-11-20/81e06518283b21c1",
+      "period": "2026-11-20",
+      "source": "https://clinicaltrials.gov/study/NCT07184944",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07184944",
+        "registry_ids": [
+          "NCT07184944"
+        ],
+        "protocol": "EFC18327",
+        "secondary_ids": [
+          "2025-521037-86",
+          "U1111-1314-5471"
+        ],
+        "title": "A Maintenance Study to Investigate the Efficacy and Safety of Duvakitug in Participants With Moderately to Severely Active Crohn's Disease",
+        "molecule_ids": [
+          "duvakitug"
+        ],
+        "sponsor": "Sanofi",
+        "indication_ids": [
+          "crohns"
+        ],
+        "conditions": [
+          "Crohn's Disease"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Australia",
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "Bulgaria",
+          "Canada",
+          "Chile",
+          "China",
+          "Czechia",
+          "Georgia",
+          "Germany",
+          "Hungary",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Lithuania",
+          "Moldova",
+          "Netherlands",
+          "New Zealand",
+          "Poland",
+          "Serbia",
+          "Slovakia",
+          "South Africa",
+          "South Korea",
+          "Spain",
+          "Switzerland",
+          "Taiwan",
+          "Ukraine",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-09-22",
+        "start": "2026-01-22",
+        "primary_completion": "2029-08-13",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-20",
+        "source_id": "102b5ae1a3dfc06b9294",
+        "version": "81e06518283b21c1d086beced265d06d2f55c1958d2a689a95e931fbad2afbd3",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "102b5ae1a3dfc06b9294",
+        "url": "https://clinicaltrials.gov/study/NCT07184944",
+        "title": "ClinicalTrials.gov NCT07184944",
+        "sha256": "81e06518283b21c1d086beced265d06d2f55c1958d2a689a95e931fbad2afbd3",
+        "published": "2026-11-20",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07184996/2026-11-20/c82379f97b2583a9",
+      "period": "2026-11-20",
+      "source": "https://clinicaltrials.gov/study/NCT07184996",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07184996",
+        "registry_ids": [
+          "NCT07184996"
+        ],
+        "protocol": "EFC18325",
+        "secondary_ids": [
+          "2025-521035-37"
+        ],
+        "title": "An Induction Study to Investigate the Efficacy and Safety of Duvakitug in Participants With Moderately to Severely Active Ulcerative Colitis",
+        "molecule_ids": [
+          "duvakitug"
+        ],
+        "sponsor": "Sanofi",
+        "indication_ids": [
+          "uc"
+        ],
+        "conditions": [
+          "Ulcerative Colitis"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Austria",
+          "Bulgaria",
+          "Canada",
+          "China",
+          "Czechia",
+          "France",
+          "Georgia",
+          "Germany",
+          "Hungary",
+          "Italy",
+          "Japan",
+          "Lithuania",
+          "Moldova",
+          "Netherlands",
+          "New Zealand",
+          "Poland",
+          "Puerto Rico",
+          "Serbia",
+          "Slovakia",
+          "South Africa",
+          "Spain",
+          "Switzerland",
+          "Taiwan",
+          "Turkey (Türkiye)",
+          "Ukraine",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-09-22",
+        "start": "2025-10-08",
+        "primary_completion": "2028-05-09",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-20",
+        "source_id": "756c7997097ba9b29a10",
+        "version": "c82379f97b2583a97dded23d3463c0ce4074d3021f825bf1ccd984f9ef0599d4",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "756c7997097ba9b29a10",
+        "url": "https://clinicaltrials.gov/study/NCT07184996",
+        "title": "ClinicalTrials.gov NCT07184996",
+        "sha256": "c82379f97b2583a97dded23d3463c0ce4074d3021f825bf1ccd984f9ef0599d4",
+        "published": "2026-11-20",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06588855/2026-11-23/e85ace3984ef4d25",
+      "period": "2026-11-23",
+      "source": "https://clinicaltrials.gov/study/NCT06588855",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06588855",
+        "registry_ids": [
+          "NCT06588855"
+        ],
+        "protocol": "GA45330",
+        "secondary_ids": [
+          "2024-513015-27-00"
+        ],
+        "title": "A Study to Assess the Efficacy and Safety of Induction Therapy With Afimkibart (Also Known as RO7790121) in Participants With Moderately to Severely Active Ulcerative Colitis",
+        "molecule_ids": [
+          "afimkibart"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "uc"
+        ],
+        "conditions": [
+          "Moderately to Severely Active Ulcerative Colitis"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "Bulgaria",
+          "Canada",
+          "Chile",
+          "China",
+          "Croatia",
+          "Czechia",
+          "Denmark",
+          "France",
+          "Germany",
+          "Hungary",
+          "India",
+          "Israel",
+          "Italy",
+          "Mexico",
+          "Netherlands",
+          "Poland",
+          "Portugal",
+          "Puerto Rico",
+          "Serbia",
+          "Spain",
+          "Taiwan",
+          "Thailand",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2024-09-19",
+        "start": "2024-12-11",
+        "primary_completion": "2026-10-26",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-11-23",
+        "source_id": "a2b050c9e28e50e35b2c",
+        "version": "e85ace3984ef4d25143606449fcba21f8e9496319a598ef0a23e0f4532b462df",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "a2b050c9e28e50e35b2c",
+        "url": "https://clinicaltrials.gov/study/NCT06588855",
+        "title": "ClinicalTrials.gov NCT06588855",
+        "sha256": "e85ace3984ef4d25143606449fcba21f8e9496319a598ef0a23e0f4532b462df",
+        "published": "2026-11-23",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06819891/2026-11-23/cfc5b65795df884e",
+      "period": "2026-11-23",
+      "source": "https://clinicaltrials.gov/study/NCT06819891",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06819891",
+        "registry_ids": [
+          "NCT06819891"
+        ],
+        "protocol": "GA45332",
+        "secondary_ids": [
+          "2024-513054-30-00"
+        ],
+        "title": "A Study to Assess the Efficacy and Safety of Induction Therapy With Afimkibart (RO7790121) in Participants With Moderately to Severely Active Crohn's Disease",
+        "molecule_ids": [
+          "afimkibart"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "crohns"
+        ],
+        "conditions": [
+          "Moderately to Severely Active Crohns Disease"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "Bulgaria",
+          "Canada",
+          "Chile",
+          "China",
+          "Colombia",
+          "Croatia",
+          "Czechia",
+          "France",
+          "Germany",
+          "Hungary",
+          "India",
+          "Israel",
+          "Italy",
+          "Poland",
+          "Portugal",
+          "Puerto Rico",
+          "Romania",
+          "Slovakia",
+          "South Korea",
+          "Spain",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-02-11",
+        "start": "2025-05-12",
+        "primary_completion": "2028-12-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-23",
+        "source_id": "455710bd4b21b70dbe9b",
+        "version": "cfc5b65795df884e3c86f435b8f7f4e874c225205a6f6a8881f7d7cdca2b5a83",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "455710bd4b21b70dbe9b",
+        "url": "https://clinicaltrials.gov/study/NCT06819891",
+        "title": "ClinicalTrials.gov NCT06819891",
+        "sha256": "cfc5b65795df884e3c86f435b8f7f4e874c225205a6f6a8881f7d7cdca2b5a83",
+        "published": "2026-11-23",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07185009/2026-11-23/1c4a25c56e4ac4d3",
+      "period": "2026-11-23",
+      "source": "https://clinicaltrials.gov/study/NCT07185009",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07185009",
+        "registry_ids": [
+          "NCT07185009"
+        ],
+        "protocol": "EFC18359",
+        "secondary_ids": [
+          "2025-521038-27"
+        ],
+        "title": "A Maintenance Study to Investigate the Efficacy and Safety of Duvakitug in Participants With Moderately to Severely Active Ulcerative Colitis",
+        "molecule_ids": [
+          "duvakitug"
+        ],
+        "sponsor": "Sanofi",
+        "indication_ids": [
+          "uc"
+        ],
+        "conditions": [
+          "Ulcerative Colitis"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "Bulgaria",
+          "Canada",
+          "Chile",
+          "China",
+          "Czechia",
+          "France",
+          "Georgia",
+          "Germany",
+          "Greece",
+          "Hungary",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Lithuania",
+          "Moldova",
+          "Netherlands",
+          "Norway",
+          "Poland",
+          "Serbia",
+          "Slovakia",
+          "South Africa",
+          "South Korea",
+          "Spain",
+          "Switzerland",
+          "Taiwan",
+          "Ukraine",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-09-22",
+        "start": "2026-01-16",
+        "primary_completion": "2028-09-21",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-23",
+        "source_id": "886be63f20b74e1bd716",
+        "version": "1c4a25c56e4ac4d32fd3ec10bcb373be0d6e1f327184bf23ec13216d14662a54",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "886be63f20b74e1bd716",
+        "url": "https://clinicaltrials.gov/study/NCT07185009",
+        "title": "ClinicalTrials.gov NCT07185009",
+        "sha256": "1c4a25c56e4ac4d32fd3ec10bcb373be0d6e1f327184bf23ec13216d14662a54",
+        "published": "2026-11-23",
         "kind": "registry",
         "locator": "protocolSection (selected fields)"
       }
@@ -540,6 +2534,131 @@
         "url": "https://clinicaltrials.gov/study/NCT06857942",
         "title": "ClinicalTrials.gov NCT06857942",
         "sha256": "e8912b425a4ca8364e665f009a2822b282813d1f5f35af07ad806d33ff408136",
+        "published": "2026-11-24",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07053423/2026-11-24/f38006a10389491d",
+      "period": "2026-11-24",
+      "source": "https://clinicaltrials.gov/study/NCT07053423",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07053423",
+        "registry_ids": [
+          "NCT07053423"
+        ],
+        "protocol": "LPS18583",
+        "secondary_ids": [
+          "2025-521268-37",
+          "U1111-1314-5262"
+        ],
+        "title": "A Study to Investigate Airway Inflammation With Dupilumab Subcutaneously in Participants Aged ≥40 to ≤85 Years With Chronic Obstructive Pulmonary Disease.",
+        "molecule_ids": [
+          "dupilumab"
+        ],
+        "sponsor": "Sanofi",
+        "indication_ids": [
+          "copd"
+        ],
+        "conditions": [
+          "Chronic Obstructive Pulmonary Disease"
+        ],
+        "phases": [
+          "PHASE4"
+        ],
+        "countries": [
+          "Argentina",
+          "Austria",
+          "Brazil",
+          "Canada",
+          "China",
+          "Denmark",
+          "France",
+          "Germany",
+          "Hungary",
+          "Italy",
+          "Japan",
+          "Netherlands",
+          "Poland",
+          "Saudi Arabia",
+          "Singapore",
+          "South Korea",
+          "Spain",
+          "Sweden",
+          "Switzerland",
+          "Taiwan",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-07-08",
+        "start": "2025-09-22",
+        "primary_completion": "2028-12-23",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-24",
+        "source_id": "f76e86c6aa568fa419a4",
+        "version": "f38006a10389491d60ef708aba47dfe90056a85103fc6ff3e6009041b73f5192",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "f76e86c6aa568fa419a4",
+        "url": "https://clinicaltrials.gov/study/NCT07053423",
+        "title": "ClinicalTrials.gov NCT07053423",
+        "sha256": "f38006a10389491d60ef708aba47dfe90056a85103fc6ff3e6009041b73f5192",
+        "published": "2026-11-24",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07587658/2026-11-24/6efd240946046428",
+      "period": "2026-11-24",
+      "source": "https://clinicaltrials.gov/study/NCT07587658",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07587658",
+        "registry_ids": [
+          "NCT07587658"
+        ],
+        "protocol": "R668-COPD-2491",
+        "secondary_ids": [
+          "2025-524392-23-00"
+        ],
+        "title": "This After Market Study is Seeing if Dupilumab Plus Usual Standard of Care (SOC) is Better Than Usual Care Alone for Adult Participants After a Severe Chronic Obstructive Pulmonary Disease (COPD) Flare-Up Requiring Hospitalization",
+        "molecule_ids": [
+          "dupilumab"
+        ],
+        "sponsor": "Regeneron Pharmaceuticals",
+        "indication_ids": [
+          "copd"
+        ],
+        "conditions": [
+          "Chronic Obstructive Pulmonary Disease (COPD)"
+        ],
+        "phases": [
+          "PHASE4"
+        ],
+        "countries": [
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-05-14",
+        "start": "2026-10-06",
+        "primary_completion": "2028-07-30",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-24",
+        "source_id": "a0c1dbcab8323fb32725",
+        "version": "6efd240946046428e9a09570466d78ffe6c4e5a39030a7408e908f119e5de66d",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "a0c1dbcab8323fb32725",
+        "url": "https://clinicaltrials.gov/study/NCT07587658",
+        "title": "ClinicalTrials.gov NCT07587658",
+        "sha256": "6efd240946046428e9a09570466d78ffe6c4e5a39030a7408e908f119e5de66d",
         "published": "2026-11-24",
         "kind": "registry",
         "locator": "protocolSection (selected fields)"
@@ -726,6 +2845,710 @@
       }
     },
     {
+      "id": "NCT03733535/2026-11-30/16bcf93db339e570",
+      "period": "2026-11-30",
+      "source": "https://clinicaltrials.gov/study/NCT03733535",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT03733535",
+        "registry_ids": [
+          "NCT03733535"
+        ],
+        "protocol": "ROB0042",
+        "secondary_ids": [],
+        "title": "Evaluating the Effect of Benralizumab in Severe, Poorly-controlled Eosinophilic Asthma Using Inhaled Hyperpolarized 129-Xenon MRI",
+        "molecule_ids": [
+          "benralizumab"
+        ],
+        "sponsor": "Dr. Grace Parraga",
+        "indication_ids": [
+          "asthma"
+        ],
+        "conditions": [
+          "Asthma; Eosinophilic"
+        ],
+        "phases": [
+          "NA"
+        ],
+        "countries": [
+          "Canada"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2018-11-07",
+        "start": "2022-03-01",
+        "primary_completion": "2022-03-20",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-11-30",
+        "source_id": "08c6df9772181177a739",
+        "version": "16bcf93db339e570c4770315e29c1f7fd721c5d5b2a41b769995ce63eadd9e86",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "08c6df9772181177a739",
+        "url": "https://clinicaltrials.gov/study/NCT03733535",
+        "title": "ClinicalTrials.gov NCT03733535",
+        "sha256": "16bcf93db339e570c4770315e29c1f7fd721c5d5b2a41b769995ce63eadd9e86",
+        "published": "2026-11-30",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT04557462/2026-11-30/de3f0558eb6d7542",
+      "period": "2026-11-30",
+      "source": "https://clinicaltrials.gov/study/NCT04557462",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT04557462",
+        "registry_ids": [
+          "NCT04557462"
+        ],
+        "protocol": "CLNP023A2002B",
+        "secondary_ids": [
+          "2020-002200-40"
+        ],
+        "title": "A Rollover Extension Program (REP) to Evaluate the Long-term Safety and Tolerability of Open Label Iptacopan/LNP023 in Participants With Primary IgA Nephropathy",
+        "molecule_ids": [
+          "iptacopan"
+        ],
+        "sponsor": "Novartis Pharmaceuticals",
+        "indication_ids": [
+          "igan"
+        ],
+        "conditions": [
+          "Primary IgA Nephropathy"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Belgium",
+          "Brazil",
+          "Canada",
+          "Chile",
+          "China",
+          "Colombia",
+          "Czechia",
+          "Denmark",
+          "France",
+          "Germany",
+          "Hong Kong",
+          "Hungary",
+          "India",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Malaysia",
+          "Mexico",
+          "Netherlands",
+          "Norway",
+          "Russia",
+          "Singapore",
+          "Slovakia",
+          "Slovenia",
+          "South Africa",
+          "South Korea",
+          "Spain",
+          "Sweden",
+          "Taiwan",
+          "Thailand",
+          "Turkey (Türkiye)",
+          "United Kingdom",
+          "United States",
+          "Vietnam"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2020-09-21",
+        "start": "2021-09-20",
+        "primary_completion": "2030-12-04",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-30",
+        "source_id": "8e68c9facbb5b4d2c776",
+        "version": "de3f0558eb6d75428d6640c38b4855ca32865a949d2ffb111921584dcd5258e9",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "8e68c9facbb5b4d2c776",
+        "url": "https://clinicaltrials.gov/study/NCT04557462",
+        "title": "ClinicalTrials.gov NCT04557462",
+        "sha256": "de3f0558eb6d75428d6640c38b4855ca32865a949d2ffb111921584dcd5258e9",
+        "published": "2026-11-30",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT05440422/2026-11-30/b5455874386feadd",
+      "period": "2026-11-30",
+      "source": "https://clinicaltrials.gov/study/NCT05440422",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT05440422",
+        "registry_ids": [
+          "NCT05440422"
+        ],
+        "protocol": "10000682",
+        "secondary_ids": [
+          "000682-AR"
+        ],
+        "title": "The Role of Anifrolumab in Improving Markers of Vascular Risk in Patients With Systemic Lupus Erythematosus (SLE) - IFN-CVD",
+        "molecule_ids": [
+          "anifrolumab"
+        ],
+        "sponsor": "National Institute of Arthritis and Musculoskeletal and Skin Diseases (NIAMS)",
+        "indication_ids": [
+          "sle",
+          "cvd"
+        ],
+        "conditions": [
+          "Systemic Lupus Erythematosus",
+          "Cardiovascular Disease",
+          "Premature Atherosclerosis"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2022-06-30",
+        "start": "2023-12-07",
+        "primary_completion": "2027-08-01",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-30",
+        "source_id": "017079d4cfbf40b17b36",
+        "version": "b5455874386feadda66c7ac357675d1f1e726d899c81e68a41dce3979e46cf1b",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "017079d4cfbf40b17b36",
+        "url": "https://clinicaltrials.gov/study/NCT05440422",
+        "title": "ClinicalTrials.gov NCT05440422",
+        "sha256": "b5455874386feadda66c7ac357675d1f1e726d899c81e68a41dce3979e46cf1b",
+        "published": "2026-11-30",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06572228/2026-11-30/3f92da9c1f6d1b2f",
+      "period": "2026-11-30",
+      "source": "https://clinicaltrials.gov/study/NCT06572228",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06572228",
+        "registry_ids": [
+          "NCT06572228"
+        ],
+        "protocol": "R668-AS-2373",
+        "secondary_ids": [
+          "2023-510458-18-00"
+        ],
+        "title": "Efficacy of Dupilumab Added to Medium Dose Inhaled Corticosteroid/Long-acting Beta-agonist (ICS/LABA) in Comparison to ICS Dose Escalation to High Dose ICS/LABA in Adolescent and Adult Patients With Uncontrolled Asthma",
+        "molecule_ids": [
+          "dupilumab"
+        ],
+        "sponsor": "Regeneron Pharmaceuticals",
+        "indication_ids": [
+          "asthma"
+        ],
+        "conditions": [
+          "Asthma"
+        ],
+        "phases": [
+          "PHASE4"
+        ],
+        "countries": [
+          "Canada",
+          "Denmark",
+          "Germany",
+          "Poland",
+          "Puerto Rico",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2024-08-27",
+        "start": "2024-08-26",
+        "primary_completion": "2027-04-26",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-30",
+        "source_id": "227dd47d3520863187cc",
+        "version": "3f92da9c1f6d1b2f61d6731f6acf37651503dd525da7ceaddd2eb0b39ae5b4ff",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "227dd47d3520863187cc",
+        "url": "https://clinicaltrials.gov/study/NCT06572228",
+        "title": "ClinicalTrials.gov NCT06572228",
+        "sha256": "3f92da9c1f6d1b2f61d6731f6acf37651503dd525da7ceaddd2eb0b39ae5b4ff",
+        "published": "2026-11-30",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06797518/2026-11-30/3a5991a52251f167",
+      "period": "2026-11-30",
+      "source": "https://clinicaltrials.gov/study/NCT06797518",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06797518",
+        "registry_ids": [
+          "NCT06797518"
+        ],
+        "protocol": "CLNP023A2201",
+        "secondary_ids": [],
+        "title": "Study to Evaluate the Impact of Iptacopan on Top of SOC on Biopsy Changes in Kidneys of Adult Patients With IgAN",
+        "molecule_ids": [
+          "iptacopan"
+        ],
+        "sponsor": "Novartis Pharmaceuticals",
+        "indication_ids": [
+          "igan"
+        ],
+        "conditions": [
+          "Glomerulonephritis, IGA",
+          "Immunoglobulin A Nephropathy"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "Argentina",
+          "Israel",
+          "Malaysia",
+          "Saudi Arabia",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-01-28",
+        "start": "2025-02-21",
+        "primary_completion": "2027-11-29",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-30",
+        "source_id": "c7245f123c6d5c49f96b",
+        "version": "3a5991a52251f167730d722a5ba78bdf269feb1553d934533ebe51c8be94ea9e",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "c7245f123c6d5c49f96b",
+        "url": "https://clinicaltrials.gov/study/NCT06797518",
+        "title": "ClinicalTrials.gov NCT06797518",
+        "sha256": "3a5991a52251f167730d722a5ba78bdf269feb1553d934533ebe51c8be94ea9e",
+        "published": "2026-11-30",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06858319/2026-11-30/7c128758451a1a8f",
+      "period": "2026-11-30",
+      "source": "https://clinicaltrials.gov/study/NCT06858319",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06858319",
+        "registry_ids": [
+          "NCT06858319"
+        ],
+        "protocol": "CFUB523A12302B",
+        "secondary_ids": [],
+        "title": "Open-label Extension Study of Zigakibart in Adults With IgA Nephropathy.",
+        "molecule_ids": [
+          "zigakibart"
+        ],
+        "sponsor": "Novartis Pharmaceuticals",
+        "indication_ids": [
+          "igan",
+          "ckd"
+        ],
+        "conditions": [
+          "Kidney Diseases",
+          "Kidney Diseases, Chronic",
+          "Urological Diseases",
+          "Glomerulonephritis",
+          "Glomerular Disease",
+          "Glomerulonephritis, IGA",
+          "Glomerulopathy",
+          "Immunoglobulin Disease"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Belgium",
+          "Brazil",
+          "Canada",
+          "Czechia",
+          "Germany",
+          "Israel",
+          "Japan",
+          "Malaysia",
+          "Mexico",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "Turkey (Türkiye)",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-03-05",
+        "start": "2025-07-28",
+        "primary_completion": "2031-06-25",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-30",
+        "source_id": "bb59cc3fbf1f055baa0d",
+        "version": "7c128758451a1a8f9c85f25e1d52eb58c7dd1ad5cc01c6c3f2739b2dd2767fce",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "bb59cc3fbf1f055baa0d",
+        "url": "https://clinicaltrials.gov/study/NCT06858319",
+        "title": "ClinicalTrials.gov NCT06858319",
+        "sha256": "7c128758451a1a8f9c85f25e1d52eb58c7dd1ad5cc01c6c3f2739b2dd2767fce",
+        "published": "2026-11-30",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07846683/2026-11-30/58b3abb6ce975b5c",
+      "period": "2026-11-30",
+      "source": "https://clinicaltrials.gov/study/NCT07846683",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07846683",
+        "registry_ids": [
+          "NCT07846683"
+        ],
+        "protocol": "CA46523",
+        "secondary_ids": [
+          "2026-526684-37-00"
+        ],
+        "title": "A Study to Assess the Efficacy and Safety of Subcutaneous Induction Therapy With Afimkibart in Participants With Moderately to Severely Active Ulcerative Colitis",
+        "molecule_ids": [
+          "afimkibart"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "uc"
+        ],
+        "conditions": [
+          "Moderately to Severely Active Ulcerative Colitis"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-09-29",
+        "start": "2026-11-02",
+        "primary_completion": "2028-05-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-30",
+        "source_id": "821ed519b43fd8d2979f",
+        "version": "58b3abb6ce975b5c3482ebde241a35833f00a6fd2c2a5145dc998f1c035958ca",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "821ed519b43fd8d2979f",
+        "url": "https://clinicaltrials.gov/study/NCT07846683",
+        "title": "ClinicalTrials.gov NCT07846683",
+        "sha256": "58b3abb6ce975b5c3482ebde241a35833f00a6fd2c2a5145dc998f1c035958ca",
+        "published": "2026-11-30",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT05265273/2026-12-01/abd48b01a7ca6100",
+      "period": "2026-12-01",
+      "source": "https://clinicaltrials.gov/study/NCT05265273",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT05265273",
+        "registry_ids": [
+          "NCT05265273"
+        ],
+        "protocol": "CR109137",
+        "secondary_ids": [
+          "80202135MYG2001",
+          "2021-002479-20",
+          "2022-502539-21-00"
+        ],
+        "title": "A Study of Nipocalimab in Children Aged 2 to Less Than 18 Years With Generalized Myasthenia Gravis",
+        "molecule_ids": [
+          "nipocalimab"
+        ],
+        "sponsor": "Janssen Research & Development, LLC",
+        "indication_ids": [
+          "gmg"
+        ],
+        "conditions": [
+          "Myasthenia Gravis"
+        ],
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "countries": [
+          "Japan",
+          "Netherlands",
+          "Poland",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2022-03-03",
+        "start": "2022-07-20",
+        "primary_completion": "2027-06-30",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-01",
+        "source_id": "a137ecd1978e5eafe169",
+        "version": "abd48b01a7ca61002a0f6d4b0cc26ed3103abc05ff657b29e37de377166ccab9",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "a137ecd1978e5eafe169",
+        "url": "https://clinicaltrials.gov/study/NCT05265273",
+        "title": "ClinicalTrials.gov NCT05265273",
+        "sha256": "abd48b01a7ca61002a0f6d4b0cc26ed3103abc05ff657b29e37de377166ccab9",
+        "published": "2026-12-01",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06576271/2026-12-01/ecedff66baf1716a",
+      "period": "2026-12-01",
+      "source": "https://clinicaltrials.gov/study/NCT06576271",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06576271",
+        "registry_ids": [
+          "NCT06576271"
+        ],
+        "protocol": "221458",
+        "secondary_ids": [
+          "2024-514186-18-00",
+          "2024-514186-18-00"
+        ],
+        "title": "A Study of GSK4527363 in Healthy Participants, Systemic Lupus Erythematosus (SLE) Participants, Healthy Chinese, and Japanese Participants and CTD-ILD Participants",
+        "molecule_ids": [
+          "belimumab"
+        ],
+        "sponsor": "GlaxoSmithKline",
+        "indication_ids": [
+          "sle"
+        ],
+        "conditions": [
+          "Systemic Lupus Erythematosus"
+        ],
+        "phases": [
+          "PHASE1"
+        ],
+        "countries": [
+          "Argentina",
+          "Brazil",
+          "Poland",
+          "Spain",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2024-08-28",
+        "start": "2024-09-02",
+        "primary_completion": "2028-02-01",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-01",
+        "source_id": "86e3f832e3dd3c8206e9",
+        "version": "ecedff66baf1716a3522644113c879d4d2292970652242cee75d37fdd5742b41",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "86e3f832e3dd3c8206e9",
+        "url": "https://clinicaltrials.gov/study/NCT06576271",
+        "title": "ClinicalTrials.gov NCT06576271",
+        "sha256": "ecedff66baf1716a3522644113c879d4d2292970652242cee75d37fdd5742b41",
+        "published": "2026-12-01",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07770815/2026-12-01/1b2644911e60641c",
+      "period": "2026-12-01",
+      "source": "https://clinicaltrials.gov/study/NCT07770815",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07770815",
+        "registry_ids": [
+          "NCT07770815"
+        ],
+        "protocol": "417-201-00009",
+        "secondary_ids": [],
+        "title": "Trial of Sibeprenlimab in Children and Adolescents With Immunoglobulin A Nephropathy (IgAN)",
+        "molecule_ids": [
+          "sibeprenlimab"
+        ],
+        "sponsor": "Otsuka Pharmaceutical Development & Commercialization, Inc.",
+        "indication_ids": [
+          "igan"
+        ],
+        "conditions": [
+          "IgA Nephropathy"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Japan",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-08-18",
+        "start": "2026-11-30",
+        "primary_completion": "2029-12-29",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-01",
+        "source_id": "94d371d2917eda193e1b",
+        "version": "1b2644911e60641c3d8d42b4c729c6dcbb1075e2d50e18d35d26742fb8ccd769",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "94d371d2917eda193e1b",
+        "url": "https://clinicaltrials.gov/study/NCT07770815",
+        "title": "ClinicalTrials.gov NCT07770815",
+        "sha256": "1b2644911e60641c3d8d42b4c729c6dcbb1075e2d50e18d35d26742fb8ccd769",
+        "published": "2026-12-01",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT05039619/2026-12-03/28338aa6bfbe5da6",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT05039619",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT05039619",
+        "registry_ids": [
+          "NCT05039619"
+        ],
+        "protocol": "WA42985",
+        "secondary_ids": [
+          "2021-000097-29",
+          "2023-505825-15-00"
+        ],
+        "title": "A Study to Evaluate the Efficacy, Safety, and Pharmacokinetics of Obinutuzumab in Adolescents With Active Class III or IV Lupus Nephritis and the Safety and PK of Obinutuzumab in Pediatric Participants",
+        "molecule_ids": [
+          "obinutuzumab"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "ln"
+        ],
+        "conditions": [
+          "Lupus Nephritis"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "Brazil",
+          "Canada",
+          "France",
+          "Italy",
+          "Mexico",
+          "Peru",
+          "Poland",
+          "Russia",
+          "South Africa",
+          "Spain",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2021-09-09",
+        "start": "2022-05-12",
+        "primary_completion": "2028-06-15",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "4de5bafc97dfcce14018",
+        "version": "28338aa6bfbe5da62d27f31500868903c368890b69121c7698627b521547af82",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "4de5bafc97dfcce14018",
+        "url": "https://clinicaltrials.gov/study/NCT05039619",
+        "title": "ClinicalTrials.gov NCT05039619",
+        "sha256": "28338aa6bfbe5da62d27f31500868903c368890b69121c7698627b521547af82",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06121297/2026-12-03/737bf8b3acb943a9",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT06121297",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06121297",
+        "registry_ids": [
+          "NCT06121297"
+        ],
+        "protocol": "CAB-201-001",
+        "secondary_ids": [],
+        "title": "RESET-SLE: A Phase 1/2 Open-Label Study to Evaluate the Safety and Efficacy of CABA-201 in Subjects With Active Systemic Lupus Erythematosus",
+        "molecule_ids": [
+          "rese-cel"
+        ],
+        "sponsor": "Cabaletta Bio",
+        "indication_ids": [
+          "sle",
+          "ln"
+        ],
+        "conditions": [
+          "Systemic Lupus Erythematosus",
+          "Lupus Nephritis"
+        ],
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "countries": [
+          "Canada",
+          "Spain",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2023-11-07",
+        "start": "2024-02-16",
+        "primary_completion": "2029-12",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "e1c6623f251f2c5f33a8",
+        "version": "737bf8b3acb943a9f06d6c2b0ea66b1b8d2d271c8762f137adda6b168f0b9bfd",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "e1c6623f251f2c5f33a8",
+        "url": "https://clinicaltrials.gov/study/NCT06121297",
+        "title": "ClinicalTrials.gov NCT06121297",
+        "sha256": "737bf8b3acb943a9f06d6c2b0ea66b1b8d2d271c8762f137adda6b168f0b9bfd",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
       "id": "NCT05969223/2026-12-04/b25f7f65bba986bd",
       "period": "2026-12-04",
       "source": "https://clinicaltrials.gov/study/NCT05969223",
@@ -822,6 +3645,350 @@
         "url": "https://clinicaltrials.gov/study/NCT06729463",
         "title": "ClinicalTrials.gov NCT06729463",
         "sha256": "716527473e7aaa472df7bec640c98e452a7af4aa0e6f7b7ac116ecd16c78ad5b",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07039916/2026-12-04/b39d6be9658413cf",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07039916",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07039916",
+        "registry_ids": [
+          "NCT07039916"
+        ],
+        "protocol": "IMVT-1402-3101",
+        "secondary_ids": [
+          "2024-515979-35-00"
+        ],
+        "title": "Study to Assess the Efficacy and Safety of IMVT-1402 in Participants With Mild to Severe Generalized Myasthenia Gravis",
+        "molecule_ids": [
+          "imvt-1402"
+        ],
+        "sponsor": "Immunovant Sciences GmbH",
+        "indication_ids": [
+          "gmg"
+        ],
+        "conditions": [
+          "Generalized Myasthenia Gravis"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Czechia",
+          "Denmark",
+          "Georgia",
+          "Germany",
+          "Greece",
+          "Hungary",
+          "Italy",
+          "Mexico",
+          "Poland",
+          "Romania",
+          "Serbia",
+          "Spain",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-06-26",
+        "start": "2025-05-27",
+        "primary_completion": "2027-12",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "163481e775e0ddbcb0de",
+        "version": "b39d6be9658413cfddb143a7204c2125d0b566af4e7ef35cebb4b7528f568396",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "163481e775e0ddbcb0de",
+        "url": "https://clinicaltrials.gov/study/NCT07039916",
+        "title": "ClinicalTrials.gov NCT07039916",
+        "sha256": "b39d6be9658413cfddb143a7204c2125d0b566af4e7ef35cebb4b7528f568396",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07158242/2026-12-04/daa377379157ed33",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07158242",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07158242",
+        "registry_ids": [
+          "NCT07158242"
+        ],
+        "protocol": "CA45905",
+        "secondary_ids": [
+          "2025-522518-22-01"
+        ],
+        "title": "A Study to Evaluate the Pharmacokinetics, Safety and Efficacy of Afimkibart (RO7790121) in Children With Moderately to Severely Active Ulcerative Colitis",
+        "molecule_ids": [
+          "afimkibart"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "uc"
+        ],
+        "conditions": [
+          "Moderately to Severely Active Ulcerative Colitis"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Australia",
+          "Brazil",
+          "Canada",
+          "China",
+          "South Africa",
+          "Taiwan",
+          "Thailand",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-09-05",
+        "start": "2026-04-15",
+        "primary_completion": "2030-03-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "928d95c36060ac28aaa9",
+        "version": "daa377379157ed33bc6af9313ae81344331f5f94c38ef564148747b1dce0ea31",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "928d95c36060ac28aaa9",
+        "url": "https://clinicaltrials.gov/study/NCT07158242",
+        "title": "ClinicalTrials.gov NCT07158242",
+        "sha256": "daa377379157ed33bc6af9313ae81344331f5f94c38ef564148747b1dce0ea31",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07246564/2026-12-04/82cff7efeb3b8c3b",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07246564",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07246564",
+        "registry_ids": [
+          "NCT07246564"
+        ],
+        "protocol": "MG0033",
+        "secondary_ids": [],
+        "title": "Phase 4 Study Evaluating Efficacy and Safety of Rozanolixizumab in Adult Chinese Participants With Generalized Myasthenia Gravis",
+        "molecule_ids": [
+          "rozanolixizumab"
+        ],
+        "sponsor": "UCB Biopharma SRL",
+        "indication_ids": [
+          "gmg"
+        ],
+        "conditions": [
+          "Myasthenia Gravis"
+        ],
+        "phases": [
+          "PHASE4"
+        ],
+        "countries": [
+          "China"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2025-11-24",
+        "start": "2025-12-01",
+        "primary_completion": "2027-06-03",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "5f51217ae766283e0b3c",
+        "version": "82cff7efeb3b8c3baf671c564bd5357b8c7aa2ee3068bdabca4691721a12ff90",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "5f51217ae766283e0b3c",
+        "url": "https://clinicaltrials.gov/study/NCT07246564",
+        "title": "ClinicalTrials.gov NCT07246564",
+        "sha256": "82cff7efeb3b8c3baf671c564bd5357b8c7aa2ee3068bdabca4691721a12ff90",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07298421/2026-12-04/835302890c926b2f",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07298421",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07298421",
+        "registry_ids": [
+          "NCT07298421"
+        ],
+        "protocol": "CP45906",
+        "secondary_ids": [
+          "2025-523318-96-00"
+        ],
+        "title": "A Study to Assess the Pharmacokinetics, Effectiveness and Safety of Afimkibart for Induction and Maintenance Therapy in Children With Moderately to Severely Active Crohn's Disease",
+        "molecule_ids": [
+          "afimkibart"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "crohns"
+        ],
+        "conditions": [
+          "Moderately to Severely Active Crohns Disease"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Australia",
+          "Brazil",
+          "Mexico",
+          "South Africa",
+          "Taiwan",
+          "Thailand",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-12-23",
+        "start": "2026-08-18",
+        "primary_completion": "2030-05-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "3cfaafb8be6f952b644e",
+        "version": "835302890c926b2f1abddc275e4cbcb822a5d678c69e6e1d43d0644158bc04a9",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "3cfaafb8be6f952b644e",
+        "url": "https://clinicaltrials.gov/study/NCT07298421",
+        "title": "ClinicalTrials.gov NCT07298421",
+        "sha256": "835302890c926b2f1abddc275e4cbcb822a5d678c69e6e1d43d0644158bc04a9",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07463521/2026-12-04/f438e5ef33973911",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07463521",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07463521",
+        "registry_ids": [
+          "CTR20262520",
+          "NCT07463521"
+        ],
+        "protocol": "MG0038",
+        "secondary_ids": [
+          "2025-524756-54-00",
+          "CTR20262520",
+          "U1111-1334-3276"
+        ],
+        "title": "A Study to Evaluate the Efficacy and Safety of Rozanolixizumab in Adult Participants With Ocular Myasthenia Gravis",
+        "molecule_ids": [
+          "rozanolixizumab"
+        ],
+        "sponsor": "UCB Biopharma SRL",
+        "indication_ids": [
+          "gmg"
+        ],
+        "conditions": [
+          "Ocular Myasthenia Gravis"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Canada",
+          "China",
+          "France",
+          "Georgia",
+          "Germany",
+          "Japan",
+          "Poland",
+          "Spain",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-03-11",
+        "start": "2026-05-27",
+        "primary_completion": "2028-12-01",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "cc7b02402739877e1bd2",
+        "version": "f438e5ef33973911b0fd5ba410921ca392df84a7eb3fc4e22aa779b12686208a",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "cc7b02402739877e1bd2",
+        "url": "https://clinicaltrials.gov/study/NCT07463521",
+        "title": "ClinicalTrials.gov NCT07463521",
+        "sha256": "f438e5ef33973911b0fd5ba410921ca392df84a7eb3fc4e22aa779b12686208a",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07951190/2026-12-04/74133df5ab873fd6",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07951190",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07951190",
+        "registry_ids": [
+          "NCT07951190"
+        ],
+        "protocol": "CLNP023I12001B",
+        "secondary_ids": [
+          "2026-525677-39"
+        ],
+        "title": "An Open-label Study to Evaluate the Long-Term Safety and Tolerability of Iptacopan in Patients With Complement Mediated Diseases.",
+        "molecule_ids": [
+          "iptacopan"
+        ],
+        "sponsor": "Novartis Pharmaceuticals",
+        "indication_ids": [
+          "igan"
+        ],
+        "conditions": [
+          "Complement Mediated Diseases e.g. PNH, IgAN"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Italy"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-11-20",
+        "start": "2026-11-25",
+        "primary_completion": "2032-11-25",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "79b22f277143296a0cd5",
+        "version": "74133df5ab873fd6a17773cc812a553ef382da4cc31a7407b8e077ea380b6270",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "79b22f277143296a0cd5",
+        "url": "https://clinicaltrials.gov/study/NCT07951190",
+        "title": "ClinicalTrials.gov NCT07951190",
+        "sha256": "74133df5ab873fd6a17773cc812a553ef382da4cc31a7407b8e077ea380b6270",
         "published": "2026-12-04",
         "kind": "registry",
         "locator": "protocolSection (selected fields)"
