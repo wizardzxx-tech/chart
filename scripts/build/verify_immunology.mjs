@@ -338,6 +338,8 @@ export async function verifyImmunology(page,url,check){
       'Registry safety denominator or dropout analysis is missing');
     assert((await safety.getByRole('link',{name:'安全性原件'}).first().getAttribute('href')).includes('NCT03930732?tab=results'),
       'Registry source does not match safety population');
+    const pending=page.locator('#resp-table tbody tr').filter({hasText:'AERIFY-2'}).filter({hasText:'326 vs 324'});
+    assert(await pending.count()===1,'Canonical registry import masked published primary analysis N');
     const smoker=page.locator('#resp-table tbody tr').filter({hasText:'AERIFY-2 · 当前吸烟'});
     assert((await smoker.textContent()).includes('0.65 vs 0.7')&&(await smoker.textContent()).includes('次要终点'),
       'Current smoker cohort was merged into the primary analysis');

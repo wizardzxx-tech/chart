@@ -177,6 +177,8 @@ class ImmunologyEvidenceTest(unittest.TestCase):
         two_week = next(r for r in rows.values() if r["label"] == "AERIFY-2" and "Q2W" in r["dose"])
         self.assertEqual(two_week["exacerbations"][0]["estimate"], 0.984)
         self.assertEqual(two_week["status"], "failed")
+        self.assertEqual([self.ids["trial_arms"][two_week[k]]["n"] for k in ("active_arm_id", "control_arm_id")],
+                         [326, 324])
         comparison = next(r for r in rows.values() if r["label"] == "AERIFY-2 · 当前吸烟")
         self.assertEqual(comparison["exacerbations"][0]["arm_values"], [0.654, 0.704])
         self.assertIsNone(comparison["exacerbations"][0]["estimate"])
