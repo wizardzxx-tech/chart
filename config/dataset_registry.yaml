@@ -2551,7 +2551,7 @@ datasets:
 - dataset_id: innovative.immunology-publications
   topic: innovative-drugs
   label: 抗体介导疾病与免疫重建论文待审
-  source_name: Europe PMC MED 引文索引
+  source_name: Europe PMC MED / PubMed E-utilities
   source_url: https://www.ebi.ac.uk/europepmc/webservices/rest/search
   source_format: JSON
   data_frequency: irregular

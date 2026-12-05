@@ -2,6 +2,7 @@
 from datetime import date,timedelta
 import json
 from urllib.parse import urlencode
+from xml.etree import ElementTree
 from bs4 import BeautifulSoup
 
 from innovative.model import alias_index, digest, read
@@ -68,51 +69,118 @@ def oncology_notices(http,start,end):
     return clinical_notices(http,start,end)
 
 
-def immunology_publications(spec, http, start, end):
-    """Discover relevant primary papers. Keep analysis, mechanism and prices in review."""
+_DISEASES = ("myasthenia gravis", "IgA nephropathy", "lupus nephritis",
+             "systemic sclerosis", "inflammatory myopathy", "systemic lupus erythematosus")
+_MECHANISMS = ("FcRn", "atacicept", "sibeprenlimab", "telitacicept", "iptacopan",
+               "CAR-T", "teclistamab", "mosunetuzumab")
+_NCBI = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+_REVIEWS = {"review", "systematic review", "meta-analysis"}
+
+
+def literature_query(term_format):
+    def section(terms):
+        return "(" + " OR ".join(term_format.format(term) for term in terms) + ")"
+    return section(_DISEASES) + " AND " + section(_MECHANISMS)
+
+
+def literature_notice(pmid, title, publication_day, types, abstract):
+    title = " ".join(BeautifulSoup(title, "html.parser").stripped_strings)
+    abstract = " ".join(" ".join(BeautifulSoup(abstract, "html.parser").stripped_strings).split())
+    fingerprint = [title, abstract, sorted(x.casefold() for x in types)]
+    return {
+        "title": title, "published": publication_day, "period": publication_day,
+        "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+        "indicators": "自免论文或更正候选。核实研究版本、分析人群、终点定义及队列重叠；审批前不写入研究表。",
+        "dataset_checksum": digest(json.dumps(fingerprint, ensure_ascii=False).encode()),
+    }
+
+
+def europe_pmc_publications(http, url, start, end):
     notices = {}
     cursor, seen, received = "*", set(), 0
-    query = (
-        '(TITLE_ABS:"myasthenia gravis" OR TITLE_ABS:"IgA nephropathy" OR '
-        'TITLE_ABS:"lupus nephritis" OR TITLE_ABS:"systemic sclerosis" OR '
-        'TITLE_ABS:"inflammatory myopathy" OR TITLE_ABS:"systemic lupus erythematosus") '
-        'AND (TITLE_ABS:FcRn OR TITLE_ABS:atacicept OR TITLE_ABS:sibeprenlimab OR '
-        'TITLE_ABS:telitacicept OR TITLE_ABS:iptacopan OR TITLE_ABS:CAR-T OR '
-        'TITLE_ABS:teclistamab OR TITLE_ABS:mosunetuzumab) '
-        f'AND FIRST_PDATE:[{start} TO {end}] AND SRC:MED'
-    )
+    query = literature_query('TITLE_ABS:"{}"') + f" AND FIRST_PDATE:[{start} TO {end}] AND SRC:MED"
     while cursor:
         if cursor in seen or len(seen) >= 25:
             raise ValueError("Immunology literature paging incomplete")
         seen.add(cursor)
-        response = json.loads(http.get(spec["source_url"], params={
+        response = json.loads(http.get(url, params={
             "query": query, "resultType": "core", "format": "json", "pageSize": 20, "cursorMark": cursor
         }))
         papers = response["resultList"]["result"]
         received += len(papers)
         for paper in papers:
             pmid = paper.get("pmid")
-            date_published = paper.get("firstPublicationDate")
+            day = paper.get("firstPublicationDate")
             types = paper.get("pubTypeList", {}).get("pubType", [])
-            if (not pmid or not date_published or not start <= date_published <= end
-                    or any(t.casefold() in {"review", "systematic review", "meta-analysis"} for t in types)):
-                continue
-            material = {k: paper.get(k) for k in (
-                "title", "abstractText", "doi", "firstPublicationDate", "pubTypeList", "commentCorrectionList"
-            )}
-            notices[pmid] = {
-                "title": paper["title"], "published": date_published, "period": date_published,
-                "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
-                "indicators": "自免论文或更正候选。核实研究版本、分析人群、终点定义及队列重叠；审批前不写入研究表。",
-                "dataset_checksum": digest(json.dumps(material, sort_keys=True).encode()),
-            }
+            if pmid and day and start <= day <= end and not _REVIEWS.intersection(t.casefold() for t in types):
+                notices[pmid] = literature_notice(pmid, paper["title"], day, types, paper.get("abstractText", ""))
         if received >= response["hitCount"]:
             break
         new_cursor = response.get("nextCursorMark")
         if not new_cursor or new_cursor == cursor or not papers:
             raise ValueError("Immunology literature cursor did not advance")
         cursor = new_cursor
-    return {"notices": list(notices.values())}
+    return list(notices.values())
+
+
+def pubmed_publications(http, start, end):
+    search = json.loads(http.get(_NCBI+"esearch.fcgi", params={
+        "db": "pubmed", "term": literature_query('"{}"[Title/Abstract]'),
+        "retmode": "json", "retmax": 200, "datetype": "pdat",
+        "mindate": start.replace("-", "/"), "maxdate": end.replace("-", "/")
+    }))["esearchresult"]
+    ids = search["idlist"]
+    if len(set(ids)) != int(search["count"]):
+        raise ValueError("PubMed literature search response incomplete")
+    notices = []
+    retrieved = set()
+    for i in range(0, len(ids), 40):
+        batch = set(ids[i:i+40])
+        document = ElementTree.fromstring(http.get(_NCBI+"efetch.fcgi", params={
+            "db": "pubmed", "id": ",".join(sorted(batch)), "retmode": "xml"
+        }))
+        for record in document:
+            cite = record.find("MedlineCitation")
+            if cite is None:
+                continue
+            pmid = cite.findtext("PMID")
+            if pmid not in batch or pmid in retrieved:
+                raise ValueError("Unexpected PubMed citation")
+            retrieved.add(pmid)
+            article = cite.find("Article")
+            if article is None:
+                continue
+            types = [n.text for n in article.findall("PublicationTypeList/PublicationType") if n.text]
+            if _REVIEWS.intersection(t.casefold() for t in types):
+                continue
+            history = record.findall("PubmedData/History/PubMedPubDate")
+            dates = [*article.findall("ArticleDate"), *article.findall("Journal/JournalIssue/PubDate"),
+                     *(n for n in history if n.get("PubStatus") in {"epublish", "ppublish", "aheadofprint"})]
+            candidates = []
+            for date_node in dates:
+                values = [date_node.findtext(field) for field in ("Year", "Month", "Day")]
+                if all(v and v.isdecimal() for v in values):
+                    candidates.append(date(*map(int,values)).isoformat())
+            if not candidates or not start <= (day := min(candidates)) <= end:
+                continue
+            title = "".join(article.find("ArticleTitle").itertext())
+            abstract = " ".join(" ".join(n.itertext()) for n in article.findall("Abstract/AbstractText"))
+            notices.append(literature_notice(pmid, title, day, types, abstract))
+    if retrieved != set(ids):
+        raise ValueError("PubMed literature citation download incomplete")
+    return notices
+
+
+def immunology_publications(spec, http, start, end):
+    """Discover primary papers and corrections without ingesting clinical values."""
+    try:
+        return {"notices": europe_pmc_publications(http, spec["source_url"], start, end)}
+    except (SourceUnavailable, ValueError, KeyError) as error:
+        try:
+            return {"notices": pubmed_publications(http, start, end),
+                    "warnings": [f"Europe PMC 有限，已用 PubMed E-utilities 完成查询 · {error}"]}
+        except (SourceUnavailable, ValueError, KeyError, ElementTree.ParseError) as fallback:
+            raise SourceUnavailable(f"Europe PMC · {error}; PubMed E-utilities · {fallback}") from fallback
 
 
 def collect(spec,http,start,end):
