@@ -320,6 +320,9 @@ export async function verifyImmunology(page,url,check){
     assert(await page.locator('#immune-map [data-edge="ab-fcrn--ab-igg"]').count()===1,'FcRn salvage edge missing');
     assert(await page.locator('#immune-map [data-edge="ab-fcrn--ab-bcell"],#immune-map [data-edge="ab-april--ab-baffr"]').count()===0,'Incorrect FcRn or APRIL link');
     assert(await page.locator('#immune-map [data-edge="ab-april--ab-bcma"],#immune-map [data-edge="ab-iga1--ab-iga-deposition"]').count()===2,'Important receptor or IgA path missing');
+    const sourceUrl=id=>db.sources[db.pathway_edges.find(edge=>edge.id===id)?.source_id]?.url;
+    assert(sourceUrl('ab-iga1--ab-iga-deposition')==='https://www.jci.org/articles/view/38468','IgA deposition lacks the primary human IgA1 study');
+    assert(sourceUrl('ab-iga-deposition--ab-c3')==='https://pubmed.ncbi.nlm.nih.gov/40854489/','Glomerular complement lacks the human biopsy source');
     return 'Receptor-specific approved mechanism and distinct IgA deposition branch';
   },true);
   await check('gMG fixed-visit benchmark, observed IgG and matched registry analysis',async()=>{
