@@ -51,7 +51,6 @@ export function setupRespiratory(api){
         const e=annual(r);
         const reduced=reduction(e);
         const details=r.exacerbations.filter(x=>x.kind!=='annual_rate');
-        const q=r.quality[0];
         return [
           '<strong>'+safe(r.drug)+'</strong><small>'+safe(r.company)+' · '+safe(r.mechanism)+'<br>'+safe(r.dose)+'</small>',
           safe(r.label)+'<small>Phase '+safe(r.phase)+' · '+safe(r.trial_id)+'</small>',
@@ -61,7 +60,7 @@ export function setupRespiratory(api){
           line('Rate Ratio',numberCI(e?.estimate,e?.ci,e?.ci_level))+
             (reduced==null?'':'<small>'+signed(reduced)+'% 相对下降'+(e.estimate==null?' · 原文披露':'')+'</small>'),
           line('肺功能及其他结局',r.fev1.length?r.fev1.map(f=>`<div>${signed(f.delta_ml)} mL <small>W${f.week} · ${safe(measures[f.measure])}${f.analysis_population!==r.analysis_population?' · 独立分析样本':''}</small></div>`).join(''):'—')+
-            (q?`<small>${safe(q.metric)} ${q.arm_values?pair(q.arm_values,q.unit):num(q.value,1)+' '+safe(q.unit)}</small>`:'')+
+            r.quality.map(q=>`<small>${safe(q.metric)} ${q.arm_values?pair(q.arm_values,q.unit):num(q.value,1)+' '+safe(q.unit)}${q.week?' · W'+q.week:''}${q.source_id?' · '+source(q.source_id,'原件'):''}</small>`).join('')+
             (r.ocs?.reduction?`<small>OCS ${pair(r.ocs.reduction,'%')}</small>`:''),
           line('统计状态',`<strong class="resp-${safe(r.status)}">${safe(formal[r.status])}</strong><small>${safe(r.primary)}${r.p?' · P '+safe(r.p):''}</small>`)+
             sourceTag(r)+popover(r,details)
@@ -82,7 +81,7 @@ export function setupRespiratory(api){
     return '<details><summary>其他终点与安全性</summary>'+
       details.map(x=>'<p>'+safe(kindLabels[x.kind]||x.kind)+' · '+safe(x.definition)+' · '+(x.arm_values?pair(x.arm_values,x.kind.endsWith('_pct')?'%':''):numberCI(x.estimate,x.ci,x.ci_level))+
       (x.odds_ratio?' · OR '+numberCI(x.odds_ratio,x.ci,x.ci_level):x.estimate&&x.arm_values?' · RR '+numberCI(x.estimate,x.ci,x.ci_level):'')+' '+source(x.source_id,'来源')+'</p>').join('')+
-      r.safety.map(x=>`<p>${safe(x.metric)} · ${pair(x.values,x.unit)} · n=${pair(x.n)} · ${safe(x.window)}</p>`).join('')+
+      r.safety.map(x=>`<p>${safe(x.metric)} · ${pair(x.values,x.unit)} · n=${pair(x.n)} · ${safe(x.window)} ${source(x.source_id||r.source_id,'安全性原件')}${x.groups?`<small>${safe(x.groups.join(' vs '))}</small>`:''}</p>`).join('')+
       (r.notes?'<p>'+safe(r.notes)+'</p>':'')+'</details>';
   }
 
@@ -194,7 +193,8 @@ export function setupRespiratory(api){
   el('resp-csv').addEventListener('click',()=>exportCsv(disease+'-clinical.csv',tableRows.flatMap(r=>{
     const measures=r.exacerbations.length?r.exacerbations:[null];
     return measures.map(x=>catalogRow(r,x,{FEV1_results:JSON.stringify(r.fev1.map(f=>({...f,source:url(f.source_id)}))),
-      OCS:r.ocs?JSON.stringify(r.ocs):null,quality:r.quality.length?JSON.stringify(r.quality):null}));
+      OCS:r.ocs?JSON.stringify(r.ocs):null,quality:r.quality.length?JSON.stringify(r.quality):null,
+      safety:r.safety.length?JSON.stringify(r.safety.map(x=>({...x,source:url(x.source_id||r.source_id)}))):null}));
   })));
   el('resp-chart-csv').addEventListener('click',()=>exportCsv(disease+'-'+el('resp-chart-kind').value+'.csv',chartRows));
   el('resp-png').addEventListener('click',()=>imageExport('resp-chart',disease+'-'+el('resp-chart-kind').value));

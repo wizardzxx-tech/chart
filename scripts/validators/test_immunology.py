@@ -164,6 +164,24 @@ class ImmunologyEvidenceTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid event measure"):
             validate_immunology(bad)
 
+    def test_respiratory_safety_keeps_registry_denominators_and_dropout_type(self):
+        rows = self.ids["respiratory_comparisons"]
+        boreas = next(r for r in rows.values() if r["label"] == "BOREAS")
+        safety = {item["metric"]: item for item in boreas["safety"]}
+        self.assertEqual((safety["至少一次 SAE"]["values"], safety["至少一次 SAE"]["n"]),
+                         ([65, 74], [469, 470]))
+        self.assertEqual((safety["因 AE 退出研究"]["values"], safety["因 AE 退出研究"]["n"]),
+                         ([7, 9], [468, 471]))
+        self.assertIn("NCT03930732?tab=results", self.ids["sources"][safety["至少一次 SAE"]["source_id"]]["url"])
+        self.assertGreaterEqual(len({r["trial_id"] for r in rows.values() if r["safety"]}), 29)
+        two_week = next(r for r in rows.values() if r["label"] == "AERIFY-2" and "Q2W" in r["dose"])
+        self.assertEqual(two_week["exacerbations"][0]["estimate"], 0.984)
+        self.assertEqual(two_week["status"], "failed")
+        comparison = next(r for r in rows.values() if r["label"] == "AERIFY-2 · 当前吸烟")
+        self.assertEqual(comparison["exacerbations"][0]["arm_values"], [0.654, 0.704])
+        self.assertIsNone(comparison["exacerbations"][0]["estimate"])
+        self.assertEqual(comparison["status"], "secondary")
+
     def test_respiratory_fev1_and_subgroup_cohorts(self):
         rows = self.ids["respiratory_comparisons"]
         notus = next(r for r in rows.values() if r["label"] == "NOTUS")

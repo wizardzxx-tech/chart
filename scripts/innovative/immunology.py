@@ -161,6 +161,14 @@ def validate_respiratory(ids):
                     or reading["source_id"] not in ids["sources"]
                     or (reading["analysis_population"] == row["analysis_population"] and reading["n"] != [a["n"],b["n"]])):
                 raise ValueError(f"Invalid respiratory FEV1 match {row['id']}")
+        for item in row["safety"]:
+            source_id = item.get("source_id", row["source_id"])
+            limit = [100, 100] if item["unit"] == "%" else item["n"]
+            if (source_id not in ids["sources"] or not item["window"]
+                    or len(item["values"]) != 2 or len(item["n"]) != 2
+                    or item["unit"] not in {"%", "人"} or min(item["n"]) <= 0
+                    or any(not 0 <= v <= n for v, n in zip(item["values"], limit))):
+                raise ValueError(f"Invalid respiratory safety measure {row['id']}")
     for row in ids.get("respiratory_subgroups", {}).values():
         low, high = row["low_inclusive"], row["high_exclusive"]
         parent = comparisons[row["comparison_id"]]
@@ -257,7 +265,9 @@ def view(ids, now, layout):
         *layout.get("commercial", {}).get("launch_events", ()), *deals, *catalysts))
     required_sources.update(source for row in sales for source in row.get("source_ids", ()))
     required_sources.update(record["source_id"] for row in sales for record in row.get("previous_versions", ()))
-    required_sources.update(obs["source_id"] for row in respiratory for obs in (*row["exacerbations"], *row["fev1"]))
+    required_sources.update(obs["source_id"] for row in respiratory
+                            for obs in (*row["exacerbations"], *row["fev1"], *row["safety"], *row["quality"])
+                            if obs.get("source_id"))
     required_sources.update(r["source_id"] for tag in ("respiratory_development", "respiratory_regimens", "respiratory_biomarkers")
                             for r in layout.get(tag, ()))
     return {**output, **layout, "as_of": now.isoformat(), "diseases": diseases, "comparisons": list(comparisons.values()),

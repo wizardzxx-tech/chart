@@ -330,6 +330,26 @@ export async function verifyImmunology(page,url,check){
     assert((await boreas.textContent()).includes('0.8')&&(await boreas.textContent()).includes('HR'),'First event HR not displayed separately');
     return 'Randomized disease samples and rate, HR, FEV1 and steroid units';
   },true);
+  await check('Respiratory safety links, arm denominators and distinct smoking cohorts',async()=>{
+    const boreas=page.locator('#resp-table tbody tr').filter({hasText:'BOREAS'});
+    const safety=boreas.locator('details');
+    const raw=await safety.textContent();
+    assert(raw.includes('至少一次 SAE')&&raw.includes('65人 vs 74人')&&raw.includes('n=469 vs 470')&&raw.includes('因 AE 退出研究'),
+      'Registry safety denominator or dropout analysis is missing');
+    assert((await safety.getByRole('link',{name:'安全性原件'}).first().getAttribute('href')).includes('NCT03930732?tab=results'),
+      'Registry source does not match safety population');
+    const smoker=page.locator('#resp-table tbody tr').filter({hasText:'AERIFY-2 · 当前吸烟'});
+    assert((await smoker.textContent()).includes('0.65 vs 0.7')&&(await smoker.textContent()).includes('次要终点'),
+      'Current smoker cohort was merged into the primary analysis');
+    const course=page.locator('#resp-table tbody tr').filter({hasText:'COURSE'});
+    assert((await course.textContent()).includes('SGRQ 总分变化')&&(await course.textContent()).includes('CAT 总分变化'),
+      'Separate health status endpoints were not rendered');
+    const download=page.waitForEvent('download');
+    await page.click('#resp-csv');
+    const csv=await readFile(await (await download).path(),'utf8');
+    assert(csv.includes('因 TEAE 永久停药')&&csv.includes('因 AE 退出研究'),'Export lost distinct safety endpoints');
+    return 'Separate SAE, discontinuation and dropout denominators and source, smoking cohort and both QoL measures';
+  },true);
   await check('Respiratory Forest, biomarker strata, FEV1 pairing and exports',async()=>{
     const chart=page.locator('#resp-chart');
     await page.waitForFunction(()=>document.querySelector('#resp-chart').data?.some(t=>t.x.includes(.83)));
