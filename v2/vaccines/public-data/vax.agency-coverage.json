@@ -1,6 +1,6 @@
 {
   "dataset_id": "vax.agency-coverage",
-  "updated_at": "2026-12-04T11:35:54+00:00",
+  "updated_at": "2026-12-06T04:06:41+00:00",
   "source_files": [
     {
       "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
@@ -108,74 +108,14 @@
       "bytes": 18846
     },
     {
-      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=1&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258816%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B411%25E6%259C%258822%25E6%2597%25A5",
-      "sha256": "c44462adf07cec1093bb75ff35399f1abf8803f314acbe6f3a4176869ce5177a",
-      "bytes": 106520
-    },
-    {
-      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=5b6ea8c91cf9013d011cfdfbda100041&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258815%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B411%25E6%259C%258821%25E6%2597%25A5",
-      "sha256": "34df76c73d5d61efc3e29c89a1622b87966ef62ff1d745d36a07fb17912b579e",
-      "bytes": 25919
+      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=1&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258823%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B411%25E6%259C%258829%25E6%2597%25A5",
+      "sha256": "ea9449d55fe9d478e2c5f3dc5da120ae10d9cdc5a84755f290f22abf39e88993",
+      "bytes": 76612
     },
     {
       "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=5b6ea8c91cf9013d011cfdfbda100041&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258822%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B411%25E6%259C%258828%25E6%2597%25A5",
       "sha256": "21d895b6aa97e1d84c20dbcdbc290c505a7a129a08c5185f730b9a2648dfff0f",
       "bytes": 20627
-    },
-    {
-      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=4028813a1d225be5011d2265474b0004&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258809%25E6%2597%25A5%25E8%2587%25B311%25E6%259C%258816%25E6%2597%25A5",
-      "sha256": "e46a31502ed319d084af01ee6bacb9d483dd192b40d7a4f933ad7243a804354e",
-      "bytes": 42789
-    },
-    {
-      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=4028813a1d225be5011d2265474b0004&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258817%25E6%2597%25A5%25E8%2587%25B311%25E6%259C%258822%25E6%2597%25A5",
-      "sha256": "2d5f35d5b0a6c55e72bf4686ca0b48eb4dc66da74ebc71da283ce87628a2e174",
-      "bytes": 12178
-    },
-    {
-      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=4028813a1d225be5011d226a9159001c&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258816%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B411%25E6%259C%258822%25E6%2597%25A5",
-      "sha256": "525cb4662e8178faf307e43e2cc3ae1212a2debe23a466dc69f4045df69dcac5",
-      "bytes": 52824
-    },
-    {
-      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=4028813a1d225be5011d226ba310001e&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258816%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B411%25E6%259C%258822%25E6%2597%25A5",
-      "sha256": "39c0e8c2d011a105ff827178560190574f849bae5173401cbfd77d2977a526a4",
-      "bytes": 34143
-    },
-    {
-      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=4028813a1d225be5011d226392100002&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258816%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B411%25E6%259C%258822%25E6%2597%25A5",
-      "sha256": "091324448dbc0711d92d323ee63782116e4c4f11fc0189a3ce436ab742467d93",
-      "bytes": 14745
-    },
-    {
-      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=20190917c001&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258816%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B411%25E6%259C%258822%25E6%2597%25A5",
-      "sha256": "4281dcfc6d5590a5307c89a9246cf0c98a742ec5ce2dd3d8bc3a6d86163769de",
-      "bytes": 13017
-    },
-    {
-      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=20190924c001&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258816%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B411%25E6%259C%258822%25E6%2597%25A5",
-      "sha256": "37de0fa878733e5a2ea3fb96fb3f0c8775aec5c0d9cec15b53bfbad1fea3268a",
-      "bytes": 8656
-    },
-    {
-      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=20211011c001&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258804%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B411%25E6%259C%258818%25E6%2597%25A5",
-      "sha256": "3c08a0ee3679292b119bb30047e36fd2c9f6e6be2c8d751d713a6a12140968fe",
-      "bytes": 9676
-    },
-    {
-      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=20211011c001&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258819%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B412%25E6%259C%258804%25E6%2597%25A5",
-      "sha256": "1eb6dc8fe790abb1939dfd48d6d33616551d5ff3f403698db68f9373547a1f52",
-      "bytes": 11490
-    },
-    {
-      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=20221123c001&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258816%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B411%25E6%259C%258822%25E6%2597%25A5",
-      "sha256": "4b19ea2e850375a99d58f6fcefd51a5ed721018947c12754399e61da56488829",
-      "bytes": 7804
-    },
-    {
-      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=1&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258823%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B411%25E6%259C%258829%25E6%2597%25A5",
-      "sha256": "ea9449d55fe9d478e2c5f3dc5da120ae10d9cdc5a84755f290f22abf39e88993",
-      "bytes": 76612
     },
     {
       "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=4028813a1d225be5011d2265474b0004&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258823%25E6%2597%25A5%25E8%2587%25B311%25E6%259C%258829%25E6%2597%25A5",
@@ -218,6 +158,11 @@
       "bytes": 14890
     },
     {
+      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=20211011c001&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258819%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B412%25E6%259C%258804%25E6%2597%25A5",
+      "sha256": "1eb6dc8fe790abb1939dfd48d6d33616551d5ff3f403698db68f9373547a1f52",
+      "bytes": 11490
+    },
+    {
       "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=20210226c001&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258823%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B411%25E6%259C%258829%25E6%2597%25A5",
       "sha256": "315b1fa35c8ecd33a82184e8eeb8f4e0b6ef8889d13d5d13f6b9593ba700666e",
       "bytes": 8680
@@ -231,6 +176,16 @@
       "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=20230104c001&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258823%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B411%25E6%259C%258829%25E6%2597%25A5",
       "sha256": "56eca662afceb32c11476cc110ca9a445c3c3f213de5f9e204db0f0f9cc66052",
       "bytes": 20707
+    },
+    {
+      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=4028813a1d225be5011d226a9159001c&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258830%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B412%25E6%259C%258806%25E6%2597%25A5",
+      "sha256": "d0bbde60d6024bd99308ea989ac9b87a97667de1cac6676783b22608c7f1ece9",
+      "bytes": 9438
+    },
+    {
+      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=4028813a1d225be5011d22697942001a&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258830%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B412%25E6%259C%258806%25E6%2597%25A5",
+      "sha256": "7995bb9a331b38f35df62312edd5948654f4d17991ff58ec8180aa18402b47c9",
+      "bytes": 23446
     }
   ],
   "records": [
@@ -3741,6 +3696,1144 @@
         "blood": {
           "required_agencies": 20,
           "verified_agencies": 11,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "1/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=1",
+      "basis": "report coverage, not national totals",
+      "agency": "中国药品检定研究院",
+      "agency_id": "1",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-11-29",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "20190917c001/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=20190917c001",
+      "basis": "report coverage, not national totals",
+      "agency": "重庆市食品药品检验检测研究院",
+      "agency_id": "20190917c001",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-11-29",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "20190924c001/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=20190924c001",
+      "basis": "report coverage, not national totals",
+      "agency": "山东省食品药品检验研究院",
+      "agency_id": "20190924c001",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": {
+        "verified_included": [
+          "blood"
+        ],
+        "source": "https://bio.nidc.org.cn/pqf/file_path/help/pqf_sqqfjg_sd_20200416.pdf"
+      },
+      "registry_latest": "2026-11-22",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "20210210c002/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=20210210c002",
+      "basis": "report coverage, not national totals",
+      "agency": "浙江省食品药品检验研究院",
+      "agency_id": "20210210c002",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-11-15",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "20210226c001/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=20210226c001",
+      "basis": "report coverage, not national totals",
+      "agency": "江苏省药品监督检验研究院",
+      "agency_id": "20210226c001",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-11-29",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "20210315c001/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=20210315c001",
+      "basis": "report coverage, not national totals",
+      "agency": "辽宁省药品检验检测院",
+      "agency_id": "20210315c001",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-11-29",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "20210512c001/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=20210512c001",
+      "basis": "report coverage, not national totals",
+      "agency": "福建省食品药品质量检验研究院",
+      "agency_id": "20210512c001",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-08-02",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "20210926c001/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=20210926c001",
+      "basis": "report coverage, not national totals",
+      "agency": "云南省食品药品监督检验研究院",
+      "agency_id": "20210926c001",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-11-06",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "20211011c001/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=20211011c001",
+      "basis": "report coverage, not national totals",
+      "agency": "河北省药品医疗器械检验研究院",
+      "agency_id": "20211011c001",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-12-04",
+      "status": "uncovered",
+      "reports": [
+        {
+          "start": "2026-11-19",
+          "end": "2026-12-04",
+          "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=20211011c001&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258819%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B412%25E6%259C%258804%25E6%2597%25A5",
+          "published": "2026-12-04",
+          "publication_dates": [
+            "2026-12-04"
+          ],
+          "certificate_count": 6,
+          "sha256": "1eb6dc8fe790abb1939dfd48d6d33616551d5ff3f403698db68f9373547a1f52"
+        }
+      ],
+      "missing_fields": {
+        "issued": 6,
+        "manufacturer": 6
+      },
+      "uncovered_days": [
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 6,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "20221123c001/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=20221123c001",
+      "basis": "report coverage, not national totals",
+      "agency": "江西省药品检验检测研究院",
+      "agency_id": "20221123c001",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-11-29",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "20230104c001/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=20230104c001",
+      "basis": "report coverage, not national totals",
+      "agency": "湖南省药品检验检测研究院",
+      "agency_id": "20230104c001",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-11-29",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "20230523c001/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=20230523c001",
+      "basis": "report coverage, not national totals",
+      "agency": "河南省药品医疗器械检验院(河南省疫苗批签中心)",
+      "agency_id": "20230523c001",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-11-15",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "20240313c001/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=20240313c001",
+      "basis": "report coverage, not national totals",
+      "agency": "新疆维吾尔自治区药品检验研究院",
+      "agency_id": "20240313c001",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": {
+        "verified_included": [
+          "blood"
+        ],
+        "source": "https://www.nmpa.gov.cn/xxgk/fgwj/gzwj/gzwjyp/20250313144719136.html"
+      },
+      "registry_latest": "2026-11-08",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "4028813a1d225be5011d226392100002/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=4028813a1d225be5011d226392100002",
+      "basis": "report coverage, not national totals",
+      "agency": "吉林省药品检验研究院",
+      "agency_id": "4028813a1d225be5011d226392100002",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-11-29",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "4028813a1d225be5011d2265474b0004/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=4028813a1d225be5011d2265474b0004",
+      "basis": "report coverage, not national totals",
+      "agency": "上海市食品药品检验研究院",
+      "agency_id": "4028813a1d225be5011d2265474b0004",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-11-29",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "4028813a1d225be5011d22697942001a/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=4028813a1d225be5011d22697942001a",
+      "basis": "report coverage, not national totals",
+      "agency": "湖北省药品监督检验研究院",
+      "agency_id": "4028813a1d225be5011d22697942001a",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [
+        "blood"
+      ],
+      "authorized_scope": null,
+      "registry_latest": "2026-12-06",
+      "status": "records",
+      "reports": [
+        {
+          "start": "2026-11-30",
+          "end": "2026-12-06",
+          "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=4028813a1d225be5011d22697942001a&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258830%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B412%25E6%259C%258806%25E6%2597%25A5",
+          "published": "2026-12-04",
+          "publication_dates": [
+            "2026-11-30",
+            "2026-12-04"
+          ],
+          "certificate_count": 20,
+          "sha256": "7995bb9a331b38f35df62312edd5948654f4d17991ff58ec8180aa18402b47c9"
+        }
+      ],
+      "missing_fields": {
+        "issued": 20,
+        "manufacturer": 20
+      },
+      "uncovered_days": [],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {
+        "blood": 20
+      },
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "4028813a1d225be5011d226a9159001c/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=4028813a1d225be5011d226a9159001c",
+      "basis": "report coverage, not national totals",
+      "agency": "广东省药品检验所",
+      "agency_id": "4028813a1d225be5011d226a9159001c",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [
+        "blood"
+      ],
+      "authorized_scope": null,
+      "registry_latest": "2026-12-06",
+      "status": "records",
+      "reports": [
+        {
+          "start": "2026-11-30",
+          "end": "2026-12-06",
+          "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=4028813a1d225be5011d226a9159001c&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258830%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B412%25E6%259C%258806%25E6%2597%25A5",
+          "published": "2026-12-04",
+          "publication_dates": [
+            "2026-12-04"
+          ],
+          "certificate_count": 4,
+          "sha256": "d0bbde60d6024bd99308ea989ac9b87a97667de1cac6676783b22608c7f1ece9"
+        }
+      ],
+      "missing_fields": {
+        "issued": 4,
+        "manufacturer": 4
+      },
+      "uncovered_days": [],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {
+        "blood": 4
+      },
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "4028813a1d225be5011d226ba310001e/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=4028813a1d225be5011d226ba310001e",
+      "basis": "report coverage, not national totals",
+      "agency": "四川省药品检验研究院(四川省医疗器械检测中心)",
+      "agency_id": "4028813a1d225be5011d226ba310001e",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-11-29",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "4028813a1d225be5011d226c637d0020/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=4028813a1d225be5011d226c637d0020",
+      "basis": "report coverage, not national totals",
+      "agency": "甘肃省药品检验研究院",
+      "agency_id": "4028813a1d225be5011d226c637d0020",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-11-27",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        }
+      }
+    },
+    {
+      "id": "5b6ea8c91cf9013d011cfdfbda100041/2026-12-06",
+      "period": "2026-12-06",
+      "week_start": "2026-11-30",
+      "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=5b6ea8c91cf9013d011cfdfbda100041",
+      "basis": "report coverage, not national totals",
+      "agency": "北京市药品检验研究院",
+      "agency_id": "5b6ea8c91cf9013d011cfdfbda100041",
+      "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
+      "scope_observed": [],
+      "authorized_scope": null,
+      "registry_latest": "2026-11-28",
+      "status": "uncovered",
+      "reports": [],
+      "missing_fields": {},
+      "uncovered_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "open_publication_days": [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "unassigned": {
+        "vax": 0,
+        "blood": 0
+      },
+      "verified_week_counts": {},
+      "verified_agencies": 2,
+      "registered_agencies": 20,
+      "national": {
+        "vax": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
+          "complete": false,
+          "batches": null
+        },
+        "blood": {
+          "required_agencies": 20,
+          "verified_agencies": 0,
           "complete": false,
           "batches": null
         }
