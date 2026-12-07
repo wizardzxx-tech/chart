@@ -1,78 +1,78 @@
 {
   "dataset_id": "fda.research-actions",
-  "updated_at": "2026-11-28T12:43:17+00:00",
+  "updated_at": "2026-12-07T04:33:49+00:00",
   "source_files": [
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22ADALIMUMAB%22+OR+products.active_ingredients.name.exact%3A%22AFLIBERCEPT%22+OR+products.active_ingredients.name.exact%3A%22AFLIBERCEPT+8+MG%22+OR+products.active_ingredients.name.exact%3A%22BELIMUMAB%22+OR+products.active_ingredients.name.exact%3A%22BENRALIZUMAB%22+OR+products.active_ingredients.name.exact%3A%22BEVACIZUMAB%22+OR+products.active_ingredients.name.exact%3A%22CANAKINUMAB%22+OR+products.active_ingredients.name.exact%3A%22CERTOLIZUMAB+PEGOL%22&limit=100&skip=0",
-      "sha256": "314ce0300e26d78fdbed1e9e6ac6d380bee2697e745122e1962a784ab50ca4fd",
+      "sha256": "34f775e122dee3e051403540bc996ab287ff8a81824e8367d49fa8b782753a25",
       "bytes": 203917,
-      "etag": "W/\"31c8d-9fbIBY5W8JspnIbJ8qHQMfWIwHM\""
+      "etag": "W/\"31c8d-hmHbIYNzKN7As6v/iBxltO6JIvI\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22CETUXIMAB%22+OR+products.active_ingredients.name.exact%3A%22DARATUMUMAB%22+OR+products.active_ingredients.name.exact%3A%22DENOSUMAB%22+OR+products.active_ingredients.name.exact%3A%22DULAGLUTIDE%22+OR+products.active_ingredients.name.exact%3A%22DUPILUMAB%22+OR+products.active_ingredients.name.exact%3A%22DURVALUMAB%22+OR+products.active_ingredients.name.exact%3A%22ECULIZUMAB%22+OR+products.active_ingredients.name.exact%3A%22EMICIZUMAB%22&limit=100&skip=0",
-      "sha256": "bd8a6b63a9a836ad8a60f5dc011d8ae0f76c1ffe10c9f3a535010c47e5a47ef1",
-      "bytes": 209113,
-      "etag": "W/\"330d9-oFmROo5UQEF0OF1U/Di3N7VzVLQ\""
+      "sha256": "37ca41dfd830b96fb5527aff57cdcab3177455260a7fc98aaa36411e6d59e37a",
+      "bytes": 211004,
+      "etag": "W/\"3383c-I64n9ikSseR6MTygjkA44PUfqqs\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22ENOXAPARIN+SODIUM%22+OR+products.active_ingredients.name.exact%3A%22EPOETIN+ALFA%22+OR+products.active_ingredients.name.exact%3A%22EPOETIN+ZETA%22+OR+products.active_ingredients.name.exact%3A%22ETANERCEPT%22+OR+products.active_ingredients.name.exact%3A%22EVOLOCUMAB%22+OR+products.active_ingredients.name.exact%3A%22FILGRASTIM%22+OR+products.active_ingredients.name.exact%3A%22FOLLITROPIN+ALFA%22+OR+products.active_ingredients.name.exact%3A%22GOLIMUMAB%22&limit=100&skip=0",
-      "sha256": "4bb29f4390cc2b66fba4c6b5df5e966623764c44d933bcdc909ded2f6861859d",
-      "bytes": 306671,
-      "etag": "W/\"4adef-kIEMZ7oH7mUr9CDbjAOnD8Vqg5E\""
+      "sha256": "698febc75d7947672c7ef16471b9301e50441db292fea3c0ddfdc7dc3068bb25",
+      "bytes": 307141,
+      "etag": "W/\"4afc5-VoTsy/0IhbqvSFBFEmBuMWW5zew\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22GUSELKUMAB%22+OR+products.active_ingredients.name.exact%3A%22HUMAN+INSULIN%22+OR+products.active_ingredients.name.exact%3A%22INFLIXIMAB%22+OR+products.active_ingredients.name.exact%3A%22INSULIN+ASPART%22+OR+products.active_ingredients.name.exact%3A%22INSULIN+DEGLUDEC%22+OR+products.active_ingredients.name.exact%3A%22INSULIN+DETEMIR%22+OR+products.active_ingredients.name.exact%3A%22INSULIN+GLARGINE%22+OR+products.active_ingredients.name.exact%3A%22INSULIN+GLULISINE%22&limit=100&skip=0",
-      "sha256": "ad204a4e90fc3680ebb2a8ab6382f6a5f90a5b9c1e643af4b191dea7476d73f3",
+      "sha256": "6f94816b351e5c29922c6f2d12c27f8e7a6d05191dc0ea32cacc8ad3c1ed1992",
       "bytes": 143253,
-      "etag": "W/\"22f95-/tUjCz5RcnielysrK34tOs6O2xU\""
+      "etag": "W/\"22f95-sxhJN2Zz08Ii0YzoThegYrlwxTg\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22INSULIN+HUMAN+RDNA%22+OR+products.active_ingredients.name.exact%3A%22INSULIN+ICODEC%22+OR+products.active_ingredients.name.exact%3A%22INSULIN+LISPRO%22+OR+products.active_ingredients.name.exact%3A%22IPILIMUMAB%22+OR+products.active_ingredients.name.exact%3A%22IXEKIZUMAB%22+OR+products.active_ingredients.name.exact%3A%22MEPOLIZUMAB%22+OR+products.active_ingredients.name.exact%3A%22NATALIZUMAB%22+OR+products.active_ingredients.name.exact%3A%22NECITUMUMAB%22&limit=100&skip=0",
-      "sha256": "2b4588ffe3885c23c5619f7aa4079bbc942436f80de993a5d49edcf2ee3ded2c",
+      "sha256": "ac836c12a26c35cc5557613e80f5ad4b4a59580c6646cffae200ae83885f291b",
       "bytes": 117982,
-      "etag": "W/\"1ccde-6NY4Zucf08Sm6nms0uQ84vroqUo\""
+      "etag": "W/\"1ccde-A49vV1IuFPdtVqpH4fwl83BhqWU\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22NIVOLUMAB%22+OR+products.active_ingredients.name.exact%3A%22OCRELIZUMAB%22+OR+products.active_ingredients.name.exact%3A%22OFATUMUMAB%22+OR+products.active_ingredients.name.exact%3A%22OMALIZUMAB%22+OR+products.active_ingredients.name.exact%3A%22PEGFILGRASTIM%22+OR+products.active_ingredients.name.exact%3A%22PEMBROLIZUMAB%22+OR+products.active_ingredients.name.exact%3A%22PERTUZUMAB%22+OR+products.active_ingredients.name.exact%3A%22PERTUZUMAB+AND+TRASTUZUMAB%22&limit=100&skip=0",
-      "sha256": "09cb926fb59ea4390ef804697cbeafd3000a239254cb0d8e9861f3073e6ae3a0",
-      "bytes": 327825,
-      "etag": "W/\"50091-Kq/XELcmgdvWR6Vd/GUEcJcGjq0\""
+      "sha256": "544f182e8ab583517323e6eb1dafdd711bcd576159e854b76bedd5688f8165cf",
+      "bytes": 325825,
+      "etag": "W/\"4f8c1-OtLRXcDnSRNiR4ABbWXwojzTGDs\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22RANIBIZUMAB%22+OR+products.active_ingredients.name.exact%3A%22RISANKIZUMAB%22+OR+products.active_ingredients.name.exact%3A%22RITUXIMAB%22+OR+products.active_ingredients.name.exact%3A%22SECUKINUMAB%22+OR+products.active_ingredients.name.exact%3A%22SOMATROPIN%22+OR+products.active_ingredients.name.exact%3A%22TERIPARATIDE%22+OR+products.active_ingredients.name.exact%3A%22TOCILIZUMAB%22+OR+products.active_ingredients.name.exact%3A%22TRASTUZUMAB%22&limit=100&skip=0",
-      "sha256": "c639a43f144c9c7114ed72e0fe7604de8e12ea8cb7b6ff806b5f5793d273a1bb",
+      "sha256": "5b159b1e45bbd7e3c133c2f763df37b1d90be4942ec1037c348ef2a9feeddc1c",
       "bytes": 467933,
-      "etag": "W/\"723dd-izVPGu1fz2gzgs0+y+SGsuNDibM\""
+      "etag": "W/\"723dd-iG9ddCJMREzRj7Q/m4fSLgTgp18\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22TRASTUZUMAB+DERUXTECAN%22+OR+products.active_ingredients.name.exact%3A%22USTEKINUMAB%22+OR+products.active_ingredients.name.exact%3A%22VEDOLIZUMAB%22+OR+products.active_ingredients.name.exact%3A%22VYSRIBLI%22&limit=100&skip=0",
-      "sha256": "e4e8e98ddfb014c25d3c245e5662d0f0b4a099b7a4b84990d89122c01bb4dd34",
+      "sha256": "836a18c94e1a3dfc006a74f4f5ac18d6b5163c11c409af2149c7e4e0ddede536",
       "bytes": 72768,
-      "etag": "W/\"11c40-yPgAY8Ozc071fcrYg7QVpg5D0Qc\""
+      "etag": "W/\"11c40-eGM4Tc0njFfBhNcBVZgfW9WE274\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28BLA125544+OR+BLA125545+OR+BLA125553+OR+BLA761024+OR+BLA761027+OR+BLA761028+OR+BLA761039+OR+BLA761042+OR+BLA761045+OR+BLA761058+OR+BLA761059+OR+BLA761066+OR+BLA761071+OR+BLA761072+OR+BLA761073+OR+BLA761074+OR+BLA761075+OR+BLA761080+OR+BLA761081+OR+BLA761082+OR+BLA761084+OR+BLA761086+OR+BLA761088+OR+BLA761091+OR+BLA761099%29&limit=100&skip=0",
-      "sha256": "ea6104b36d287b281029401251b3392dee54ff2fccbd2ed211270d3a0064a908",
-      "bytes": 198567,
-      "etag": "W/\"307a7-4Qe1O3lrvNz/JAy781QPTa5sXRw\""
+      "sha256": "99241c6011f89fe5ea8e79255ec41b9d8fdb848578fe0ee837cd1d281a40035d",
+      "bytes": 199072,
+      "etag": "W/\"309a0-6SA0VKYXv2/t7zvarG0CVIPmGAs\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28BLA761100+OR+BLA761103+OR+BLA761111+OR+BLA761118+OR+BLA761126+OR+BLA761140+OR+BLA761147+OR+BLA761154+OR+BLA761165+OR+BLA761173+OR+BLA761175+OR+BLA761187+OR+BLA761188+OR+BLA761198+OR+BLA761201+OR+BLA761202+OR+BLA761212+OR+BLA761215+OR+BLA761216+OR+BLA761219+OR+BLA761231+OR+BLA761255+OR+BLA761268+OR+BLA761274+OR+BLA761275%29&limit=100&skip=0",
-      "sha256": "f26772eee2a4c9327ecece5465fad6b56d66c8da95de977af64072cd80e93b83",
-      "bytes": 146199,
-      "etag": "W/\"23b17-qu1AWnLJcNtlsppWF7LcMB2NZ5g\""
+      "sha256": "2a7810124a8574635fcef961081739c1187b6e758326896e4db1f1d0dbfc5190",
+      "bytes": 147683,
+      "etag": "W/\"240e3-vRKusWK8FHfFIfHHCpzYR+Kw8WQ\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28BLA761285+OR+BLA761298+OR+BLA761299+OR+BLA761322+OR+BLA761325+OR+BLA761333+OR+BLA761338+OR+BLA761340+OR+BLA761343+OR+BLA761346+OR+BLA761350+OR+BLA761354+OR+BLA761362+OR+BLA761364+OR+BLA761373+OR+BLA761376+OR+BLA761377+OR+BLA761378+OR+BLA761379+OR+BLA761382+OR+BLA761392+OR+BLA761398+OR+BLA761399+OR+BLA761404+OR+BLA761406%29&limit=100&skip=0",
-      "sha256": "c228ebfb0e2789c3c9b1b4908a5ee6dcf362bbf7f50a94dbe88aab1c65aa7a33",
+      "sha256": "6ad3180358c29672d1ff8433747d01cad841c349b9153da9eb25fbe016926524",
       "bytes": 156987,
-      "etag": "W/\"2653b-mSRmCWCi3yk9lzQZ7HnQwjgUp/o\""
+      "etag": "W/\"2653b-9fmwndSkvGeHasYrYKcdqYXYHJw\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%28BLA761412+OR+BLA761419+OR+BLA761420+OR+BLA761424+OR+BLA761436+OR+BLA761439+OR+BLA761444+OR+BLA761450+OR+BLA761452+OR+BLA761456+OR+BLA761457+OR+BLA761473+OR+BLA761480+OR+BLA761497%29&limit=100&skip=0",
-      "sha256": "61f869c3a68d82a2f01eba3e189bba1cf6ccdd825ac7822e2b1136d53a693d82",
-      "bytes": 52126,
-      "etag": "W/\"cb9e-gmWxcayh5JGSix3gT1ShZQN7NVI\""
+      "sha256": "8feb57b07cb0ac227a4957c02468c58737dfaee81d472045f6e6fcbbec42fc6b",
+      "bytes": 50463,
+      "etag": "W/\"c51f-e2/I6Hk9FdTB5kfDbm70Tfa+0UY\""
     }
   ],
   "records": [
@@ -15578,6 +15578,18 @@
       "category": "biosimilar",
       "reference_source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761202",
       "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761202",
+      "basis": "FDA approved submission action"
+    },
+    {
+      "id": "BLA125553/SUPPL/45/2026-12-01",
+      "period": "2026-12-01",
+      "application": "BLA125553",
+      "molecule": "filgrastim",
+      "brand": "Zarxio",
+      "action_kind": "supplement",
+      "category": "biosimilar",
+      "reference_source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125553",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125553",
       "basis": "FDA approved submission action"
     }
   ]

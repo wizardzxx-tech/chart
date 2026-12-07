@@ -1,234 +1,234 @@
 {
   "dataset_id": "innovative.trial-versions",
-  "updated_at": "2026-12-01T14:14:41+00:00",
+  "updated_at": "2026-12-07T04:33:49+00:00",
   "source_files": [
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Aleniglipron+OR+GSBR-1290&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "aaa9c6680e0b4c0de4de0822f2b4cceb2e9cdd6f4166b0ff42fd09808d92966d",
-      "bytes": 1698,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Aleniglipron+OR+GSBR-1290&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "f7bf4c3baecfac0f8b6fae086b82074b95a1856135a7cd3df2a95ddd332893dd",
+      "bytes": 1690,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Amycretin+OR+NN9487+OR+NN9490+OR+Zenagamtide+OR+zenagamtide&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "c389c1844552fadddc45060d7ede1ad2545ce85bc1c6b09b9a0acac85111f050",
-      "bytes": 18490,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Amycretin+OR+NN9487+OR+NN9490+OR+Zenagamtide+OR+zenagamtide&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "4466b530d022ac0ac593753f910c3a3ba4019caa98529c34974afccfd9c0c159",
+      "bytes": 18724,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=ASC30&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=ASC30&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=BGM0504&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=BGM0504&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
       "sha256": "c6c5923549e4091ee879ce20f2e7c1c5a493aa503b9b987c95ad0f7e24f704bd",
       "bytes": 1908,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Bofanglutide+OR+GZR18&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "de820a77417898bf70fd2931629d8ea0107277633b4bec891f2d3562b3732ec4",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Bofanglutide+OR+GZR18&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "7e6d84e5645fa8116ac0bd75077c90ff62d95f6a73040e2b13a601aed920cbb7",
       "bytes": 9641,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Cagrilintide+OR+NN9838&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "f0cc390c65b497301d14ca8d8482cf3b4600888beab62877ebe831543b025ca0",
-      "bytes": 23083,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Cagrilintide+OR+NN9838&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "cc2ba8c6fa234c8ddcc75d22fa5219a7db115a81ca00901668cc8981ebeef5f5",
+      "bytes": 16962,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=CagriSema+OR+cagrilintide+and+semaglutide&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "da405a81df65fb44f67d0905ccda821df00c201f7a758bf9f5ae830cb2507129",
-      "bytes": 20462,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=CagriSema+OR+cagrilintide+and+semaglutide&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "de77a791416fd66061d170cf6315ebfd80eff48aa2c8eba5960fdc826a22e402",
+      "bytes": 14341,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=CT-388+OR+RG6640&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "7950802ee2ab838d732b31d93cd74c916c708ec3e1d6058b45df6b766378b78f",
-      "bytes": 16135,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=CT-388+OR+RG6640&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "e90180d6e861d9ab7bb6f61dbe9cd4a43e0f5691b96f42d8ab7bdd89660cc249",
+      "bytes": 16521,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=CT-996+OR+RG6652&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "a499026eb3a5329deea8165ca7b4ace24625791c1b5b59b3dbe82a7231160400",
-      "bytes": 5970,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=CT-996+OR+RG6652&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "8a661a3920e7c499d65ee149d02f6210afd88b0ccc120c44b6d3b4966fd04025",
+      "bytes": 5029,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=VCT220+OR+CX11&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "037d1c78cb4a6cf5a6add15d424fa27926eda96625ca174ef2bcebdb4c5b5c13",
-      "bytes": 7217,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=VCT220+OR+CX11&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "760d6c36703e7313e433b3be4e95167b615187b3f477b184ce7635c901ca630f",
+      "bytes": 1970,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Danuglipron+OR+PF-06882961&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Danuglipron+OR+PF-06882961&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Dulaglutide+OR+Trulicity+OR+LY2189265&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "3f4349aaf9a5b93deeee9fd1868f54de6984058e051602bdbd320c6e5fb7cd3e",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Dulaglutide+OR+Trulicity+OR+LY2189265&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "4debc4582159832dc7bed229a7cbb45af9e133d103486482f4d1380b55ad0c59",
       "bytes": 5831,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Ecnoglutide+OR+XW003+OR+XW004&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Ecnoglutide+OR+XW003+OR+XW004&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
       "sha256": "cc9a814ab25eb20dcb992fa43eb4342d7d02100729e44f55ea8e10e13d7edea6",
       "bytes": 2861,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Efpeglenatide+OR+HM11260C&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Efpeglenatide+OR+HM11260C&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Efsubaglutide+alfa+OR+HDM0506&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Efsubaglutide+alfa+OR+HDM0506&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
       "sha256": "c64938cbb627134a3c0e723b8438792e952611f00e0a7a067d0dd028c0499cb7",
       "bytes": 2037,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Eloralintide+OR+LY3841136&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "f9a2023a06372c62ffd5e05f6e3f06de830e6c4810d230ee5eea6f85c3c51471",
-      "bytes": 49233,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Eloralintide+OR+LY3841136&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "700bf482628948e8b978567fca7bcc5b81e21ec46c70aa8f7953b04bd7f015b4",
+      "bytes": 49089,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Exenatide+OR+Byetta+OR+Bydureon&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "565508af83ea4a12b454b748d0e6ca10ecbefc229915cf0ab2a767dd10963588",
-      "bytes": 2953,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Exenatide+OR+Byetta+OR+Bydureon&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "6ac0324972f4ef2331e3a934a6bba152bfc7f39f675a261692052bff869b86bf",
+      "bytes": 2888,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=HDM1002+OR+HDM-1002&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=HDM1002+OR+HDM-1002&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=HRS-7535+OR+safiglipron+OR+KAI-7535&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
-      "bytes": 31,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=HRS-7535+OR+safiglipron+OR+KAI-7535&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "d5535183653fed004033b162d38a8a3c05a606f9f2e346b8010cbb170a77a2b4",
+      "bytes": 1889,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=HRS9531+OR+HRS-9531+OR+KAI-9531&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "7697f104e8da993851fe33763b5d002e06a72d07f6435ea7cbd3486fb27c551f",
-      "bytes": 9946,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=HRS9531+OR+HRS-9531+OR+KAI-9531&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "18028b8d866ced998969f5ffd014380351357cedd7e7f5889db2eb3db300805b",
+      "bytes": 10802,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=HS-20094+OR+HS20094&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "7fd24eeb486b321dd29d91ab63a549ae5d19f48b389aa70679afdb904e5c8241",
-      "bytes": 2465,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=HS-20094+OR+HS20094&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "fedc5952b59e4258a7a06a51dd94befd6542027197b773cdfeaf9aa41479736b",
+      "bytes": 3398,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=IBI3032+OR+IBI-3032&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
-      "bytes": 31,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=IBI3032+OR+IBI-3032&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "78a29cc63f73f5625bc8b8c19060ecdc81cd972641c4cf92d7400303fa2efc8f",
+      "bytes": 905,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Liraglutide+OR+Victoza+OR+Saxenda+OR+NN2211&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "219997853869f628728c68c3a02361d092fa88ace22bc1c5db26c17a33937c53",
-      "bytes": 5334,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Liraglutide+OR+Victoza+OR+Saxenda+OR+NN2211&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "352a07f81d7f3a760c1ab7bd6dd83399f021f5a0fb2c6de65a4bb46089d6354b",
+      "bytes": 4388,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Lixisenatide+OR+Adlyxin+OR+Lyxumia&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Lixisenatide+OR+Adlyxin+OR+Lyxumia&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
       "sha256": "059c70afbc4652cd0d5d86533ffefc9af2da4272919f4deaa260b37a55b9070a",
       "bytes": 945,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Maridebart+cafraglutide+OR+MariTide+OR+AMG+133+OR+AMG133&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "ac363f2234d8648854c2af2fd661cc3c4581f7e87196ec23eb90bfabd7ea23d9",
-      "bytes": 11390,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Maridebart+cafraglutide+OR+MariTide+OR+AMG+133+OR+AMG133&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "da83921dd7e8feade89a23f1cf73b11a099e1e08ae16b2d6021b1ac7fc681b2b",
+      "bytes": 10469,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Mazdutide+OR+IBI362+OR+LY3305677&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "a01fd1efbb82eb579d557200051f5b9ce5bbf269858555b8a1a9a74af646a241",
-      "bytes": 5890,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Mazdutide+OR+IBI362+OR+LY3305677&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "55b495e6e9423150ba2255eac9070cadad4362f04617158aaafe7542da623946",
+      "bytes": 6733,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Orforglipron+OR+Foundayo+OR+LY3502970+OR+OWL833&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "029e1fa02b4269f9b210f2d4ff06fa1d32a43bcfa9d886235b4352ebed66d268",
-      "bytes": 35777,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Orforglipron+OR+Foundayo+OR+LY3502970+OR+OWL833&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "f99f3303f7eefb9b257c92983390382e389a563fa224446c1e7572d266999ed3",
+      "bytes": 35075,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Pemvidutide+OR+ALT-801&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Pemvidutide+OR+ALT-801&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
       "sha256": "d13424a8e517421ba4454abf6a8f38985ab882fd0aa0816a3d15fb8d5c6dc2e6",
       "bytes": 2584,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Petrelintide+OR+ZP8396&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "9976ae7673e8f25a28485789e2a42a6d3ed8831e4f639b626f8e7648086c2715",
-      "bytes": 5263,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Petrelintide+OR+ZP8396&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "56c909381d5da245d8dfb875b1db16097c607d935a3427155daf276faa46cf59",
+      "bytes": 7940,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=RAY1225+OR+RAY-1225&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=RAY1225+OR+RAY-1225&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Retatrutide+OR+LY3437943&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "4d32d75d40bbb794e3f4dd3583be8207dcf264731b090c75f41c0599e6936c06",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Retatrutide+OR+LY3437943&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "688b54fc1979bfa86cdfa71ddb1bba536405a0db3487ed2f3458e16357dcf601",
       "bytes": 40964,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Semaglutide+OR+NN9535+OR+Ozempic+OR+Wegovy+OR+Rybelsus&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "62dbf1f76fa7cf28d1ce396bf3f8eecb8a6a1406a9f23be0acd037628a125ade",
-      "bytes": 94968,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Semaglutide+OR+NN9535+OR+Ozempic+OR+Wegovy+OR+Rybelsus&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "fa7503f3a57d233501acbc8af433cd41966c0423a10f106cdcca057dae23fdbc",
+      "bytes": 95455,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Survodutide+OR+BI+456906&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "112bc2e53c263c73442ceb7b0c646bf4368c870941c287cb25d79721f24b439b",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Survodutide+OR+BI+456906&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "56ad3462b61ea7562511fb9ba234c08d6da7f24343724f438b5063170a3cdeca",
       "bytes": 53406,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=TERN-601&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=TERN-601&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tirzepatide+OR+LY3298176+OR+Mounjaro+OR+Zepbound&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "71b879d41afcab6c7132e6d86c7cd558f415efce81a4e9c21e53c50caa851d0e",
-      "bytes": 95143,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tirzepatide+OR+LY3298176+OR+Mounjaro+OR+Zepbound&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "937584ada78d9d106105c4ea323525d20bfb90f6f4e61aded720e8c9db302057",
+      "bytes": 96982,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=UBT251+OR+UBT-251&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "2e1c8e368b72f07342b02cd0c9363fcd2d553467be53aa611fb5c1b454caa8ce",
-      "bytes": 5818,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=UBT251+OR+UBT-251&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "928043aa6d82b83bb64b41be1b91e230d31d47682c617f36068039fb7cb66db9",
+      "bytes": 2694,
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=VK2735+OR+VK-2735&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
-      "sha256": "1b668405052ce36c73d99529be5d82fbe20db05af851e579975f35b97ce595a0",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=VK2735+OR+VK-2735&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
+      "sha256": "584ec0388f4f4c7a1b8fd1b5c136baa0fbd729e58006cb38b96484f58e7a34a1",
       "bytes": 2684,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=XW014&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-03%2C2026-12-01%5D",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=XW014&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-09%2C2026-12-07%5D",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mx4izzj4-gzip\""
+      "etag": "\"0/0.34.1/mx8tbkaw-gzip\""
     }
   ],
   "records": [
@@ -8061,6 +8061,2300 @@
         "title": "ClinicalTrials.gov NCT07967596",
         "sha256": "597982f7da1f347034d272720d56765f68166f84137a2c9880f1acc539c75344",
         "published": "2026-12-01",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT05514535/2026-12-02/109f1b5ac575d705",
+      "period": "2026-12-02",
+      "source": "https://clinicaltrials.gov/study/NCT05514535",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT05514535",
+        "registry_ids": [
+          "NCT05514535"
+        ],
+        "protocol": "NN9535-4801",
+        "secondary_ids": [
+          "U1111-1267-0312",
+          "2021-004392-13"
+        ],
+        "title": "A Research Study to Look Into How Semaglutide, Together With a Lower Dose of Insulin Glargine, Compares to a Higher Dose of Insulin Glargine Alone in People With Type 2 Diabetes (SUSTAIN OPTIMIZE)",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "sponsor": "Novo Nordisk A/S",
+        "indication_ids": [
+          "obesity",
+          "t2d"
+        ],
+        "conditions": [
+          "Diabetes Mellitus, Type 2",
+          "Obesity"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Czechia",
+          "Greece",
+          "Italy",
+          "Portugal",
+          "Puerto Rico",
+          "Romania",
+          "Russia",
+          "Slovakia",
+          "South Africa",
+          "Spain",
+          "Ukraine",
+          "United States"
+        ],
+        "status": "COMPLETED",
+        "first_posted": "2022-08-24",
+        "start": "2022-08-29",
+        "primary_completion": "2025-03-05",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-12-02",
+        "source_id": "85b4e9fced2c028bd56f",
+        "version": "109f1b5ac575d705b2100e71848c7ed47614f47635d412fe4ef6f04f48113b7a"
+      },
+      "provenance": {
+        "id": "85b4e9fced2c028bd56f",
+        "url": "https://clinicaltrials.gov/study/NCT05514535",
+        "title": "ClinicalTrials.gov NCT05514535",
+        "sha256": "109f1b5ac575d705b2100e71848c7ed47614f47635d412fe4ef6f04f48113b7a",
+        "published": "2026-12-02",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06184568/2026-12-02/301bc8cf27611e01",
+      "period": "2026-12-02",
+      "source": "https://clinicaltrials.gov/study/NCT06184568",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06184568",
+        "registry_ids": [
+          "NCT06184568"
+        ],
+        "protocol": "CIBI362A303",
+        "secondary_ids": [],
+        "title": "A Study Comparing IBI362 vs Semaglutide in Chinese Adults With Early Type 2 Diabetes and Obesity",
+        "molecule_ids": [
+          "mazdutide",
+          "semaglutide"
+        ],
+        "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+        "indication_ids": [
+          "obesity",
+          "t2d"
+        ],
+        "conditions": [
+          "Type 2 Diabetes",
+          "Obesity"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "China"
+        ],
+        "status": "COMPLETED",
+        "first_posted": "2023-12-28",
+        "start": "2024-02-29",
+        "primary_completion": "2025-09-17",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-12-02",
+        "source_id": "8e8895b598ebadafc329",
+        "version": "301bc8cf27611e01ce7129fd0f27153d6e491816e71238d35796c078c9e54a92"
+      },
+      "provenance": {
+        "id": "8e8895b598ebadafc329",
+        "url": "https://clinicaltrials.gov/study/NCT06184568",
+        "title": "ClinicalTrials.gov NCT06184568",
+        "sha256": "301bc8cf27611e01ce7129fd0f27153d6e491816e71238d35796c078c9e54a92",
+        "published": "2026-12-02",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06934642/2026-12-02/22911c76e8025762",
+      "period": "2026-12-02",
+      "source": "https://clinicaltrials.gov/study/NCT06934642",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06934642",
+        "registry_ids": [
+          "NCT06934642"
+        ],
+        "protocol": "25-072",
+        "secondary_ids": [],
+        "title": "Effect of Tirzepatide on Markers of MASLD in Patients With Obesity",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "sponsor": "University of New Mexico",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "MASLD",
+          "Obesity"
+        ],
+        "phases": [
+          "EARLY_PHASE1"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-04-18",
+        "start": "2025-06-30",
+        "primary_completion": "2027-01",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-02",
+        "source_id": "96ff9639f08469112f8c",
+        "version": "22911c76e80257624d1d9dcc059b3787259f0515a0b4482451411eed41273f87"
+      },
+      "provenance": {
+        "id": "96ff9639f08469112f8c",
+        "url": "https://clinicaltrials.gov/study/NCT06934642",
+        "title": "ClinicalTrials.gov NCT06934642",
+        "sha256": "22911c76e80257624d1d9dcc059b3787259f0515a0b4482451411eed41273f87",
+        "published": "2026-12-02",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07668388/2026-12-02/bfbc133eeade115e",
+      "period": "2026-12-02",
+      "source": "https://clinicaltrials.gov/study/NCT07668388",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07668388",
+        "registry_ids": [
+          "NCT07668388"
+        ],
+        "protocol": "NN9559-8577",
+        "secondary_ids": [
+          "U1111-1329-7014",
+          "2026-525465-42"
+        ],
+        "title": "A Research Study Comparing How Well Different Doses of the Medicine UBT251 Lower Blood Sugar in People With Type 2 Diabetes",
+        "molecule_ids": [
+          "semaglutide",
+          "ubt251"
+        ],
+        "sponsor": "Novo Nordisk A/S",
+        "indication_ids": [
+          "t2d"
+        ],
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "Australia",
+          "Germany",
+          "Hungary",
+          "Poland",
+          "Romania",
+          "Slovakia",
+          "South Korea",
+          "Spain",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-06-25",
+        "start": "2026-06-22",
+        "primary_completion": "2027-10-04",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-02",
+        "source_id": "aabc8af74060aa101cb7",
+        "version": "bfbc133eeade115e82a25dee1882f10903217a375313b56d66a9a649b78f04d8"
+      },
+      "provenance": {
+        "id": "aabc8af74060aa101cb7",
+        "url": "https://clinicaltrials.gov/study/NCT07668388",
+        "title": "ClinicalTrials.gov NCT07668388",
+        "sha256": "bfbc133eeade115e82a25dee1882f10903217a375313b56d66a9a649b78f04d8",
+        "published": "2026-12-02",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07931573/2026-12-02/c229fbf118be5ba6",
+      "period": "2026-12-02",
+      "source": "https://clinicaltrials.gov/study/NCT07931573",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07931573",
+        "registry_ids": [
+          "NCT07931573"
+        ],
+        "protocol": "NN9489-8035",
+        "secondary_ids": [
+          "U1111-1335-3379",
+          "2026-525472-26"
+        ],
+        "title": "AMBITION 3: A Research Study Investigating How Well Zenagamtide at Higher Dose Levels Lowers Blood Sugar and Body Weight Compared to Semaglutide in People With Type 2 Diabetes Treated With Metformin, SGLT2i, or Both",
+        "molecule_ids": [
+          "amycretin",
+          "semaglutide"
+        ],
+        "sponsor": "Novo Nordisk A/S",
+        "indication_ids": [
+          "t2d"
+        ],
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Brazil",
+          "Bulgaria",
+          "Canada",
+          "Croatia",
+          "Czechia",
+          "Denmark",
+          "Germany",
+          "Greece",
+          "Hungary",
+          "Israel",
+          "Italy",
+          "Poland",
+          "Portugal",
+          "Puerto Rico",
+          "Romania",
+          "Saudi Arabia",
+          "Slovakia",
+          "Spain",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-11-12",
+        "start": "2026-11-10",
+        "primary_completion": "2028-07-04",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-02",
+        "source_id": "80bcfd95ec9b11e7a57c",
+        "version": "c229fbf118be5ba68269b8236a1af12e989922fc43b4b07a30390414d8b40a7a"
+      },
+      "provenance": {
+        "id": "80bcfd95ec9b11e7a57c",
+        "url": "https://clinicaltrials.gov/study/NCT07931573",
+        "title": "ClinicalTrials.gov NCT07931573",
+        "sha256": "c229fbf118be5ba68269b8236a1af12e989922fc43b4b07a30390414d8b40a7a",
+        "published": "2026-12-02",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07969936/2026-12-02/add8dbc1a88fc1bb",
+      "period": "2026-12-02",
+      "source": "https://clinicaltrials.gov/study/NCT07969936",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07969936",
+        "registry_ids": [
+          "NCT07969936"
+        ],
+        "protocol": "GN26CA077",
+        "secondary_ids": [],
+        "title": "Medicine for Women With ANOCA",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "sponsor": "NHS Greater Glasgow and Clyde",
+        "indication_ids": [
+          "cvd"
+        ],
+        "conditions": [
+          "Angina With No Obstructive Coronary Artery Disease"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "United Kingdom"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "first_posted": "2026-12-02",
+        "start": "2027-03-24",
+        "primary_completion": "2029-03-06",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-02",
+        "source_id": "0e8dce235a11351360b6",
+        "version": "add8dbc1a88fc1bbc95a9c20cdf58522fdeb9b57516c7f848f7154d9c36e73e2"
+      },
+      "provenance": {
+        "id": "0e8dce235a11351360b6",
+        "url": "https://clinicaltrials.gov/study/NCT07969936",
+        "title": "ClinicalTrials.gov NCT07969936",
+        "sha256": "add8dbc1a88fc1bbc95a9c20cdf58522fdeb9b57516c7f848f7154d9c36e73e2",
+        "published": "2026-12-02",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT01140893/2026-12-03/3f21ba230e68e242",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT01140893",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT01140893",
+        "registry_ids": [
+          "NCT01140893"
+        ],
+        "protocol": "EudraCT N° 2009-016384-11",
+        "secondary_ids": [],
+        "title": "Effects of Exenatide on Glycemic Control and Weight in Continuous Subcutaneous Insulin Infusion (CSII) Type 2 Treated Patients With Type 2 Diabetes",
+        "molecule_ids": [
+          "exenatide"
+        ],
+        "sponsor": "University Hospital, Caen",
+        "indication_ids": [
+          "t2d"
+        ],
+        "conditions": [
+          "Type 2 Diabetes"
+        ],
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "countries": [
+          "France"
+        ],
+        "status": "COMPLETED",
+        "first_posted": "2010-06-10",
+        "start": "2010-11-24",
+        "primary_completion": "2018-08-06",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-12-03",
+        "source_id": "0892198a340cb4321526",
+        "version": "3f21ba230e68e2425e8a5090a35d95ad6422853d6b8a504bbb814bd9190faa8c"
+      },
+      "provenance": {
+        "id": "0892198a340cb4321526",
+        "url": "https://clinicaltrials.gov/study/NCT01140893",
+        "title": "ClinicalTrials.gov NCT01140893",
+        "sha256": "3f21ba230e68e2425e8a5090a35d95ad6422853d6b8a504bbb814bd9190faa8c",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT05586802/2026-12-03/56d246e4cd50010f",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT05586802",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT05586802",
+        "registry_ids": [
+          "NCT05586802"
+        ],
+        "protocol": "PZ00P3_202151",
+        "secondary_ids": [],
+        "title": "Sex Steroids Balance for Metabolic and Reproductive Health in Klinefelter Syndrome",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "sponsor": "Georgios Papadakis",
+        "indication_ids": [
+          "other"
+        ],
+        "conditions": [
+          "Klinefelter Syndrome"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Switzerland"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2022-10-19",
+        "start": "2023-03-21",
+        "primary_completion": "2027-04-30",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "008440b0e40196e3b4f2",
+        "version": "56d246e4cd50010f216c99bf0b403e6470454a67ec99830a787e87385b9804f5"
+      },
+      "provenance": {
+        "id": "008440b0e40196e3b4f2",
+        "url": "https://clinicaltrials.gov/study/NCT05586802",
+        "title": "ClinicalTrials.gov NCT05586802",
+        "sha256": "56d246e4cd50010f216c99bf0b403e6470454a67ec99830a787e87385b9804f5",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06058585/2026-12-03/d81d86d369bccfd1",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT06058585",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06058585",
+        "registry_ids": [
+          "NCT06058585"
+        ],
+        "protocol": "P01351",
+        "secondary_ids": [
+          "U1111-1324-3113"
+        ],
+        "title": "The Chronic Kidney Disease Adaptive Platform Trial Investigating Various Agents for Therapeutic Effect",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "sponsor": "The George Institute",
+        "indication_ids": [
+          "ckd"
+        ],
+        "conditions": [
+          "Chronic Kidney Diseases"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Australia",
+          "India",
+          "New Zealand",
+          "Spain",
+          "Sri Lanka"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2023-09-28",
+        "start": "2024-09-04",
+        "primary_completion": "2029-12-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "d7c1a6229cc0e2a7bf1a",
+        "version": "d81d86d369bccfd1cd4abb4b3d9a8c69528a60fc21c654eb40d8a21ad0c854ed"
+      },
+      "provenance": {
+        "id": "d7c1a6229cc0e2a7bf1a",
+        "url": "https://clinicaltrials.gov/study/NCT06058585",
+        "title": "ClinicalTrials.gov NCT06058585",
+        "sha256": "d81d86d369bccfd1cd4abb4b3d9a8c69528a60fc21c654eb40d8a21ad0c854ed",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06582875/2026-12-03/c3e70c7e2e50c1a3",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT06582875",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06582875",
+        "registry_ids": [
+          "NCT06582875"
+        ],
+        "protocol": "24-0594",
+        "secondary_ids": [
+          "R01DK138915-01A1"
+        ],
+        "title": "Glucagon-Like Peptide-1 Receptor Agonist in ADPKD",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "sponsor": "University of Colorado, Denver",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "Autosomal Dominant Polycystic Kidney",
+          "Obesity"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2024-09-03",
+        "start": "2025-03-06",
+        "primary_completion": "2029-06-30",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "75858a3757a4c7660c67",
+        "version": "c3e70c7e2e50c1a31987809cffa37c832908ab984de36efe27882064a18cc4ea"
+      },
+      "provenance": {
+        "id": "75858a3757a4c7660c67",
+        "url": "https://clinicaltrials.gov/study/NCT06582875",
+        "title": "ClinicalTrials.gov NCT06582875",
+        "sha256": "c3e70c7e2e50c1a31987809cffa37c832908ab984de36efe27882064a18cc4ea",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07431086/2026-12-03/647229aa3cc00bc8",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT07431086",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07431086",
+        "registry_ids": [
+          "NCT07431086"
+        ],
+        "protocol": "HS-20094-OB-2569",
+        "secondary_ids": [],
+        "title": "Study of Olatorepatide in Adult Participants Living With Overweight or Obesity in the US",
+        "molecule_ids": [
+          "hs20094"
+        ],
+        "sponsor": "Regeneron Pharmaceuticals",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "Overweight or Obesity"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2026-02-24",
+        "start": "2026-03-16",
+        "primary_completion": "2026-12-17",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "a609d144539627f41049",
+        "version": "647229aa3cc00bc883a67362587f4c69a1592e317a0aa3f2a0ee722d81c8e2f9"
+      },
+      "provenance": {
+        "id": "a609d144539627f41049",
+        "url": "https://clinicaltrials.gov/study/NCT07431086",
+        "title": "ClinicalTrials.gov NCT07431086",
+        "sha256": "647229aa3cc00bc883a67362587f4c69a1592e317a0aa3f2a0ee722d81c8e2f9",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07668336/2026-12-03/1f560e309f4a06d6",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT07668336",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07668336",
+        "registry_ids": [
+          "NCT07668336"
+        ],
+        "protocol": "18654",
+        "secondary_ids": [
+          "J2A-MC-GZGY",
+          "2025-524811-35-00"
+        ],
+        "title": "A Study of Orforglipron (LY3502970) Compared With Dulaglutide in Pediatric Participants With Type 2 Diabetes",
+        "molecule_ids": [
+          "dulaglutide",
+          "orforglipron"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "t2d"
+        ],
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Belgium",
+          "Brazil",
+          "India",
+          "Italy",
+          "Japan",
+          "Mexico",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-06-25",
+        "start": "2026-07-08",
+        "primary_completion": "2030-03",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "8146a36342a932dfaec8",
+        "version": "1f560e309f4a06d6ba3d08c21981abde7893c6ea4226dac89e8998010b6f4446"
+      },
+      "provenance": {
+        "id": "8146a36342a932dfaec8",
+        "url": "https://clinicaltrials.gov/study/NCT07668336",
+        "title": "ClinicalTrials.gov NCT07668336",
+        "sha256": "1f560e309f4a06d6ba3d08c21981abde7893c6ea4226dac89e8998010b6f4446",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07790861/2026-12-03/93a930fcde39548d",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT07790861",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07790861",
+        "registry_ids": [
+          "NCT07790861"
+        ],
+        "protocol": "27942",
+        "secondary_ids": [
+          "J2A-GH-GZVC"
+        ],
+        "title": "A Study of Orforglipron (LY3502970) in Chinese Participants With Obesity or Overweight and Weight-Related Health Problems",
+        "molecule_ids": [
+          "orforglipron"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "China"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-08-27",
+        "start": "2026-09-29",
+        "primary_completion": "2028-03",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "e028496533df4ca2e01e",
+        "version": "93a930fcde39548d3fd8338b2379606148db0b14bdb02ba9cde5f719a331ed27"
+      },
+      "provenance": {
+        "id": "e028496533df4ca2e01e",
+        "url": "https://clinicaltrials.gov/study/NCT07790861",
+        "title": "ClinicalTrials.gov NCT07790861",
+        "sha256": "93a930fcde39548d3fd8338b2379606148db0b14bdb02ba9cde5f719a331ed27",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07881432/2026-12-03/5f9dfa9f7b2cb343",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT07881432",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07881432",
+        "registry_ids": [
+          "NCT07881432"
+        ],
+        "protocol": "27836",
+        "secondary_ids": [
+          "2026-526047-34-00",
+          "J7C-MC-YQAA"
+        ],
+        "title": "A Study of EloraTZP in Adult Participants With Obesity Without Type 2 Diabetes",
+        "molecule_ids": [
+          "eloralintide",
+          "tirzepatide"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "Obesity"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "China",
+          "Germany",
+          "India",
+          "Japan",
+          "Puerto Rico",
+          "South Korea",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "first_posted": "2026-10-19",
+        "start": "2026-12",
+        "primary_completion": "2029-10",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "6733bfb6e4e1ea15b06a",
+        "version": "5f9dfa9f7b2cb34348d4225c7cadb3549a59b98a6001d1c3659395b363516e86"
+      },
+      "provenance": {
+        "id": "6733bfb6e4e1ea15b06a",
+        "url": "https://clinicaltrials.gov/study/NCT07881432",
+        "title": "ClinicalTrials.gov NCT07881432",
+        "sha256": "5f9dfa9f7b2cb34348d4225c7cadb3549a59b98a6001d1c3659395b363516e86",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07900633/2026-12-03/53f948efa14dc71a",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT07900633",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07900633",
+        "registry_ids": [
+          "NCT07900633"
+        ],
+        "protocol": "27870",
+        "secondary_ids": [
+          "J3R-MC-YDAS",
+          "2026-525919-14-00"
+        ],
+        "title": "A Study of Eloralintide (LY3841136) in Participants With Obesity or Overweight, Type 2 Diabetes, and Increased Cardiovascular Risk",
+        "molecule_ids": [
+          "eloralintide"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "obesity",
+          "t2d",
+          "cvd"
+        ],
+        "conditions": [
+          "Obesity",
+          "Overweight",
+          "Cardiovascular Diseases",
+          "Diabetes Mellitus, Type 2"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Brazil",
+          "Canada",
+          "China",
+          "Czechia",
+          "France",
+          "Germany",
+          "Hungary",
+          "India",
+          "Italy",
+          "Japan",
+          "Mexico",
+          "Poland",
+          "Puerto Rico",
+          "Romania",
+          "South Korea",
+          "Spain",
+          "Turkey (Türkiye)",
+          "Ukraine",
+          "United States"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "first_posted": "2026-10-28",
+        "start": "2026-12",
+        "primary_completion": "2029-11",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "98dcb3b9a052d5e8892c",
+        "version": "53f948efa14dc71a95080ed3ab799f0f5a2e89ad4ef7e4a4efa27b8faccc9804"
+      },
+      "provenance": {
+        "id": "98dcb3b9a052d5e8892c",
+        "url": "https://clinicaltrials.gov/study/NCT07900633",
+        "title": "ClinicalTrials.gov NCT07900633",
+        "sha256": "53f948efa14dc71a95080ed3ab799f0f5a2e89ad4ef7e4a4efa27b8faccc9804",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07918846/2026-12-03/be212ba07d068c51",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT07918846",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07918846",
+        "registry_ids": [
+          "NCT07918846"
+        ],
+        "protocol": "WC46385",
+        "secondary_ids": [
+          "2026-526958-14-00"
+        ],
+        "title": "A Clinical Study Testing Enicepatide in Participants Living With Overweight or Obesity and Cardiovascular Disease",
+        "molecule_ids": [
+          "ct388"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "obesity",
+          "cvd"
+        ],
+        "conditions": [
+          "Overweight",
+          "Obesity",
+          "Cardiovascular Disease"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "China"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-11-05",
+        "start": "2027-01-06",
+        "primary_completion": "2031-03-20",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "0d74b5ac457106ffbd25",
+        "version": "be212ba07d068c51061ac2f245e89a3147c0054c4a66974be99be3b5277d2405"
+      },
+      "provenance": {
+        "id": "0d74b5ac457106ffbd25",
+        "url": "https://clinicaltrials.gov/study/NCT07918846",
+        "title": "ClinicalTrials.gov NCT07918846",
+        "sha256": "be212ba07d068c51061ac2f245e89a3147c0054c4a66974be99be3b5277d2405",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07921316/2026-12-03/c87cd858dd462c2c",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT07921316",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07921316",
+        "registry_ids": [
+          "NCT07921316"
+        ],
+        "protocol": "20260175",
+        "secondary_ids": [],
+        "title": "Comparing the Extent to Which Maridebart Cafraglutide (AMG 133) is Made Available in the Body When Administered Using Two Subcutaneous Presentations After Multiple Doses",
+        "molecule_ids": [
+          "maritide"
+        ],
+        "sponsor": "Amgen",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "phases": [
+          "PHASE1"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-11-06",
+        "start": "2026-10-30",
+        "primary_completion": "2027-07-25",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "e489e7aabc224b928e6e",
+        "version": "c87cd858dd462c2c4a357cb1501575e151cb5f7a2883949d5054320c98939bb6"
+      },
+      "provenance": {
+        "id": "e489e7aabc224b928e6e",
+        "url": "https://clinicaltrials.gov/study/NCT07921316",
+        "title": "ClinicalTrials.gov NCT07921316",
+        "sha256": "c87cd858dd462c2c4a357cb1501575e151cb5f7a2883949d5054320c98939bb6",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07931599/2026-12-03/dc622e787b6e70a2",
+      "period": "2026-12-03",
+      "source": "https://clinicaltrials.gov/study/NCT07931599",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07931599",
+        "registry_ids": [
+          "NCT07931599"
+        ],
+        "protocol": "NN9489-8449",
+        "secondary_ids": [
+          "U1111-1335-3444",
+          "2026-525474-20"
+        ],
+        "title": "A Research Study Investigating How Well Zenagamtide at Lower Dose Levels Lowers Blood Sugar and Body Weight Compared to Semaglutide at Lower Dose Levels in People With Type 2 Diabetes Treated With Metformin, Sodium-Glucose Cotransporter 2 Inhibitors (SGLT2i), or Both",
+        "molecule_ids": [
+          "amycretin",
+          "semaglutide"
+        ],
+        "sponsor": "Novo Nordisk A/S",
+        "indication_ids": [
+          "t2d"
+        ],
+        "conditions": [
+          "Diabetes Mellitus, Type 2"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Brazil",
+          "Bulgaria",
+          "China",
+          "Croatia",
+          "Hungary",
+          "Japan",
+          "Poland",
+          "Portugal",
+          "Saudi Arabia",
+          "Serbia",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-11-12",
+        "start": "2026-11-10",
+        "primary_completion": "2028-07-24",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-03",
+        "source_id": "943e6c1fa19fee20cbef",
+        "version": "dc622e787b6e70a2be864461f6f8c811772a8dcd76ffddb934c0e39931b97185"
+      },
+      "provenance": {
+        "id": "943e6c1fa19fee20cbef",
+        "url": "https://clinicaltrials.gov/study/NCT07931599",
+        "title": "ClinicalTrials.gov NCT07931599",
+        "sha256": "dc622e787b6e70a2be864461f6f8c811772a8dcd76ffddb934c0e39931b97185",
+        "published": "2026-12-03",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06937086/2026-12-04/4b3834b981bd9d93",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT06937086",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06937086",
+        "registry_ids": [
+          "NCT06937086"
+        ],
+        "protocol": "27280",
+        "secondary_ids": [
+          "2024-520209-38-00",
+          "I6T-MC-AMCD"
+        ],
+        "title": "Mirikizumab Administered at the Same Time as Tirzepatide in Adult Participants With Moderately to Severely Active Ulcerative Colitis and Obesity or Overweight: Phase 3b Study",
+        "molecule_ids": [
+          "mirikizumab",
+          "tirzepatide"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "uc",
+          "obesity"
+        ],
+        "conditions": [
+          "Ulcerative Colitis",
+          "Obesity or Overweight"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "Bulgaria",
+          "Canada",
+          "Czechia",
+          "Denmark",
+          "France",
+          "Germany",
+          "Greece",
+          "Hungary",
+          "Israel",
+          "Italy",
+          "Mexico",
+          "Netherlands",
+          "Poland",
+          "Puerto Rico",
+          "Romania",
+          "Slovakia",
+          "Spain",
+          "Turkey (Türkiye)",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-04-22",
+        "start": "2025-06-26",
+        "primary_completion": "2028-04",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "5b607102d8aa3b79ba3b",
+        "version": "4b3834b981bd9d9305013f4937fb52024582665d852358dc63e916cbd554b69f"
+      },
+      "provenance": {
+        "id": "5b607102d8aa3b79ba3b",
+        "url": "https://clinicaltrials.gov/study/NCT06937086",
+        "title": "ClinicalTrials.gov NCT06937086",
+        "sha256": "4b3834b981bd9d9305013f4937fb52024582665d852358dc63e916cbd554b69f",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06937099/2026-12-04/714501eab0b1ba1a",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT06937099",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06937099",
+        "registry_ids": [
+          "NCT06937099"
+        ],
+        "protocol": "27281",
+        "secondary_ids": [
+          "2024-520210-21-00",
+          "I6T-MC-AMCE"
+        ],
+        "title": "Mirikizumab and Tirzepatide Administered in Adult Participants With Moderately to Severely Active Crohn's Disease and Obesity or Overweight",
+        "molecule_ids": [
+          "mirikizumab",
+          "tirzepatide"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "crohns",
+          "obesity"
+        ],
+        "conditions": [
+          "Crohn's Disease",
+          "Obesity or Overweight"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "Bulgaria",
+          "Canada",
+          "Czechia",
+          "Denmark",
+          "France",
+          "Germany",
+          "Greece",
+          "Hungary",
+          "Israel",
+          "Italy",
+          "Mexico",
+          "Netherlands",
+          "Poland",
+          "Puerto Rico",
+          "Romania",
+          "Slovakia",
+          "Spain",
+          "Turkey (Türkiye)",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-04-22",
+        "start": "2025-06-26",
+        "primary_completion": "2028-05",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "71d8dd8c45466aabbc46",
+        "version": "714501eab0b1ba1a180b47e5af2686aa6104e0ed323cdc9b7d48eb3ed60ef9cd"
+      },
+      "provenance": {
+        "id": "71d8dd8c45466aabbc46",
+        "url": "https://clinicaltrials.gov/study/NCT06937099",
+        "title": "ClinicalTrials.gov NCT06937099",
+        "sha256": "714501eab0b1ba1a180b47e5af2686aa6104e0ed323cdc9b7d48eb3ed60ef9cd",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06965413/2026-12-04/75e652af2d9207d8",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT06965413",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06965413",
+        "registry_ids": [
+          "NCT06965413"
+        ],
+        "protocol": "BC45538",
+        "secondary_ids": [
+          "2024-519561-22-00"
+        ],
+        "title": "A Study to Assess Efficacy, Safety, Tolerability, Pharmacokinetics (PK) and Pharmacodynamics (PD) of RO7204239 in Combination With Tirzepatide in Participants With Obesity or Overweight With At Least One Weight-related Comorbidity",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "Obesity",
+          "Overweight",
+          "Overweight With One Weight Related Comorbidity"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "Poland",
+          "Spain",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2025-05-11",
+        "start": "2025-05-05",
+        "primary_completion": "2026-09-03",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-12-04",
+        "source_id": "b93747380c9b55fdcaba",
+        "version": "75e652af2d9207d8df98291086c0a8bcbf8342fb6a6eaaf6b2d7e85a696e4d75"
+      },
+      "provenance": {
+        "id": "b93747380c9b55fdcaba",
+        "url": "https://clinicaltrials.gov/study/NCT06965413",
+        "title": "ClinicalTrials.gov NCT06965413",
+        "sha256": "75e652af2d9207d8df98291086c0a8bcbf8342fb6a6eaaf6b2d7e85a696e4d75",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07202884/2026-12-04/d760de249f9034f9",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07202884",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07202884",
+        "registry_ids": [
+          "NCT07202884"
+        ],
+        "protocol": "27672",
+        "secondary_ids": [
+          "2025-522514-23-00",
+          "J2A-MC-GZPS",
+          "J2A-MC-GZS1",
+          "J2A-MC-GZS2"
+        ],
+        "title": "A Study of Orforglipron in Female Participants With Stress Urinary Incontinence Who Have Obesity or Overweight",
+        "molecule_ids": [
+          "orforglipron"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "other"
+        ],
+        "conditions": [
+          "Urinary Incontinence,Stress"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Canada",
+          "China",
+          "Czechia",
+          "Japan",
+          "Mexico",
+          "Poland",
+          "Romania",
+          "South Korea",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-10-02",
+        "start": "2025-09-30",
+        "primary_completion": "2028-03",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "20983fb2d8209fd88d56",
+        "version": "d760de249f9034f946bc09ba9ff76f3aa2c247b5d363e7f38c663052c12446bf"
+      },
+      "provenance": {
+        "id": "20983fb2d8209fd88d56",
+        "url": "https://clinicaltrials.gov/study/NCT07202884",
+        "title": "ClinicalTrials.gov NCT07202884",
+        "sha256": "d760de249f9034f946bc09ba9ff76f3aa2c247b5d363e7f38c663052c12446bf",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07241390/2026-12-04/a3ffaeecca31c549",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07241390",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07241390",
+        "registry_ids": [
+          "NCT07241390"
+        ],
+        "protocol": "27771",
+        "secondary_ids": [
+          "J2A-MC-GZPW",
+          "2025-523123-22-00"
+        ],
+        "title": "A Study of Orforglipron (LY3502970) on Cardiovascular Outcomes in Adults With Atherosclerotic Cardiovascular Disease and/or Chronic Kidney Disease (ATTAIN-Outcomes)",
+        "molecule_ids": [
+          "orforglipron"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "cvd",
+          "ckd"
+        ],
+        "conditions": [
+          "Atherosclerosis Cardiovascular Disease",
+          "Chronic Kidney Disease"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Austria",
+          "Belgium",
+          "Brazil",
+          "Bulgaria",
+          "Canada",
+          "China",
+          "Colombia",
+          "Czechia",
+          "Estonia",
+          "France",
+          "Germany",
+          "Greece",
+          "Hungary",
+          "India",
+          "Israel",
+          "Italy",
+          "Japan",
+          "Lithuania",
+          "Malaysia",
+          "Mexico",
+          "Netherlands",
+          "New Zealand",
+          "Philippines",
+          "Poland",
+          "Romania",
+          "Serbia",
+          "Slovakia",
+          "South Africa",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "Thailand",
+          "Tunisia",
+          "Turkey (Türkiye)",
+          "Ukraine",
+          "United Kingdom"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-11-21",
+        "start": "2025-12-01",
+        "primary_completion": "2031-08",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "f83a17c5d4c51ad7512a",
+        "version": "a3ffaeecca31c549ff508b47ecb49d01890b6f65a4f7ef05a495118fa265c614"
+      },
+      "provenance": {
+        "id": "f83a17c5d4c51ad7512a",
+        "url": "https://clinicaltrials.gov/study/NCT07241390",
+        "title": "ClinicalTrials.gov NCT07241390",
+        "sha256": "a3ffaeecca31c549ff508b47ecb49d01890b6f65a4f7ef05a495118fa265c614",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07282600/2026-12-04/0ec3fab3e80d7894",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07282600",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07282600",
+        "registry_ids": [
+          "NCT07282600"
+        ],
+        "protocol": "27741",
+        "secondary_ids": [
+          "J3R-MC-YDAF",
+          "2025-523658-15-00"
+        ],
+        "title": "A Study of Eloralintide (LY3841136) in Participants With Obesity or Overweight, and Type 2 Diabetes",
+        "molecule_ids": [
+          "eloralintide"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "Overweight",
+          "Obesity"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "China",
+          "Czechia",
+          "Germany",
+          "India",
+          "Japan",
+          "Poland",
+          "Puerto Rico",
+          "Slovakia",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-12-15",
+        "start": "2025-12-15",
+        "primary_completion": "2028-03",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "5ceaf3bc7b4a5c23ced3",
+        "version": "0ec3fab3e80d78947c25960380d73ce190ee22de8d8b342ec7452e7d94779617"
+      },
+      "provenance": {
+        "id": "5ceaf3bc7b4a5c23ced3",
+        "url": "https://clinicaltrials.gov/study/NCT07282600",
+        "title": "ClinicalTrials.gov NCT07282600",
+        "sha256": "0ec3fab3e80d78947c25960380d73ce190ee22de8d8b342ec7452e7d94779617",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07321886/2026-12-04/bbfc8050186a2691",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07321886",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07321886",
+        "registry_ids": [
+          "NCT07321886"
+        ],
+        "protocol": "27742",
+        "secondary_ids": [
+          "J3R-MC-YDAG",
+          "2025-523657-34-00"
+        ],
+        "title": "A Study of Eloralintide (LY3841136) in Participants With Obesity, or Overweight Without Type 2 Diabetes",
+        "molecule_ids": [
+          "eloralintide"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Belgium",
+          "Brazil",
+          "Canada",
+          "China",
+          "Germany",
+          "India",
+          "Japan",
+          "Poland",
+          "Puerto Rico",
+          "South Korea",
+          "Taiwan",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-01-07",
+        "start": "2026-02-06",
+        "primary_completion": "2028-03",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "5d0dde636b797218733c",
+        "version": "bbfc8050186a2691a5d228a4ac791c9aead2ba22069bc7251685cfbe7512e32b"
+      },
+      "provenance": {
+        "id": "5d0dde636b797218733c",
+        "url": "https://clinicaltrials.gov/study/NCT07321886",
+        "title": "ClinicalTrials.gov NCT07321886",
+        "sha256": "bbfc8050186a2691a5d228a4ac791c9aead2ba22069bc7251685cfbe7512e32b",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07353931/2026-12-04/39668a116e40d9c6",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07353931",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07353931",
+        "registry_ids": [
+          "NCT07353931"
+        ],
+        "protocol": "27761",
+        "secondary_ids": [
+          "2025-523768-19-00",
+          "J3R-MC-YDAN",
+          "J3R-MC-YOA1",
+          "J3R-MC-YOA2"
+        ],
+        "title": "Efficacy and Safety of Eloralintide (LY3841136) in Participants With Osteoarthritis Knee Pain and Obesity or Overweight",
+        "molecule_ids": [
+          "eloralintide"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "Osteoarthritis",
+          "Overweight or Obesity"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Belgium",
+          "Canada",
+          "China",
+          "Czechia",
+          "Denmark",
+          "Germany",
+          "Japan",
+          "Puerto Rico",
+          "South Korea",
+          "Taiwan",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-01-21",
+        "start": "2026-02-09",
+        "primary_completion": "2028-03",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "0d9235255f9ce7280701",
+        "version": "39668a116e40d9c618bf18c3b488ea06437a63d7fdc48d52894686f156945831"
+      },
+      "provenance": {
+        "id": "0d9235255f9ce7280701",
+        "url": "https://clinicaltrials.gov/study/NCT07353931",
+        "title": "ClinicalTrials.gov NCT07353931",
+        "sha256": "39668a116e40d9c618bf18c3b488ea06437a63d7fdc48d52894686f156945831",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07392190/2026-12-04/350957d82ab741b0",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07392190",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07392190",
+        "registry_ids": [
+          "NCT07392190"
+        ],
+        "protocol": "27743",
+        "secondary_ids": [
+          "J3R-MC-YDAL",
+          "2025-523659-73-00"
+        ],
+        "title": "A Study of Eloralintide (LY3841136) in Participants With Persistent Obesity Who Are Treated With a Weekly Incretin",
+        "molecule_ids": [
+          "eloralintide"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "Overweight",
+          "Obesity"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Australia",
+          "Belgium",
+          "Brazil",
+          "China",
+          "Czechia",
+          "India",
+          "Israel",
+          "Japan",
+          "Mexico",
+          "Puerto Rico",
+          "Romania",
+          "Spain",
+          "Taiwan",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-02-06",
+        "start": "2026-02-10",
+        "primary_completion": "2028-06",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "b6ddf28d5bb55713f505",
+        "version": "350957d82ab741b06623948205d705f637700ce7ac8846001f9ae292c334d8e2"
+      },
+      "provenance": {
+        "id": "b6ddf28d5bb55713f505",
+        "url": "https://clinicaltrials.gov/study/NCT07392190",
+        "title": "ClinicalTrials.gov NCT07392190",
+        "sha256": "350957d82ab741b06623948205d705f637700ce7ac8846001f9ae292c334d8e2",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07497880/2026-12-04/d218dba1ea7ab931",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07497880",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07497880",
+        "registry_ids": [
+          "NCT07497880"
+        ],
+        "protocol": "K7535-2101",
+        "secondary_ids": [],
+        "title": "Efficacy and Safety of Oral Safiglipron in Adult Participants Living With Obesity or Overweight With at Least 1 Weight-Related Comorbidity",
+        "molecule_ids": [
+          "hrs7535"
+        ],
+        "sponsor": "Kailera",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "Obesity",
+          "Overweight"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "Australia",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2026-03-27",
+        "start": "2026-04-06",
+        "primary_completion": "2027-07-07",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "47ce292dbd9fd54b0e95",
+        "version": "d218dba1ea7ab93113236226cdf75f422c8af66b0bf8a0eb863d930bf9c0c9fa"
+      },
+      "provenance": {
+        "id": "47ce292dbd9fd54b0e95",
+        "url": "https://clinicaltrials.gov/study/NCT07497880",
+        "title": "ClinicalTrials.gov NCT07497880",
+        "sha256": "d218dba1ea7ab93113236226cdf75f422c8af66b0bf8a0eb863d930bf9c0c9fa",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07589686/2026-12-04/f1398d5ba04e4d4d",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07589686",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07589686",
+        "registry_ids": [
+          "NCT07589686"
+        ],
+        "protocol": "CC46372",
+        "secondary_ids": [],
+        "title": "A Dose-Finding Study of Petrelintide With Enicepatide (RO7795068) in Adults With Obesity or Overweight",
+        "molecule_ids": [
+          "ct388",
+          "petrelintide"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "Obesity or Overweight"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-05-15",
+        "start": "2026-11-30",
+        "primary_completion": "2027-11-12",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "1ab75a3992ac2482e960",
+        "version": "f1398d5ba04e4d4d1125095e28f91a26ca43c408bc59e21999e93d420aefbe84"
+      },
+      "provenance": {
+        "id": "1ab75a3992ac2482e960",
+        "url": "https://clinicaltrials.gov/study/NCT07589686",
+        "title": "ClinicalTrials.gov NCT07589686",
+        "sha256": "f1398d5ba04e4d4d1125095e28f91a26ca43c408bc59e21999e93d420aefbe84",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07670416/2026-12-04/10be7e628d0c68e4",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07670416",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07670416",
+        "registry_ids": [
+          "NCT07670416"
+        ],
+        "protocol": "YC46401",
+        "secondary_ids": [],
+        "title": "A Study to Evaluate the Effects of Enicepatide in Participants With Obesity or Overweight, With or Without Type 2 Diabetes",
+        "molecule_ids": [
+          "ct388"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "obesity",
+          "t2d"
+        ],
+        "conditions": [
+          "Obesity",
+          "Overweight",
+          "Type 2 Diabetes Mellitus (T2DM)"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "China"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-06-26",
+        "start": "2026-07-03",
+        "primary_completion": "2028-02-24",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "52a197924eddaeb19ac1",
+        "version": "10be7e628d0c68e4464c96237023d6aa9023996e7742314c8e1771da4b9f670b"
+      },
+      "provenance": {
+        "id": "52a197924eddaeb19ac1",
+        "url": "https://clinicaltrials.gov/study/NCT07670416",
+        "title": "ClinicalTrials.gov NCT07670416",
+        "sha256": "10be7e628d0c68e4464c96237023d6aa9023996e7742314c8e1771da4b9f670b",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07794579/2026-12-04/27fcb9dab9c9ccef",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07794579",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07794579",
+        "registry_ids": [
+          "NCT07794579"
+        ],
+        "protocol": "27823",
+        "secondary_ids": [
+          "J2A-MC-GZVA",
+          "2026-526175-35-00"
+        ],
+        "title": "A Study of Orforglipron in Participants With Overweight at Risk of Development of Obesity-Related Complications or Progression to Class 1 Obesity",
+        "molecule_ids": [
+          "orforglipron"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "Overweight",
+          "Prediabetic State",
+          "Prehypertension",
+          "Obesity, Abdominal"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "China",
+          "Czechia",
+          "Germany",
+          "India",
+          "Japan",
+          "Mexico",
+          "Puerto Rico",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-08-31",
+        "start": "2026-08-26",
+        "primary_completion": "2029-08",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "ef7c7a56dcf80e872834",
+        "version": "27fcb9dab9c9ccef22ddbd4813f2d51c3affcf1e90f7e11e7047a49f78a123c7"
+      },
+      "provenance": {
+        "id": "ef7c7a56dcf80e872834",
+        "url": "https://clinicaltrials.gov/study/NCT07794579",
+        "title": "ClinicalTrials.gov NCT07794579",
+        "sha256": "27fcb9dab9c9ccef22ddbd4813f2d51c3affcf1e90f7e11e7047a49f78a123c7",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07817875/2026-12-04/cb47b1c9a9ffcf5c",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07817875",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07817875",
+        "registry_ids": [
+          "NCT07817875"
+        ],
+        "protocol": "27090",
+        "secondary_ids": [
+          "J4M-MC-PW02",
+          "J4M-MC-PWMP Master Protocol",
+          "2025-522020-27-00"
+        ],
+        "title": "Efficacy, Safety, and Pharmacokinetics of Tirzepatide (LY3298176) Once Weekly Versus Placebo in Pediatric Participants 6 to Less Than 12 Years of Age Who Have Obesity (ADVANCE-SURMOUNT-KIDS)",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "Obesity"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Belgium",
+          "Israel",
+          "Italy",
+          "Mexico",
+          "Poland",
+          "Portugal",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-09-14",
+        "start": "2026-09-25",
+        "primary_completion": "2029-12",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "d01e4e31aeceef196a11",
+        "version": "cb47b1c9a9ffcf5cfca6a59efff30bc4ef14f569c5bc484d4708c961a22ed655"
+      },
+      "provenance": {
+        "id": "d01e4e31aeceef196a11",
+        "url": "https://clinicaltrials.gov/study/NCT07817875",
+        "title": "ClinicalTrials.gov NCT07817875",
+        "sha256": "cb47b1c9a9ffcf5cfca6a59efff30bc4ef14f569c5bc484d4708c961a22ed655",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07843485/2026-12-04/e036df46023b566d",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07843485",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07843485",
+        "registry_ids": [
+          "NCT07843485"
+        ],
+        "protocol": "CC46369",
+        "secondary_ids": [
+          "2026-526189-25-00"
+        ],
+        "title": "A Phase III Study to Evaluate the Efficacy and Safety of Petrelintide in Participants With Overweight or Obesity and Type 2 Diabetes",
+        "molecule_ids": [
+          "petrelintide"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "obesity",
+          "t2d"
+        ],
+        "conditions": [
+          "Obesity or Overweight",
+          "Type 2 Diabetes"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Brazil",
+          "Canada",
+          "Czechia",
+          "Germany",
+          "Hungary",
+          "Poland",
+          "South Korea",
+          "Spain",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-09-28",
+        "start": "2026-10-09",
+        "primary_completion": "2028-10-20",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "b85df51a00db26ef66df",
+        "version": "e036df46023b566d398113ee21e65e81447a39b6af69552c5fd9df85415f2d62"
+      },
+      "provenance": {
+        "id": "b85df51a00db26ef66df",
+        "url": "https://clinicaltrials.gov/study/NCT07843485",
+        "title": "ClinicalTrials.gov NCT07843485",
+        "sha256": "e036df46023b566d398113ee21e65e81447a39b6af69552c5fd9df85415f2d62",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07843498/2026-12-04/9028705cfb0f98ac",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07843498",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07843498",
+        "registry_ids": [
+          "NCT07843498"
+        ],
+        "protocol": "CC46368",
+        "secondary_ids": [
+          "2026-526188-39-00"
+        ],
+        "title": "A Phase III Study to Evaluate the Efficacy and Safety of Petrelintide in Participants With Overweight or Obesity",
+        "molecule_ids": [
+          "petrelintide"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "obesity"
+        ],
+        "conditions": [
+          "Obesity or Overweight"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Australia",
+          "Canada",
+          "Denmark",
+          "France",
+          "Germany",
+          "Hungary",
+          "Ireland",
+          "Italy",
+          "Poland",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "Thailand",
+          "Turkey (Türkiye)",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-09-28",
+        "start": "2026-09-30",
+        "primary_completion": "2028-12-21",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "0157b6679538711c2dc6",
+        "version": "9028705cfb0f98ac7f39a54655fcc8ebee31e4c8cf48c8165ae01468ebc0973a"
+      },
+      "provenance": {
+        "id": "0157b6679538711c2dc6",
+        "url": "https://clinicaltrials.gov/study/NCT07843498",
+        "title": "ClinicalTrials.gov NCT07843498",
+        "sha256": "9028705cfb0f98ac7f39a54655fcc8ebee31e4c8cf48c8165ae01468ebc0973a",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07881458/2026-12-04/8b93ca35560a014f",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07881458",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07881458",
+        "registry_ids": [
+          "NCT07881458"
+        ],
+        "protocol": "27837",
+        "secondary_ids": [
+          "J7C-MC-YQAB",
+          "2026-527230-31-00"
+        ],
+        "title": "A Study of EloraTZP in Adult Participants With Obesity or Overweight and Type 2 Diabetes",
+        "molecule_ids": [
+          "tirzepatide"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "obesity",
+          "t2d"
+        ],
+        "conditions": [
+          "Obesity",
+          "Overweight",
+          "Diabetes Mellitus, Type 2"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Brazil",
+          "China",
+          "Germany",
+          "Japan",
+          "Puerto Rico",
+          "Romania",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-10-19",
+        "start": "2026-10-16",
+        "primary_completion": "2029-10",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "26a195b9faf941d44edc",
+        "version": "8b93ca35560a014f2693548786cdd3a9331132c8dfb77f5df5b4305acbde7390"
+      },
+      "provenance": {
+        "id": "26a195b9faf941d44edc",
+        "url": "https://clinicaltrials.gov/study/NCT07881458",
+        "title": "ClinicalTrials.gov NCT07881458",
+        "sha256": "8b93ca35560a014f2693548786cdd3a9331132c8dfb77f5df5b4305acbde7390",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07889648/2026-12-04/1cdd2e1af42191c9",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07889648",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07889648",
+        "registry_ids": [
+          "NCT07889648"
+        ],
+        "protocol": "WC45975",
+        "secondary_ids": [
+          "2026-526948-13-00"
+        ],
+        "title": "A Clinical Study to Evaluate the Effects of Enicepatide Versus Tirzepatide in Participants With Type 2 Diabetes and Inadequate Blood Sugar Control on Oral Glucose-Lowering Medications",
+        "molecule_ids": [
+          "ct388",
+          "tirzepatide"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "t2d"
+        ],
+        "conditions": [
+          "Type 2 Diabetes Mellitus"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Canada",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-10-22",
+        "start": "2026-12-01",
+        "primary_completion": "2029-04-02",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "3659e1836f447085e81c",
+        "version": "1cdd2e1af42191c96fb69b7d5998e0c82bf7b0a24e391d5ad11ae8055b7f76ce"
+      },
+      "provenance": {
+        "id": "3659e1836f447085e81c",
+        "url": "https://clinicaltrials.gov/study/NCT07889648",
+        "title": "ClinicalTrials.gov NCT07889648",
+        "sha256": "1cdd2e1af42191c96fb69b7d5998e0c82bf7b0a24e391d5ad11ae8055b7f76ce",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07946068/2026-12-04/5123b0c9e8a54184",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07946068",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07946068",
+        "registry_ids": [
+          "NCT07946068"
+        ],
+        "protocol": "GSBR-1290-21",
+        "secondary_ids": [],
+        "title": "Aleniglipron Renal Impairment Study",
+        "molecule_ids": [
+          "aleniglipron"
+        ],
+        "sponsor": "Gasherbrum Bio, Inc., a wholly owned subsidiary of Structure Therapeutics",
+        "indication_ids": [
+          "ckd"
+        ],
+        "conditions": [
+          "Renal Impairment",
+          "Severe Renal Impairment"
+        ],
+        "phases": [
+          "PHASE1"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-11-18",
+        "start": "2026-12",
+        "primary_completion": "2027-03",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "b37ef571b0c0c3280477",
+        "version": "5123b0c9e8a54184e4b634e95edec8e6e9e1feb9a735f3566bdecdb9de00a790"
+      },
+      "provenance": {
+        "id": "b37ef571b0c0c3280477",
+        "url": "https://clinicaltrials.gov/study/NCT07946068",
+        "title": "ClinicalTrials.gov NCT07946068",
+        "sha256": "5123b0c9e8a54184e4b634e95edec8e6e9e1feb9a735f3566bdecdb9de00a790",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07958028/2026-12-04/2ca767d3ca7d8a0c",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07958028",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07958028",
+        "registry_ids": [
+          "NCT07958028"
+        ],
+        "protocol": "26-0003",
+        "secondary_ids": [
+          "U1111-1345-3309"
+        ],
+        "title": "RECOVER-TLC Semaglutide Treatment Trial",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "sponsor": "National Institute of Allergy and Infectious Diseases (NIAID)",
+        "indication_ids": [
+          "other"
+        ],
+        "conditions": [
+          "COVID-19"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "first_posted": "2026-11-25",
+        "start": "2026-12-28",
+        "primary_completion": "2028-11-08",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "b420606edc6c658d2d94",
+        "version": "2ca767d3ca7d8a0cfac5434663cd27018a6687daa8d04443fef31b8e9c8387e5"
+      },
+      "provenance": {
+        "id": "b420606edc6c658d2d94",
+        "url": "https://clinicaltrials.gov/study/NCT07958028",
+        "title": "ClinicalTrials.gov NCT07958028",
+        "sha256": "2ca767d3ca7d8a0cfac5434663cd27018a6687daa8d04443fef31b8e9c8387e5",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07975344/2026-12-04/9b13fd460001aaff",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07975344",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07975344",
+        "registry_ids": [
+          "NCT07975344"
+        ],
+        "protocol": "CIBI3042B102",
+        "secondary_ids": [],
+        "title": "IBI3042 Study in Type 2 Diabetes Mellitus Participants",
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+        "indication_ids": [
+          "other"
+        ],
+        "conditions": [
+          "Diabetes Mellitus (Type 2)"
+        ],
+        "phases": [
+          "PHASE1"
+        ],
+        "countries": [
+          "China"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "first_posted": "2026-12-04",
+        "start": "2026-12-11",
+        "primary_completion": "2027-03-08",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "86d91522fb38f3511eba",
+        "version": "9b13fd460001aaffbbf9eefc2846a3d7194caed2c7769500c49b875f666455aa"
+      },
+      "provenance": {
+        "id": "86d91522fb38f3511eba",
+        "url": "https://clinicaltrials.gov/study/NCT07975344",
+        "title": "ClinicalTrials.gov NCT07975344",
+        "sha256": "9b13fd460001aaffbbf9eefc2846a3d7194caed2c7769500c49b875f666455aa",
+        "published": "2026-12-04",
         "kind": "registry",
         "locator": "protocolSection (selected fields)"
       }
