@@ -1,0 +1,1973 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-11",
+  "sources": {
+    "step1": {
+      "title": "STEP 1 · NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa2032183"
+    },
+    "step-extension": {
+      "title": "STEP 1 延长期 · Diabetes, Obesity and Metabolism",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35441470/"
+    },
+    "select": {
+      "title": "SELECT · NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa2307563"
+    },
+    "kn189": {
+      "title": "KEYNOTE-189 五年随访 · JCO",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082311/"
+    },
+    "recist": {
+      "title": "RECIST 1.1 · EJC",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19097774/"
+    },
+    "fda-onc": {
+      "title": "FDA · 肿瘤临床终点指南",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-trial-endpoints-approval-cancer-drugs-and-biologics"
+    },
+    "headsup": {
+      "title": "Heads Up 更正 · JAMA Dermatology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38353964/"
+    },
+    "headsup-eu": {
+      "title": "Heads Up · 欧盟试验登记",
+      "url": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2018-002264-57/results"
+    },
+    "eclipse": {
+      "title": "ECLIPSE · Lancet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31402114/"
+    },
+    "unifi": {
+      "title": "UNIFI · NEJM",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31553833/"
+    },
+    "advance": {
+      "title": "ADVANCE 与 MOTIVATE · Lancet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35644154/"
+    },
+    "nav": {
+      "title": "NAVIGATOR · NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa2034975"
+    },
+    "boreas": {
+      "title": "BOREAS · NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa2303951"
+    },
+    "adapt": {
+      "title": "ADAPT · Lancet Neurology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34146511/"
+    },
+    "origin": {
+      "title": "ORIGIN 3 · NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa2510198"
+    },
+    "bliss52": {
+      "title": "BLISS-52 · Lancet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21296403/"
+    },
+    "doris": {
+      "title": "DORIS 2021 缓解标准 · Annals of the Rheumatic Diseases",
+      "url": "https://doi.org/10.1136/annrheumdis-2021-221669"
+    },
+    "blissln": {
+      "title": "BLISS-LN · NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa2001180"
+    },
+    "adhere": {
+      "title": "ADHERE · Lancet Neurology",
+      "url": "https://doi.org/10.1016/S1474-4422(24)00225-0"
+    },
+    "itp": {
+      "title": "ADVANCE IV · Lancet",
+      "url": "https://doi.org/10.1016/S0140-6736(23)01431-5"
+    },
+    "castle": {
+      "title": "CASTLE · Nature Medicine",
+      "url": "https://doi.org/10.1038/s41591-025-04185-6"
+    },
+    "astct": {
+      "title": "ASTCT CRS/ICANS 分级共识",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30592986/"
+    },
+    "clarity": {
+      "title": "CLARITY AD · NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa2212948"
+    },
+    "tb2": {
+      "title": "TRAILBLAZER-ALZ 2 · JAMA",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10352931/"
+    },
+    "a4": {
+      "title": "A4 · NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa2305032"
+    },
+    "fda-ad": {
+      "title": "FDA · 早期阿尔茨海默病开发指南",
+      "url": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-issues-guidance-regarding-drug-development-early-alzheimers-disease"
+    },
+    "centiloid": {
+      "title": "Centiloid 定标原始论文",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25443857/"
+    },
+    "dailymed-leq": {
+      "title": "FDA 说明书 · Leqembi",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9d1ff786-e577-410a-a273-c4d7d0e4e975"
+    },
+    "kn355": {
+      "title": "KEYNOTE-355",
+      "url": "https://doi.org/10.1056/NEJMoa2202809"
+    },
+    "ev302": {
+      "title": "EV-302",
+      "url": "https://doi.org/10.1056/NEJMoa2312117"
+    },
+    "imp133": {
+      "title": "IMpower133",
+      "url": "https://doi.org/10.1056/NEJMoa1809064"
+    }
+  },
+  "disease_endpoint_profiles": {
+    "glp1": {
+      "name": "GLP-1 · 肥胖与代谢",
+      "goal": "评估体重、代谢和长期临床结局，并衡量停药后的维持效果。",
+      "core": [
+        "weight",
+        "weight5",
+        "hba1c"
+      ],
+      "metrics": [
+        "weight",
+        "weight5",
+        "weight10",
+        "weight15",
+        "weight20",
+        "hba1c",
+        "mace",
+        "regain"
+      ],
+      "benchmark": "STEP 1 · 第 68 周，司美格鲁肽组与安慰剂组平均体重变化为 −14.9% 与 −2.4%。",
+      "safety": "胃肠道不良反应、因不良事件停药、严重不良事件。",
+      "pitfall": "应答比例与组均降幅分别读。疗效估计和治疗策略估计处理停药与救援的方式不同。",
+      "source": "step1"
+    },
+    "oncology": {
+      "name": "肿瘤 · NSCLC / TNBC / UC / SCLC",
+      "goal": "比较同癌种、治疗线数和人群下的生存、进展和缓解。",
+      "core": [
+        "os",
+        "pfs",
+        "hr"
+      ],
+      "metrics": [
+        "os",
+        "pfs",
+        "efs",
+        "dfs",
+        "orr",
+        "cr",
+        "dor",
+        "dcr",
+        "hr",
+        "km",
+        "itt"
+      ],
+      "benchmark": "KEYNOTE-189 五年更新 · 帕博利珠单抗联合化疗与安慰剂联合化疗的 5 年 OS 为 19.4% 与 11.3%。",
+      "safety": "≥3 级不良事件、严重不良事件、停药和机制特异风险。",
+      "pitfall": "HR 不能换算为中位生存时间差，也不是某个时点的生存率差。PD-L1、治疗线数和对照方案影响读法。",
+      "source": "kn189"
+    },
+    "ad": {
+      "name": "AD · 特应性皮炎",
+      "goal": "控制皮损与瘙痒并改善生活质量。",
+      "core": [
+        "easi75",
+        "iga",
+        "ppnrs"
+      ],
+      "metrics": [
+        "easi",
+        "easi75",
+        "easi90",
+        "easi100",
+        "iga",
+        "ppnrs",
+        "dlqi"
+      ],
+      "benchmark": "Heads Up 更正主分析 · 第 16 周，upadacitinib 30 mg 每日组 EASI-75 为 72.4%，dupilumab 300 mg 每两周组为 62.6%。",
+      "safety": "严重感染、疱疹、结膜炎及因不良事件停药，按机制和试验窗口比较。",
+      "pitfall": "EASI-75 为达到皮损评分改善阈值的人数比例，组均评分另列。Heads Up 为主动对照。",
+      "source": "headsup"
+    },
+    "pso": {
+      "name": "PsO · 银屑病",
+      "goal": "比较皮损清除程度、起效和长期维持。",
+      "core": [
+        "pasi90",
+        "pasi100",
+        "spga"
+      ],
+      "metrics": [
+        "pasi",
+        "pasi75",
+        "pasi90",
+        "pasi100",
+        "spga",
+        "skin-followup"
+      ],
+      "benchmark": "ECLIPSE · 第 48 周，guselkumab 与 secukinumab 的 PASI-90 分别为 84.5% 与 70.0%。",
+      "safety": "感染、念珠菌感染和因不良事件停药。",
+      "pitfall": "初始随机人群与维持期再随机人群的应答率分母不同。",
+      "source": "eclipse"
+    },
+    "uc": {
+      "name": "UC · 溃疡性结肠炎",
+      "goal": "诱导缓解，维持无激素控制并改善黏膜炎症。",
+      "core": [
+        "mayo",
+        "uc-remission",
+        "endo-uc"
+      ],
+      "metrics": [
+        "mayo",
+        "uc-remission",
+        "endo-uc",
+        "steroid-free"
+      ],
+      "benchmark": "UNIFI · 第 8 周，静脉 ustekinumab 130 mg 组临床缓解 15.6%，安慰剂 5.3%。",
+      "safety": "严重感染、停药及药物机制相关事件。",
+      "pitfall": "完整 Mayo、改良 Mayo 和内镜或组织学复合终点需分别比较。",
+      "source": "unifi"
+    },
+    "crohns": {
+      "name": "CD · 克罗恩病",
+      "goal": "同时衡量症状缓解和客观炎症改善。",
+      "core": [
+        "cdai",
+        "sescd",
+        "endo-cd"
+      ],
+      "metrics": [
+        "cdai",
+        "pro2",
+        "sescd",
+        "endo-cd",
+        "steroid-free"
+      ],
+      "benchmark": "ADVANCE · 第 12 周，risankizumab 600 mg 组 CDAI 缓解 45%，安慰剂 25%。",
+      "safety": "严重感染、停药及肝脏安全性。",
+      "pitfall": "症状改善与内镜改善可能不同步，诱导应答者再随机数据单独读。",
+      "source": "advance"
+    },
+    "asthma": {
+      "name": "Asthma · 哮喘",
+      "goal": "减少急性加重并改善肺功能及症状，部分重症人群还需减少 OCS。",
+      "core": [
+        "aaer",
+        "rr",
+        "fev1"
+      ],
+      "metrics": [
+        "aaer",
+        "rr",
+        "fev1",
+        "ocs",
+        "acq",
+        "aqlq",
+        "type2"
+      ],
+      "benchmark": "NAVIGATOR · AAER 为 0.93 vs 2.10 次／人年，率比 0.44，相对下降 56%。",
+      "safety": "严重不良事件、超敏反应及停药。",
+      "pitfall": "事件率计入重复事件。低嗜酸粒细胞亚组和低 FeNO 亚组可能重叠。",
+      "source": "nav"
+    },
+    "copd": {
+      "name": "COPD · 慢阻肺",
+      "goal": "减少严重加重和住院，并改善肺功能和生活质量。",
+      "core": [
+        "copd-rate",
+        "fev1",
+        "sgrq"
+      ],
+      "metrics": [
+        "copd-rate",
+        "copd-hr",
+        "fev1",
+        "sgrq",
+        "cat",
+        "copd-admission",
+        "type2"
+      ],
+      "benchmark": "BOREAS · Dupilumab 对比安慰剂，中重度加重率 0.78 vs 1.10 次／人年，率比 0.70。",
+      "safety": "感染、严重加重、停药和全因不良事件。",
+      "pitfall": "吸烟史、慢性支气管炎、嗜酸粒细胞及三联背景治疗是重要可比性条件。",
+      "source": "boreas"
+    },
+    "gmg": {
+      "name": "gMG · 全身型重症肌无力",
+      "goal": "改善日常肌力功能，并评估不同抗体亚组和治疗周期的持续效果。",
+      "core": [
+        "mgadl",
+        "qmg",
+        "mg-response"
+      ],
+      "metrics": [
+        "mgadl",
+        "qmg",
+        "mg-response",
+        "igg"
+      ],
+      "benchmark": "ADAPT · AChR 阳性人群，第一个治疗周期 MG-ADL 应答率为 68% vs 30%。",
+      "safety": "感染、输注或注射反应、IgG 恢复及产品特异安全事件。",
+      "pitfall": "个体下降 2 分的临床意义、达到持续应答的人数与随机组间均值差是不同统计量。",
+      "source": "adapt"
+    },
+    "igan": {
+      "name": "IgAN · IgA 肾病",
+      "goal": "减少蛋白尿并验证肾功能长期下降是否减缓。",
+      "core": [
+        "upcr",
+        "chronic-slope",
+        "kidney-event"
+      ],
+      "metrics": [
+        "upcr",
+        "egfr",
+        "total-slope",
+        "chronic-slope",
+        "kidney-event",
+        "gdi"
+      ],
+      "benchmark": "ORIGIN 3 · atacicept 对照安慰剂，主要蛋白尿分析采用第 36 周 UPCR。",
+      "safety": "感染、不良事件停药、低免疫球蛋白及治疗机制相关风险。",
+      "pitfall": "短期 UPCR 与长期肾功能分开读；基线起算与急性期后斜率分别显示。",
+      "source": "origin"
+    },
+    "sle": {
+      "name": "SLE · 系统性红斑狼疮",
+      "goal": "降低多器官疾病活动、减少复发和长期激素暴露。",
+      "core": [
+        "sri4",
+        "bicla",
+        "doris"
+      ],
+      "metrics": [
+        "sri4",
+        "bicla",
+        "lldas",
+        "doris",
+        "sle-flare"
+      ],
+      "benchmark": "BLISS-52 · 52 周 belimumab 10 mg/kg 组 SRI 应答约 58%，安慰剂约 44%。",
+      "safety": "机会性感染、严重感染和激素相关毒性。",
+      "pitfall": "SRI-4 和 BICLA 采用不同构成，低活动状态和缓解条件也不同。",
+      "source": "bliss52"
+    },
+    "ln": {
+      "name": "LN · 狼疮性肾炎",
+      "goal": "改善肾脏应答、维持肾功能并减少免疫抑制负担。",
+      "core": [
+        "perr",
+        "crr",
+        "upcr"
+      ],
+      "metrics": [
+        "perr",
+        "crr",
+        "prr",
+        "upcr",
+        "egfr"
+      ],
+      "benchmark": "BLISS-LN · 第 104 周 belimumab 组 PERR 43%，安慰剂组 32%，两组均为加用背景治疗。",
+      "safety": "严重感染、肾功能及背景免疫抑制药相关不良事件。",
+      "pitfall": "不同试验的完全肾脏应答阈值、激素条件和救援规则须逐条核对。",
+      "source": "blissln"
+    },
+    "cidp": {
+      "name": "CIDP · 慢性炎性脱髓鞘性多发性神经根神经病",
+      "goal": "改善残疾并减少撤药或治疗维持期间的临床恶化。",
+      "core": [
+        "incat",
+        "irods",
+        "cidp-relapse"
+      ],
+      "metrics": [
+        "incat",
+        "irods",
+        "cidp-relapse"
+      ],
+      "benchmark": "ADHERE · 开放诱导应答者进入随机撤药比较，主要分析为临床恶化时间。",
+      "safety": "感染、IgG 降低、注射反应及治疗中断。",
+      "pitfall": "随机撤药结果适用于诱导应答者，不能推算为全部初始患者的应答率。",
+      "source": "adhere"
+    },
+    "itp": {
+      "name": "ITP · 免疫性血小板减少症",
+      "goal": "取得持续血小板应答，并减少出血及救援治疗。",
+      "core": [
+        "platelet",
+        "bleeding"
+      ],
+      "metrics": [
+        "platelet",
+        "bleeding"
+      ],
+      "benchmark": "ADVANCE IV · 慢性 ITP 人群的主要终点为维持期持续血小板应答。",
+      "safety": "出血、感染、停药及救援治疗。",
+      "pitfall": "单次达到血小板阈值不能代替有规定持续性的应答。",
+      "source": "itp"
+    },
+    "immune-reset": {
+      "name": "Immune Reset · 免疫重置",
+      "goal": "评估停止部分或全部免疫抑制后，疾病缓解能持续多久。",
+      "core": [
+        "drug-free",
+        "bcell",
+        "crs"
+      ],
+      "metrics": [
+        "drug-free",
+        "bcell",
+        "redose",
+        "crs"
+      ],
+      "benchmark": "CASTLE · 早期单臂临床证据，按疾病分别读缓解、停药和 B 细胞恢复。该病例样本暂无随机对照。",
+      "safety": "CRS、ICANS、感染、血细胞减少和低免疫球蛋白。",
+      "pitfall": "停药、无药缓解和长期无复发是三个观察结果。不同论文可能涉及重叠患者。",
+      "source": "castle"
+    },
+    "alzheimers": {
+      "name": "AD · 阿尔茨海默病",
+      "goal": "评估认知及日常功能恶化是否减缓，同时观察脑内病理和安全性。",
+      "core": [
+        "cdr-sb",
+        "iadrs",
+        "amyloid"
+      ],
+      "metrics": [
+        "cdr-sb",
+        "iadrs",
+        "adas13",
+        "adas14",
+        "adcsiadl",
+        "adcsmci",
+        "mmse",
+        "moca",
+        "adcoms",
+        "pacc",
+        "amyloid",
+        "clearance",
+        "taupet",
+        "fluid",
+        "mri",
+        "adprogress",
+        "care",
+        "aria"
+      ],
+      "benchmark": "CLARITY AD · 18 个月 CDR-SB 较基线 +1.21 vs +1.66 分，组间差 −0.45 分。两组平均评分均恶化。",
+      "safety": "ARIA-E、ARIA-H、症状性 ARIA、脑出血、输液反应及因不良事件停药。",
+      "pitfall": "临床恶化相对减缓 ≠ 恢复认知。给药与监测要求读取相应地区的最新版监管说明书。",
+      "source": "clarity"
+    },
+    "tnbc": {
+      "name": "TNBC · 三阴性乳腺癌",
+      "goal": "比较同癌种、治疗线数和人群下的生存、进展和缓解。",
+      "core": [
+        "os",
+        "pfs",
+        "hr"
+      ],
+      "metrics": [
+        "os",
+        "pfs",
+        "efs",
+        "dfs",
+        "orr",
+        "cr",
+        "dor",
+        "dcr",
+        "hr",
+        "km",
+        "itt"
+      ],
+      "benchmark": "KEYNOTE-355 · CPS ≥10 人群中，帕博利珠单抗联合化疗与安慰剂联合化疗的中位 OS 为 23.0 vs 16.1 月。",
+      "safety": "≥3 级不良事件、严重不良事件、停药和机制特异风险。",
+      "pitfall": "HR 不能换算为中位生存时间差，也不是某个时点的生存率差。PD-L1、治疗线数和对照方案影响读法。",
+      "source": "kn355"
+    },
+    "urothelial": {
+      "name": "UC · 尿路上皮癌",
+      "goal": "比较同癌种、治疗线数和人群下的生存、进展和缓解。",
+      "core": [
+        "os",
+        "pfs",
+        "hr"
+      ],
+      "metrics": [
+        "os",
+        "pfs",
+        "efs",
+        "dfs",
+        "orr",
+        "cr",
+        "dor",
+        "dcr",
+        "hr",
+        "km",
+        "itt"
+      ],
+      "benchmark": "EV-302 · enfortumab vedotin 联合帕博利珠单抗与含铂化疗的中位 OS 为 31.5 vs 16.1 月。",
+      "safety": "≥3 级不良事件、严重不良事件、停药和机制特异风险。",
+      "pitfall": "HR 不能换算为中位生存时间差，也不是某个时点的生存率差。PD-L1、治疗线数和对照方案影响读法。",
+      "source": "ev302"
+    },
+    "sclc": {
+      "name": "SCLC · 小细胞肺癌",
+      "goal": "比较同癌种、治疗线数和人群下的生存、进展和缓解。",
+      "core": [
+        "os",
+        "pfs",
+        "hr"
+      ],
+      "metrics": [
+        "os",
+        "pfs",
+        "efs",
+        "dfs",
+        "orr",
+        "cr",
+        "dor",
+        "dcr",
+        "hr",
+        "km",
+        "itt"
+      ],
+      "benchmark": "IMpower133 · 广泛期一线阿替利珠单抗联合化疗与联合安慰剂的中位 OS 为 12.3 vs 10.3 月。",
+      "safety": "≥3 级不良事件、严重不良事件、停药和机制特异风险。",
+      "pitfall": "HR 不能换算为中位生存时间差，也不是某个时点的生存率差。PD-L1、治疗线数和对照方案影响读法。",
+      "source": "imp133"
+    }
+  },
+  "endpoint_definitions": {
+    "weight": {
+      "abbreviation": "体重变化",
+      "english": "Percent body-weight change",
+      "chinese": "较基线体重变化",
+      "unit": "%",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "100 ×（访视体重 − 基线体重）÷ 基线体重。安慰剂调整为同估计量下的组间差。",
+      "visit": "按方案指定访视，常见 68–72 周",
+      "source": "step1",
+      "range": null,
+      "threshold": null
+    },
+    "weight5": {
+      "abbreviation": "≥5% 减重",
+      "english": "Weight-loss responder rate",
+      "chinese": "减重至少 5% 的患者比例",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "达到较基线减重至少 5% 的人数占该组分析人数比例。",
+      "visit": "主要疗效访视",
+      "source": "step1",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": {
+        "type": "responder",
+        "value": 5,
+        "unit": "较基线减重百分比"
+      }
+    },
+    "weight10": {
+      "abbreviation": "≥10% 减重",
+      "english": "Weight-loss responder rate",
+      "chinese": "减重至少 10% 的患者比例",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "达到较基线减重至少 10% 的人数占该组分析人数比例。",
+      "visit": "主要疗效访视",
+      "source": "step1",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": {
+        "type": "responder",
+        "value": 10,
+        "unit": "较基线减重百分比"
+      }
+    },
+    "weight15": {
+      "abbreviation": "≥15% 减重",
+      "english": "Weight-loss responder rate",
+      "chinese": "减重至少 15% 的患者比例",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "达到较基线减重至少 15% 的人数占该组分析人数比例。",
+      "visit": "主要疗效访视",
+      "source": "step1",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": {
+        "type": "responder",
+        "value": 15,
+        "unit": "较基线减重百分比"
+      }
+    },
+    "weight20": {
+      "abbreviation": "≥20% 减重",
+      "english": "Weight-loss responder rate",
+      "chinese": "减重至少 20% 的患者比例",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "达到较基线减重至少 20% 的人数占该组分析人数比例。",
+      "visit": "主要疗效访视",
+      "source": "step1",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": {
+        "type": "responder",
+        "value": 20,
+        "unit": "较基线减重百分比"
+      }
+    },
+    "hba1c": {
+      "abbreviation": "HbA1c",
+      "english": "Glycated hemoglobin",
+      "chinese": "糖化血红蛋白",
+      "unit": "% 或 mmol/mol",
+      "direction": "越低越好",
+      "kind": "生物标志物",
+      "definition": "反映近期平均血糖。用百分比报告时，绝对变化采用百分点。",
+      "visit": "按方案指定访视",
+      "source": "step1",
+      "range": null,
+      "threshold": null
+    },
+    "mace": {
+      "abbreviation": "MACE",
+      "english": "Major adverse cardiovascular events",
+      "chinese": "主要不良心血管事件",
+      "unit": "HR 或 %",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "SELECT 复合终点为心血管死亡、非致死性心肌梗死或非致死性卒中的首次发生。",
+      "visit": "事件驱动",
+      "source": "select",
+      "range": null,
+      "threshold": null
+    },
+    "regain": {
+      "abbreviation": "停药后体重反弹",
+      "english": "Post-withdrawal weight regain",
+      "chinese": "停药后体重回升",
+      "unit": "% 或 kg",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "从停药时或原始基线计算，必须标记参考时点及随访参与者范围。",
+      "visit": "停药后实际访视",
+      "source": "step-extension",
+      "range": null,
+      "threshold": null
+    },
+    "os": {
+      "abbreviation": "OS",
+      "english": "Overall survival",
+      "chinese": "总生存",
+      "unit": "月；效应亦可报 HR",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "从随机化到任何原因死亡。",
+      "visit": "事件驱动，报告截止日和随访",
+      "source": "fda-onc",
+      "range": null,
+      "threshold": null
+    },
+    "pfs": {
+      "abbreviation": "PFS",
+      "english": "Progression-free survival",
+      "chinese": "无进展生存",
+      "unit": "月；效应亦可报 HR",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "从随机化到按方案首次确认进展或死亡。",
+      "visit": "事件驱动，报告截止日和随访",
+      "source": "fda-onc",
+      "range": null,
+      "threshold": null
+    },
+    "efs": {
+      "abbreviation": "EFS",
+      "english": "Event-free survival",
+      "chinese": "无事件生存",
+      "unit": "月；效应亦可报 HR",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "从随机化到方案定义的首个事件，例如进展妨碍手术、复发或死亡。",
+      "visit": "事件驱动，报告截止日和随访",
+      "source": "fda-onc",
+      "range": null,
+      "threshold": null
+    },
+    "dfs": {
+      "abbreviation": "DFS",
+      "english": "Disease-free survival",
+      "chinese": "无病生存",
+      "unit": "月；效应亦可报 HR",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "切除后随机化至复发、死亡或方案指定的其他事件。",
+      "visit": "事件驱动，报告截止日和随访",
+      "source": "fda-onc",
+      "range": null,
+      "threshold": null
+    },
+    "dor": {
+      "abbreviation": "DoR",
+      "english": "Duration of response",
+      "chinese": "缓解持续时间",
+      "unit": "月；效应亦可报 HR",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "仅在已应答人群中，从首次确认应答至进展或死亡。",
+      "visit": "事件驱动，报告截止日和随访",
+      "source": "fda-onc",
+      "range": null,
+      "threshold": null
+    },
+    "orr": {
+      "abbreviation": "ORR",
+      "english": "Objective response rate",
+      "chinese": "客观缓解率",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "CR 与 PR 占规定分析集的比例；区分是否需确认。",
+      "visit": "方案指定影像访视",
+      "source": "recist",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null
+    },
+    "cr": {
+      "abbreviation": "CR",
+      "english": "Complete response",
+      "chinese": "完全缓解",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "按适用标准达到完全缓解的患者比例；RECIST 1.1 需核对靶病灶、非靶病灶及病理淋巴结。",
+      "visit": "方案指定影像访视",
+      "source": "recist",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null
+    },
+    "dcr": {
+      "abbreviation": "DCR",
+      "english": "Disease control rate",
+      "chinese": "疾病控制率",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "CR、PR 与稳定疾病，需保留最短稳定时长和评估要求。",
+      "visit": "方案指定影像访视",
+      "source": "recist",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null
+    },
+    "hr": {
+      "abbreviation": "HR",
+      "english": "Hazard ratio",
+      "chinese": "风险比",
+      "unit": "无量纲",
+      "direction": "按场景解释",
+      "kind": "临床结局",
+      "definition": "试验组相对对照组瞬时事件风险的比值；比例风险模型下解释，需同时读 CI、终点和统计层级。",
+      "visit": "数据截止日",
+      "source": "fda-onc",
+      "range": null,
+      "threshold": null
+    },
+    "km": {
+      "abbreviation": "KM",
+      "english": "Kaplan–Meier estimate",
+      "chinese": "生存曲线与风险集",
+      "unit": "生存概率 %；在险人数",
+      "direction": "按终点解释",
+      "kind": "临床结局",
+      "definition": "曲线逐事件下跳。风险集是该时点仍处在随访且未发生事件的样本；删失影响后续风险集。",
+      "visit": "披露的时间坐标与风险集",
+      "source": "kn189",
+      "range": null,
+      "threshold": null
+    },
+    "itt": {
+      "abbreviation": "ITT",
+      "english": "Intention-to-treat",
+      "chinese": "意向治疗分析及成熟度",
+      "unit": "分析人数、事件数",
+      "direction": "按场景解释",
+      "kind": "分析人群",
+      "definition": "按随机分组分析，实际纳入规则看方案。亚组需保留定义及分母。成熟度看事件数、信息分数、截止日及预设检验层级。",
+      "visit": "每次正式分析",
+      "source": "kn189",
+      "range": null,
+      "threshold": null
+    },
+    "easi": {
+      "abbreviation": "EASI",
+      "english": "Eczema Area and Severity Index",
+      "chinese": "湿疹面积及严重度指数",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "按病变面积和严重度计分，范围 0–72。",
+      "visit": "常见 16 周",
+      "source": "headsup-eu",
+      "range": [
+        0,
+        72
+      ],
+      "threshold": null
+    },
+    "easi75": {
+      "abbreviation": "EASI-75",
+      "english": "Eczema Area and Severity Index responder rate",
+      "chinese": "湿疹面积及严重度指数改善至少 75% 的患者比例",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "患者较基线评分改善至少 75% 后计为应答。",
+      "visit": "常见 16 周",
+      "source": "headsup-eu",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": {
+        "type": "responder",
+        "value": 75,
+        "unit": "基线评分改善百分比"
+      }
+    },
+    "easi90": {
+      "abbreviation": "EASI-90",
+      "english": "Eczema Area and Severity Index responder rate",
+      "chinese": "湿疹面积及严重度指数改善至少 90% 的患者比例",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "患者较基线评分改善至少 90% 后计为应答。",
+      "visit": "常见 16 周",
+      "source": "headsup-eu",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": {
+        "type": "responder",
+        "value": 90,
+        "unit": "基线评分改善百分比"
+      }
+    },
+    "easi100": {
+      "abbreviation": "EASI-100",
+      "english": "Eczema Area and Severity Index responder rate",
+      "chinese": "湿疹面积及严重度指数改善至少 100% 的患者比例",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "患者较基线评分改善至少 100% 后计为应答。",
+      "visit": "常见 16 周",
+      "source": "headsup-eu",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": {
+        "type": "responder",
+        "value": 100,
+        "unit": "基线评分改善百分比"
+      }
+    },
+    "pasi": {
+      "abbreviation": "PASI",
+      "english": "Psoriasis Area and Severity Index",
+      "chinese": "银屑病面积及严重度指数",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "按病变面积和严重度计分，范围 0–72。",
+      "visit": "常见 12、16 或 48 周",
+      "source": "eclipse",
+      "range": [
+        0,
+        72
+      ],
+      "threshold": null
+    },
+    "pasi75": {
+      "abbreviation": "PASI-75",
+      "english": "Psoriasis Area and Severity Index responder rate",
+      "chinese": "银屑病面积及严重度指数改善至少 75% 的患者比例",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "患者较基线评分改善至少 75% 后计为应答。",
+      "visit": "常见 12、16 或 48 周",
+      "source": "eclipse",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": {
+        "type": "responder",
+        "value": 75,
+        "unit": "基线评分改善百分比"
+      }
+    },
+    "pasi90": {
+      "abbreviation": "PASI-90",
+      "english": "Psoriasis Area and Severity Index responder rate",
+      "chinese": "银屑病面积及严重度指数改善至少 90% 的患者比例",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "患者较基线评分改善至少 90% 后计为应答。",
+      "visit": "常见 12、16 或 48 周",
+      "source": "eclipse",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": {
+        "type": "responder",
+        "value": 90,
+        "unit": "基线评分改善百分比"
+      }
+    },
+    "pasi100": {
+      "abbreviation": "PASI-100",
+      "english": "Psoriasis Area and Severity Index responder rate",
+      "chinese": "银屑病面积及严重度指数改善至少 100% 的患者比例",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "患者较基线评分改善至少 100% 后计为应答。",
+      "visit": "常见 12、16 或 48 周",
+      "source": "eclipse",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": {
+        "type": "responder",
+        "value": 100,
+        "unit": "基线评分改善百分比"
+      }
+    },
+    "iga": {
+      "abbreviation": "IGA 0/1",
+      "english": "Investigator’s Global Assessment",
+      "chinese": "研究者总体评估达到清除或几乎清除",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "报告达到 0 或 1 的比例。是否还需较基线改善 ≥2 级依方案。",
+      "visit": "第 16 周常用",
+      "source": "headsup-eu",
+      "range": null,
+      "threshold": null
+    },
+    "ppnrs": {
+      "abbreviation": "PP-NRS",
+      "english": "Peak Pruritus Numerical Rating Scale",
+      "chinese": "峰值瘙痒数字评分",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "患者报告结局",
+      "definition": "患者报告最严重瘙痒程度。应答需核对基线资格和方案设定。",
+      "visit": "随访及第 16 周",
+      "source": "headsup-eu",
+      "range": [
+        0,
+        10
+      ],
+      "threshold": null
+    },
+    "dlqi": {
+      "abbreviation": "DLQI",
+      "english": "Dermatology Life Quality Index",
+      "chinese": "皮肤病生活质量指数",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "患者报告结局",
+      "definition": "10 题量表，分数越高代表皮肤病生活影响越大。",
+      "visit": "方案评估访视",
+      "source": "headsup-eu",
+      "range": [
+        0,
+        30
+      ],
+      "threshold": null
+    },
+    "spga": {
+      "abbreviation": "sPGA 0/1",
+      "english": "Static Physician Global Assessment",
+      "chinese": "医生总体评估达到清除或几乎清除",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "统计静态总体评估达到 0 或 1 的比例。量表版本和额外改善条件依方案。",
+      "visit": "诱导及维持访视",
+      "source": "eclipse",
+      "range": null,
+      "threshold": null
+    },
+    "skin-followup": {
+      "abbreviation": "维持与复发",
+      "english": "Onset, maintenance and relapse",
+      "chinese": "起效、长期维持及停药复发",
+      "unit": "周或 %",
+      "direction": "按场景解释",
+      "kind": "临床结局",
+      "definition": "分别记录首次应答、长期访视应答，以及停药时应答者达到复发定义的时间。",
+      "visit": "诱导、维持、撤药分别读",
+      "source": "eclipse",
+      "range": null,
+      "threshold": null
+    },
+    "mayo": {
+      "abbreviation": "Mayo / mMayo",
+      "english": "Mayo Score / Modified Mayo Score",
+      "chinese": "溃疡性结肠炎活动评分",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "完整 Mayo 常见 0–12 分。三项改良 Mayo 常见 0–9 分，去掉医师总体评估。版本分别保存。",
+      "visit": "诱导或维持访视",
+      "source": "unifi",
+      "range": null,
+      "threshold": null
+    },
+    "uc-remission": {
+      "abbreviation": "UC 缓解与应答",
+      "english": "Clinical remission and response in UC",
+      "chinese": "UC 临床缓解与应答",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "缓解要求达到方案的症状与内镜状态；应答要求达到预设的改善幅度。读者须核对使用的 Mayo 版本和出血规则。",
+      "visit": "诱导与维持独立",
+      "source": "unifi",
+      "range": null,
+      "threshold": null
+    },
+    "endo-uc": {
+      "abbreviation": "内镜改善／缓解",
+      "english": "Endoscopic improvement and remission",
+      "chinese": "UC 内镜改善及缓解",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "按内镜子评分的具体阈值分别记录。合并组织学终点单列。",
+      "visit": "内镜评估访视",
+      "source": "unifi",
+      "range": null,
+      "threshold": null
+    },
+    "steroid-free": {
+      "abbreviation": "无激素缓解",
+      "english": "Corticosteroid-free remission",
+      "chinese": "不依赖皮质激素的临床缓解",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "疾病缓解且在规定期限内满足试验停用激素要求。",
+      "visit": "维持期为主",
+      "source": "unifi",
+      "range": null,
+      "threshold": null
+    },
+    "cdai": {
+      "abbreviation": "CDAI",
+      "english": "Crohn’s Disease Activity Index",
+      "chinese": "克罗恩病活动指数",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "综合腹痛、稀便、全身状况及其他观察。ADVANCE 中 CDAI 临床缓解定义为低于 150。",
+      "visit": "如诱导第 12 周",
+      "source": "advance",
+      "range": null,
+      "threshold": {
+        "type": "responder",
+        "value": 150,
+        "operator": "<",
+        "population": "ADVANCE CDAI 临床缓解"
+      }
+    },
+    "pro2": {
+      "abbreviation": "PRO-2",
+      "english": "Two-item patient-reported outcome",
+      "chinese": "腹痛与排便频次",
+      "unit": "症状分数或 %",
+      "direction": "越低越好",
+      "kind": "患者报告结局",
+      "definition": "使用腹痛和排便频次同时读症状；核对各试验具体阈值和合成规则。",
+      "visit": "与内镜访视分别核对",
+      "source": "advance",
+      "range": null,
+      "threshold": null
+    },
+    "sescd": {
+      "abbreviation": "SES-CD",
+      "english": "Simple Endoscopic Score for Crohn’s Disease",
+      "chinese": "克罗恩病简化内镜评分",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "分肠段记录溃疡大小、溃疡面积、受累面积和狭窄，计算总分。",
+      "visit": "预设内镜访视",
+      "source": "advance",
+      "range": [
+        0,
+        56
+      ],
+      "threshold": null
+    },
+    "endo-cd": {
+      "abbreviation": "内镜应答／缓解",
+      "english": "Endoscopic response and remission in Crohn’s disease",
+      "chinese": "克罗恩病内镜应答与缓解",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "内镜应答采用从基线改善规则，缓解采用达到低活动度阈值的规则。保留 SES-CD 定义和原文分母。",
+      "visit": "诱导或维持访视",
+      "source": "advance",
+      "range": null,
+      "threshold": null
+    },
+    "aaer": {
+      "abbreviation": "AAER",
+      "english": "Annualized asthma exacerbation rate",
+      "chinese": "哮喘年化急性加重事件率",
+      "unit": "次／人年",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "将重复加重事件按暴露时间建模并年化。患者比例、首次加重 HR 与年化事件率分别报告。",
+      "visit": "常见约 1 年",
+      "source": "nav",
+      "range": null,
+      "threshold": null
+    },
+    "rr": {
+      "abbreviation": "Rate Ratio",
+      "english": "Rate ratio",
+      "chinese": "事件率比",
+      "unit": "无量纲",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "优先采用原文统计模型的率比。相对率下降 = 100 ×（1 − 率比）。",
+      "visit": "原文观察期",
+      "source": "nav",
+      "range": null,
+      "threshold": null
+    },
+    "fev1": {
+      "abbreviation": "FEV1",
+      "english": "Forced expiratory volume in one second",
+      "chinese": "第一秒用力呼气容积",
+      "unit": "L 或 mL",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "第一秒呼气容积，区分支气管舒张前后、谷值、访视和组间差。1 L = 1,000 mL。",
+      "visit": "方案指定肺功能访视",
+      "source": "nav",
+      "range": null,
+      "threshold": null
+    },
+    "ocs": {
+      "abbreviation": "OCS",
+      "english": "Oral corticosteroid dose reduction",
+      "chinese": "口服激素减量",
+      "unit": "mg/日 或 %",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "按撤减方案比较维持剂量、完全停药或在疾病控制下减量。",
+      "visit": "专门减量试验",
+      "source": "nav",
+      "range": null,
+      "threshold": null
+    },
+    "acq": {
+      "abbreviation": "ACQ",
+      "english": "Asthma Control Questionnaire",
+      "chinese": "哮喘控制问卷",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "患者报告结局",
+      "definition": "区分 ACQ-5、-6、-7；评分越高提示控制越差。",
+      "visit": "方案指定访视",
+      "source": "nav",
+      "range": [
+        0,
+        6
+      ],
+      "threshold": null
+    },
+    "aqlq": {
+      "abbreviation": "AQLQ",
+      "english": "Asthma Quality of Life Questionnaire",
+      "chinese": "哮喘生活质量问卷",
+      "unit": "分",
+      "direction": "越高越好",
+      "kind": "患者报告结局",
+      "definition": "按指定版本报告患者生活受限、症状和情绪等领域。",
+      "visit": "生活质量访视",
+      "source": "nav",
+      "range": [
+        1,
+        7
+      ],
+      "threshold": null
+    },
+    "type2": {
+      "abbreviation": "嗜酸粒细胞 / FeNO",
+      "english": "Blood eosinophils and fractional exhaled nitric oxide",
+      "chinese": "血嗜酸粒细胞与呼出气一氧化氮",
+      "unit": "cells/µL；ppb",
+      "direction": "按场景解释",
+      "kind": "生物标志物",
+      "definition": "不同炎症过程的指标。入组阈值、亚组阈值、连续效应和预测性验证各自报告。",
+      "visit": "筛选及基线；亦可随访",
+      "source": "nav",
+      "range": null,
+      "threshold": null
+    },
+    "copd-rate": {
+      "abbreviation": "COPD 加重率",
+      "english": "Moderate or severe COPD exacerbation rate",
+      "chinese": "中重度 COPD 加重年化率",
+      "unit": "次／人年",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "按原方案定义复发事件。中度常以抗菌药或全身激素治疗界定，严重加重与住院另列。",
+      "visit": "通常约一年",
+      "source": "boreas",
+      "range": null,
+      "threshold": null
+    },
+    "copd-hr": {
+      "abbreviation": "首次加重 HR",
+      "english": "Time to first COPD exacerbation",
+      "chinese": "首次 COPD 急性加重风险",
+      "unit": "HR 或 时间",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "以首次加重为事件；后续反复加重由事件率衡量。",
+      "visit": "时间事件分析截止日",
+      "source": "boreas",
+      "range": null,
+      "threshold": null
+    },
+    "sgrq": {
+      "abbreviation": "SGRQ",
+      "english": "St George’s Respiratory Questionnaire",
+      "chinese": "圣乔治呼吸问卷",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "患者报告结局",
+      "definition": "症状、活动及影响，通过相应量表版本计分。",
+      "visit": "试验预设访视",
+      "source": "boreas",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null
+    },
+    "cat": {
+      "abbreviation": "CAT",
+      "english": "COPD Assessment Test",
+      "chinese": "慢阻肺评估测试",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "患者报告结局",
+      "definition": "八项健康影响题目合计。",
+      "visit": "量表访视",
+      "source": "boreas",
+      "range": [
+        0,
+        40
+      ],
+      "threshold": null
+    },
+    "copd-admission": {
+      "abbreviation": "严重加重／住院",
+      "english": "Severe exacerbations and hospitalizations",
+      "chinese": "严重加重与住院",
+      "unit": "事件率、人数或 HR",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "按方案保留住院、急诊和严重程度定义，按原文区分人数与事件数。",
+      "visit": "背景随访",
+      "source": "boreas",
+      "range": null,
+      "threshold": null
+    },
+    "mgadl": {
+      "abbreviation": "MG-ADL",
+      "english": "Myasthenia Gravis Activities of Daily Living",
+      "chinese": "重症肌无力日常生活能力评分",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "患者报告结局",
+      "definition": "8 项日常功能，以固定访视变化或周期响应方式分析。",
+      "visit": "按固定访视或治疗周期",
+      "source": "adapt",
+      "range": [
+        0,
+        24
+      ],
+      "threshold": {
+        "type": "individual_change",
+        "value": 2,
+        "unit": "分",
+        "population": "gMG 个体层面的常用改善参考；具体试验应答可更严格"
+      }
+    },
+    "qmg": {
+      "abbreviation": "QMG",
+      "english": "Quantitative Myasthenia Gravis score",
+      "chinese": "定量重症肌无力评分",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "13 项标准化体检评分。",
+      "visit": "固定访视或周期",
+      "source": "adapt",
+      "range": [
+        0,
+        39
+      ],
+      "threshold": null
+    },
+    "mg-response": {
+      "abbreviation": "MG-ADL 应答／MSE",
+      "english": "MG-ADL response / Minimal symptom expression",
+      "chinese": "日常功能应答及最小症状表达",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "应答者定义",
+      "definition": "改善阈值和持续时间按各试验方案；MSE 一般以很低的绝对评分定义，分子与分母随原文。",
+      "visit": "固定访视或周期",
+      "source": "adapt",
+      "range": null,
+      "threshold": null
+    },
+    "igg": {
+      "abbreviation": "IgG / 自身抗体",
+      "english": "Total IgG and disease-specific autoantibodies",
+      "chinese": "总 IgG 与致病自身抗体",
+      "unit": "浓度或基线变化 %",
+      "direction": "按场景解释",
+      "kind": "生物标志物",
+      "definition": "分别记录总 IgG、亚型及特异性抗体，并标注患者或健康受试者、实际访视和距离上次给药时间。",
+      "visit": "给药或恢复访视",
+      "source": "adapt",
+      "range": null,
+      "threshold": null
+    },
+    "upcr": {
+      "abbreviation": "UPCR",
+      "english": "Urine protein-to-creatinine ratio",
+      "chinese": "尿蛋白肌酐比",
+      "unit": "g/g 或 mg/g",
+      "direction": "越低越好",
+      "kind": "替代终点",
+      "definition": "尿蛋白浓度除以尿肌酐浓度；在 IgAN 报告基线变化及较安慰剂的蛋白尿降幅。相对组间降幅用原文几何均值比。",
+      "visit": "常见为数月",
+      "source": "origin",
+      "range": null,
+      "threshold": null
+    },
+    "egfr": {
+      "abbreviation": "eGFR",
+      "english": "Estimated glomerular filtration rate",
+      "chinese": "估算肾小球滤过率",
+      "unit": "mL/min/1.73 m²",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "用明确公式估算滤过功能；肌酐与胱抑素 C 公式、急性改变及适用人群需要说明。",
+      "visit": "随访访视",
+      "source": "origin",
+      "range": null,
+      "threshold": null
+    },
+    "total-slope": {
+      "abbreviation": "Total eGFR slope",
+      "english": "Total eGFR slope",
+      "chinese": "从基线起算的 eGFR 斜率",
+      "unit": "mL/min/1.73 m²/年",
+      "direction": "越高越好",
+      "kind": "替代终点",
+      "definition": "从基线开始估计的年变化，包含药物起始后的急性变化。",
+      "visit": "保存起止周数",
+      "source": "origin",
+      "range": null,
+      "threshold": null
+    },
+    "chronic-slope": {
+      "abbreviation": "Chronic eGFR slope",
+      "english": "Chronic eGFR slope",
+      "chinese": "急性期后 eGFR 斜率",
+      "unit": "mL/min/1.73 m²/年",
+      "direction": "越高越好",
+      "kind": "替代终点",
+      "definition": "从方案指定的早期访视开始估计的年变化。起算时间是定义的一部分。",
+      "visit": "保存起止周数",
+      "source": "origin",
+      "range": null,
+      "threshold": null
+    },
+    "kidney-event": {
+      "abbreviation": "肾病进展",
+      "english": "Composite kidney disease progression",
+      "chinese": "复合肾病进展终点",
+      "unit": "HR 或 %",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "按方案保存持续 eGFR 下降阈值、透析、移植及死亡等实际构成。",
+      "visit": "时间事件分析",
+      "source": "origin",
+      "range": null,
+      "threshold": null
+    },
+    "gdi": {
+      "abbreviation": "Gd-IgA1",
+      "english": "Galactose-deficient IgA1",
+      "chinese": "半乳糖缺陷型 IgA1",
+      "unit": "浓度或 %",
+      "direction": "按场景解释",
+      "kind": "生物标志物",
+      "definition": "IgAN 病理相关标志物，保留分析方法和变化基线。",
+      "visit": "机制及临床访视",
+      "source": "origin",
+      "range": null,
+      "threshold": null
+    },
+    "sri4": {
+      "abbreviation": "SRI-4",
+      "english": "Systemic Lupus Erythematosus Responder Index-4",
+      "chinese": "SLE 应答指数",
+      "unit": "%、HR、剂量或时间依原文",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "SLEDAI 改善至少 4 分，并且满足 BILAG 和医师总体评估的无显著恶化条件。",
+      "visit": "研究预设访视或随访窗口",
+      "source": "bliss52",
+      "range": null,
+      "threshold": null
+    },
+    "bicla": {
+      "abbreviation": "BICLA",
+      "english": "BILAG-based Composite Lupus Assessment",
+      "chinese": "基于 BILAG 的狼疮综合应答",
+      "unit": "%、HR、剂量或时间依原文",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "按各受累领域改善和其余领域无恶化判断，同时核对 SLEDAI、PGA 和治疗失败条件。",
+      "visit": "研究预设访视或随访窗口",
+      "source": "doris",
+      "range": null,
+      "threshold": null
+    },
+    "lldas": {
+      "abbreviation": "LLDAS",
+      "english": "Lupus Low Disease Activity State",
+      "chinese": "狼疮低疾病活动状态",
+      "unit": "%、HR、剂量或时间依原文",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "结合低疾病活动、无重要新发活动、医师评分和治疗上限。",
+      "visit": "研究预设访视或随访窗口",
+      "source": "doris",
+      "range": null,
+      "threshold": null
+    },
+    "doris": {
+      "abbreviation": "DORIS",
+      "english": "Definition of Remission in SLE",
+      "chinese": "SLE 缓解定义",
+      "unit": "%、HR、剂量或时间依原文",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "2021 DORIS 依据临床 SLEDAI、医师评估和限定激素量，可允许稳定维持用药。",
+      "visit": "研究预设访视或随访窗口",
+      "source": "doris",
+      "range": null,
+      "threshold": null
+    },
+    "sle-flare": {
+      "abbreviation": "复发／激素减量",
+      "english": "SLE flare or glucocorticoid taper",
+      "chinese": "狼疮复发及糖皮质激素减量",
+      "unit": "%、HR、剂量或时间依原文",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "分别按复发指数、严重程度、维持剂量和持续时间统计。",
+      "visit": "研究预设访视或随访窗口",
+      "source": "doris",
+      "range": null,
+      "threshold": null
+    },
+    "perr": {
+      "abbreviation": "PERR",
+      "english": "Primary Efficacy Renal Response",
+      "chinese": "主要疗效肾脏应答",
+      "unit": "%、HR、剂量或时间依原文",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "BLISS-LN 由 UPCR、eGFR 及无救援治疗等条件共同定义。",
+      "visit": "研究预设访视或随访窗口",
+      "source": "blissln",
+      "range": null,
+      "threshold": null
+    },
+    "crr": {
+      "abbreviation": "CRR",
+      "english": "Complete Renal Response",
+      "chinese": "完全肾脏应答",
+      "unit": "%、HR、剂量或时间依原文",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "按试验核对蛋白尿阈值、eGFR 稳定标准、激素及救援药限制。",
+      "visit": "研究预设访视或随访窗口",
+      "source": "blissln",
+      "range": null,
+      "threshold": null
+    },
+    "prr": {
+      "abbreviation": "PRR",
+      "english": "Partial Renal Response",
+      "chinese": "部分肾脏应答",
+      "unit": "%、HR、剂量或时间依原文",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "按试验核对蛋白尿相对改善、绝对阈值及肾功能条件。",
+      "visit": "研究预设访视或随访窗口",
+      "source": "blissln",
+      "range": null,
+      "threshold": null
+    },
+    "cidp-relapse": {
+      "abbreviation": "CIDP 复发",
+      "english": "Time to CIDP relapse",
+      "chinese": "随机撤药阶段复发",
+      "unit": "%、HR、剂量或时间依原文",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "进入随机撤药阶段的受试者已经通过开放诱导应答，复发 HR 适用于该人群。",
+      "visit": "研究预设访视或随访窗口",
+      "source": "adhere",
+      "range": null,
+      "threshold": null
+    },
+    "platelet": {
+      "abbreviation": "持续血小板应答",
+      "english": "Sustained platelet response",
+      "chinese": "持续血小板应答",
+      "unit": "%、HR、剂量或时间依原文",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "保留血小板计数阈值、评估周数、满足次数和救援治疗限制。",
+      "visit": "研究预设访视或随访窗口",
+      "source": "itp",
+      "range": null,
+      "threshold": null
+    },
+    "bleeding": {
+      "abbreviation": "出血／救援",
+      "english": "Bleeding and rescue therapy",
+      "chinese": "出血与救援治疗",
+      "unit": "%、HR、剂量或时间依原文",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "分析实际出血事件、严重度或需要救援的人数。血小板升高与出血获益分别报告。",
+      "visit": "研究预设访视或随访窗口",
+      "source": "itp",
+      "range": null,
+      "threshold": null
+    },
+    "drug-free": {
+      "abbreviation": "无药缓解",
+      "english": "Drug-free remission",
+      "chinese": "无药物维持的疾病缓解",
+      "unit": "%、HR、剂量或时间依原文",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "达到具体疾病的活动度定义，并在特定观察窗内无需约定的免疫抑制药。药物和评价窗更新时保留历史版本。",
+      "visit": "研究预设访视或随访窗口",
+      "source": "castle",
+      "range": null,
+      "threshold": null
+    },
+    "redose": {
+      "abbreviation": "复发／再次治疗",
+      "english": "Relapse and retreatment",
+      "chinese": "疾病复发与再次治疗",
+      "unit": "%、HR、剂量或时间依原文",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "按患者或队列记录实际日期；复发与重新治疗分别编码。",
+      "visit": "研究预设访视或随访窗口",
+      "source": "castle",
+      "range": null,
+      "threshold": null
+    },
+    "crs": {
+      "abbreviation": "CRS / ICANS",
+      "english": "Cytokine release syndrome / immune effector cell-associated neurotoxicity syndrome",
+      "chinese": "细胞因子释放综合征／免疫效应细胞相关神经毒性",
+      "unit": "%、HR、剂量或时间依原文",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "分别按明确的分级体系与观察窗口分析。严重感染、血细胞减少和低免疫球蛋白另记。",
+      "visit": "研究预设访视或随访窗口",
+      "source": "astct",
+      "range": null,
+      "threshold": null
+    },
+    "incat": {
+      "abbreviation": "adjusted INCAT",
+      "english": "Inflammatory Neuropathy Cause and Treatment disability score",
+      "chinese": "炎性神经病残疾评分",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "分别计上肢和下肢功能，保留 adjusted INCAT 对临床细微变化的调整规则。",
+      "visit": "诱导与撤药独立",
+      "source": "adhere",
+      "range": [
+        0,
+        10
+      ],
+      "threshold": null
+    },
+    "irods": {
+      "abbreviation": "I-RODS",
+      "english": "Inflammatory Rasch-built Overall Disability Scale",
+      "chinese": "炎性神经病整体残疾量表",
+      "unit": "原始分或 centile",
+      "direction": "越高越好",
+      "kind": "患者报告结局",
+      "definition": "评估患者对日常活动的完成能力。按报告版本区分原始分和转换分。",
+      "visit": "方案指定访视",
+      "source": "adhere",
+      "range": null,
+      "threshold": null
+    },
+    "bcell": {
+      "abbreviation": "B 细胞耗竭／重建",
+      "english": "B-cell depletion and reconstitution",
+      "chinese": "外周 B 细胞耗竭与恢复",
+      "unit": "cells/µL 或 实际时间",
+      "direction": "按场景解释",
+      "kind": "生物标志物",
+      "definition": "按检测下限和恢复判定，记录采血时间、亚群及标记。",
+      "visit": "实际随访日期",
+      "source": "castle",
+      "range": null,
+      "threshold": null
+    },
+    "cdr-sb": {
+      "abbreviation": "CDR-SB",
+      "english": "Clinical Dementia Rating – Sum of Boxes",
+      "chinese": "临床痴呆评定分项总分",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "记忆、定向、判断与问题解决、社区活动、家庭与爱好、个人照护六域相加。较基线正值通常为恶化。",
+      "visit": "18 个月或随机研究预设访视",
+      "source": "clarity",
+      "range": [
+        0,
+        18
+      ],
+      "threshold": null
+    },
+    "iadrs": {
+      "abbreviation": "iADRS",
+      "english": "Integrated Alzheimer’s Disease Rating Scale",
+      "chinese": "综合阿尔茨海默病评分",
+      "unit": "分",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "整合 ADAS-Cog13 和 ADCS-iADL，分数降低表示认知和日常功能恶化。",
+      "visit": "如第 76 周",
+      "source": "tb2",
+      "range": [
+        0,
+        144
+      ],
+      "threshold": null
+    },
+    "adas13": {
+      "abbreviation": "ADAS-Cog13",
+      "english": "Alzheimer’s Disease Assessment Scale Cognitive Subscale, 13 items",
+      "chinese": "13 项认知分量表",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "认知损害评分。其他题项版本范围不同，分别保存。",
+      "visit": "按试验指定访视",
+      "source": "tb2",
+      "range": [
+        0,
+        85
+      ],
+      "threshold": null
+    },
+    "adas14": {
+      "abbreviation": "ADAS-Cog14",
+      "english": "Alzheimer’s Disease Assessment Scale Cognitive Subscale, 14 items",
+      "chinese": "14 项认知分量表",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "增加题项的认知版本。不同版本不能合并评分。",
+      "visit": "按试验指定访视",
+      "source": "clarity",
+      "range": [
+        0,
+        90
+      ],
+      "threshold": null
+    },
+    "adcsiadl": {
+      "abbreviation": "ADCS-iADL",
+      "english": "ADCS Instrumental Activities of Daily Living",
+      "chinese": "工具性日常生活活动",
+      "unit": "分",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "iADRS 功能组分，工具性活动。与轻度认知障碍版区分。",
+      "visit": "按试验指定访视",
+      "source": "tb2",
+      "range": [
+        0,
+        59
+      ],
+      "threshold": null
+    },
+    "adcsmci": {
+      "abbreviation": "ADCS-MCI-ADL",
+      "english": "ADCS Activities of Daily Living Scale for Mild Cognitive Impairment",
+      "chinese": "轻度认知障碍日常生活活动量表",
+      "unit": "分",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "用于轻度认知障碍情境的功能量表。",
+      "visit": "按试验指定访视",
+      "source": "clarity",
+      "range": [
+        0,
+        53
+      ],
+      "threshold": null
+    },
+    "mmse": {
+      "abbreviation": "MMSE",
+      "english": "Mini-Mental State Examination",
+      "chinese": "简易精神状态检查",
+      "unit": "分",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "需保存教育程度、语言、疾病阶段及实际基线。",
+      "visit": "按试验指定访视",
+      "source": "tb2",
+      "range": [
+        0,
+        30
+      ],
+      "threshold": null
+    },
+    "moca": {
+      "abbreviation": "MoCA",
+      "english": "Montreal Cognitive Assessment",
+      "chinese": "蒙特利尔认知评估",
+      "unit": "分",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "认知筛查，解释取决于教育和语言版本。",
+      "visit": "按试验指定访视",
+      "source": "fda-ad",
+      "range": [
+        0,
+        30
+      ],
+      "threshold": null
+    },
+    "adcoms": {
+      "abbreviation": "ADCOMS",
+      "english": "Alzheimer’s Disease Composite Score",
+      "chinese": "阿尔茨海默病综合分数",
+      "unit": "分",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "使用来自多个认知及功能量表的加权条目。",
+      "visit": "按试验指定访视",
+      "source": "clarity",
+      "range": [
+        0,
+        1.97
+      ],
+      "threshold": null
+    },
+    "pacc": {
+      "abbreviation": "PACC",
+      "english": "Preclinical Alzheimer Cognitive Composite",
+      "chinese": "临床前阿尔茨海默病认知综合评分",
+      "unit": "分",
+      "direction": "越高越好",
+      "kind": "临床结局",
+      "definition": "多项认知测验标准化后汇总；A4 用于病理阳性、临床无症状人群。",
+      "visit": "按试验指定访视",
+      "source": "a4",
+      "range": null,
+      "threshold": null
+    },
+    "amyloid": {
+      "abbreviation": "Amyloid PET / CL",
+      "english": "Amyloid PET Centiloid scale",
+      "chinese": "淀粉样蛋白 PET 负荷",
+      "unit": "Centiloid",
+      "direction": "按场景解释",
+      "kind": "生物标志物",
+      "definition": "跨示踪剂在相应验证条件下进行标准化。脑内病理标志物改善和临床功能获益分开解读。",
+      "visit": "PET 亚组预设访视",
+      "source": "centiloid",
+      "range": null,
+      "threshold": null
+    },
+    "clearance": {
+      "abbreviation": "Amyloid clearance",
+      "english": "Amyloid plaque clearance",
+      "chinese": "达到斑块清除参考阈值",
+      "unit": "%",
+      "direction": "越高越好",
+      "kind": "生物标志物",
+      "definition": "以试验指定的 PET 阈值定义清除比例。试验停药规则和清除终点阈值可不同。",
+      "visit": "各 PET 实际访视",
+      "source": "tb2",
+      "range": null,
+      "threshold": null
+    },
+    "taupet": {
+      "abbreviation": "Tau PET",
+      "english": "Tau positron emission tomography",
+      "chinese": "Tau PET 病理负荷",
+      "unit": "SUVR 或分类",
+      "direction": "按场景解释",
+      "kind": "生物标志物",
+      "definition": "保存示踪剂、脑区域、参考区和分层配置。",
+      "visit": "筛选或预设随访",
+      "source": "tb2",
+      "range": null,
+      "threshold": null
+    },
+    "fluid": {
+      "abbreviation": "CSF Aβ42/40 / p-tau217 / NfL / GFAP",
+      "english": "Fluid biomarkers of AD pathology and neurodegeneration",
+      "chinese": "体液淀粉样蛋白、Tau、轴突损伤与胶质反应指标",
+      "unit": "依检测平台",
+      "direction": "按场景解释",
+      "kind": "生物标志物",
+      "definition": "Aβ42/40 是比值；p-tau217、NfL 与 GFAP 分别反映不同相关病理或损伤维度。血液和 CSF 分开。",
+      "visit": "样本采集访视",
+      "source": "fda-ad",
+      "range": null,
+      "threshold": null
+    },
+    "mri": {
+      "abbreviation": "MRI 脑容量",
+      "english": "MRI brain volume change",
+      "chinese": "MRI 脑容量变化",
+      "unit": "mL、% 或归一化容积",
+      "direction": "按场景解释",
+      "kind": "生物标志物",
+      "definition": "脑容量与区域选择、图像分割、干预和随访有关。影像学结果须与认知和日常功能对读。",
+      "visit": "基线及方案规定访视",
+      "source": "fda-ad",
+      "range": null,
+      "threshold": null
+    },
+    "adprogress": {
+      "abbreviation": "临床分期进展",
+      "english": "Time to clinical stage progression",
+      "chinese": "进入下一临床阶段的风险",
+      "unit": "HR 或 持续时间",
+      "direction": "越低越好",
+      "kind": "临床结局",
+      "definition": "按既定 CDR 全局评分变化和持续确认规则定义。",
+      "visit": "随访截止",
+      "source": "tb2",
+      "range": null,
+      "threshold": null
+    },
+    "care": {
+      "abbreviation": "照护负担／生活质量",
+      "english": "Caregiver burden and quality of life",
+      "chinese": "照护负担及生活质量",
+      "unit": "依量表",
+      "direction": "按场景解释",
+      "kind": "患者报告结局",
+      "definition": "记录患者或照护者报告者、量表版本与评估时间。",
+      "visit": "预设随访",
+      "source": "fda-ad",
+      "range": null,
+      "threshold": null
+    },
+    "aria": {
+      "abbreviation": "ARIA-E / ARIA-H",
+      "english": "Amyloid-related imaging abnormalities",
+      "chinese": "淀粉样蛋白相关影像学异常",
+      "unit": "%",
+      "direction": "越低越好",
+      "kind": "安全性",
+      "definition": "E 为水肿或渗出，H 为含铁血黄素沉积（微出血或表面铁沉积等）。分开报告发生率、症状、严重程度和分母。",
+      "visit": "基线 MRI 后按方案监测",
+      "source": "dailymed-leq",
+      "range": null,
+      "threshold": null
+    }
+  },
+  "threshold_types": {
+    "individual_change": "个体临床重要变化",
+    "responder": "应答者定义",
+    "between_group": "组间治疗效应",
+    "noninferiority": "预设非劣效界值",
+    "formal_test": "正式统计检验"
+  }
+}

@@ -1,3 +1,4 @@
+import {connectEndpointGuide} from '../endpoint-guide.js';
 import {all,chart,colors,el,escape,fmt,handlePoint,index,option,pct,readAsset,rowTable,sourceLink} from '../components.js';
 import {annotateReport} from '../clinical-report-layout.js';
 import {downloadControl,plotControl} from '../../assets/research-export.js';
@@ -493,6 +494,7 @@ function byTumor(raw,tumor){
 
 readAsset('beyond-pd1/research.json').then(raw=>{
   const tumor=Object.hasOwn(raw.tumors,query.get('tumor'))?query.get('tumor'):'nsclc';
+  connectEndpointGuide(el('onc-endpoint-guide'),el('key-readouts'),tumor==='nsclc'?'oncology':tumor);
   const abbreviations={tnbc:'TNBC',urothelial:'UC',sclc:'SCLC'};
   el('tumor-nav').innerHTML=Object.entries(raw.tumors).map(([key,name])=>
     `<a href="?tumor=${key}"${key===tumor?' aria-current="page"':''}>${escape(abbreviations[key]||name)}${abbreviations[key]?` <span>${escape(name)}</span>`:''}</a>`).join('');

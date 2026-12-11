@@ -9,6 +9,7 @@ CT_API = "https://clinicaltrials.gov/api/v2"
 ACTIVE = {"RECRUITING", "ACTIVE_NOT_RECRUITING", "NOT_YET_RECRUITING", "ENROLLING_BY_INVITATION"}
 ONCOLOGY_CONDITIONS = {"nsclc": "NSCLC", "tnbc": '"Triple Negative Breast Cancer"',
                       "urothelial": '"Urothelial Carcinoma"', "sclc": '"Small Cell Lung Cancer"'}
+ALZHEIMER_CONDITIONS = {"alzheimers": "\"Alzheimer Disease\" OR \"Alzheimer's Disease\""}
 IMMUNOLOGY_CONDITIONS = {
     "ad": '"Atopic Dermatitis"', "pso": '"Plaque Psoriasis" OR "Psoriasis"',
     "uc": '"Ulcerative Colitis"', "crohns": '"Crohn Disease"',
@@ -42,6 +43,10 @@ def watch_conditions(molecule):
     return set(molecule.get("watch_indications", [])) | ({"nsclc"} if molecule.get("watch_nsclc") else set())
 
 
+def alzheimer_watch(molecule):
+    return {"alzheimers"} if molecule.get("watch_alzheimers") or molecule["id"] == "semaglutide" else set()
+
+
 def pages(http, query):
     p = dict(query)
     seen = set()
@@ -71,6 +76,7 @@ def indication(conditions):
     text = " ".join(conditions).lower()
     names = []
     for identifier, pattern in (
+        ("alzheimers", r"\balzheimer"),
         ("ad", r"atopic dermatitis|atopic eczema"),
         ("pso", r"\bpsoriasis\b"),
         ("uc", r"ulcerative colitis"),

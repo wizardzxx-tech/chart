@@ -1,0 +1,5438 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "4d75a89158b3cb9fa337",
+      "url": "https://doi.org/10.1056/NEJMoa2212948",
+      "title": "CLARITY AD · van Dyck 等 · NEJM",
+      "published": "2022-11-29",
+      "kind": "peer_reviewed",
+      "locator": "Tables 1–3"
+    },
+    {
+      "id": "fa9da8e8e345a0ed8822",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10352931/",
+      "title": "TRAILBLAZER-ALZ 2 · Sims 等 · JAMA",
+      "published": "2023-07-17",
+      "kind": "peer_reviewed",
+      "locator": "Tables 1–3; Figures 2–3"
+    },
+    {
+      "id": "476429e6b41ef296150c",
+      "url": "https://doi.org/10.1056/NEJMoa2304430",
+      "title": "GRADUATE I/II · Bateman 等 · NEJM",
+      "published": "2023-11-16",
+      "kind": "peer_reviewed",
+      "locator": "Tables 1–3"
+    },
+    {
+      "id": "92886b224927fddad224",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35542991/",
+      "title": "EMERGE / ENGAGE · Budd Haeberlein 等",
+      "published": "2022-03-18",
+      "kind": "peer_reviewed",
+      "locator": "Main efficacy table; addendum-linked study report"
+    },
+    {
+      "id": "4034e352825b40ed16af",
+      "url": "https://doi.org/10.1056/NEJMoa2305032",
+      "title": "A4 · Sperling 等 · NEJM",
+      "published": "2023-07-17",
+      "kind": "peer_reviewed",
+      "locator": "Primary efficacy results"
+    },
+    {
+      "id": "94c4e06a959b6ec8596e",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41865758/",
+      "title": "EVOKE 与 EVOKE+ · Cummings 等 · Lancet",
+      "published": "2026-03",
+      "kind": "peer_reviewed",
+      "locator": "Main efficacy results"
+    },
+    {
+      "id": "4fb1a32bed30730ba1f8",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9d1ff786-e577-410a-a273-c4d7d0e4e975",
+      "title": "美国 LEQEMBI / IQLIK 说明书",
+      "published": "2026-07",
+      "kind": "regulator_label",
+      "locator": "Sections 2, 5.1, 14; Figure 2"
+    },
+    {
+      "id": "a9963a6425b9652c83b1",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=190352d4-ef62-4679-b4fa-e846e2766afa",
+      "title": "美国 KISUNLA 说明书",
+      "published": "2025-07",
+      "kind": "regulator_label",
+      "locator": "Sections 2, 5.1, 14"
+    },
+    {
+      "id": "5044cabeaab03d98aab0",
+      "url": "https://english.nmpa.gov.cn/2024-01/09/c_986529.htm",
+      "title": "国家药监局 · 乐意保静脉剂型",
+      "published": "2024-01-09",
+      "kind": "regulatory",
+      "locator": "公告正文"
+    },
+    {
+      "id": "11711a889520606b682b",
+      "url": "https://biogen.gcs-web.com/news-releases/news-release-details/leqembir-lecanemab-subcutaneous-formulation-initiation-treatment",
+      "title": "卫材和渤健 · 中国乐意保皮下起始剂型获批",
+      "published": "2026-09",
+      "kind": "issuer_press_release",
+      "locator": "公告正文"
+    },
+    {
+      "id": "2a065c8e3bb1cecda3b3",
+      "url": "https://investor.lilly.com/news-releases/news-release-details/lillys-kisunlatm-donanemab-azbt-approved-china-treatment-early",
+      "title": "礼来 · 中国 KISUNLA 获批",
+      "published": "2024-12-17",
+      "kind": "issuer_press_release",
+      "locator": "公告正文"
+    },
+    {
+      "id": "7e4111709863b192e321",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/leqembi",
+      "title": "EMA · Leqembi EPAR",
+      "published": "2025-04-15",
+      "kind": "regulatory",
+      "locator": "授权及产品信息"
+    },
+    {
+      "id": "86a85bc40e770faacf89",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/kisunla",
+      "title": "EMA · Kisunla EPAR",
+      "published": "2025-09-24",
+      "kind": "regulatory",
+      "locator": "授权及产品信息"
+    },
+    {
+      "id": "5721c521dabea6f451aa",
+      "url": "https://www.sec.gov/Archives/edgar/data/875045/000087504525000009/biib-20241231.htm",
+      "title": "Biogen 2024 Form 10-K · Aduhelm 停止商业化",
+      "published": "2025-02",
+      "kind": "issuer_filing",
+      "locator": "Business · ADUHELM"
+    },
+    {
+      "id": "810072405dc817f5ee97",
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-clears-first-blood-test-used-diagnosing-alzheimers-disease",
+      "title": "FDA · Lumipulse 血浆比值许可",
+      "published": "2025-05-16",
+      "kind": "regulatory",
+      "locator": "499 样本临床性能"
+    },
+    {
+      "id": "342b59950ec8f34646c7",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=217945",
+      "title": "FDA · Lumipulse 特定校准品批次二级召回",
+      "published": "2026-02",
+      "kind": "regulatory",
+      "locator": "适用批次、不确定或阳性偏高"
+    },
+    {
+      "id": "e449d797eaf9d22a09a4",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC34239/",
+      "title": "APP 细胞加工与 Aβ 生成",
+      "published": "1999",
+      "kind": "peer_reviewed",
+      "locator": "加工与分泌实验"
+    },
+    {
+      "id": "be20b4bdae6410ebe38c",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18568035/",
+      "title": "人脑来源 Aβ 二聚体与突触可塑性",
+      "published": "2008",
+      "kind": "peer_reviewed",
+      "locator": "脑组织及突触功能实验"
+    },
+    {
+      "id": "a668ddcd38557ae36f4f",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19503072/",
+      "title": "Clavaguera 等 · Tau 病理传播模型",
+      "published": "2009",
+      "kind": "peer_reviewed",
+      "locator": "模型实验"
+    },
+    {
+      "id": "f9d56d3c32c4bd1eb6d3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27033548/",
+      "title": "Hong 等 · 补体、小胶质细胞和突触",
+      "published": "2016",
+      "kind": "peer_reviewed",
+      "locator": "小鼠实验"
+    },
+    {
+      "id": "9b4d495bf002b51cd04a",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27477018/",
+      "title": "Yeh 等 · TREM2、脂蛋白与 Aβ 摄取",
+      "published": "2016",
+      "kind": "peer_reviewed",
+      "locator": "配体结合与微胶质实验"
+    },
+    {
+      "id": "7a167a7afc7ff6da40f7",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5018780/",
+      "title": "Chung 等 · APOE 与星形胶质细胞突触修剪",
+      "published": "2016",
+      "kind": "peer_reviewed",
+      "locator": "小鼠与细胞实验"
+    },
+    {
+      "id": "010e860d48af6f483417",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1759558/",
+      "title": "Braak 与 Braak · AD 神经病理分期",
+      "published": "1991",
+      "kind": "peer_reviewed",
+      "locator": "尸检及病理分布"
+    },
+    {
+      "id": "399d6f651938ea2e12ed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9443470/",
+      "title": "Donepezil 随机安慰剂对照试验",
+      "published": "1998",
+      "kind": "peer_reviewed",
+      "locator": "认知及全局功能"
+    },
+    {
+      "id": "0b80ce00fdfe78162c43",
+      "url": "https://doi.org/10.1056/NEJMoa013128",
+      "title": "Memantine 随机试验",
+      "published": "2003",
+      "kind": "peer_reviewed",
+      "locator": "中重度症状疗效"
+    },
+    {
+      "id": "dfa93005e67ef64afad6",
+      "url": "https://clinicaltrials.gov/study/NCT03887455",
+      "title": "ClinicalTrials.gov NCT03887455",
+      "sha256": "0ac43765e96c0874e99969fb00bf310da799b7a83d6025e385ab8629fd7123ea",
+      "published": "2026-10-06",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "6e2a2ebe883a373276a9",
+      "url": "https://clinicaltrials.gov/study/NCT04437511",
+      "title": "ClinicalTrials.gov NCT04437511",
+      "sha256": "f51de270cad48d8994eec14b4abf54581c46c3676a1afeb47a931bd69eff4457",
+      "published": "2026-08-26",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "4e75b3b06fe5868cc81a",
+      "url": "https://clinicaltrials.gov/study/NCT02484547",
+      "title": "ClinicalTrials.gov NCT02484547",
+      "sha256": "aca8d94af48dd122543a1838390b7853fdeb03c0284a8757c8328c6313420fb8",
+      "published": "2021-09-02",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "c8c15a53cf6fc16db3e4",
+      "url": "https://clinicaltrials.gov/study/NCT02477800",
+      "title": "ClinicalTrials.gov NCT02477800",
+      "sha256": "0f17122f92f552bfe7097ff718d30b0113155fb3910af7c6e1019526e0385a6c",
+      "published": "2021-09-02",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "9b3c1b08edbac7f8dc47",
+      "url": "https://clinicaltrials.gov/study/NCT03444870",
+      "title": "ClinicalTrials.gov NCT03444870",
+      "sha256": "cb7251c83ac005ef31a5fc9070c2155ea1b18d6f92d55dbc58a31d1f5f676df3",
+      "published": "2024-01-30",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "341aa4a0ade4ba4aeb6a",
+      "url": "https://clinicaltrials.gov/study/NCT03443973",
+      "title": "ClinicalTrials.gov NCT03443973",
+      "sha256": "15ebe314c37d649c98ce9086814ac5fbb4b07c52ac1d7e9f05e6c05384fa539d",
+      "published": "2024-01-17",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "b56b7f495c6be32fda59",
+      "url": "https://clinicaltrials.gov/study/NCT04468659",
+      "title": "ClinicalTrials.gov NCT04468659",
+      "sha256": "00bbfd1ea53d3f356b4cdf8be7f21696ba87432a5adc2dd978c902501c4f8ee9",
+      "published": "2026-06-04",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "afd6c65c8653747d9be9",
+      "url": "https://clinicaltrials.gov/study/NCT02008357",
+      "title": "ClinicalTrials.gov NCT02008357",
+      "sha256": "d52ccc1bcbe160bf3dcdb203f60594fac8575309fd905374893360342ec2d542",
+      "published": "2026-08-21",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "6d4433cb3155edacbc8c",
+      "url": "https://clinicaltrials.gov/study/NCT01760005",
+      "title": "ClinicalTrials.gov NCT01760005",
+      "sha256": "4c7947834884920c42b977d7ab82842094fb1d58e45dedd153612f5b43f9634e",
+      "published": "2026-11-19",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "c3e00f28b1373fdb4cfd",
+      "url": "https://clinicaltrials.gov/study/NCT04777396",
+      "title": "ClinicalTrials.gov NCT04777396",
+      "sha256": "dab36991f89d008178a8a5ca95d7b9d9084b26d1f6349b8a14a53ed5a7c3dd69",
+      "published": "2026-07-07",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "244efdcffa0ff722abf1",
+      "url": "https://clinicaltrials.gov/study/NCT04777409",
+      "title": "ClinicalTrials.gov NCT04777409",
+      "sha256": "e3f84e9dd5cc9b4e6bda8a8d97e22729a0938127e624912d0fa506d76ee5a632",
+      "published": "2026-06-26",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "feae1571dbb3195f791b",
+      "url": "https://clinicaltrials.gov/study/NCT05463731",
+      "title": "ClinicalTrials.gov NCT05463731",
+      "sha256": "82cb3475cb7c98c6e4080ea8ac5a5e13418aa8eb2aabf8a74301ad8ee0ff58a6",
+      "published": "2026-05-22",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "7600adc933aacaed2a29",
+      "url": "https://clinicaltrials.gov/study/NCT04639050",
+      "title": "ClinicalTrials.gov NCT04639050",
+      "sha256": "bbaa9ae4d22c4f7218e8b8be2acb146142bacaa6dc7b4c1ee817228fb08c3916",
+      "published": "2026-09-14",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "30ec5e39d74236017b64",
+      "url": "https://clinicaltrials.gov/study/NCT03828747",
+      "title": "ClinicalTrials.gov NCT03828747",
+      "sha256": "26ab1889a8b2ce831e347b139699c53e6c70f22e5e74e52fbdde78af26556ede",
+      "published": "2024-09-24",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "3dcfd9b4156d098ce789",
+      "url": "https://clinicaltrials.gov/study/NCT03289143",
+      "title": "ClinicalTrials.gov NCT03289143",
+      "sha256": "3ac03484cc7c4cf51038e7752bf2f74cfc43390496b5713f65f64befb9dde05a",
+      "published": "2022-03-16",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "0e036b116be83a4ae4b8",
+      "url": "https://clinicaltrials.gov/study/NCT02880956",
+      "title": "ClinicalTrials.gov NCT02880956",
+      "sha256": "bb7b9b3669808e69aee5b09f763a4e9e7d0f87bff5af5dfb3448f013e17409bf",
+      "published": "2022-08-26",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "02b8e0f74990a8581fd5",
+      "url": "https://clinicaltrials.gov/study/NCT03186989",
+      "title": "ClinicalTrials.gov NCT03186989",
+      "sha256": "1ac64f1bf481715bc479b8096b25346a6391331881afe0b23100eedc589167aa",
+      "published": "2025-04-08",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "0ec97841c829f5972e8d",
+      "url": "https://clinicaltrials.gov/study/NCT04592874",
+      "title": "ClinicalTrials.gov NCT04592874",
+      "sha256": "4183b885c1502870c0204198ea1fbcb20f9400dce3271829f8f1def6bfe6c07e",
+      "published": "2025-10-29",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "9a3419c5fbcf0035f738",
+      "url": "https://clinicaltrials.gov/study/NCT05269394",
+      "title": "ClinicalTrials.gov NCT05269394",
+      "sha256": "3eb73714e082cffd423f3f2f6753b8b9b5f06ce084666f1e7c4f86392280a247",
+      "published": "2026-11-19",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "c1d83f0cb2829a811ee2",
+      "url": "https://clinicaltrials.gov/study/NCT05399888",
+      "title": "ClinicalTrials.gov NCT05399888",
+      "sha256": "0fcd99530a6246728e63c53ed8f7e2be3a9ca67dab3d0bd0a9836afe9b159a55",
+      "published": "2026-06-30",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "93173b02dde51131a8b2",
+      "url": "https://clinicaltrials.gov/study/NCT02245737",
+      "title": "ClinicalTrials.gov NCT02245737",
+      "sha256": "9f3d4ed29fbd8d6ff66e09ea5c7ca4b23018de85f2817d1720fddb8bbd3fe7b2",
+      "published": "2019-12-03",
+      "kind": "registry",
+      "locator": "ClinicalTrials.gov · 登记；入组可能含扩展期，以论文主分析为准"
+    },
+    {
+      "id": "5d10ffe056874b6ad0e7",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/image.cfm?name=lecanemab-autoinjector-02.jpg&setid=9d1ff786-e577-410a-a273-c4d7d0e4e975",
+      "title": "CLARITY AD · 原始访视图",
+      "sha256": "0a042392b44a145455a8814864f5db7bb90f574185667d78a082c0f0012eb00d",
+      "published": "2026-07",
+      "kind": "regulator_figure",
+      "locator": "Figure 2，药品说明书；黑三角为实验组，黑方块为对照"
+    },
+    {
+      "id": "3c66c686674d093bcc92",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10352931/figure/joi230087f2/",
+      "title": "TRAILBLAZER-ALZ 2 · 原始访视图",
+      "sha256": "c96745ff0ee532243715a650096f2db342447907fa3d3d70b71560c21ee79d8e",
+      "published": "2023-07-17",
+      "kind": "journal_figure",
+      "locator": "Figure 2D，合并 Tau，橙色为实验组、深绿为对照；NCS2",
+      "raw_image_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/56dd/10352931/203c8a3dfe59/jama-e2313239-g002.jpg"
+    },
+    {
+      "id": "4f1b36cf419c368b0055",
+      "url": "https://investors.biogen.com/static-files/1d87b8de-249c-44e9-a019-b7b659ba778a#page=1",
+      "title": "Biogen · Leqembi 财报原文",
+      "published": "2026-02",
+      "kind": "issuer_filing",
+      "locator": "Highlights: global in-market sales booked by Eisai"
+    },
+    {
+      "id": "f7d805bdc9e1ce84880f",
+      "url": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000042/exhibit991-q12026pressrele.htm",
+      "title": "Biogen · Leqembi 财报原文",
+      "published": "2026-04",
+      "kind": "issuer_filing",
+      "locator": "Highlights: global in-market sales booked by Eisai"
+    },
+    {
+      "id": "d0cfbf24d863aea509b6",
+      "url": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000073/exhibit991-q22026pressrele.htm",
+      "title": "Biogen · Leqembi 财报原文",
+      "published": "2026-07-29",
+      "kind": "issuer_filing",
+      "locator": "Highlights: global in-market sales booked by Eisai"
+    },
+    {
+      "id": "c6ecbbc56c3343d6ccc4",
+      "url": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000094/exhibit991-q32026pressrele.htm",
+      "title": "Biogen · Leqembi 财报原文",
+      "published": "2026-10",
+      "kind": "issuer_filing",
+      "locator": "Highlights: global in-market sales booked by Eisai"
+    },
+    {
+      "id": "64094be5330dc03d3dba",
+      "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000043/q126lillysalesandearningsp.htm",
+      "title": "Lilly · Kisunla 财报原文",
+      "published": "2026-04",
+      "kind": "issuer_filing",
+      "locator": "Selected product revenue table"
+    },
+    {
+      "id": "17fca055f15f280f6795",
+      "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000077/q226lillysalesandearningsp.htm",
+      "title": "Lilly · Kisunla 财报原文",
+      "published": "2026-08",
+      "kind": "issuer_filing",
+      "locator": "Selected product revenue table"
+    },
+    {
+      "id": "68e904e3e7a1c105dd47",
+      "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/q326lillysalesandearningsp.htm",
+      "title": "Lilly · Kisunla 财报原文",
+      "published": "2026-10-29",
+      "kind": "issuer_filing",
+      "locator": "Selected product revenue table"
+    },
+    {
+      "id": "0fa4b4eb1478360797a9",
+      "url": "https://us.eisai.com/press-releases/leqembi-lecanemab-approved-for-the-treatment-of-alzheimers-disease-in-china",
+      "title": "卫材 · BioArctic 授权及渤健合作披露",
+      "published": "2024-01",
+      "kind": "issuer_press_release",
+      "locator": "About the Collaboration"
+    },
+    {
+      "id": "19c63fd55094c24fa029",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/reviews/K242706.pdf#page=31",
+      "title": "FDA K242706 评审 · 血浆标志物临床表现",
+      "published": "2025-05",
+      "kind": "regulator_review",
+      "locator": "第 31–32 页 · 3×2 列联表"
+    },
+    {
+      "id": "0b68c6d421d117350a9a",
+      "url": "https://english.nmpa.gov.cn/2019-11/04/c_422037.htm",
+      "title": "国家药监局网站转引 · GV-971 中国监管历史",
+      "published": "2019-11-04",
+      "kind": "authority_reprint",
+      "locator": "初次获批报道"
+    },
+    {
+      "id": "8c7834a1c19b28de9699",
+      "url": "https://doi.org/10.1186/s13195-021-00795-1",
+      "title": "GV-971 36 周中国 III 期随机试验",
+      "published": "2021-03-17",
+      "kind": "peer_reviewed",
+      "locator": "主要疗效及 ANCOVA"
+    },
+    {
+      "id": "10c5e15312d22f7798f0",
+      "url": "https://jamanetwork.com/journals/jamaneurology/fullarticle/2793069",
+      "title": "Tauriel · JAMA Neurology",
+      "published": "2022-06-21",
+      "kind": "peer_reviewed",
+      "locator": "摘要和主要疗效"
+    },
+    {
+      "id": "ea7bb460b0533d231600",
+      "url": "https://doi.org/10.1212/WNL.0000000000207663",
+      "title": "Lauriet · Neurology",
+      "published": "2023",
+      "kind": "peer_reviewed",
+      "locator": "共同主要认知及功能终点"
+    },
+    {
+      "id": "5ba1d8496cd74cc56c11",
+      "url": "https://alector.gcs-web.com/news-releases/news-release-details/alector-announces-results-al002-invoke-2-phase-2-trial/",
+      "title": "Alector · INVOKE-2 主要终点公告",
+      "published": "2024-11-25",
+      "kind": "issuer_press_release",
+      "locator": "主要终点及开发决定"
+    },
+    {
+      "id": "dad606699096f9bbf8aa",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/aduhelm",
+      "title": "EMA · Aduhelm 撤回申请",
+      "published": "2022-04",
+      "kind": "regulatory",
+      "locator": "上市申请撤回"
+    },
+    {
+      "id": "e32edd3f412fb8ae33e5",
+      "url": "https://clinicaltrials.gov/study/NCT02293915",
+      "title": "ClinicalTrials.gov NCT02293915",
+      "sha256": "3bdd937ac2a4a154e6ce8a1f3977600ba930631c38b72e65d1bb18e639dde88a",
+      "published": "2018-10-10",
+      "kind": "registry",
+      "locator": "protocolSection (selected fields)"
+    },
+    {
+      "id": "707f92d12bfc5440c9b6",
+      "url": "https://doi.org/10.1038/s41591-023-02326-3",
+      "title": "Mummery 等 · MAPT Rx 随机 Phase Ib",
+      "published": "2023",
+      "locator": "CSF total-tau，较基线变动",
+      "kind": "peer_reviewed"
+    },
+    {
+      "id": "a26d82d75388bbe8ad24",
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-converts-novel-alzheimers-disease-treatment-traditional-approval",
+      "title": "FDA · Leqembi 加速批准与完全批准",
+      "published": "2023-07-06",
+      "locator": "获批沿革",
+      "kind": "regulatory"
+    },
+    {
+      "id": "23549d7f31ee683f0217",
+      "url": "https://jamanetwork.com/journals/jamaneurology/fullarticle/2810958",
+      "title": "BIIB080 · 多剂量期 Tau 标志物原文",
+      "published": "2023",
+      "locator": "Results · CSF t-tau, end of MAD",
+      "kind": "peer_reviewed"
+    }
+  ],
+  "companies": [
+    {
+      "id": "eisai",
+      "name": "卫材",
+      "country": "JP"
+    },
+    {
+      "id": "biogen",
+      "name": "渤健",
+      "country": "US"
+    },
+    {
+      "id": "roche",
+      "name": "罗氏",
+      "country": "CH"
+    },
+    {
+      "id": "abbvie",
+      "name": "艾伯维",
+      "country": "US"
+    },
+    {
+      "id": "alector",
+      "name": "Alector",
+      "country": "US"
+    },
+    {
+      "id": "washu",
+      "name": "华盛顿大学（圣路易斯）",
+      "country": "US"
+    },
+    {
+      "id": "bioarctic",
+      "name": "BioArctic",
+      "country": "SE"
+    },
+    {
+      "id": "green-valley",
+      "name": "绿谷制药",
+      "country": "CN"
+    }
+  ],
+  "indications": [
+    {
+      "id": "alzheimers",
+      "name": "阿尔茨海默病",
+      "topic": "alzheimers"
+    }
+  ],
+  "targets": [
+    {
+      "id": "amyloid-beta",
+      "name": "Aβ"
+    },
+    {
+      "id": "tau-map",
+      "name": "Tau / MAPT"
+    },
+    {
+      "id": "trem2",
+      "name": "TREM2"
+    },
+    {
+      "id": "bace1",
+      "name": "BACE1"
+    }
+  ],
+  "molecules": [
+    {
+      "id": "lecanemab",
+      "name": "Lecanemab",
+      "company_id": "eisai",
+      "mechanism": "Aβ 抗体",
+      "aliases": [
+        "BAN2401",
+        "Leqembi",
+        "Lecanemab IV",
+        "Lecanemab SC"
+      ],
+      "routes": [
+        "injection"
+      ],
+      "topic": "alzheimers",
+      "watch_alzheimers": true
+    },
+    {
+      "id": "donanemab",
+      "name": "Donanemab",
+      "company_id": "lilly",
+      "mechanism": "Aβ 抗体",
+      "aliases": [
+        "LY3002813",
+        "Kisunla"
+      ],
+      "routes": [
+        "injection"
+      ],
+      "topic": "alzheimers",
+      "watch_alzheimers": true
+    },
+    {
+      "id": "aducanumab",
+      "name": "Aducanumab",
+      "company_id": "biogen",
+      "mechanism": "Aβ 抗体",
+      "aliases": [
+        "BIIB037",
+        "Aduhelm",
+        "Aducanumab (BIIB037)"
+      ],
+      "routes": [
+        "injection"
+      ],
+      "topic": "alzheimers",
+      "watch_alzheimers": true
+    },
+    {
+      "id": "gantenerumab",
+      "name": "Gantenerumab",
+      "company_id": "roche",
+      "mechanism": "Aβ 抗体",
+      "aliases": [
+        "RO4909832"
+      ],
+      "routes": [
+        "injection"
+      ],
+      "topic": "alzheimers",
+      "watch_alzheimers": true
+    },
+    {
+      "id": "solanezumab",
+      "name": "Solanezumab",
+      "company_id": "lilly",
+      "mechanism": "Aβ 抗体",
+      "aliases": [
+        "LY2062430"
+      ],
+      "routes": [
+        "injection"
+      ],
+      "topic": "alzheimers",
+      "watch_alzheimers": true
+    },
+    {
+      "id": "crenezumab",
+      "name": "Crenezumab",
+      "company_id": "roche",
+      "mechanism": "Aβ 抗体",
+      "aliases": [
+        "MABT5102A"
+      ],
+      "routes": [
+        "injection"
+      ],
+      "topic": "alzheimers",
+      "watch_alzheimers": true
+    },
+    {
+      "id": "remternetug",
+      "name": "Remternetug",
+      "company_id": "lilly",
+      "mechanism": "Aβ 抗体",
+      "aliases": [
+        "LY3372993",
+        "Remternetug (IV)",
+        "Remternetug (SC)"
+      ],
+      "routes": [
+        "injection"
+      ],
+      "topic": "alzheimers",
+      "watch_alzheimers": true
+    },
+    {
+      "id": "trontinemab",
+      "name": "Trontinemab",
+      "company_id": "roche",
+      "mechanism": "Aβ 抗体",
+      "aliases": [
+        "RO7126209",
+        "RG6102"
+      ],
+      "routes": [
+        "injection"
+      ],
+      "topic": "alzheimers",
+      "watch_alzheimers": true
+    },
+    {
+      "id": "semorinemab",
+      "name": "Semorinemab",
+      "company_id": "roche",
+      "mechanism": "Tau 抗体",
+      "aliases": [
+        "RO7105705",
+        "RG6100"
+      ],
+      "routes": [
+        "injection"
+      ],
+      "topic": "alzheimers",
+      "watch_alzheimers": true
+    },
+    {
+      "id": "tilavonemab",
+      "name": "Tilavonemab",
+      "company_id": "abbvie",
+      "mechanism": "Tau 抗体",
+      "aliases": [
+        "ABBV-8E12"
+      ],
+      "routes": [
+        "injection"
+      ],
+      "topic": "alzheimers",
+      "watch_alzheimers": true
+    },
+    {
+      "id": "gosuranemab",
+      "name": "Gosuranemab",
+      "company_id": "biogen",
+      "mechanism": "Tau 抗体",
+      "aliases": [
+        "BIIB092",
+        "BMS-986168"
+      ],
+      "routes": [
+        "injection"
+      ],
+      "topic": "alzheimers",
+      "watch_alzheimers": true
+    },
+    {
+      "id": "e2814",
+      "name": "E2814",
+      "company_id": "eisai",
+      "mechanism": "Tau 抗体",
+      "aliases": [],
+      "routes": [
+        "injection"
+      ],
+      "topic": "alzheimers",
+      "watch_alzheimers": true
+    },
+    {
+      "id": "diranersen",
+      "name": "Diranersen",
+      "company_id": "biogen",
+      "mechanism": "Tau ASO",
+      "aliases": [
+        "BIIB080",
+        "IONIS-MAPTRx",
+        "IONIS MAPTRx"
+      ],
+      "routes": [
+        "injection"
+      ],
+      "topic": "alzheimers",
+      "watch_alzheimers": true
+    },
+    {
+      "id": "al002",
+      "name": "AL002",
+      "company_id": "alector",
+      "mechanism": "TREM2 激动",
+      "aliases": [],
+      "routes": [
+        "injection"
+      ],
+      "topic": "alzheimers",
+      "watch_alzheimers": true
+    },
+    {
+      "id": "lanabecestat",
+      "name": "Lanabecestat",
+      "company_id": "lilly",
+      "mechanism": "BACE 抑制剂",
+      "aliases": [
+        "LY3314814",
+        "AZD3293"
+      ],
+      "routes": [
+        "oral"
+      ],
+      "topic": "alzheimers",
+      "watch_alzheimers": true
+    },
+    {
+      "id": "sodium-oligomannate",
+      "name": "甘露特钠",
+      "aliases": [
+        "GV-971",
+        "Sodium Oligomannate",
+        "Sodium Oligo-mannurarate",
+        "Sodium Oligo-mannurarate (GV-971)",
+        "GV-971 Capsule"
+      ],
+      "company_id": "green-valley",
+      "routes": [
+        "oral"
+      ],
+      "topic": "alzheimers",
+      "mechanism": "口服寡糖",
+      "watch_alzheimers": true
+    }
+  ],
+  "molecule_targets": [
+    {
+      "id": "lecanemab/amyloid-beta",
+      "molecule_id": "lecanemab",
+      "target_id": "amyloid-beta"
+    },
+    {
+      "id": "donanemab/amyloid-beta",
+      "molecule_id": "donanemab",
+      "target_id": "amyloid-beta"
+    },
+    {
+      "id": "aducanumab/amyloid-beta",
+      "molecule_id": "aducanumab",
+      "target_id": "amyloid-beta"
+    },
+    {
+      "id": "gantenerumab/amyloid-beta",
+      "molecule_id": "gantenerumab",
+      "target_id": "amyloid-beta"
+    },
+    {
+      "id": "solanezumab/amyloid-beta",
+      "molecule_id": "solanezumab",
+      "target_id": "amyloid-beta"
+    },
+    {
+      "id": "crenezumab/amyloid-beta",
+      "molecule_id": "crenezumab",
+      "target_id": "amyloid-beta"
+    },
+    {
+      "id": "remternetug/amyloid-beta",
+      "molecule_id": "remternetug",
+      "target_id": "amyloid-beta"
+    },
+    {
+      "id": "trontinemab/amyloid-beta",
+      "molecule_id": "trontinemab",
+      "target_id": "amyloid-beta"
+    },
+    {
+      "id": "semorinemab/tau-map",
+      "molecule_id": "semorinemab",
+      "target_id": "tau-map"
+    },
+    {
+      "id": "tilavonemab/tau-map",
+      "molecule_id": "tilavonemab",
+      "target_id": "tau-map"
+    },
+    {
+      "id": "gosuranemab/tau-map",
+      "molecule_id": "gosuranemab",
+      "target_id": "tau-map"
+    },
+    {
+      "id": "e2814/tau-map",
+      "molecule_id": "e2814",
+      "target_id": "tau-map"
+    },
+    {
+      "id": "diranersen/tau-map",
+      "molecule_id": "diranersen",
+      "target_id": "tau-map"
+    },
+    {
+      "id": "al002/trem2",
+      "molecule_id": "al002",
+      "target_id": "trem2"
+    },
+    {
+      "id": "lanabecestat/bace1",
+      "molecule_id": "lanabecestat",
+      "target_id": "bace1"
+    }
+  ],
+  "products": [
+    {
+      "id": "leqembi",
+      "name": "Leqembi",
+      "molecule_id": "lecanemab",
+      "route": "injection",
+      "topic": "alzheimers"
+    },
+    {
+      "id": "leqembi-iqlik",
+      "name": "Leqembi IQLIK",
+      "molecule_id": "lecanemab",
+      "route": "injection",
+      "topic": "alzheimers"
+    },
+    {
+      "id": "kisunla",
+      "name": "Kisunla",
+      "molecule_id": "donanemab",
+      "route": "injection",
+      "topic": "alzheimers"
+    },
+    {
+      "id": "aduhelm",
+      "name": "Aduhelm",
+      "molecule_id": "aducanumab",
+      "route": "injection",
+      "topic": "alzheimers"
+    },
+    {
+      "id": "gv971-cn",
+      "name": "九期一",
+      "molecule_id": "sodium-oligomannate",
+      "topic": "alzheimers",
+      "route": "oral"
+    }
+  ],
+  "regulatory_events": [
+    {
+      "id": "leqembi/US/2023-07-06/traditional_approval",
+      "product_id": "leqembi",
+      "region": "US",
+      "period": "2023-07-06",
+      "indication_id": "alzheimers",
+      "action_kind": "traditional_approval",
+      "source_id": "4fb1a32bed30730ba1f8",
+      "scope": "早期有症状 AD，启动时处于 MCI 或轻度痴呆阶段",
+      "application": "BLA761269"
+    },
+    {
+      "id": "leqembi/CN/2024-01/initial",
+      "product_id": "leqembi",
+      "region": "CN",
+      "period": "2024-01",
+      "indication_id": "alzheimers",
+      "action_kind": "initial",
+      "source_id": "5044cabeaab03d98aab0",
+      "scope": "乐意保静脉剂型，MCI 或轻度痴呆",
+      "application": null
+    },
+    {
+      "id": "leqembi-iqlik/CN/2026-09/sc_initiation_approval",
+      "product_id": "leqembi-iqlik",
+      "region": "CN",
+      "period": "2026-09",
+      "indication_id": "alzheimers",
+      "action_kind": "sc_initiation_approval",
+      "source_id": "11711a889520606b682b",
+      "scope": "中国皮下自动注射剂获批用于起始治疗",
+      "application": null
+    },
+    {
+      "id": "leqembi/EU/2025-04-15/initial",
+      "product_id": "leqembi",
+      "region": "EU",
+      "period": "2025-04-15",
+      "indication_id": "alzheimers",
+      "action_kind": "initial",
+      "source_id": "7e4111709863b192e321",
+      "scope": "APOE ε4 非携带或单拷贝，确认 Aβ 病理的早期有症状 AD",
+      "application": null
+    },
+    {
+      "id": "kisunla/US/2024-07-02/initial",
+      "product_id": "kisunla",
+      "region": "US",
+      "period": "2024-07-02",
+      "indication_id": "alzheimers",
+      "action_kind": "initial",
+      "source_id": "a9963a6425b9652c83b1",
+      "scope": "早期有症状 AD，启动时处于 MCI 或轻度痴呆阶段",
+      "application": "BLA761248"
+    },
+    {
+      "id": "kisunla/CN/2024-12-17/approval_announced",
+      "product_id": "kisunla",
+      "region": "CN",
+      "period": "2024-12-17",
+      "indication_id": "alzheimers",
+      "action_kind": "approval_announced",
+      "source_id": "2a065c8e3bb1cecda3b3",
+      "scope": "公司公告日，病理确诊的早期有症状 AD",
+      "application": null
+    },
+    {
+      "id": "kisunla/EU/2025-09-24/initial",
+      "product_id": "kisunla",
+      "region": "EU",
+      "period": "2025-09-24",
+      "indication_id": "alzheimers",
+      "action_kind": "initial",
+      "source_id": "86a85bc40e770faacf89",
+      "scope": "APOE ε4 非携带或单拷贝，确认 Aβ 病理的早期有症状 AD",
+      "application": null
+    },
+    {
+      "id": "aduhelm/US/2024/commercial_discontinuation",
+      "product_id": "aduhelm",
+      "region": "US",
+      "period": "2024",
+      "indication_id": "alzheimers",
+      "action_kind": "commercial_discontinuation",
+      "source_id": "5721c521dabea6f451aa",
+      "scope": "公司停止开发及商业化；独立于历史监管决定",
+      "application": "BLA761178"
+    },
+    {
+      "id": "aduhelm/EU/2022-04/application_withdrawn",
+      "product_id": "aduhelm",
+      "indication_id": "alzheimers",
+      "region": "EU",
+      "period": "2022-04",
+      "action_kind": "application_withdrawn",
+      "scope": "Biogen 撤回欧盟上市申请，EMA 指出关键试验结果不一致。",
+      "source_id": "dad606699096f9bbf8aa",
+      "application": null
+    },
+    {
+      "id": "gv971-cn/CN/2019-11/initial",
+      "product_id": "gv971-cn",
+      "indication_id": "alzheimers",
+      "region": "CN",
+      "period": "2019-11",
+      "action_kind": "initial",
+      "scope": "历史批准，轻至中度 AD 痴呆认知症状；现行注册状态另行核验。",
+      "source_id": "0b68c6d421d117350a9a",
+      "application": null
+    },
+    {
+      "id": "leqembi/US/2023-01-06/accelerated_approval",
+      "product_id": "leqembi",
+      "region": "US",
+      "period": "2023-01-06",
+      "indication_id": "alzheimers",
+      "action_kind": "accelerated_approval",
+      "source_id": "a26d82d75388bbe8ad24",
+      "scope": "加速批准，依据 Aβ 斑块减少；2023 年 7 月转完全批准。",
+      "application": "BLA761269"
+    }
+  ],
+  "trials": [
+    {
+      "id": "NCT03887455",
+      "registry_ids": [
+        "NCT03887455"
+      ],
+      "protocol": "BAN2401-G000-301",
+      "secondary_ids": [
+        "2018-004739-58",
+        "2024-510887-22"
+      ],
+      "title": "A Study to Confirm Safety and Efficacy of Lecanemab in Participants With Early Alzheimer's Disease",
+      "molecule_ids": [
+        "lecanemab"
+      ],
+      "sponsor": "Eisai Inc.",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Early Alzheimer's Disease"
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "countries": [
+        "Australia",
+        "Canada",
+        "China",
+        "France",
+        "Germany",
+        "Italy",
+        "Japan",
+        "Russia",
+        "Singapore",
+        "South Korea",
+        "Spain",
+        "Sweden",
+        "United Kingdom",
+        "United States"
+      ],
+      "status": "ACTIVE_NOT_RECRUITING",
+      "first_posted": "2019-03-25",
+      "start": "2019-03-27",
+      "primary_completion": "2026-12-31",
+      "completion_basis": "ESTIMATED",
+      "updated": "2026-10-06",
+      "source_id": "dfa93005e67ef64afad6",
+      "version": "0ac43765e96c0874e99969fb00bf310da799b7a83d6025e385ab8629fd7123ea",
+      "topic": "alzheimers",
+      "short_name": "CLARITY AD",
+      "ad_stage": "early",
+      "registry_enrollment": 1906,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT04437511",
+      "registry_ids": [
+        "NCT04437511"
+      ],
+      "protocol": "17737",
+      "secondary_ids": [
+        "I5T-MC-AACI",
+        "2020-000077-25"
+      ],
+      "title": "A Study of Donanemab (LY3002813) in Participants With Early Alzheimer's Disease (TRAILBLAZER-ALZ 2)",
+      "molecule_ids": [
+        "donanemab"
+      ],
+      "sponsor": "Eli Lilly and Company",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Alzheimer Disease"
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "countries": [
+        "Australia",
+        "Canada",
+        "Czechia",
+        "Japan",
+        "Netherlands",
+        "Poland",
+        "Puerto Rico",
+        "United Kingdom",
+        "United States"
+      ],
+      "status": "ACTIVE_NOT_RECRUITING",
+      "first_posted": "2020-06-18",
+      "start": "2020-06-19",
+      "primary_completion": "2023-04-14",
+      "completion_basis": "ACTUAL",
+      "updated": "2026-08-26",
+      "source_id": "6e2a2ebe883a373276a9",
+      "version": "f51de270cad48d8994eec14b4abf54581c46c3676a1afeb47a931bd69eff4457",
+      "topic": "alzheimers",
+      "short_name": "TRAILBLAZER-ALZ 2",
+      "ad_stage": "early",
+      "registry_enrollment": 1736,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT02484547",
+      "registry_ids": [
+        "NCT02484547"
+      ],
+      "protocol": "221AD302",
+      "secondary_ids": [
+        "2015-000967-15"
+      ],
+      "title": "221AD302 Phase 3 Study of Aducanumab (BIIB037) in Early Alzheimer's Disease",
+      "molecule_ids": [
+        "aducanumab"
+      ],
+      "sponsor": "Biogen",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Alzheimer's Disease"
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "countries": [
+        "Belgium",
+        "Canada",
+        "Finland",
+        "France",
+        "Germany",
+        "Italy",
+        "Japan",
+        "Netherlands",
+        "Poland",
+        "Spain",
+        "Sweden",
+        "Switzerland",
+        "United States"
+      ],
+      "status": "TERMINATED",
+      "first_posted": "2015-06-29",
+      "start": "2015-09-15",
+      "primary_completion": "2019-08-05",
+      "completion_basis": "ACTUAL",
+      "updated": "2021-09-02",
+      "source_id": "4e75b3b06fe5868cc81a",
+      "version": "aca8d94af48dd122543a1838390b7853fdeb03c0284a8757c8328c6313420fb8",
+      "topic": "alzheimers",
+      "short_name": "EMERGE",
+      "ad_stage": "early",
+      "registry_enrollment": 1643,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT02477800",
+      "registry_ids": [
+        "NCT02477800"
+      ],
+      "protocol": "221AD301",
+      "secondary_ids": [
+        "2015-000966-72"
+      ],
+      "title": "221AD301 Phase 3 Study of Aducanumab (BIIB037) in Early Alzheimer's Disease",
+      "molecule_ids": [
+        "aducanumab"
+      ],
+      "sponsor": "Biogen",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Alzheimer's Disease"
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "countries": [
+        "Australia",
+        "Austria",
+        "Canada",
+        "Denmark",
+        "France",
+        "Germany",
+        "Italy",
+        "Japan",
+        "Portugal",
+        "South Korea",
+        "Spain",
+        "Taiwan",
+        "United Kingdom",
+        "United States"
+      ],
+      "status": "TERMINATED",
+      "first_posted": "2015-06-23",
+      "start": "2015-08-13",
+      "primary_completion": "2019-08-08",
+      "completion_basis": "ACTUAL",
+      "updated": "2021-09-02",
+      "source_id": "c8c15a53cf6fc16db3e4",
+      "version": "0f17122f92f552bfe7097ff718d30b0113155fb3910af7c6e1019526e0385a6c",
+      "topic": "alzheimers",
+      "short_name": "ENGAGE",
+      "ad_stage": "early",
+      "registry_enrollment": 1653,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT03444870",
+      "registry_ids": [
+        "NCT03444870"
+      ],
+      "protocol": "WN29922",
+      "secondary_ids": [
+        "2017-001364-38"
+      ],
+      "title": "Efficacy and Safety Study of Gantenerumab in Participants With Early Alzheimer's Disease (AD)",
+      "molecule_ids": [
+        "gantenerumab"
+      ],
+      "sponsor": "Hoffmann-La Roche",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Alzheimer Disease"
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "countries": [
+        "Australia",
+        "Brazil",
+        "Canada",
+        "China",
+        "France",
+        "Germany",
+        "Hungary",
+        "Italy",
+        "Japan",
+        "Lithuania",
+        "Peru",
+        "Russia",
+        "Spain",
+        "Taiwan",
+        "United States"
+      ],
+      "status": "TERMINATED",
+      "first_posted": "2018-02-23",
+      "start": "2018-06-06",
+      "primary_completion": "2022-12-28",
+      "completion_basis": "ACTUAL",
+      "updated": "2024-01-30",
+      "source_id": "9b3c1b08edbac7f8dc47",
+      "version": "cb7251c83ac005ef31a5fc9070c2155ea1b18d6f92d55dbc58a31d1f5f676df3",
+      "topic": "alzheimers",
+      "short_name": "GRADUATE I",
+      "ad_stage": "early",
+      "registry_enrollment": 1053,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT03443973",
+      "registry_ids": [
+        "NCT03443973"
+      ],
+      "protocol": "WN39658",
+      "secondary_ids": [
+        "2017-001365-24"
+      ],
+      "title": "Safety and Efficacy Study of Gantenerumab in Participants With Early Alzheimer's Disease (AD)",
+      "molecule_ids": [
+        "gantenerumab"
+      ],
+      "sponsor": "Hoffmann-La Roche",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Alzheimer Disease"
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "countries": [
+        "Argentina",
+        "Belgium",
+        "Chile",
+        "Croatia",
+        "Denmark",
+        "Finland",
+        "Japan",
+        "Mexico",
+        "Netherlands",
+        "Poland",
+        "Portugal",
+        "Puerto Rico",
+        "Singapore",
+        "South Korea",
+        "Spain",
+        "Sweden",
+        "Turkey (Türkiye)",
+        "United Kingdom",
+        "United States"
+      ],
+      "status": "TERMINATED",
+      "first_posted": "2018-02-23",
+      "start": "2018-08-22",
+      "primary_completion": "2022-09-23",
+      "completion_basis": "ACTUAL",
+      "updated": "2024-01-17",
+      "source_id": "341aa4a0ade4ba4aeb6a",
+      "version": "15ebe314c37d649c98ce9086814ac5fbb4b07c52ac1d7e9f05e6c05384fa539d",
+      "topic": "alzheimers",
+      "short_name": "GRADUATE II",
+      "ad_stage": "early",
+      "registry_enrollment": 975,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT04468659",
+      "registry_ids": [
+        "NCT04468659"
+      ],
+      "protocol": "BAN2401-G000-303",
+      "secondary_ids": [
+        "R01AG054029",
+        "R01AG061848",
+        "2020-004244-28"
+      ],
+      "title": "AHEAD 3-45 Study: A Study to Evaluate Efficacy and Safety of Treatment With Lecanemab in Participants With Preclinical Alzheimer's Disease and Elevated Amyloid and Also in Participants With Early Preclinical Alzheimer's Disease and Intermediate Amyloid",
+      "molecule_ids": [
+        "lecanemab"
+      ],
+      "sponsor": "Eisai Inc.",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Preclinical Alzheimer's Disease",
+        "Early Preclinical Alzheimer's Disease"
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "countries": [
+        "Australia",
+        "Canada",
+        "Japan",
+        "Singapore",
+        "Spain",
+        "United Kingdom",
+        "United States"
+      ],
+      "status": "ACTIVE_NOT_RECRUITING",
+      "first_posted": "2020-07-13",
+      "start": "2020-07-14",
+      "primary_completion": "2028-12-21",
+      "completion_basis": "ESTIMATED",
+      "updated": "2026-06-04",
+      "source_id": "b56b7f495c6be32fda59",
+      "version": "00bbfd1ea53d3f356b4cdf8be7f21696ba87432a5adc2dd978c902501c4f8ee9",
+      "topic": "alzheimers",
+      "short_name": "AHEAD 3-45",
+      "ad_stage": "preclinical",
+      "registry_enrollment": 1400,
+      "enrollment_type": "ESTIMATED",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT02008357",
+      "registry_ids": [
+        "NCT02008357"
+      ],
+      "protocol": "15275",
+      "secondary_ids": [
+        "H8A-MC-LZAZ"
+      ],
+      "title": "Clinical Trial of Solanezumab for Older Individuals Who May be at Risk for Memory Loss",
+      "molecule_ids": [
+        "solanezumab"
+      ],
+      "sponsor": "Eli Lilly and Company",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Cognition Disorders"
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "countries": [
+        "Australia",
+        "Canada",
+        "Japan",
+        "United States"
+      ],
+      "status": "COMPLETED",
+      "first_posted": "2013-12-11",
+      "start": "2014-02-28",
+      "primary_completion": "2022-12-27",
+      "completion_basis": "ACTUAL",
+      "updated": "2026-08-21",
+      "source_id": "afd6c65c8653747d9be9",
+      "version": "d52ccc1bcbe160bf3dcdb203f60594fac8575309fd905374893360342ec2d542",
+      "topic": "alzheimers",
+      "short_name": "A4",
+      "ad_stage": "preclinical",
+      "registry_enrollment": 1169,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT01760005",
+      "registry_ids": [
+        "NCT01760005"
+      ],
+      "protocol": "DIAN-TU-001 (Master)",
+      "secondary_ids": [
+        "The Alzheimer's Association",
+        "U01AG042791",
+        "2013-000307-17",
+        "R01AG046179",
+        "REec-2014-0817",
+        "The Alzheimer's Association",
+        "GHR Foundation",
+        "Alzheimer's Association",
+        "The Alzheimer's Association",
+        "R56AG053267",
+        "U01AG059798",
+        "R01AG053267"
+      ],
+      "title": "Dominantly Inherited Alzheimer Network Trial: An Opportunity to Prevent Dementia. A Study of Potential Disease Modifying Treatments in Individuals at Risk for or With a Type of Early Onset Alzheimer's Disease Caused by a Genetic Mutation. Master Protocol DIAN-TU-001",
+      "molecule_ids": [
+        "e2814",
+        "gantenerumab",
+        "lecanemab",
+        "solanezumab"
+      ],
+      "sponsor": "Washington University School of Medicine",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Alzheimers Disease",
+        "Dementia",
+        "Alzheimers Disease, Familial"
+      ],
+      "phases": [
+        "PHASE2",
+        "PHASE3"
+      ],
+      "countries": [
+        "Argentina",
+        "Australia",
+        "Brazil",
+        "Canada",
+        "Colombia",
+        "France",
+        "Germany",
+        "Ireland",
+        "Italy",
+        "Japan",
+        "Netherlands",
+        "Puerto Rico",
+        "Spain",
+        "United Kingdom",
+        "United States"
+      ],
+      "status": "ACTIVE_NOT_RECRUITING",
+      "first_posted": "2013-01-03",
+      "start": "2012-12",
+      "primary_completion": "2028-04",
+      "completion_basis": "ESTIMATED",
+      "updated": "2026-11-19",
+      "source_id": "6d4433cb3155edacbc8c",
+      "version": "4c7947834884920c42b977d7ab82842094fb1d58e45dedd153612f5b43f9634e",
+      "topic": "alzheimers",
+      "short_name": "DIAN-TU",
+      "ad_stage": "inherited",
+      "registry_enrollment": 490,
+      "enrollment_type": "ESTIMATED",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT04777396",
+      "registry_ids": [
+        "NCT04777396"
+      ],
+      "protocol": "NN6535-4730",
+      "secondary_ids": [
+        "U1111-1259-2929",
+        "2023-506919-18"
+      ],
+      "title": "A Research Study Investigating Semaglutide in People With Early Alzheimer's Disease (EVOKE)",
+      "molecule_ids": [
+        "semaglutide"
+      ],
+      "sponsor": "Novo Nordisk A/S",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Early Alzheimer's Disease"
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "countries": [
+        "Argentina",
+        "Australia",
+        "Austria",
+        "Belgium",
+        "Brazil",
+        "Bulgaria",
+        "Canada",
+        "Czechia",
+        "Denmark",
+        "Finland",
+        "France",
+        "Germany",
+        "Greece",
+        "Hungary",
+        "Ireland",
+        "Israel",
+        "Italy",
+        "Japan",
+        "Mexico",
+        "Netherlands",
+        "Norway",
+        "Poland",
+        "Portugal",
+        "Romania",
+        "Russia",
+        "Serbia",
+        "Slovakia",
+        "Slovenia",
+        "South Africa",
+        "South Korea",
+        "Spain",
+        "Sweden",
+        "Switzerland",
+        "Turkey (Türkiye)",
+        "Ukraine",
+        "United Kingdom",
+        "United States"
+      ],
+      "status": "COMPLETED",
+      "first_posted": "2021-03-02",
+      "start": "2021-05-18",
+      "primary_completion": "2025-09-16",
+      "completion_basis": "ACTUAL",
+      "updated": "2026-07-07",
+      "source_id": "c3e00f28b1373fdb4cfd",
+      "version": "dab36991f89d008178a8a5ca95d7b9d9084b26d1f6349b8a14a53ed5a7c3dd69",
+      "topic": "alzheimers",
+      "short_name": "EVOKE",
+      "ad_stage": "early",
+      "registry_enrollment": 1840,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT04777409",
+      "registry_ids": [
+        "NCT04777409"
+      ],
+      "protocol": "NN6535-4725",
+      "secondary_ids": [
+        "U1111-1259-2920",
+        "2023-506918-45"
+      ],
+      "title": "A Research Study Investigating Semaglutide in People With Early Alzheimer's Disease (EVOKE Plus)",
+      "molecule_ids": [
+        "semaglutide"
+      ],
+      "sponsor": "Novo Nordisk A/S",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Early Alzheimer´s Disease"
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "countries": [
+        "Argentina",
+        "Australia",
+        "Austria",
+        "Belgium",
+        "Brazil",
+        "Bulgaria",
+        "Canada",
+        "China",
+        "Croatia",
+        "Czechia",
+        "Denmark",
+        "Finland",
+        "France",
+        "Germany",
+        "Greece",
+        "Hungary",
+        "Ireland",
+        "Israel",
+        "Italy",
+        "Japan",
+        "Netherlands",
+        "Poland",
+        "Portugal",
+        "Romania",
+        "Russia",
+        "Serbia",
+        "Slovakia",
+        "Slovenia",
+        "South Africa",
+        "South Korea",
+        "Spain",
+        "Sweden",
+        "Switzerland",
+        "Taiwan",
+        "Turkey (Türkiye)",
+        "Ukraine",
+        "United Kingdom",
+        "United States"
+      ],
+      "status": "COMPLETED",
+      "first_posted": "2021-03-02",
+      "start": "2021-05-18",
+      "primary_completion": "2025-09-15",
+      "completion_basis": "ACTUAL",
+      "updated": "2026-06-26",
+      "source_id": "244efdcffa0ff722abf1",
+      "version": "e3f84e9dd5cc9b4e6bda8a8d97e22729a0938127e624912d0fa506d76ee5a632",
+      "topic": "alzheimers",
+      "short_name": "EVOKE+",
+      "ad_stage": "early",
+      "registry_enrollment": 1840,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT05463731",
+      "registry_ids": [
+        "NCT05463731"
+      ],
+      "protocol": "18467",
+      "secondary_ids": [
+        "J1G-MC-LAKC"
+      ],
+      "title": "A Study of Remternetug (LY3372993) in Participants With Alzheimer's Disease (TRAILRUNNER-ALZ 1)",
+      "molecule_ids": [
+        "remternetug"
+      ],
+      "sponsor": "Eli Lilly and Company",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Alzheimer's Disease"
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "countries": [
+        "Japan",
+        "United States"
+      ],
+      "status": "COMPLETED",
+      "first_posted": "2022-07-19",
+      "start": "2022-08-01",
+      "primary_completion": "2024-04-24",
+      "completion_basis": "ACTUAL",
+      "updated": "2026-05-22",
+      "source_id": "feae1571dbb3195f791b",
+      "version": "82cb3475cb7c98c6e4080ea8ac5a5e13418aa8eb2aabf8a74301ad8ee0ff58a6",
+      "topic": "alzheimers",
+      "short_name": "TRAILRUNNER-ALZ 1",
+      "ad_stage": "early",
+      "registry_enrollment": 1667,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT04639050",
+      "registry_ids": [
+        "NCT04639050"
+      ],
+      "protocol": "BP42155",
+      "secondary_ids": [
+        "2020-002477-98",
+        "2023-509678-52-00"
+      ],
+      "title": "Brainshuttle AD: A Multiple Ascending Dose Study to Investigate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of RO7126209 Following Intravenous Infusion in Participants With Prodromal or Mild to Moderate Alzheimer's Disease",
+      "molecule_ids": [
+        "trontinemab"
+      ],
+      "sponsor": "Hoffmann-La Roche",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Alzheimers Disease"
+      ],
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "countries": [
+        "Australia",
+        "Canada",
+        "Chile",
+        "Japan",
+        "Poland",
+        "South Korea",
+        "Spain",
+        "United Kingdom",
+        "United States"
+      ],
+      "status": "ACTIVE_NOT_RECRUITING",
+      "first_posted": "2020-11-20",
+      "start": "2021-03-15",
+      "primary_completion": "2027-07-31",
+      "completion_basis": "ESTIMATED",
+      "updated": "2026-09-14",
+      "source_id": "7600adc933aacaed2a29",
+      "version": "bbaa9ae4d22c4f7218e8b8be2acb146142bacaa6dc7b4c1ee817228fb08c3916",
+      "topic": "alzheimers",
+      "short_name": "Brainshuttle AD",
+      "ad_stage": "early",
+      "registry_enrollment": 241,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT03828747",
+      "registry_ids": [
+        "NCT03828747"
+      ],
+      "protocol": "GN40040",
+      "secondary_ids": [],
+      "title": "A Study of Semorinemab in Patients With Moderate Alzheimer's Disease",
+      "molecule_ids": [
+        "semorinemab"
+      ],
+      "sponsor": "Genentech, Inc.",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Alzheimer's Disease"
+      ],
+      "phases": [
+        "PHASE2"
+      ],
+      "countries": [
+        "France",
+        "Poland",
+        "Spain",
+        "United States"
+      ],
+      "status": "COMPLETED",
+      "first_posted": "2019-02-04",
+      "start": "2019-01-25",
+      "primary_completion": "2021-07-20",
+      "completion_basis": "ACTUAL",
+      "updated": "2024-09-24",
+      "source_id": "30ec5e39d74236017b64",
+      "version": "26ab1889a8b2ce831e347b139699c53e6c70f22e5e74e52fbdde78af26556ede",
+      "topic": "alzheimers",
+      "short_name": "Lauriet",
+      "ad_stage": "later",
+      "registry_enrollment": 272,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT03289143",
+      "registry_ids": [
+        "NCT03289143"
+      ],
+      "protocol": "GN39763",
+      "secondary_ids": [
+        "2017-001800-31"
+      ],
+      "title": "A Study to Evaluate the Efficacy and Safety of Semorinemab in Patients With Prodromal to Mild Alzheimer's Disease",
+      "molecule_ids": [
+        "semorinemab"
+      ],
+      "sponsor": "Genentech, Inc.",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Alzheimer's Disease"
+      ],
+      "phases": [
+        "PHASE2"
+      ],
+      "countries": [
+        "Australia",
+        "Belgium",
+        "Canada",
+        "Denmark",
+        "France",
+        "Germany",
+        "Italy",
+        "Netherlands",
+        "Poland",
+        "Spain",
+        "Sweden",
+        "United Kingdom",
+        "United States"
+      ],
+      "status": "TERMINATED",
+      "first_posted": "2017-09-20",
+      "start": "2017-10-04",
+      "primary_completion": "2021-01-15",
+      "completion_basis": "ACTUAL",
+      "updated": "2022-03-16",
+      "source_id": "3dcfd9b4156d098ce789",
+      "version": "3ac03484cc7c4cf51038e7752bf2f74cfc43390496b5713f65f64befb9dde05a",
+      "topic": "alzheimers",
+      "short_name": "Tauriel",
+      "ad_stage": "early",
+      "registry_enrollment": 457,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT02880956",
+      "registry_ids": [
+        "NCT02880956"
+      ],
+      "protocol": "M15-566",
+      "secondary_ids": [
+        "2016-001634-10"
+      ],
+      "title": "A Study to Evaluate the Efficacy and Safety of ABBV-8E12 in Participants With Early Alzheimer's Disease",
+      "molecule_ids": [
+        "tilavonemab"
+      ],
+      "sponsor": "AbbVie",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Alzheimer's Disease"
+      ],
+      "phases": [
+        "PHASE2"
+      ],
+      "countries": [
+        "Australia",
+        "Belgium",
+        "Canada",
+        "Denmark",
+        "Finland",
+        "Italy",
+        "Netherlands",
+        "New Zealand",
+        "Spain",
+        "Sweden",
+        "United States"
+      ],
+      "status": "COMPLETED",
+      "first_posted": "2016-08-26",
+      "start": "2017-01-26",
+      "primary_completion": "2021-03-30",
+      "completion_basis": "ACTUAL",
+      "updated": "2022-08-26",
+      "source_id": "0e036b116be83a4ae4b8",
+      "version": "bb7b9b3669808e69aee5b09f763a4e9e7d0f87bff5af5dfb3448f013e17409bf",
+      "topic": "alzheimers",
+      "short_name": "Tilavonemab Phase II",
+      "ad_stage": "early",
+      "registry_enrollment": 453,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT03186989",
+      "registry_ids": [
+        "NCT03186989"
+      ],
+      "protocol": "ISIS 814907-CS1",
+      "secondary_ids": [
+        "NL60032.000.16",
+        "2016-002713-22"
+      ],
+      "title": "Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of IONIS-MAPTRx in Patients With Mild Alzheimer's Disease",
+      "molecule_ids": [
+        "diranersen"
+      ],
+      "sponsor": "Ionis Pharmaceuticals, Inc.",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Mild Alzheimer's Disease"
+      ],
+      "phases": [
+        "PHASE1"
+      ],
+      "countries": [
+        "Canada",
+        "Finland",
+        "Germany",
+        "Netherlands",
+        "Sweden",
+        "United Kingdom"
+      ],
+      "status": "COMPLETED",
+      "first_posted": "2017-06-14",
+      "start": "2017-10-12",
+      "primary_completion": "2022-05-12",
+      "completion_basis": "ACTUAL",
+      "updated": "2025-04-08",
+      "source_id": "02b8e0f74990a8581fd5",
+      "version": "1ac64f1bf481715bc479b8096b25346a6391331881afe0b23100eedc589167aa",
+      "topic": "alzheimers",
+      "short_name": "IONIS-MAPTRx Phase Ib",
+      "ad_stage": "early",
+      "registry_enrollment": 46,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT04592874",
+      "registry_ids": [
+        "NCT04592874"
+      ],
+      "protocol": "AL002-2",
+      "secondary_ids": [],
+      "title": "A Phase 2 Study to Evaluate Efficacy and Safety of AL002 in Participants With Early Alzheimer's Disease",
+      "molecule_ids": [
+        "al002"
+      ],
+      "sponsor": "Alector Inc.",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Alzheimer Disease"
+      ],
+      "phases": [
+        "PHASE2"
+      ],
+      "countries": [
+        "Argentina",
+        "Australia",
+        "Canada",
+        "France",
+        "Germany",
+        "Italy",
+        "Netherlands",
+        "New Zealand",
+        "Poland",
+        "Spain",
+        "United Kingdom",
+        "United States"
+      ],
+      "status": "COMPLETED",
+      "first_posted": "2020-10-19",
+      "start": "2021-01-22",
+      "primary_completion": "2024-08-19",
+      "completion_basis": "ACTUAL",
+      "updated": "2025-10-29",
+      "source_id": "0ec97841c829f5972e8d",
+      "version": "4183b885c1502870c0204198ea1fbcb20f9400dce3271829f8f1def6bfe6c07e",
+      "topic": "alzheimers",
+      "short_name": "INVOKE-2",
+      "ad_stage": "early",
+      "registry_enrollment": 356,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED",
+      "result_status": "failed",
+      "result_source_id": "5ba1d8496cd74cc56c11",
+      "result_note": "公司披露 CDR-SB 主要终点未达；登记提供多个剂量和访视，分层核对。"
+    },
+    {
+      "id": "NCT05269394",
+      "registry_ids": [
+        "NCT05269394"
+      ],
+      "protocol": "DIAN-TU-001 (E2814)",
+      "secondary_ids": [
+        "The Alzheimer's Association",
+        "U01AG042791",
+        "2013-000307-17",
+        "R01AG046179",
+        "REec-2014-0817",
+        "The Alzheimer's Association",
+        "GHR Foundation",
+        "Alzheimer's Association",
+        "The Alzheimer's Association",
+        "R56AG053267",
+        "U01AG059798",
+        "R01AG053267",
+        "R01AG068319",
+        "The Alzheimer's Association",
+        "The Alzheimer's Association"
+      ],
+      "title": "Dominantly Inherited Alzheimer Network Trial: An Opportunity to Prevent Dementia. A Study of Potential Disease Modifying Treatments in Individuals With a Type of Early Onset Alzheimer's Disease Caused by a Genetic Mutation (DIAN-TU)",
+      "molecule_ids": [
+        "e2814",
+        "lecanemab"
+      ],
+      "sponsor": "Washington University School of Medicine",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Alzheimers Disease",
+        "Dementia",
+        "Alzheimers Disease, Familial"
+      ],
+      "phases": [
+        "PHASE2",
+        "PHASE3"
+      ],
+      "countries": [
+        "Argentina",
+        "Australia",
+        "Brazil",
+        "Canada",
+        "Colombia",
+        "Germany",
+        "Ireland",
+        "Italy",
+        "Japan",
+        "Mexico",
+        "Netherlands",
+        "Puerto Rico",
+        "Spain",
+        "United Kingdom",
+        "United States"
+      ],
+      "status": "ACTIVE_NOT_RECRUITING",
+      "first_posted": "2022-03-08",
+      "start": "2021-12-22",
+      "primary_completion": "2028-04",
+      "completion_basis": "ESTIMATED",
+      "updated": "2026-11-19",
+      "source_id": "9a3419c5fbcf0035f738",
+      "version": "3eb73714e082cffd423f3f2f6753b8b9b5f06ce084666f1e7c4f86392280a247",
+      "topic": "alzheimers",
+      "short_name": "DIAN-TU Tau NexGen",
+      "ad_stage": "inherited",
+      "registry_enrollment": 197,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT05399888",
+      "registry_ids": [
+        "NCT05399888"
+      ],
+      "protocol": "247AD201",
+      "secondary_ids": [
+        "2022-501644-15"
+      ],
+      "title": "A Study to Learn About the Safety of Diranersen (BIIB080) Injections and Whether They Can Improve Symptoms of Participants With Mild Cognitive Impairment Due to Alzheimer's Disease (AD) or Mild AD Dementia Between 50 to 80 Years of Age",
+      "molecule_ids": [
+        "diranersen"
+      ],
+      "sponsor": "Biogen",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Mild Cognitive Impairment Due to Alzheimer's Disease",
+        "Alzheimer's Disease Dementia"
+      ],
+      "phases": [
+        "PHASE2"
+      ],
+      "countries": [
+        "Australia",
+        "Belgium",
+        "Canada",
+        "Czechia",
+        "Denmark",
+        "Finland",
+        "France",
+        "Germany",
+        "Italy",
+        "Japan",
+        "Netherlands",
+        "Poland",
+        "Spain",
+        "Sweden",
+        "Switzerland",
+        "United Kingdom",
+        "United States"
+      ],
+      "status": "ACTIVE_NOT_RECRUITING",
+      "first_posted": "2022-06-01",
+      "start": "2022-08-24",
+      "primary_completion": "2026-03-11",
+      "completion_basis": "ACTUAL",
+      "updated": "2026-06-30",
+      "source_id": "c1d83f0cb2829a811ee2",
+      "version": "0fcd99530a6246728e63c53ed8f7e2be3a9ca67dab3d0bd0a9836afe9b159a55",
+      "topic": "alzheimers",
+      "short_name": "CELIA",
+      "ad_stage": "early",
+      "registry_enrollment": 416,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT02245737",
+      "registry_ids": [
+        "NCT02245737"
+      ],
+      "protocol": "16023",
+      "secondary_ids": [
+        "I8D-MC-AZES",
+        "2014-002601-38",
+        "D5010C00009"
+      ],
+      "title": "An Efficacy and Safety Study of Lanabecestat (LY3314814) in Early Alzheimer's Disease",
+      "molecule_ids": [
+        "lanabecestat"
+      ],
+      "sponsor": "AstraZeneca",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Alzheimer´s Disease"
+      ],
+      "phases": [
+        "PHASE2",
+        "PHASE3"
+      ],
+      "countries": [
+        "Australia",
+        "Belgium",
+        "Canada",
+        "France",
+        "Germany",
+        "Hungary",
+        "Italy",
+        "Japan",
+        "Poland",
+        "Puerto Rico",
+        "Romania",
+        "South Korea",
+        "Spain",
+        "United Kingdom",
+        "United States"
+      ],
+      "status": "TERMINATED",
+      "first_posted": "2014-09-22",
+      "start": "2014-09-30",
+      "primary_completion": "2018-10-04",
+      "completion_basis": "ACTUAL",
+      "updated": "2019-12-03",
+      "source_id": "93173b02dde51131a8b2",
+      "version": "9f3d4ed29fbd8d6ff66e09ea5c7ca4b23018de85f2817d1720fddb8bbd3fe7b2",
+      "topic": "alzheimers",
+      "short_name": "AMARANTH",
+      "ad_stage": "early",
+      "registry_enrollment": 2218,
+      "enrollment_type": "ACTUAL",
+      "allocation": "RANDOMIZED"
+    },
+    {
+      "id": "NCT02293915",
+      "registry_ids": [
+        "NCT02293915"
+      ],
+      "protocol": "971-III",
+      "secondary_ids": [],
+      "title": "An Efficacy and Safety Study of Sodium Oligo-mannurarate (GV-971) Capsule for the Treatment of Alzheimer's Disease",
+      "molecule_ids": [
+        "sodium-oligomannate"
+      ],
+      "sponsor": "Shanghai Greenvalley Pharmaceutical Co., Ltd.",
+      "indication_ids": [
+        "alzheimers"
+      ],
+      "conditions": [
+        "Mild to Moderate Alzheimer Disease",
+        "Cognitive Impairment"
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "countries": [
+        "China"
+      ],
+      "status": "COMPLETED",
+      "first_posted": "2014-11-19",
+      "start": "2014-04-01",
+      "primary_completion": "2018-06-29",
+      "completion_basis": "ACTUAL",
+      "updated": "2018-10-10",
+      "source_id": "e32edd3f412fb8ae33e5",
+      "version": "3bdd937ac2a4a154e6ce8a1f3977600ba930631c38b72e65d1bb18e639dde88a",
+      "topic": "alzheimers",
+      "short_name": "GV-971 中国 III 期",
+      "ad_stage": "later"
+    }
+  ],
+  "trial_arms": [
+    {
+      "id": "NCT03887455/active",
+      "trial_id": "NCT03887455",
+      "molecule_id": "lecanemab",
+      "role": "active",
+      "dose": "10 mg/kg IV Q2W",
+      "topic": "alzheimers",
+      "n": 898,
+      "route": "injection"
+    },
+    {
+      "id": "NCT03887455/placebo",
+      "trial_id": "NCT03887455",
+      "molecule_id": null,
+      "role": "placebo",
+      "dose": "匹配安慰剂",
+      "topic": "alzheimers",
+      "n": 897,
+      "route": "injection"
+    },
+    {
+      "id": "NCT04437511/active",
+      "trial_id": "NCT04437511",
+      "molecule_id": "donanemab",
+      "role": "active",
+      "dose": "700 mg IV Q4W ×3 后 1,400 mg Q4W",
+      "topic": "alzheimers",
+      "n": 860,
+      "route": "injection"
+    },
+    {
+      "id": "NCT04437511/placebo",
+      "trial_id": "NCT04437511",
+      "molecule_id": null,
+      "role": "placebo",
+      "dose": "匹配安慰剂",
+      "topic": "alzheimers",
+      "n": 876,
+      "route": "injection"
+    },
+    {
+      "id": "NCT03444870/active",
+      "trial_id": "NCT03444870",
+      "molecule_id": "gantenerumab",
+      "role": "active",
+      "dose": "逐步滴定至 510 mg SC Q2W",
+      "topic": "alzheimers",
+      "n": null,
+      "route": "injection"
+    },
+    {
+      "id": "NCT03444870/placebo",
+      "trial_id": "NCT03444870",
+      "molecule_id": null,
+      "role": "placebo",
+      "dose": "匹配安慰剂",
+      "topic": "alzheimers",
+      "n": null,
+      "route": "injection"
+    },
+    {
+      "id": "NCT03443973/active",
+      "trial_id": "NCT03443973",
+      "molecule_id": "gantenerumab",
+      "role": "active",
+      "dose": "逐步滴定至 510 mg SC Q2W",
+      "topic": "alzheimers",
+      "n": null,
+      "route": "injection"
+    },
+    {
+      "id": "NCT03443973/placebo",
+      "trial_id": "NCT03443973",
+      "molecule_id": null,
+      "role": "placebo",
+      "dose": "匹配安慰剂",
+      "topic": "alzheimers",
+      "n": null,
+      "route": "injection"
+    },
+    {
+      "id": "NCT02484547/active",
+      "trial_id": "NCT02484547",
+      "molecule_id": "aducanumab",
+      "role": "active",
+      "dose": "高剂量组 · 目标 10 mg/kg IV Q4W",
+      "topic": "alzheimers",
+      "n": null,
+      "route": "injection"
+    },
+    {
+      "id": "NCT02484547/placebo",
+      "trial_id": "NCT02484547",
+      "molecule_id": null,
+      "role": "placebo",
+      "dose": "匹配安慰剂",
+      "topic": "alzheimers",
+      "n": null,
+      "route": "injection"
+    },
+    {
+      "id": "NCT02477800/active",
+      "trial_id": "NCT02477800",
+      "molecule_id": "aducanumab",
+      "role": "active",
+      "dose": "高剂量组 · 目标 10 mg/kg IV Q4W",
+      "topic": "alzheimers",
+      "n": null,
+      "route": "injection"
+    },
+    {
+      "id": "NCT02477800/placebo",
+      "trial_id": "NCT02477800",
+      "molecule_id": null,
+      "role": "placebo",
+      "dose": "匹配安慰剂",
+      "topic": "alzheimers",
+      "n": null,
+      "route": "injection"
+    },
+    {
+      "id": "NCT02008357/active",
+      "trial_id": "NCT02008357",
+      "molecule_id": "solanezumab",
+      "role": "active",
+      "dose": "逐步增至 1,600 mg IV Q4W",
+      "topic": "alzheimers",
+      "n": 578,
+      "route": "injection"
+    },
+    {
+      "id": "NCT02008357/placebo",
+      "trial_id": "NCT02008357",
+      "molecule_id": null,
+      "role": "placebo",
+      "dose": "匹配安慰剂",
+      "topic": "alzheimers",
+      "n": 591,
+      "route": "injection"
+    },
+    {
+      "id": "NCT04777396/active",
+      "trial_id": "NCT04777396",
+      "molecule_id": "semaglutide",
+      "role": "active",
+      "dose": "最高 14 mg 口服每日一次",
+      "topic": "alzheimers",
+      "n": 928,
+      "route": "oral"
+    },
+    {
+      "id": "NCT04777396/placebo",
+      "trial_id": "NCT04777396",
+      "molecule_id": null,
+      "role": "placebo",
+      "dose": "匹配安慰剂",
+      "topic": "alzheimers",
+      "n": 927,
+      "route": "oral"
+    },
+    {
+      "id": "NCT04777409/active",
+      "trial_id": "NCT04777409",
+      "molecule_id": "semaglutide",
+      "role": "active",
+      "dose": "最高 14 mg 口服每日一次",
+      "topic": "alzheimers",
+      "n": 976,
+      "route": "oral"
+    },
+    {
+      "id": "NCT04777409/placebo",
+      "trial_id": "NCT04777409",
+      "molecule_id": null,
+      "role": "placebo",
+      "dose": "匹配安慰剂",
+      "topic": "alzheimers",
+      "n": 977,
+      "route": "oral"
+    },
+    {
+      "id": "NCT02293915/active",
+      "trial_id": "NCT02293915",
+      "molecule_id": "sodium-oligomannate",
+      "role": "active",
+      "topic": "alzheimers",
+      "dose": "450 mg 口服，每日两次",
+      "route": "oral",
+      "n": 408
+    },
+    {
+      "id": "NCT02293915/placebo",
+      "trial_id": "NCT02293915",
+      "molecule_id": null,
+      "role": "placebo",
+      "topic": "alzheimers",
+      "dose": "匹配安慰剂",
+      "route": "oral",
+      "n": 410
+    },
+    {
+      "id": "NCT03289143/active",
+      "trial_id": "NCT03289143",
+      "molecule_id": "semorinemab",
+      "role": "active",
+      "topic": "alzheimers",
+      "dose": "4,500 mg IV · 研究剂量组",
+      "route": "injection",
+      "n": null
+    },
+    {
+      "id": "NCT03289143/placebo",
+      "trial_id": "NCT03289143",
+      "molecule_id": null,
+      "role": "placebo",
+      "topic": "alzheimers",
+      "dose": "匹配安慰剂",
+      "route": "injection",
+      "n": null
+    },
+    {
+      "id": "NCT03828747/active",
+      "trial_id": "NCT03828747",
+      "molecule_id": "semorinemab",
+      "role": "active",
+      "topic": "alzheimers",
+      "dose": "4,500 mg IV",
+      "route": "injection",
+      "n": null
+    },
+    {
+      "id": "NCT03828747/placebo",
+      "trial_id": "NCT03828747",
+      "molecule_id": null,
+      "role": "placebo",
+      "topic": "alzheimers",
+      "dose": "匹配安慰剂",
+      "route": "injection",
+      "n": null
+    }
+  ],
+  "alzheimer_comparisons": [
+    {
+      "id": "NCT03887455/main",
+      "trial_id": "NCT03887455",
+      "source_id": "4d75a89158b3cb9fa337",
+      "locator": "主要疗效及安全性表格",
+      "arm_ids": [
+        "NCT03887455/active",
+        "NCT03887455/placebo"
+      ],
+      "visit": "18 月",
+      "week": null,
+      "stage": "early",
+      "primary": "cdr-sb",
+      "status": "met",
+      "population": "修正 ITT",
+      "randomized": [
+        898,
+        897
+      ],
+      "baseline_cdr": [
+        3.17,
+        3.22
+      ],
+      "dose": "10 mg/kg IV Q2W",
+      "eligibility": "Aβ PET 或 CSF 阳性；MCI 或轻度 AD 痴呆，50–90 岁；MMSE 22–30。",
+      "observations": [
+        {
+          "key": "cdr-sb",
+          "values": [
+            1.21,
+            1.66
+          ],
+          "estimate": -0.45,
+          "ci": [
+            -0.67,
+            -0.23
+          ],
+          "p": "<.001",
+          "unit": "分",
+          "locator": "Table 2",
+          "n": [
+            859,
+            875
+          ],
+          "method": "MMRM · 修正 ITT"
+        },
+        {
+          "key": "amyloid",
+          "values": [
+            -55.48,
+            3.64
+          ],
+          "estimate": -59.12,
+          "ci": null,
+          "p": null,
+          "unit": "Centiloid",
+          "locator": "Table 2 · PET 亚研究（698 人）",
+          "n": [
+            354,
+            344
+          ],
+          "population": "PET 影像分析集",
+          "match_population": false
+        },
+        {
+          "key": "adas14",
+          "values": [
+            4.14,
+            5.58
+          ],
+          "estimate": -1.44,
+          "ci": [
+            -2.27,
+            -0.61
+          ],
+          "p": "<.001",
+          "unit": "分",
+          "locator": "Table 2"
+        },
+        {
+          "key": "aria-e",
+          "values": [
+            12.6,
+            1.7
+          ],
+          "estimate": null,
+          "ci": null,
+          "p": null,
+          "unit": "%",
+          "locator": "Table 3 · MRI ARIA-E",
+          "n": [
+            898,
+            897
+          ],
+          "events": [
+            113,
+            15
+          ],
+          "population": "至少接受一剂的安全性人群"
+        },
+        {
+          "key": "aria-h",
+          "values": [
+            17.3,
+            9.0
+          ],
+          "estimate": null,
+          "ci": null,
+          "p": null,
+          "unit": "%",
+          "locator": "Table 3 · MRI ARIA-H",
+          "n": [
+            898,
+            897
+          ],
+          "events": [
+            155,
+            81
+          ],
+          "population": "至少接受一剂的安全性人群"
+        },
+        {
+          "key": "symptomatic-aria-e",
+          "values": [
+            2.8,
+            0.0
+          ],
+          "estimate": null,
+          "ci": null,
+          "p": null,
+          "unit": "%",
+          "locator": "Table 3",
+          "n": [
+            898,
+            897
+          ],
+          "events": [
+            25,
+            0
+          ],
+          "population": "至少接受一剂的安全性人群"
+        },
+        {
+          "key": "infusion",
+          "values": [
+            26.3,
+            7.4
+          ],
+          "estimate": null,
+          "ci": null,
+          "p": null,
+          "unit": "%",
+          "locator": "Table 3",
+          "n": [
+            898,
+            897
+          ],
+          "events": [
+            236,
+            66
+          ],
+          "population": "至少接受一剂的安全性人群"
+        }
+      ]
+    },
+    {
+      "id": "NCT04437511/main",
+      "trial_id": "NCT04437511",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "主要疗效及安全性表格",
+      "arm_ids": [
+        "NCT04437511/active",
+        "NCT04437511/placebo"
+      ],
+      "visit": "76 周",
+      "week": 76,
+      "stage": "early",
+      "primary": "iadrs",
+      "status": "met",
+      "population": "低／中及高 Tau 合并人群",
+      "randomized": [
+        860,
+        876
+      ],
+      "baseline_cdr": [
+        3.92,
+        3.89
+      ],
+      "dose": "700 mg IV Q4W ×3 后 1,400 mg Q4W",
+      "eligibility": "60–85 岁，Aβ PET ≥37 CL；Tau PET 筛选；MMSE 20–28。按原方案可基于 PET 结果转换至安慰剂。",
+      "observations": [
+        {
+          "key": "cdr-sb",
+          "values": [
+            1.72,
+            2.42
+          ],
+          "estimate": -0.7,
+          "ci": [
+            -0.95,
+            -0.45
+          ],
+          "p": "<.001",
+          "unit": "分",
+          "locator": "Table 2 · NCS2",
+          "method": "NCS2 · 合并 Tau 人群"
+        },
+        {
+          "key": "iadrs",
+          "values": [
+            -10.19,
+            -13.11
+          ],
+          "estimate": 2.92,
+          "ci": [
+            1.51,
+            4.33
+          ],
+          "p": "<.001",
+          "unit": "分",
+          "locator": "Table 2 · NCS2",
+          "n": [
+            775,
+            824
+          ],
+          "method": "NCS2 · 合并 Tau 人群"
+        },
+        {
+          "key": "amyloid",
+          "values": [
+            -88.0,
+            0.2
+          ],
+          "estimate": -88.2,
+          "ci": null,
+          "p": null,
+          "unit": "Centiloid",
+          "locator": "Figure 3A/B · 组间差按所报两组变化计算",
+          "n": null,
+          "population": "PET 影像分析集",
+          "match_population": false
+        },
+        {
+          "key": "clearance",
+          "values": [
+            76.4,
+            0.3
+          ],
+          "estimate": null,
+          "ci": null,
+          "p": null,
+          "unit": "%",
+          "locator": "Figure 3B",
+          "population": "合并 Tau 人群 PET 评价"
+        },
+        {
+          "key": "adprogress",
+          "estimate": 0.63,
+          "ci": [
+            0.51,
+            0.77
+          ],
+          "p": "<.001",
+          "unit": "HR",
+          "locator": "Figure 3F",
+          "method": "CDR-G 进展，预设探索性分析"
+        },
+        {
+          "key": "aria-e",
+          "values": [
+            24.0,
+            2.1
+          ],
+          "estimate": null,
+          "ci": null,
+          "p": null,
+          "unit": "%",
+          "locator": "Table 3 · MRI 事件，含特定非 TEAE 记录",
+          "n": [
+            853,
+            874
+          ],
+          "events": [
+            205,
+            18
+          ],
+          "population": "至少接受一剂的安全性人群"
+        },
+        {
+          "key": "aria-h",
+          "values": [
+            31.4,
+            13.6
+          ],
+          "estimate": null,
+          "ci": null,
+          "p": null,
+          "unit": "%",
+          "locator": "Table 3 · MRI 事件",
+          "n": [
+            853,
+            874
+          ],
+          "events": [
+            268,
+            119
+          ],
+          "population": "至少接受一剂的安全性人群"
+        },
+        {
+          "key": "symptomatic-aria-e",
+          "values": [
+            6.1,
+            0.1
+          ],
+          "estimate": null,
+          "ci": null,
+          "p": null,
+          "unit": "%",
+          "locator": "Table 3 · MRI 事件",
+          "n": [
+            853,
+            874
+          ],
+          "events": [
+            52,
+            1
+          ],
+          "population": "至少接受一剂的安全性人群"
+        },
+        {
+          "key": "intracerebral-hemorrhage",
+          "values": [
+            0.4,
+            0.2
+          ],
+          "estimate": null,
+          "ci": null,
+          "p": null,
+          "unit": "%",
+          "locator": "Table 3 · >1 cm",
+          "n": [
+            853,
+            874
+          ],
+          "events": [
+            3,
+            2
+          ],
+          "population": "至少接受一剂的安全性人群"
+        },
+        {
+          "key": "infusion",
+          "values": [
+            8.7,
+            0.5
+          ],
+          "estimate": null,
+          "ci": null,
+          "p": null,
+          "unit": "%",
+          "locator": "Table 3 · TEAE",
+          "n": [
+            853,
+            874
+          ],
+          "events": [
+            74,
+            4
+          ],
+          "population": "至少接受一剂的安全性人群"
+        }
+      ]
+    },
+    {
+      "id": "NCT04437511/low-tau",
+      "trial_id": "NCT04437511",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "主要疗效及安全性表格",
+      "arm_ids": [
+        "NCT04437511/active",
+        "NCT04437511/placebo"
+      ],
+      "visit": "76 周",
+      "week": 76,
+      "stage": "early",
+      "primary": "iadrs",
+      "status": "met",
+      "population": "低／中 Tau 亚组",
+      "randomized": null,
+      "baseline_cdr": null,
+      "dose": "同主试验",
+      "eligibility": null,
+      "observations": [
+        {
+          "key": "cdr-sb",
+          "values": [
+            1.2,
+            1.88
+          ],
+          "estimate": -0.67,
+          "ci": [
+            -0.95,
+            -0.4
+          ],
+          "p": "<.001",
+          "unit": "分",
+          "locator": "Table 2 · NCS2"
+        },
+        {
+          "key": "iadrs",
+          "values": [
+            -6.02,
+            -9.27
+          ],
+          "estimate": 3.25,
+          "ci": [
+            1.88,
+            4.62
+          ],
+          "p": "<.001",
+          "unit": "分",
+          "locator": "Table 2 · NCS2"
+        },
+        {
+          "key": "adprogress",
+          "estimate": 0.61,
+          "ci": [
+            0.47,
+            0.8
+          ],
+          "p": "<.001",
+          "unit": "HR",
+          "locator": "Figure 3E",
+          "method": "CDR-G 进展，预设探索性分析"
+        }
+      ],
+      "featured": false
+    },
+    {
+      "id": "NCT03444870/main",
+      "trial_id": "NCT03444870",
+      "source_id": "476429e6b41ef296150c",
+      "locator": "主要疗效及安全性表格",
+      "arm_ids": [
+        "NCT03444870/active",
+        "NCT03444870/placebo"
+      ],
+      "visit": "116 周",
+      "week": 116,
+      "stage": "early",
+      "primary": "cdr-sb",
+      "status": "failed",
+      "population": "FAS",
+      "randomized": null,
+      "baseline_cdr": [
+        3.71,
+        3.71
+      ],
+      "dose": "逐步滴定至 510 mg SC Q2W",
+      "eligibility": "早期有症状；Aβ PET 或 CSF 病理确证。",
+      "observations": [
+        {
+          "key": "cdr-sb",
+          "values": [
+            3.35,
+            3.65
+          ],
+          "estimate": -0.31,
+          "ci": [
+            -0.66,
+            0.05
+          ],
+          "p": ".10",
+          "unit": "分",
+          "locator": "主要疗效；精确调整差按论文保留"
+        },
+        {
+          "key": "amyloid",
+          "estimate": -66.44,
+          "ci": null,
+          "p": null,
+          "unit": "Centiloid",
+          "locator": "淀粉样 PET 亚研究",
+          "n": [
+            65,
+            58
+          ],
+          "population": "PET 影像分析集",
+          "match_population": false
+        }
+      ],
+      "published_enrollment": 985
+    },
+    {
+      "id": "NCT03443973/main",
+      "trial_id": "NCT03443973",
+      "source_id": "476429e6b41ef296150c",
+      "locator": "主要疗效及安全性表格",
+      "arm_ids": [
+        "NCT03443973/active",
+        "NCT03443973/placebo"
+      ],
+      "visit": "116 周",
+      "week": 116,
+      "stage": "early",
+      "primary": "cdr-sb",
+      "status": "failed",
+      "population": "FAS",
+      "randomized": null,
+      "baseline_cdr": [
+        3.67,
+        3.52
+      ],
+      "dose": "逐步滴定至 510 mg SC Q2W",
+      "eligibility": "早期有症状；Aβ PET 或 CSF 病理确证。",
+      "observations": [
+        {
+          "key": "cdr-sb",
+          "values": [
+            2.82,
+            3.01
+          ],
+          "estimate": -0.19,
+          "ci": [
+            -0.55,
+            0.17
+          ],
+          "p": ".30",
+          "unit": "分",
+          "locator": "主要疗效；精确调整差按论文保留"
+        },
+        {
+          "key": "amyloid",
+          "estimate": -56.46,
+          "ci": null,
+          "p": null,
+          "unit": "Centiloid",
+          "locator": "淀粉样 PET 亚研究",
+          "n": [
+            58,
+            56
+          ],
+          "population": "PET 影像分析集",
+          "match_population": false
+        }
+      ],
+      "published_enrollment": 980
+    },
+    {
+      "id": "NCT02484547/high-dose",
+      "trial_id": "NCT02484547",
+      "source_id": "92886b224927fddad224",
+      "locator": "主要疗效及安全性表格",
+      "arm_ids": [
+        "NCT02484547/active",
+        "NCT02484547/placebo"
+      ],
+      "visit": "78 周",
+      "week": 78,
+      "stage": "early",
+      "primary": "cdr-sb",
+      "status": "met",
+      "population": "FAS",
+      "randomized": null,
+      "baseline_cdr": null,
+      "dose": "高剂量组 · 目标 10 mg/kg IV Q4W",
+      "eligibility": "MCI 或轻度 AD；Aβ PET 阳性。研究因无效性分析提前终止，保留两项试验各自最终报告。",
+      "observations": [
+        {
+          "key": "cdr-sb",
+          "values": [
+            1.35,
+            1.74
+          ],
+          "estimate": -0.39,
+          "ci": [
+            -0.69,
+            -0.09
+          ],
+          "p": ".012",
+          "unit": "分",
+          "locator": "主论文 Table 2；两组均值核对 NCT 登记"
+        }
+      ],
+      "published_enrollment": 1638
+    },
+    {
+      "id": "NCT02477800/high-dose",
+      "trial_id": "NCT02477800",
+      "source_id": "92886b224927fddad224",
+      "locator": "主要疗效及安全性表格",
+      "arm_ids": [
+        "NCT02477800/active",
+        "NCT02477800/placebo"
+      ],
+      "visit": "78 周",
+      "week": 78,
+      "stage": "early",
+      "primary": "cdr-sb",
+      "status": "failed",
+      "population": "FAS",
+      "randomized": null,
+      "baseline_cdr": null,
+      "dose": "高剂量组 · 目标 10 mg/kg IV Q4W",
+      "eligibility": "MCI 或轻度 AD；Aβ PET 阳性。研究因无效性分析提前终止，保留两项试验各自最终报告。",
+      "observations": [
+        {
+          "key": "cdr-sb",
+          "values": [
+            1.59,
+            1.56
+          ],
+          "estimate": 0.03,
+          "ci": [
+            -0.26,
+            0.33
+          ],
+          "p": ".833",
+          "unit": "分",
+          "locator": "主论文 Table 2；两组均值核对 NCT 登记"
+        }
+      ],
+      "published_enrollment": 1647
+    },
+    {
+      "id": "NCT02008357/main",
+      "trial_id": "NCT02008357",
+      "source_id": "4034e352825b40ed16af",
+      "locator": "主要疗效及安全性表格",
+      "arm_ids": [
+        "NCT02008357/active",
+        "NCT02008357/placebo"
+      ],
+      "visit": "240 周",
+      "week": 240,
+      "stage": "preclinical",
+      "primary": "pacc",
+      "status": "failed",
+      "population": "FAS",
+      "randomized": [
+        578,
+        591
+      ],
+      "baseline_cdr": null,
+      "dose": "逐步增至 1,600 mg IV Q4W",
+      "eligibility": "65–85 岁，Aβ PET 升高，认知无症状人群。",
+      "observations": [
+        {
+          "key": "pacc",
+          "values": [
+            -1.43,
+            -1.13
+          ],
+          "estimate": -0.3,
+          "ci": [
+            -0.82,
+            0.22
+          ],
+          "p": ".26",
+          "unit": "分",
+          "locator": "主要疗效终点"
+        }
+      ]
+    },
+    {
+      "id": "NCT04777396/main",
+      "trial_id": "NCT04777396",
+      "source_id": "94c4e06a959b6ec8596e",
+      "locator": "主要疗效及安全性表格",
+      "arm_ids": [
+        "NCT04777396/active",
+        "NCT04777396/placebo"
+      ],
+      "visit": "104 周",
+      "week": 104,
+      "stage": "early",
+      "primary": "cdr-sb",
+      "status": "failed",
+      "population": "FAS",
+      "randomized": [
+        928,
+        927
+      ],
+      "baseline_cdr": null,
+      "dose": "最高 14 mg 口服每日一次",
+      "eligibility": "Aβ 病理确诊，MCI 或轻度 AD 痴呆。EVOKE+ 允许部分伴有小血管病的人群。",
+      "observations": [
+        {
+          "key": "cdr-sb",
+          "values": [
+            2.3,
+            2.3
+          ],
+          "estimate": -0.08,
+          "ci": [
+            -0.35,
+            0.2
+          ],
+          "p": ".57",
+          "unit": "分",
+          "locator": "Lancet 摘要及主要疗效；组均值按原文显示精度",
+          "method": "主要模型估计"
+        }
+      ]
+    },
+    {
+      "id": "NCT04777409/main",
+      "trial_id": "NCT04777409",
+      "source_id": "94c4e06a959b6ec8596e",
+      "locator": "主要疗效及安全性表格",
+      "arm_ids": [
+        "NCT04777409/active",
+        "NCT04777409/placebo"
+      ],
+      "visit": "104 周",
+      "week": 104,
+      "stage": "early",
+      "primary": "cdr-sb",
+      "status": "failed",
+      "population": "FAS",
+      "randomized": [
+        976,
+        977
+      ],
+      "baseline_cdr": null,
+      "dose": "最高 14 mg 口服每日一次",
+      "eligibility": "Aβ 病理确诊，MCI 或轻度 AD 痴呆。EVOKE+ 允许部分伴有小血管病的人群。",
+      "observations": [
+        {
+          "key": "cdr-sb",
+          "values": [
+            2.2,
+            2.1
+          ],
+          "estimate": 0.1,
+          "ci": [
+            -0.17,
+            0.38
+          ],
+          "p": ".46",
+          "unit": "分",
+          "locator": "Lancet 摘要及主要疗效；组均值按原文显示精度",
+          "method": "主要模型估计"
+        }
+      ]
+    },
+    {
+      "id": "NCT02293915/main",
+      "trial_id": "NCT02293915",
+      "source_id": "8c7834a1c19b28de9699",
+      "arm_ids": [
+        "NCT02293915/active",
+        "NCT02293915/placebo"
+      ],
+      "stage": "later",
+      "locator": "原文主终点与分析集",
+      "visit": "36 周",
+      "week": 36,
+      "dose": "450 mg 口服，每日两次",
+      "primary": "adas12",
+      "status": "met",
+      "observations": [
+        {
+          "key": "adas12",
+          "values": [
+            -2.7,
+            -0.16
+          ],
+          "estimate": -2.15,
+          "ci": [
+            -3.07,
+            -1.23
+          ],
+          "p": "<.0001",
+          "unit": "分",
+          "locator": "Table 2 · 原始均值及 ANCOVA 调整差"
+        }
+      ],
+      "randomized": [
+        408,
+        410
+      ],
+      "population": "原文主要分析集",
+      "featured": false,
+      "eligibility": "中国轻至中度 AD 痴呆；与早期 Aβ 病理确诊试验分开解释。",
+      "interpretation": null
+    },
+    {
+      "id": "NCT03289143/4500mg",
+      "trial_id": "NCT03289143",
+      "source_id": "10c5e15312d22f7798f0",
+      "arm_ids": [
+        "NCT03289143/active",
+        "NCT03289143/placebo"
+      ],
+      "stage": "early",
+      "locator": "原文主终点与分析集",
+      "visit": "73 周",
+      "week": 73,
+      "dose": "4,500 mg IV · 研究剂量组",
+      "primary": "cdr-sb",
+      "status": "failed",
+      "observations": [
+        {
+          "key": "cdr-sb",
+          "values": [
+            2.36,
+            2.19
+          ],
+          "estimate": 0.17,
+          "p": ".5778（未调整）",
+          "unit": "分",
+          "locator": "原文 mITT 组均值及登记；差值按双组均值计算",
+          "n": [
+            126,
+            126
+          ]
+        }
+      ],
+      "randomized": null,
+      "population": "原文主要分析集",
+      "featured": false,
+      "eligibility": null,
+      "interpretation": "其余剂量组也未显示 CDR-SB 获益。"
+    },
+    {
+      "id": "NCT03828747/week49",
+      "trial_id": "NCT03828747",
+      "source_id": "ea7bb460b0533d231600",
+      "arm_ids": [
+        "NCT03828747/active",
+        "NCT03828747/placebo"
+      ],
+      "stage": "later",
+      "locator": "原文主终点与分析集",
+      "visit": "49 周",
+      "week": 49,
+      "dose": "4,500 mg IV",
+      "primary": "adas11",
+      "status": "mixed",
+      "observations": [
+        {
+          "key": "adas11",
+          "estimate": -2.89,
+          "ci": [
+            -4.56,
+            -1.21
+          ],
+          "p": ".0008",
+          "unit": "分",
+          "locator": "共同主要终点 ADAS-Cog11"
+        },
+        {
+          "key": "adcs-adl",
+          "estimate": -0.83,
+          "ci": [
+            -3.39,
+            1.72
+          ],
+          "p": ".5207",
+          "unit": "分",
+          "locator": "共同主要终点 ADCS-ADL"
+        }
+      ],
+      "randomized": null,
+      "population": "原文主要分析集",
+      "featured": false,
+      "eligibility": null,
+      "interpretation": "认知终点名义上有差异，功能共同主要终点未达到。"
+    }
+  ],
+  "trial_results": [
+    {
+      "id": "NCT03887455/main/cdr-sb/active",
+      "arm_id": "NCT03887455/active",
+      "metric": "cdr-sb",
+      "value": 1.21,
+      "analysis_n": 859,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "修正 ITT",
+      "week": null,
+      "estimand": "MMRM · 修正 ITT",
+      "source_id": "4d75a89158b3cb9fa337",
+      "locator": "Table 2"
+    },
+    {
+      "id": "NCT03887455/main/cdr-sb/placebo",
+      "arm_id": "NCT03887455/placebo",
+      "metric": "cdr-sb",
+      "value": 1.66,
+      "analysis_n": 875,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "修正 ITT",
+      "week": null,
+      "estimand": "MMRM · 修正 ITT",
+      "source_id": "4d75a89158b3cb9fa337",
+      "locator": "Table 2"
+    },
+    {
+      "id": "NCT03887455/main/amyloid/active",
+      "arm_id": "NCT03887455/active",
+      "metric": "amyloid",
+      "value": -55.48,
+      "analysis_n": 354,
+      "unit": "Centiloid",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "PET 影像分析集",
+      "week": null,
+      "estimand": "原文预设分析",
+      "source_id": "4d75a89158b3cb9fa337",
+      "locator": "Table 2 · PET 亚研究（698 人）"
+    },
+    {
+      "id": "NCT03887455/main/amyloid/placebo",
+      "arm_id": "NCT03887455/placebo",
+      "metric": "amyloid",
+      "value": 3.64,
+      "analysis_n": 344,
+      "unit": "Centiloid",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "PET 影像分析集",
+      "week": null,
+      "estimand": "原文预设分析",
+      "source_id": "4d75a89158b3cb9fa337",
+      "locator": "Table 2 · PET 亚研究（698 人）"
+    },
+    {
+      "id": "NCT03887455/main/adas14/active",
+      "arm_id": "NCT03887455/active",
+      "metric": "adas14",
+      "value": 4.14,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "修正 ITT",
+      "week": null,
+      "estimand": "原文预设分析",
+      "source_id": "4d75a89158b3cb9fa337",
+      "locator": "Table 2"
+    },
+    {
+      "id": "NCT03887455/main/adas14/placebo",
+      "arm_id": "NCT03887455/placebo",
+      "metric": "adas14",
+      "value": 5.58,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "修正 ITT",
+      "week": null,
+      "estimand": "原文预设分析",
+      "source_id": "4d75a89158b3cb9fa337",
+      "locator": "Table 2"
+    },
+    {
+      "id": "NCT03887455/main/aria-e/active",
+      "arm_id": "NCT03887455/active",
+      "metric": "aria-e",
+      "value": 12.6,
+      "analysis_n": 898,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": null,
+      "estimand": "原文预设分析",
+      "source_id": "4d75a89158b3cb9fa337",
+      "locator": "Table 3 · MRI ARIA-E"
+    },
+    {
+      "id": "NCT03887455/main/aria-e/placebo",
+      "arm_id": "NCT03887455/placebo",
+      "metric": "aria-e",
+      "value": 1.7,
+      "analysis_n": 897,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": null,
+      "estimand": "原文预设分析",
+      "source_id": "4d75a89158b3cb9fa337",
+      "locator": "Table 3 · MRI ARIA-E"
+    },
+    {
+      "id": "NCT03887455/main/aria-h/active",
+      "arm_id": "NCT03887455/active",
+      "metric": "aria-h",
+      "value": 17.3,
+      "analysis_n": 898,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": null,
+      "estimand": "原文预设分析",
+      "source_id": "4d75a89158b3cb9fa337",
+      "locator": "Table 3 · MRI ARIA-H"
+    },
+    {
+      "id": "NCT03887455/main/aria-h/placebo",
+      "arm_id": "NCT03887455/placebo",
+      "metric": "aria-h",
+      "value": 9.0,
+      "analysis_n": 897,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": null,
+      "estimand": "原文预设分析",
+      "source_id": "4d75a89158b3cb9fa337",
+      "locator": "Table 3 · MRI ARIA-H"
+    },
+    {
+      "id": "NCT03887455/main/symptomatic-aria-e/active",
+      "arm_id": "NCT03887455/active",
+      "metric": "symptomatic-aria-e",
+      "value": 2.8,
+      "analysis_n": 898,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": null,
+      "estimand": "原文预设分析",
+      "source_id": "4d75a89158b3cb9fa337",
+      "locator": "Table 3"
+    },
+    {
+      "id": "NCT03887455/main/symptomatic-aria-e/placebo",
+      "arm_id": "NCT03887455/placebo",
+      "metric": "symptomatic-aria-e",
+      "value": 0.0,
+      "analysis_n": 897,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": null,
+      "estimand": "原文预设分析",
+      "source_id": "4d75a89158b3cb9fa337",
+      "locator": "Table 3"
+    },
+    {
+      "id": "NCT03887455/main/infusion/active",
+      "arm_id": "NCT03887455/active",
+      "metric": "infusion",
+      "value": 26.3,
+      "analysis_n": 898,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": null,
+      "estimand": "原文预设分析",
+      "source_id": "4d75a89158b3cb9fa337",
+      "locator": "Table 3"
+    },
+    {
+      "id": "NCT03887455/main/infusion/placebo",
+      "arm_id": "NCT03887455/placebo",
+      "metric": "infusion",
+      "value": 7.4,
+      "analysis_n": 897,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": null,
+      "estimand": "原文预设分析",
+      "source_id": "4d75a89158b3cb9fa337",
+      "locator": "Table 3"
+    },
+    {
+      "id": "NCT04437511/main/cdr-sb/active",
+      "arm_id": "NCT04437511/active",
+      "metric": "cdr-sb",
+      "value": 1.72,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "低／中及高 Tau 合并人群",
+      "week": 76,
+      "estimand": "NCS2 · 合并 Tau 人群",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 2 · NCS2"
+    },
+    {
+      "id": "NCT04437511/main/cdr-sb/placebo",
+      "arm_id": "NCT04437511/placebo",
+      "metric": "cdr-sb",
+      "value": 2.42,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "低／中及高 Tau 合并人群",
+      "week": 76,
+      "estimand": "NCS2 · 合并 Tau 人群",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 2 · NCS2"
+    },
+    {
+      "id": "NCT04437511/main/iadrs/active",
+      "arm_id": "NCT04437511/active",
+      "metric": "iadrs",
+      "value": -10.19,
+      "analysis_n": 775,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "低／中及高 Tau 合并人群",
+      "week": 76,
+      "estimand": "NCS2 · 合并 Tau 人群",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 2 · NCS2"
+    },
+    {
+      "id": "NCT04437511/main/iadrs/placebo",
+      "arm_id": "NCT04437511/placebo",
+      "metric": "iadrs",
+      "value": -13.11,
+      "analysis_n": 824,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "低／中及高 Tau 合并人群",
+      "week": 76,
+      "estimand": "NCS2 · 合并 Tau 人群",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 2 · NCS2"
+    },
+    {
+      "id": "NCT04437511/main/amyloid/active",
+      "arm_id": "NCT04437511/active",
+      "metric": "amyloid",
+      "value": -88.0,
+      "analysis_n": null,
+      "unit": "Centiloid",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "PET 影像分析集",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Figure 3A/B · 组间差按所报两组变化计算"
+    },
+    {
+      "id": "NCT04437511/main/amyloid/placebo",
+      "arm_id": "NCT04437511/placebo",
+      "metric": "amyloid",
+      "value": 0.2,
+      "analysis_n": null,
+      "unit": "Centiloid",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "PET 影像分析集",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Figure 3A/B · 组间差按所报两组变化计算"
+    },
+    {
+      "id": "NCT04437511/main/clearance/active",
+      "arm_id": "NCT04437511/active",
+      "metric": "clearance",
+      "value": 76.4,
+      "analysis_n": null,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "合并 Tau 人群 PET 评价",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Figure 3B"
+    },
+    {
+      "id": "NCT04437511/main/clearance/placebo",
+      "arm_id": "NCT04437511/placebo",
+      "metric": "clearance",
+      "value": 0.3,
+      "analysis_n": null,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "合并 Tau 人群 PET 评价",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Figure 3B"
+    },
+    {
+      "id": "NCT04437511/main/aria-e/active",
+      "arm_id": "NCT04437511/active",
+      "metric": "aria-e",
+      "value": 24.0,
+      "analysis_n": 853,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 3 · MRI 事件，含特定非 TEAE 记录"
+    },
+    {
+      "id": "NCT04437511/main/aria-e/placebo",
+      "arm_id": "NCT04437511/placebo",
+      "metric": "aria-e",
+      "value": 2.1,
+      "analysis_n": 874,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 3 · MRI 事件，含特定非 TEAE 记录"
+    },
+    {
+      "id": "NCT04437511/main/aria-h/active",
+      "arm_id": "NCT04437511/active",
+      "metric": "aria-h",
+      "value": 31.4,
+      "analysis_n": 853,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 3 · MRI 事件"
+    },
+    {
+      "id": "NCT04437511/main/aria-h/placebo",
+      "arm_id": "NCT04437511/placebo",
+      "metric": "aria-h",
+      "value": 13.6,
+      "analysis_n": 874,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 3 · MRI 事件"
+    },
+    {
+      "id": "NCT04437511/main/symptomatic-aria-e/active",
+      "arm_id": "NCT04437511/active",
+      "metric": "symptomatic-aria-e",
+      "value": 6.1,
+      "analysis_n": 853,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 3 · MRI 事件"
+    },
+    {
+      "id": "NCT04437511/main/symptomatic-aria-e/placebo",
+      "arm_id": "NCT04437511/placebo",
+      "metric": "symptomatic-aria-e",
+      "value": 0.1,
+      "analysis_n": 874,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 3 · MRI 事件"
+    },
+    {
+      "id": "NCT04437511/main/intracerebral-hemorrhage/active",
+      "arm_id": "NCT04437511/active",
+      "metric": "intracerebral-hemorrhage",
+      "value": 0.4,
+      "analysis_n": 853,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 3 · >1 cm"
+    },
+    {
+      "id": "NCT04437511/main/intracerebral-hemorrhage/placebo",
+      "arm_id": "NCT04437511/placebo",
+      "metric": "intracerebral-hemorrhage",
+      "value": 0.2,
+      "analysis_n": 874,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 3 · >1 cm"
+    },
+    {
+      "id": "NCT04437511/main/infusion/active",
+      "arm_id": "NCT04437511/active",
+      "metric": "infusion",
+      "value": 8.7,
+      "analysis_n": 853,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 3 · TEAE"
+    },
+    {
+      "id": "NCT04437511/main/infusion/placebo",
+      "arm_id": "NCT04437511/placebo",
+      "metric": "infusion",
+      "value": 0.5,
+      "analysis_n": 874,
+      "unit": "%",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "至少接受一剂的安全性人群",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 3 · TEAE"
+    },
+    {
+      "id": "NCT04437511/low-tau/cdr-sb/active",
+      "arm_id": "NCT04437511/active",
+      "metric": "cdr-sb",
+      "value": 1.2,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "低／中 Tau 亚组",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 2 · NCS2"
+    },
+    {
+      "id": "NCT04437511/low-tau/cdr-sb/placebo",
+      "arm_id": "NCT04437511/placebo",
+      "metric": "cdr-sb",
+      "value": 1.88,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "低／中 Tau 亚组",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 2 · NCS2"
+    },
+    {
+      "id": "NCT04437511/low-tau/iadrs/active",
+      "arm_id": "NCT04437511/active",
+      "metric": "iadrs",
+      "value": -6.02,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "低／中 Tau 亚组",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 2 · NCS2"
+    },
+    {
+      "id": "NCT04437511/low-tau/iadrs/placebo",
+      "arm_id": "NCT04437511/placebo",
+      "metric": "iadrs",
+      "value": -9.27,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "低／中 Tau 亚组",
+      "week": 76,
+      "estimand": "原文预设分析",
+      "source_id": "fa9da8e8e345a0ed8822",
+      "locator": "Table 2 · NCS2"
+    },
+    {
+      "id": "NCT03444870/main/cdr-sb/active",
+      "arm_id": "NCT03444870/active",
+      "metric": "cdr-sb",
+      "value": 3.35,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "FAS",
+      "week": 116,
+      "estimand": "原文预设分析",
+      "source_id": "476429e6b41ef296150c",
+      "locator": "主要疗效；精确调整差按论文保留"
+    },
+    {
+      "id": "NCT03444870/main/cdr-sb/placebo",
+      "arm_id": "NCT03444870/placebo",
+      "metric": "cdr-sb",
+      "value": 3.65,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "FAS",
+      "week": 116,
+      "estimand": "原文预设分析",
+      "source_id": "476429e6b41ef296150c",
+      "locator": "主要疗效；精确调整差按论文保留"
+    },
+    {
+      "id": "NCT03443973/main/cdr-sb/active",
+      "arm_id": "NCT03443973/active",
+      "metric": "cdr-sb",
+      "value": 2.82,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "FAS",
+      "week": 116,
+      "estimand": "原文预设分析",
+      "source_id": "476429e6b41ef296150c",
+      "locator": "主要疗效；精确调整差按论文保留"
+    },
+    {
+      "id": "NCT03443973/main/cdr-sb/placebo",
+      "arm_id": "NCT03443973/placebo",
+      "metric": "cdr-sb",
+      "value": 3.01,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "FAS",
+      "week": 116,
+      "estimand": "原文预设分析",
+      "source_id": "476429e6b41ef296150c",
+      "locator": "主要疗效；精确调整差按论文保留"
+    },
+    {
+      "id": "NCT02484547/high-dose/cdr-sb/active",
+      "arm_id": "NCT02484547/active",
+      "metric": "cdr-sb",
+      "value": 1.35,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "FAS",
+      "week": 78,
+      "estimand": "原文预设分析",
+      "source_id": "92886b224927fddad224",
+      "locator": "主论文 Table 2；两组均值核对 NCT 登记"
+    },
+    {
+      "id": "NCT02484547/high-dose/cdr-sb/placebo",
+      "arm_id": "NCT02484547/placebo",
+      "metric": "cdr-sb",
+      "value": 1.74,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "FAS",
+      "week": 78,
+      "estimand": "原文预设分析",
+      "source_id": "92886b224927fddad224",
+      "locator": "主论文 Table 2；两组均值核对 NCT 登记"
+    },
+    {
+      "id": "NCT02477800/high-dose/cdr-sb/active",
+      "arm_id": "NCT02477800/active",
+      "metric": "cdr-sb",
+      "value": 1.59,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "FAS",
+      "week": 78,
+      "estimand": "原文预设分析",
+      "source_id": "92886b224927fddad224",
+      "locator": "主论文 Table 2；两组均值核对 NCT 登记"
+    },
+    {
+      "id": "NCT02477800/high-dose/cdr-sb/placebo",
+      "arm_id": "NCT02477800/placebo",
+      "metric": "cdr-sb",
+      "value": 1.56,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "FAS",
+      "week": 78,
+      "estimand": "原文预设分析",
+      "source_id": "92886b224927fddad224",
+      "locator": "主论文 Table 2；两组均值核对 NCT 登记"
+    },
+    {
+      "id": "NCT02008357/main/pacc/active",
+      "arm_id": "NCT02008357/active",
+      "metric": "pacc",
+      "value": -1.43,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "FAS",
+      "week": 240,
+      "estimand": "原文预设分析",
+      "source_id": "4034e352825b40ed16af",
+      "locator": "主要疗效终点"
+    },
+    {
+      "id": "NCT02008357/main/pacc/placebo",
+      "arm_id": "NCT02008357/placebo",
+      "metric": "pacc",
+      "value": -1.13,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "FAS",
+      "week": 240,
+      "estimand": "原文预设分析",
+      "source_id": "4034e352825b40ed16af",
+      "locator": "主要疗效终点"
+    },
+    {
+      "id": "NCT04777396/main/cdr-sb/active",
+      "arm_id": "NCT04777396/active",
+      "metric": "cdr-sb",
+      "value": 2.3,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "FAS",
+      "week": 104,
+      "estimand": "主要模型估计",
+      "source_id": "94c4e06a959b6ec8596e",
+      "locator": "Lancet 摘要及主要疗效；组均值按原文显示精度"
+    },
+    {
+      "id": "NCT04777396/main/cdr-sb/placebo",
+      "arm_id": "NCT04777396/placebo",
+      "metric": "cdr-sb",
+      "value": 2.3,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "FAS",
+      "week": 104,
+      "estimand": "主要模型估计",
+      "source_id": "94c4e06a959b6ec8596e",
+      "locator": "Lancet 摘要及主要疗效；组均值按原文显示精度"
+    },
+    {
+      "id": "NCT04777409/main/cdr-sb/active",
+      "arm_id": "NCT04777409/active",
+      "metric": "cdr-sb",
+      "value": 2.2,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "FAS",
+      "week": 104,
+      "estimand": "主要模型估计",
+      "source_id": "94c4e06a959b6ec8596e",
+      "locator": "Lancet 摘要及主要疗效；组均值按原文显示精度"
+    },
+    {
+      "id": "NCT04777409/main/cdr-sb/placebo",
+      "arm_id": "NCT04777409/placebo",
+      "metric": "cdr-sb",
+      "value": 2.1,
+      "analysis_n": null,
+      "unit": "分",
+      "origin": "published",
+      "topic": "alzheimers",
+      "group": "FAS",
+      "week": 104,
+      "estimand": "主要模型估计",
+      "source_id": "94c4e06a959b6ec8596e",
+      "locator": "Lancet 摘要及主要疗效；组均值按原文显示精度"
+    },
+    {
+      "id": "NCT02293915/main/adas12/active",
+      "arm_id": "NCT02293915/active",
+      "metric": "adas12",
+      "value": -2.7,
+      "unit": "分",
+      "week": 36,
+      "group": "原文主要分析集",
+      "estimand": "主要分析",
+      "topic": "alzheimers",
+      "source_id": "8c7834a1c19b28de9699",
+      "origin": "published",
+      "locator": "Table 2 · 原始均值及 ANCOVA 调整差"
+    },
+    {
+      "id": "NCT02293915/main/adas12/placebo",
+      "arm_id": "NCT02293915/placebo",
+      "metric": "adas12",
+      "value": -0.16,
+      "unit": "分",
+      "week": 36,
+      "group": "原文主要分析集",
+      "estimand": "主要分析",
+      "topic": "alzheimers",
+      "source_id": "8c7834a1c19b28de9699",
+      "origin": "published",
+      "locator": "Table 2 · 原始均值及 ANCOVA 调整差"
+    },
+    {
+      "id": "NCT03289143/4500mg/cdr-sb/active",
+      "arm_id": "NCT03289143/active",
+      "metric": "cdr-sb",
+      "value": 2.36,
+      "unit": "分",
+      "week": 73,
+      "group": "原文主要分析集",
+      "estimand": "主要分析",
+      "topic": "alzheimers",
+      "source_id": "10c5e15312d22f7798f0",
+      "origin": "published",
+      "locator": "原文 mITT 组均值及登记；差值按双组均值计算"
+    },
+    {
+      "id": "NCT03289143/4500mg/cdr-sb/placebo",
+      "arm_id": "NCT03289143/placebo",
+      "metric": "cdr-sb",
+      "value": 2.19,
+      "unit": "分",
+      "week": 73,
+      "group": "原文主要分析集",
+      "estimand": "主要分析",
+      "topic": "alzheimers",
+      "source_id": "10c5e15312d22f7798f0",
+      "origin": "published",
+      "locator": "原文 mITT 组均值及登记；差值按双组均值计算"
+    }
+  ],
+  "research": {
+    "pathway": {
+      "lanes": [
+        {
+          "id": "amyloid",
+          "label": "Aβ 生成与聚集",
+          "color": "#1e6c70",
+          "subtitle": "加工、聚集形态及临床干预",
+          "local_only": false
+        },
+        {
+          "id": "tau",
+          "label": "Tau 病理",
+          "color": "#6b5381",
+          "subtitle": "传播为机制模型，临床验证单列",
+          "local_only": false
+        },
+        {
+          "id": "neuro",
+          "label": "炎症与神经退行",
+          "color": "#865a3b",
+          "subtitle": "细胞与动物证据、遗传关联各自标注",
+          "local_only": false
+        },
+        {
+          "id": "symptoms",
+          "label": "症状治疗及再定位",
+          "color": "#496985",
+          "subtitle": "症状缓解和疾病修饰分别判断",
+          "local_only": false
+        }
+      ],
+      "columns": [
+        "上游",
+        "靶点",
+        "细胞／加工",
+        "病理变化",
+        "组织影响",
+        "临床关联"
+      ],
+      "nodes": [
+        {
+          "id": "app",
+          "label": "APP",
+          "lane": "amyloid",
+          "layer": 0,
+          "kind": "signal",
+          "drugs": [],
+          "description": "APP"
+        },
+        {
+          "id": "bace",
+          "label": "BACE1",
+          "lane": "amyloid",
+          "layer": 1,
+          "kind": "target",
+          "drugs": [
+            "lanabecestat"
+          ],
+          "description": "BACE1"
+        },
+        {
+          "id": "gamma",
+          "label": "γ-secretase",
+          "lane": "amyloid",
+          "layer": 2,
+          "kind": "signal",
+          "drugs": [],
+          "description": "γ-secretase"
+        },
+        {
+          "id": "ab",
+          "label": "Aβ40 / Aβ42",
+          "lane": "amyloid",
+          "layer": 3,
+          "kind": "target",
+          "drugs": [
+            "solanezumab",
+            "crenezumab"
+          ],
+          "description": "Aβ40 / Aβ42"
+        },
+        {
+          "id": "oligomer",
+          "label": "可溶性寡聚体",
+          "lane": "amyloid",
+          "layer": 4,
+          "kind": "signal",
+          "drugs": [],
+          "description": "可溶性寡聚体"
+        },
+        {
+          "id": "proto",
+          "label": "原纤维",
+          "lane": "amyloid",
+          "layer": 4,
+          "kind": "target",
+          "drugs": [
+            "lecanemab",
+            "trontinemab"
+          ],
+          "description": "原纤维"
+        },
+        {
+          "id": "plaque",
+          "label": "淀粉样斑块",
+          "lane": "amyloid",
+          "layer": 5,
+          "kind": "target",
+          "drugs": [
+            "donanemab",
+            "aducanumab",
+            "gantenerumab",
+            "remternetug"
+          ],
+          "description": "淀粉样斑块"
+        },
+        {
+          "id": "ptau",
+          "label": "异常磷酸化 Tau",
+          "lane": "tau",
+          "layer": 0,
+          "kind": "signal",
+          "drugs": [],
+          "description": "异常磷酸化 Tau"
+        },
+        {
+          "id": "tau-seed",
+          "label": "Tau 聚集体",
+          "lane": "tau",
+          "layer": 2,
+          "kind": "target",
+          "drugs": [
+            "semorinemab",
+            "tilavonemab"
+          ],
+          "description": "Tau 聚集体"
+        },
+        {
+          "id": "tau-spread",
+          "label": "Tau 传播",
+          "lane": "tau",
+          "layer": 3,
+          "kind": "target",
+          "drugs": [
+            "e2814",
+            "gosuranemab"
+          ],
+          "description": "Tau 传播"
+        },
+        {
+          "id": "nft",
+          "label": "神经原纤维缠结",
+          "lane": "tau",
+          "layer": 5,
+          "kind": "target",
+          "drugs": [
+            "diranersen"
+          ],
+          "description": "神经原纤维缠结"
+        },
+        {
+          "id": "apoe",
+          "label": "APOE",
+          "lane": "neuro",
+          "layer": 0,
+          "kind": "signal",
+          "drugs": [],
+          "description": "APOE"
+        },
+        {
+          "id": "trem",
+          "label": "TREM2",
+          "lane": "neuro",
+          "layer": 1,
+          "kind": "target",
+          "drugs": [
+            "al002"
+          ],
+          "description": "TREM2"
+        },
+        {
+          "id": "micro",
+          "label": "小胶质细胞",
+          "lane": "neuro",
+          "layer": 2,
+          "kind": "signal",
+          "drugs": [],
+          "description": "小胶质细胞"
+        },
+        {
+          "id": "astro",
+          "label": "星形胶质细胞",
+          "lane": "neuro",
+          "layer": 2,
+          "kind": "signal",
+          "drugs": [],
+          "description": "星形胶质细胞"
+        },
+        {
+          "id": "comp",
+          "label": "补体",
+          "lane": "neuro",
+          "layer": 3,
+          "kind": "signal",
+          "drugs": [],
+          "description": "补体"
+        },
+        {
+          "id": "syn",
+          "label": "突触损伤",
+          "lane": "neuro",
+          "layer": 4,
+          "kind": "signal",
+          "drugs": [],
+          "description": "突触损伤"
+        },
+        {
+          "id": "neuron",
+          "label": "神经元丢失",
+          "lane": "neuro",
+          "layer": 5,
+          "kind": "signal",
+          "drugs": [],
+          "description": "神经元丢失"
+        },
+        {
+          "id": "chol",
+          "label": "胆碱能信号",
+          "lane": "symptoms",
+          "layer": 0,
+          "kind": "signal",
+          "drugs": [],
+          "description": "Donepezil：症状治疗随机试验。"
+        },
+        {
+          "id": "nmda",
+          "label": "NMDA 受体",
+          "lane": "symptoms",
+          "layer": 1,
+          "kind": "signal",
+          "drugs": [],
+          "description": "Memantine：中重度 AD 症状治疗随机试验。"
+        },
+        {
+          "id": "metabolic",
+          "label": "代谢／线粒体相关机制",
+          "lane": "symptoms",
+          "layer": 2,
+          "kind": "signal",
+          "drugs": [],
+          "description": "GLP-1 再定位假说；EVOKE 系列未达到主要终点。"
+        },
+        {
+          "id": "glp",
+          "label": "GLP-1R",
+          "lane": "symptoms",
+          "layer": 3,
+          "kind": "target",
+          "drugs": [
+            "semaglutide"
+          ],
+          "description": "GLP-1R"
+        },
+        {
+          "id": "function",
+          "label": "认知及日常功能",
+          "lane": "symptoms",
+          "layer": 5,
+          "kind": "signal",
+          "drugs": [],
+          "description": "认知及日常功能"
+        },
+        {
+          "id": "context-oligomer",
+          "label": "寡糖相关研究",
+          "lane": "symptoms",
+          "layer": 3,
+          "kind": "target",
+          "drugs": [
+            "sodium-oligomannate"
+          ],
+          "description": "中国历史获批的轻至中度 AD 药物。临床主要终点为 ADAS-Cog12。"
+        }
+      ],
+      "edges": [
+        {
+          "id": "app-bace",
+          "from_id": "app",
+          "to_id": "bace",
+          "relation": "processing",
+          "source_id": "e449d797eaf9d22a09a4",
+          "description": "BACE1 加工 APP 产生后续裂解底物，此处连线表示加工顺序。"
+        },
+        {
+          "id": "bace-gamma",
+          "from_id": "bace",
+          "to_id": "gamma",
+          "relation": "processing",
+          "source_id": "e449d797eaf9d22a09a4",
+          "description": "γ-secretase 切割 β-CTF。"
+        },
+        {
+          "id": "gamma-ab",
+          "from_id": "gamma",
+          "to_id": "ab",
+          "relation": "processing",
+          "source_id": "e449d797eaf9d22a09a4",
+          "description": "加工产生不同长度的 Aβ。"
+        },
+        {
+          "id": "ab-oligomer",
+          "from_id": "ab",
+          "to_id": "oligomer",
+          "relation": "context",
+          "source_id": "be20b4bdae6410ebe38c",
+          "description": "可形成多种可溶性聚集物。"
+        },
+        {
+          "id": "ab-proto",
+          "from_id": "ab",
+          "to_id": "proto",
+          "relation": "context",
+          "source_id": "4d75a89158b3cb9fa337",
+          "description": "原纤维是聚集态靶标之一。"
+        },
+        {
+          "id": "proto-plaque",
+          "from_id": "proto",
+          "to_id": "plaque",
+          "relation": "context",
+          "source_id": "fa9da8e8e345a0ed8822",
+          "description": "聚集形态与斑块沉积相关。简化图未表达所有转化。"
+        },
+        {
+          "id": "ptau-tau-seed",
+          "from_id": "ptau",
+          "to_id": "tau-seed",
+          "relation": "association",
+          "source_id": "010e860d48af6f483417",
+          "description": "病理实体相关；这里没有把磷酸化指定为唯一原因。"
+        },
+        {
+          "id": "tau-seed-tau-spread",
+          "from_id": "tau-seed",
+          "to_id": "tau-spread",
+          "relation": "context",
+          "source_id": "a668ddcd38557ae36f4f",
+          "description": "实验模型中观察到聚集病理可传播。"
+        },
+        {
+          "id": "tau-spread-nft",
+          "from_id": "tau-spread",
+          "to_id": "nft",
+          "relation": "association",
+          "source_id": "010e860d48af6f483417",
+          "description": "病理分布与阶段相关。"
+        },
+        {
+          "id": "apoe-trem",
+          "from_id": "apoe",
+          "to_id": "trem",
+          "relation": "binding",
+          "source_id": "9b4d495bf002b51cd04a",
+          "description": "体外验证 TREM2 与多种载脂蛋白的结合。"
+        },
+        {
+          "id": "trem-micro",
+          "from_id": "trem",
+          "to_id": "micro",
+          "relation": "context",
+          "source_id": "9b4d495bf002b51cd04a",
+          "description": "模型中影响小胶质细胞摄取及反应。"
+        },
+        {
+          "id": "apoe-astro",
+          "from_id": "apoe",
+          "to_id": "astro",
+          "relation": "context",
+          "source_id": "7a167a7afc7ff6da40f7",
+          "description": "不同 APOE 等位型在模型中影响星形胶质细胞修剪。"
+        },
+        {
+          "id": "micro-comp",
+          "from_id": "micro",
+          "to_id": "comp",
+          "relation": "context",
+          "source_id": "f9d56d3c32c4bd1eb6d3",
+          "description": "补体、免疫细胞和突触清除在动物模型中相关。"
+        },
+        {
+          "id": "comp-syn",
+          "from_id": "comp",
+          "to_id": "syn",
+          "relation": "context",
+          "source_id": "f9d56d3c32c4bd1eb6d3",
+          "description": "模型提示补体参与早期突触损失。"
+        },
+        {
+          "id": "astro-syn",
+          "from_id": "astro",
+          "to_id": "syn",
+          "relation": "context",
+          "source_id": "7a167a7afc7ff6da40f7",
+          "description": "模型中髓鞘以外的突触修剪及周转。"
+        },
+        {
+          "id": "oligomer-syn",
+          "from_id": "oligomer",
+          "to_id": "syn",
+          "relation": "context",
+          "source_id": "be20b4bdae6410ebe38c",
+          "description": "人脑组织来源 Aβ 二聚体影响实验突触可塑性。"
+        },
+        {
+          "id": "syn-neuron",
+          "from_id": "syn",
+          "to_id": "neuron",
+          "relation": "association",
+          "source_id": "010e860d48af6f483417",
+          "description": "神经退行的相关表现，图中连接仅表达临床与病理关联。"
+        },
+        {
+          "id": "chol-function",
+          "from_id": "chol",
+          "to_id": "function",
+          "relation": "context",
+          "source_id": "399d6f651938ea2e12ed",
+          "description": "症状治疗的随机临床证据。"
+        },
+        {
+          "id": "nmda-function",
+          "from_id": "nmda",
+          "to_id": "function",
+          "relation": "context",
+          "source_id": "0b80ce00fdfe78162c43",
+          "description": "中重度 AD 症状治疗的随机临床证据。"
+        },
+        {
+          "id": "metabolic-glp",
+          "from_id": "metabolic",
+          "to_id": "glp",
+          "relation": "context",
+          "source_id": "94c4e06a959b6ec8596e",
+          "description": "研究假说与再定位。"
+        },
+        {
+          "id": "glp-function",
+          "from_id": "glp",
+          "to_id": "function",
+          "relation": "association",
+          "source_id": "94c4e06a959b6ec8596e",
+          "description": "EVOKE 与 EVOKE+ 主终点阴性，不建立临床因果箭头。"
+        },
+        {
+          "id": "oligosaccharide-function",
+          "from_id": "context-oligomer",
+          "to_id": "function",
+          "relation": "association",
+          "description": "中国 III 期数据支持认知量表结果，不能仅凭单一量表建立病程修饰。",
+          "source_id": "8c7834a1c19b28de9699"
+        }
+      ]
+    },
+    "curves": [
+      {
+        "id": "NCT03887455/main/cdr-sb/0",
+        "comparison_id": "NCT03887455/main",
+        "arm": 0,
+        "key": "cdr-sb",
+        "source_id": "5d10ffe056874b6ad0e7",
+        "locator": "Figure 2，药品说明书；黑三角为实验组，黑方块为对照",
+        "axis": [
+          34.5,
+          179.5
+        ],
+        "time_unit": "月",
+        "points": [
+          {
+            "time": 0,
+            "value": 0.0,
+            "n": 859,
+            "origin": "digitized",
+            "pixel_y": 34.5,
+            "error_points": 0.04
+          },
+          {
+            "time": 3,
+            "value": 0.3,
+            "n": 824,
+            "origin": "digitized",
+            "pixel_y": 78,
+            "error_points": 0.04
+          },
+          {
+            "time": 6,
+            "value": 0.45,
+            "n": 798,
+            "origin": "digitized",
+            "pixel_y": 100,
+            "error_points": 0.04
+          },
+          {
+            "time": 9,
+            "value": 0.59,
+            "n": 779,
+            "origin": "digitized",
+            "pixel_y": 120.5,
+            "error_points": 0.04
+          },
+          {
+            "time": 12,
+            "value": 0.8,
+            "n": 765,
+            "origin": "digitized",
+            "pixel_y": 150.5,
+            "error_points": 0.04
+          },
+          {
+            "time": 15,
+            "value": 1.0,
+            "n": 738,
+            "origin": "digitized",
+            "pixel_y": 179.7,
+            "error_points": 0.04
+          },
+          {
+            "time": 18,
+            "value": 1.21,
+            "n": 714,
+            "origin": "published",
+            "pixel_y": 210,
+            "error_points": null
+          }
+        ],
+        "method": "标定 0 与 1 分网格、读取每个原始访视的标记中心；终点采用论文表格精确值",
+        "calibration_image_size": [
+          621,
+          394
+        ]
+      },
+      {
+        "id": "NCT03887455/main/cdr-sb/1",
+        "comparison_id": "NCT03887455/main",
+        "arm": 1,
+        "key": "cdr-sb",
+        "source_id": "5d10ffe056874b6ad0e7",
+        "locator": "Figure 2，药品说明书；黑三角为实验组，黑方块为对照",
+        "axis": [
+          34.5,
+          179.5
+        ],
+        "time_unit": "月",
+        "points": [
+          {
+            "time": 0,
+            "value": 0.0,
+            "n": 875,
+            "origin": "digitized",
+            "pixel_y": 34.5,
+            "error_points": 0.04
+          },
+          {
+            "time": 3,
+            "value": 0.35,
+            "n": 849,
+            "origin": "digitized",
+            "pixel_y": 85,
+            "error_points": 0.04
+          },
+          {
+            "time": 6,
+            "value": 0.62,
+            "n": 828,
+            "origin": "digitized",
+            "pixel_y": 125,
+            "error_points": 0.04
+          },
+          {
+            "time": 9,
+            "value": 0.82,
+            "n": 813,
+            "origin": "digitized",
+            "pixel_y": 154,
+            "error_points": 0.04
+          },
+          {
+            "time": 12,
+            "value": 1.17,
+            "n": 779,
+            "origin": "digitized",
+            "pixel_y": 204,
+            "error_points": 0.04
+          },
+          {
+            "time": 15,
+            "value": 1.4,
+            "n": 767,
+            "origin": "digitized",
+            "pixel_y": 238,
+            "error_points": 0.04
+          },
+          {
+            "time": 18,
+            "value": 1.66,
+            "n": 757,
+            "origin": "published",
+            "pixel_y": 275,
+            "error_points": null
+          }
+        ],
+        "method": "标定 0 与 1 分网格、读取每个原始访视的标记中心；终点采用论文表格精确值",
+        "calibration_image_size": [
+          621,
+          394
+        ]
+      },
+      {
+        "id": "NCT04437511/main/cdr-sb/0",
+        "comparison_id": "NCT04437511/main",
+        "arm": 0,
+        "key": "cdr-sb",
+        "source_id": "3c66c686674d093bcc92",
+        "locator": "Figure 2D，合并 Tau，橙色为实验组、深绿为对照；NCS2",
+        "axis": [
+          1570,
+          1842
+        ],
+        "time_unit": "周",
+        "points": [
+          {
+            "time": 0,
+            "value": 0.0,
+            "n": 794,
+            "origin": "digitized",
+            "pixel_y": 1570,
+            "error_points": 0.025
+          },
+          {
+            "time": 12,
+            "value": 0.31,
+            "n": 774,
+            "origin": "digitized",
+            "pixel_y": 1654,
+            "error_points": 0.025
+          },
+          {
+            "time": 24,
+            "value": 0.53,
+            "n": 731,
+            "origin": "digitized",
+            "pixel_y": 1714,
+            "error_points": 0.025
+          },
+          {
+            "time": 36,
+            "value": 0.7,
+            "n": 682,
+            "origin": "digitized",
+            "pixel_y": 1761,
+            "error_points": 0.025
+          },
+          {
+            "time": 52,
+            "value": 1.11,
+            "n": 650,
+            "origin": "digitized",
+            "pixel_y": 1871,
+            "error_points": 0.025
+          },
+          {
+            "time": 64,
+            "value": 1.41,
+            "n": 603,
+            "origin": "digitized",
+            "pixel_y": 1954,
+            "error_points": 0.025
+          },
+          {
+            "time": 76,
+            "value": 1.72,
+            "n": 598,
+            "origin": "published",
+            "pixel_y": 2038,
+            "error_points": null
+          }
+        ],
+        "method": "标定 0 与 1 分网格、读取每个原始访视的标记中心；终点采用论文表格精确值",
+        "calibration_image_size": [
+          3648,
+          2765
+        ]
+      },
+      {
+        "id": "NCT04437511/main/cdr-sb/1",
+        "comparison_id": "NCT04437511/main",
+        "arm": 1,
+        "key": "cdr-sb",
+        "source_id": "3c66c686674d093bcc92",
+        "locator": "Figure 2D，合并 Tau，橙色为实验组、深绿为对照；NCS2",
+        "axis": [
+          1570,
+          1842
+        ],
+        "time_unit": "周",
+        "points": [
+          {
+            "time": 0,
+            "value": 0.0,
+            "n": 838,
+            "origin": "digitized",
+            "pixel_y": 1570,
+            "error_points": 0.025
+          },
+          {
+            "time": 12,
+            "value": 0.48,
+            "n": 825,
+            "origin": "digitized",
+            "pixel_y": 1700,
+            "error_points": 0.025
+          },
+          {
+            "time": 24,
+            "value": 0.84,
+            "n": 784,
+            "origin": "digitized",
+            "pixel_y": 1798,
+            "error_points": 0.025
+          },
+          {
+            "time": 36,
+            "value": 1.17,
+            "n": 752,
+            "origin": "digitized",
+            "pixel_y": 1888,
+            "error_points": 0.025
+          },
+          {
+            "time": 52,
+            "value": 1.67,
+            "n": 713,
+            "origin": "digitized",
+            "pixel_y": 2024,
+            "error_points": 0.025
+          },
+          {
+            "time": 64,
+            "value": 2.01,
+            "n": 678,
+            "origin": "digitized",
+            "pixel_y": 2118,
+            "error_points": 0.025
+          },
+          {
+            "time": 76,
+            "value": 2.42,
+            "n": 672,
+            "origin": "published",
+            "pixel_y": 2229,
+            "error_points": null
+          }
+        ],
+        "method": "标定 0 与 1 分网格、读取每个原始访视的标记中心；终点采用论文表格精确值",
+        "calibration_image_size": [
+          3648,
+          2765
+        ]
+      }
+    ],
+    "diagnostics": [
+      {
+        "product": "Lumipulse G pTau217/β-Amyloid 1-42 Plasma Ratio",
+        "company": "Fujirebio",
+        "authority": "FDA 510(k) K242706",
+        "scope": "55 岁及以上，出现认知损害症状的人群；专科辅助诊断",
+        "n": 499,
+        "comparator": "Amyloid PET 或 CSF 检测",
+        "ppv": 91.8,
+        "npv": 97.3,
+        "indeterminate": "19.6%（98 / 499）",
+        "source_id": "19c63fd55094c24fa029",
+        "followup_source_id": "342b59950ec8f34646c7",
+        "counts": [
+          [
+            201,
+            18
+          ],
+          [
+            49,
+            49
+          ],
+          [
+            5,
+            177
+          ]
+        ],
+        "cutpoints": [
+          0.0037,
+          0.00738
+        ],
+        "sensitivity_definite": 97.6,
+        "specificity_definite": 90.8
+      }
+    ],
+    "funnel": [
+      "有认知症状或疑似人群",
+      "认知筛查和专科评估",
+      "Aβ 病理确认",
+      "MCI 或轻度痴呆分期",
+      "评估治疗适用性及 APOE 风险",
+      "基线 MRI",
+      "起始治疗",
+      "按地区说明书接受 MRI 和临床随访"
+    ],
+    "labels": [
+      {
+        "product_id": "leqembi",
+        "region": "US",
+        "scope": "2026-07 说明书：IV 10 mg/kg 每两周或 SC 起始 500 mg 每周；18 个月后可按标签切换 IV 每四周或 SC 360 mg 每周。给药途径的支持证据见 §12/14。",
+        "mri": "基线 MRI；治疗后第 1、2、3、6 月。首个 MRI 时间因 IV / SC 剂型而异。",
+        "source_id": "4fb1a32bed30730ba1f8"
+      },
+      {
+        "product_id": "kisunla",
+        "region": "US",
+        "scope": "每四周 IV。说明书推荐 350、700、1,050 mg 依次递增，之后 1,400 mg。可考虑依据 PET 斑块减少停药。",
+        "mri": "基线 MRI；第 2、3、4、7 次输注前。",
+        "source_id": "a9963a6425b9652c83b1"
+      },
+      {
+        "product_id": "leqembi",
+        "region": "EU",
+        "scope": "表列适应症限 APOE ε4 非携带者或杂合子。",
+        "mri": "查 EPAR 产品信息。",
+        "source_id": "7e4111709863b192e321"
+      },
+      {
+        "product_id": "kisunla",
+        "region": "EU",
+        "scope": "表列适应症限 APOE ε4 非携带者或杂合子。",
+        "mri": "查 EPAR 产品信息。",
+        "source_id": "86a85bc40e770faacf89"
+      },
+      {
+        "product_id": "leqembi-iqlik",
+        "region": "CN",
+        "scope": "皮下起始治疗阶段获批，公司公告。",
+        "mri": "完整境内说明书 MRI 时间点待核实。",
+        "source_id": "11711a889520606b682b"
+      },
+      {
+        "product_id": "kisunla",
+        "region": "CN",
+        "scope": "早期有症状 AD 获批，公司公告。",
+        "mri": "完整境内说明书 MRI 时间点待核实。",
+        "source_id": "2a065c8e3bb1cecda3b3"
+      }
+    ],
+    "next_mechanisms": [
+      {
+        "trial_id": "NCT03186989",
+        "molecule_id": "diranersen",
+        "group": "60 mg 每四周及 115 mg 每十二周队列",
+        "finding": "多次给药期结束时，两个高剂量队列的 CSF 总 Tau 较基线分别下降 56%（95% CI 50–62%）和 51%（95% CI 38–63%）。这是靶点参与证据，临床疗效仍需确证。",
+        "source_id": "23549d7f31ee683f0217"
+      }
+    ],
+    "apoe_safety": [
+      {
+        "id": "noncarrier",
+        "comparison_id": "NCT04437511/main",
+        "label": "APOE ε4 非携带者",
+        "metric": "aria-e",
+        "events": [
+          40,
+          2
+        ],
+        "denominators": [
+          255,
+          250
+        ],
+        "source_id": "fa9da8e8e345a0ed8822",
+        "locator": "Table 3 · MRI 监测与可用基因型亚组"
+      },
+      {
+        "id": "heterozygote",
+        "comparison_id": "NCT04437511/main",
+        "label": "APOE ε4 单拷贝",
+        "metric": "aria-e",
+        "events": [
+          103,
+          9
+        ],
+        "denominators": [
+          452,
+          474
+        ],
+        "source_id": "fa9da8e8e345a0ed8822",
+        "locator": "Table 3 · MRI 监测与可用基因型亚组"
+      },
+      {
+        "id": "homozygote",
+        "comparison_id": "NCT04437511/main",
+        "label": "APOE ε4 双拷贝",
+        "metric": "aria-e",
+        "events": [
+          58,
+          5
+        ],
+        "denominators": [
+          143,
+          146
+        ],
+        "source_id": "fa9da8e8e345a0ed8822",
+        "locator": "Table 3 · MRI 监测与可用基因型亚组"
+      }
+    ]
+  },
+  "product_sales": [
+    {
+      "id": "eisai/leqembi/world/2025Q4/quarter/reported/USD",
+      "product_id": "leqembi",
+      "company_id": "eisai",
+      "period": "2025Q4",
+      "window": "quarter",
+      "region": "world",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 134,
+      "income_type": "product",
+      "geo_scope": "卫材入账的终端销售，渤健财报披露",
+      "source_id": "4f1b36cf419c368b0055"
+    },
+    {
+      "id": "eisai/leqembi/us/2025Q4/quarter/reported/USD",
+      "product_id": "leqembi",
+      "company_id": "eisai",
+      "period": "2025Q4",
+      "window": "quarter",
+      "region": "us",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 78,
+      "income_type": "product",
+      "geo_scope": "卫材入账的终端销售，渤健财报披露",
+      "source_id": "4f1b36cf419c368b0055"
+    },
+    {
+      "id": "eisai/leqembi/world/2024Q4/quarter/reported/USD",
+      "product_id": "leqembi",
+      "company_id": "eisai",
+      "period": "2024Q4",
+      "window": "quarter",
+      "region": "world",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 87,
+      "income_type": "product",
+      "geo_scope": "卫材入账的终端销售，渤健财报披露",
+      "source_id": "4f1b36cf419c368b0055"
+    },
+    {
+      "id": "eisai/leqembi/world/2026Q1/quarter/reported/USD",
+      "product_id": "leqembi",
+      "company_id": "eisai",
+      "period": "2026Q1",
+      "window": "quarter",
+      "region": "world",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 168,
+      "income_type": "product",
+      "geo_scope": "卫材入账的终端销售，渤健财报披露",
+      "source_id": "f7d805bdc9e1ce84880f"
+    },
+    {
+      "id": "eisai/leqembi/us/2026Q1/quarter/reported/USD",
+      "product_id": "leqembi",
+      "company_id": "eisai",
+      "period": "2026Q1",
+      "window": "quarter",
+      "region": "us",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 86,
+      "income_type": "product",
+      "geo_scope": "卫材入账的终端销售，渤健财报披露",
+      "source_id": "f7d805bdc9e1ce84880f"
+    },
+    {
+      "id": "eisai/leqembi/world/2026Q2/quarter/reported/USD",
+      "product_id": "leqembi",
+      "company_id": "eisai",
+      "period": "2026Q2",
+      "window": "quarter",
+      "region": "world",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 184,
+      "income_type": "product",
+      "geo_scope": "卫材入账的终端销售，渤健财报披露",
+      "source_id": "d0cfbf24d863aea509b6"
+    },
+    {
+      "id": "eisai/leqembi/us/2026Q2/quarter/reported/USD",
+      "product_id": "leqembi",
+      "company_id": "eisai",
+      "period": "2026Q2",
+      "window": "quarter",
+      "region": "us",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 97,
+      "income_type": "product",
+      "geo_scope": "卫材入账的终端销售，渤健财报披露",
+      "source_id": "d0cfbf24d863aea509b6"
+    },
+    {
+      "id": "eisai/leqembi/world/2025Q2/quarter/reported/USD",
+      "product_id": "leqembi",
+      "company_id": "eisai",
+      "period": "2025Q2",
+      "window": "quarter",
+      "region": "world",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 160,
+      "income_type": "product",
+      "geo_scope": "卫材入账的终端销售，渤健财报披露",
+      "source_id": "d0cfbf24d863aea509b6"
+    },
+    {
+      "id": "eisai/leqembi/world/2026Q3/quarter/reported/USD",
+      "product_id": "leqembi",
+      "company_id": "eisai",
+      "period": "2026Q3",
+      "window": "quarter",
+      "region": "world",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 202,
+      "income_type": "product",
+      "geo_scope": "卫材入账的终端销售，渤健财报披露",
+      "source_id": "c6ecbbc56c3343d6ccc4"
+    },
+    {
+      "id": "eisai/leqembi/us/2026Q3/quarter/reported/USD",
+      "product_id": "leqembi",
+      "company_id": "eisai",
+      "period": "2026Q3",
+      "window": "quarter",
+      "region": "us",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 107,
+      "income_type": "product",
+      "geo_scope": "卫材入账的终端销售，渤健财报披露",
+      "source_id": "c6ecbbc56c3343d6ccc4"
+    },
+    {
+      "id": "eisai/leqembi/world/2025Q3/quarter/reported/USD",
+      "product_id": "leqembi",
+      "company_id": "eisai",
+      "period": "2025Q3",
+      "window": "quarter",
+      "region": "world",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 121,
+      "income_type": "product",
+      "geo_scope": "卫材入账的终端销售，渤健财报披露",
+      "source_id": "c6ecbbc56c3343d6ccc4"
+    },
+    {
+      "id": "eisai/leqembi/us/2025Q3/quarter/reported/USD",
+      "product_id": "leqembi",
+      "company_id": "eisai",
+      "period": "2025Q3",
+      "window": "quarter",
+      "region": "us",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 69,
+      "income_type": "product",
+      "geo_scope": "卫材入账的终端销售，渤健财报披露",
+      "source_id": "c6ecbbc56c3343d6ccc4"
+    },
+    {
+      "id": "lilly/kisunla/world/2026Q1/quarter/reported/USD",
+      "product_id": "kisunla",
+      "company_id": "lilly",
+      "period": "2026Q1",
+      "window": "quarter",
+      "region": "world",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 124,
+      "income_type": "product",
+      "geo_scope": "礼来产品收入",
+      "source_id": "64094be5330dc03d3dba"
+    },
+    {
+      "id": "lilly/kisunla/world/2025Q1/quarter/reported/USD",
+      "product_id": "kisunla",
+      "company_id": "lilly",
+      "period": "2025Q1",
+      "window": "quarter",
+      "region": "world",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 22,
+      "income_type": "product",
+      "geo_scope": "礼来产品收入",
+      "source_id": "64094be5330dc03d3dba"
+    },
+    {
+      "id": "lilly/kisunla/world/2026Q2/quarter/reported/USD",
+      "product_id": "kisunla",
+      "company_id": "lilly",
+      "period": "2026Q2",
+      "window": "quarter",
+      "region": "world",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 167,
+      "income_type": "product",
+      "geo_scope": "礼来产品收入",
+      "source_id": "17fca055f15f280f6795"
+    },
+    {
+      "id": "lilly/kisunla/world/2025Q2/quarter/reported/USD",
+      "product_id": "kisunla",
+      "company_id": "lilly",
+      "period": "2025Q2",
+      "window": "quarter",
+      "region": "world",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 49,
+      "income_type": "product",
+      "geo_scope": "礼来产品收入",
+      "source_id": "17fca055f15f280f6795"
+    },
+    {
+      "id": "lilly/kisunla/world/2026Q3/quarter/reported/USD",
+      "product_id": "kisunla",
+      "company_id": "lilly",
+      "period": "2026Q3",
+      "window": "quarter",
+      "region": "world",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 193,
+      "income_type": "product",
+      "geo_scope": "礼来产品收入",
+      "source_id": "68e904e3e7a1c105dd47"
+    },
+    {
+      "id": "lilly/kisunla/world/2025Q3/quarter/reported/USD",
+      "product_id": "kisunla",
+      "company_id": "lilly",
+      "period": "2025Q3",
+      "window": "quarter",
+      "region": "world",
+      "currency": "USD",
+      "basis": "reported",
+      "million": 70,
+      "income_type": "product",
+      "geo_scope": "礼来产品收入",
+      "source_id": "68e904e3e7a1c105dd47"
+    }
+  ],
+  "licensing_deals": [
+    {
+      "id": "lecanemab/bioarctic-eisai/2007",
+      "topic": "alzheimers",
+      "title": "BioArctic → 卫材 · Leqembi 全球开发及商业权益",
+      "molecule_id": "lecanemab",
+      "licensor_id": "bioarctic",
+      "licensee_id": "eisai",
+      "period": "2007-12",
+      "territory": "全球",
+      "upfront_million": null,
+      "cash_received_million": null,
+      "scope": "原公告在合作背景中披露签约月份及全球开发、生产与商业化权利；付款未在该来源披露。",
+      "source_id": "0fa4b4eb1478360797a9"
+    }
+  ]
+}

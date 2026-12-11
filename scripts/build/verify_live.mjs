@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {readFile,writeFile,appendFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
+import {verifyAlzheimers} from './verify_alzheimers.mjs';
 import {verifyInnovative} from './verify_innovative.mjs';
 import {verifyImmunology} from './verify_immunology.mjs';
 import {verifyOncology} from './verify_oncology.mjs';
@@ -179,6 +180,7 @@ try {
 } finally {
   if (manifest.post_audit) await verifyPostAudit(page,url,check);
   if (manifest.innovative) await verifyInnovative(page,url,check);
+  if(manifest.hashes["v2/innovative-drugs/alzheimers/research.json"])await verifyAlzheimers(page,url,check);
   if (manifest.oncology) await verifyOncology(page,url,check);
   if (manifest.immunology) await verifyImmunology(page,url,check);
   if (manifest.research_standard) await verifyStandardization(page,url,check);

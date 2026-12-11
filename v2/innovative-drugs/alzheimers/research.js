@@ -1,0 +1,277 @@
+import {all,chart,el,escape,fmt,handlePoint,index,option,rowTable,sourceLink,readAsset} from '../components.js';
+import {annotateReport} from '../clinical-report-layout.js';
+import {connectEndpointGuide} from '../endpoint-guide.js';
+import {pathway,relations} from '../immunology/pathway.js';
+import {download,downloadControl,plotControl} from '../../assets/research-export.js';
+
+const stages={early:'有症状早期 · MCI／轻度 AD 痴呆',preclinical:'临床前 · 病理阳性无症状',later:'轻至中度或中度阶段',inherited:'遗传型研究队列'};
+const outcomes={met:'达到主要终点',failed:'未达主要终点',mixed:'共同主要终点结果不一致'};
+const actionNames={initial:'首次获批',traditional_approval:'完全批准',approval_announced:'公告获批',sc_initiation_approval:'皮下起始治疗获批',commercial_discontinuation:'停止商业化',application_withdrawn:'撤回上市申请',accelerated_approval:'加速批准'};
+const markers={ 'aria-e':'ARIA-E（MRI）','aria-h':'ARIA-H（MRI）','symptomatic-aria-e':'症状性 ARIA-E',
+  'intracerebral-hemorrhage':'脑内出血 >1 cm',infusion:'输液相关反应'};
+const palette=['#15645d','#335fc0','#8a5a8d','#7a571d'];
+const axes={zeroline:true,zerolinecolor:'#859b9c',gridcolor:'#e7eeee',automargin:true};
+const caption=(str)=>`<small>${escape(str)}</small>`;
+const value=(r,key)=>r.observations.find(x=>x.key===key);
+const pair=r=>r?.values?.map(fmt).join(' / ')||'—';
+const signed=x=>x==null?'—':(x>0?'+':'')+fmt(x);
+const ci=r=>r?.ci?`95% CI ${r.ci.map(fmt).join(' 至 ')}`:'';
+const asMonths=(x,unit)=>unit==='周'?x*7/30.4375:x;
+const difference=r=>r?.estimate??(r?.values?r.values[0]-r.values[1]:null);
+function slowing(d,active,control){
+  return Number.isFinite(d)&&active>=0&&control>0?-100*d/control:null;
+}
+
+const db=await readAsset('alzheimers/research.json');
+const trial=index(db.trials);
+const comparison=index(db.comparisons);
+const small=matchMedia('(max-width:650px)');
+const name=t=>t.short_name||t.title;
+const mol=r=>db.molecules[trial.get(r.trial_id).molecule_ids[0]];
+const issuer=r=>db.companies[mol(r).company_id]?.name;
+const url=id=>db.sources[id]?.url;
+const link=(id,label)=>sourceLink(url(id),label||db.sources[id]?.title);
+connectEndpointGuide(el('ad-endpoint-guide'),document.querySelector('main'),'alzheimers');
+const field=id=>el(id).value;
+const status=r=>outcomes[r.status]||'结果待核实';
+const params=new URLSearchParams(location.search);
+
+function mountPathway(){
+  const dto=db.pathway,host=el('pathology-map');
+  let selected;
+  const pathwayDB={layers:dto.columns,lanes:dto.lanes,pathway_nodes:dto.nodes,pathway_edges:dto.edges,overview:{nodes:dto.nodes,edges:dto.edges.map(e=>e.id),columns:dto.columns},
+    target_disease_evidence:[],drug_target_actions:dto.nodes.flatMap(n=>n.drugs.map(id=>({node_id:n.id,molecule_id:id}))),molecules:db.molecules};
+  const render=()=>{
+    pathway(host,pathwayDB,{mode:'drug',lane:field('map-lane')||null,advanced:true,narrow:small.matches,selected,onselect:show});
+    const svg=host.querySelector('svg');
+    svg.setAttribute('aria-label','阿尔茨海默病病理机制与治疗靶点');
+    svg.querySelector('title').textContent='阿尔茨海默病病理机制与治疗靶点';
+  };
+  function show(id){
+    selected=id;
+    const node=dto.nodes.find(r=>r.id===id);
+    const related=dto.edges.filter(r=>r.from_id===id||r.to_id===id);
+    const matched=db.comparisons.filter(r=>trial.get(r.trial_id).molecule_ids.some(m=>node.drugs.includes(m)));
+    el('map-detail').innerHTML=`<h3>${escape(node.label)}</h3><p>${escape(node.description)}</p>
+    ${matched.length?rowTable(['药物／试验','阶段与结果','来源'],matched.map(r=>[
+      escape(mol(r).name+' · '+name(trial.get(r.trial_id))),escape(stages[r.stage]+' · '+status(r)),link(r.source_id)
+    ])):node.drugs.length?`<p>${escape(node.drugs.map(m=>db.molecules[m]?.name||m).join('、'))} · 见登记管线</p>`:''}
+    ${related.map(r=>`<p>${escape(relations[r.relation])} · ${escape(r.description)} ${link(r.source_id)}</p>`).join('')}`;
+    render();
+  }
+  const select=el('map-lane');
+  select.add(new Option('全部泳道',''));
+  dto.lanes.forEach(r=>select.add(new Option(r.label,r.id)));
+  if(small.matches)select.value=dto.lanes[0].id;
+  select.addEventListener('change',()=>{selected=null;render();});
+  small.addEventListener('change',()=>{if(small.matches&&!select.value)select.value=dto.lanes[0].id;render();});
+  el('map-export').addEventListener('click',()=>download('alzheimers-pathology.svg',new XMLSerializer().serializeToString(host.querySelector('svg')),'image/svg+xml'));
+  render();
+}
+
+function clinical(){
+  el('ad-filters').innerHTML=option('ad-stage','疾病分期',[all(),...Object.entries(stages)],'all')+
+    option('ad-mode','证据',[['selected','关键临床结果'],['all','含分析亚组'],['failed','主要终点未达到']],'selected');
+  const labels=['药物及企业','试验／阶段','分期与人群','随机人数／访视','CDR-SB 基线','CDR-SB 变化','CDR-SB 差值','相对减缓','iADRS 或其他终点','Aβ PET 差值','ARIA-E / H','统计状态及来源'];
+  let selected=[];
+  const trialN=r=>r.randomized?.reduce((x,y)=>x+y,0)??r.published_enrollment??null;
+  const ordered=['NCT03887455','NCT04437511','NCT03444870','NCT03443973','NCT02484547','NCT02477800','NCT02008357','NCT04777396','NCT04777409'];
+  function render(){
+    const region=field('ad-stage'),mode=field('ad-mode');
+    selected=db.comparisons.filter(r=>(region==='all'||r.stage===region)&&(mode==='all'||r.featured!==false)&&
+      (mode!=='failed'||r.status==='failed')).sort((a,b)=>(ordered.includes(a.trial_id)?ordered.indexOf(a.trial_id):ordered.length)-(ordered.includes(b.trial_id)?ordered.indexOf(b.trial_id):ordered.length));
+    const results=selected.map(r=>{
+      const cdr=value(r,'cdr-sb'),pet=value(r,'amyloid');
+      const other=r.observations.filter(o=>['iadrs','pacc','adas11','adas12','adcs-adl'].includes(o.key));
+      const theta=slowing(difference(cdr),...cdr?.values||[]);
+      const arias=['aria-e','aria-h'].map(k=>value(r,k)).filter(Boolean);
+      const t=trial.get(r.trial_id);
+      return [`<strong>${escape(mol(r).name)}</strong>`+caption(issuer(r)+' · '+mol(r).mechanism),
+        sourceLink('https://clinicaltrials.gov/study/'+r.trial_id,name(t))+caption(t.phases.map(i=>i.replace('PHASE','Ph ')).join(' / ')),
+        escape(stages[r.stage])+caption(r.population)+(r.eligibility?`<details><summary>入组</summary>${escape(r.eligibility)}</details>`:''),escape(fmt(trialN(r)))+caption(r.visit),
+        escape(r.baseline_cdr?.map(fmt).join(' / ')||'—'),escape(pair(cdr)),escape(signed(cdr?.estimate))+caption(ci(cdr)),
+        escape(theta==null?'—':signed(theta)+'%'),other.length?other.map(o=>`${escape(({iadrs:'iADRS',pacc:'PACC',adas11:'ADAS-Cog11',adas12:'ADAS-Cog12','adcs-adl':'ADCS-ADL'})[o.key])} ${escape(pair(o))}${caption(signed(o.estimate)+(o.ci?' · '+ci(o):''))}`).join(''):'—',
+        pet?escape(signed(pet.estimate)+' CL')+caption(pet.population):'—',
+        arias.length?arias.map((o,i)=>escape((i?'H ':'E ')+pair(o)+'%')).join('<br>'):'—',
+        `<strong>${escape(status(r))}</strong>${caption(r.dose)}${r.interpretation?caption(r.interpretation):''}${link(r.source_id,'原文')}`];
+    });
+    el('ad-readouts').innerHTML=rowTable(labels,results);
+    el('ad-readouts').querySelectorAll('tbody tr').forEach((row,i)=>{
+      row.classList.add('ad-readout',`ad-${selected[i].status}`);
+      row.dataset.trial=selected[i].trial_id;
+      row.querySelectorAll('td').forEach((td,j)=>td.dataset.title=labels[j]);
+    });
+    el('ad-count').textContent=`${selected.length} 个分析人群 · ${new Set(selected.map(r=>r.trial_id)).size} 项随机试验`;
+    downloadControl(el('ad-export'),'alzheimers-readouts.csv',()=>selected.flatMap(r=>r.observations.map(o=>({
+      试验:name(trial.get(r.trial_id)),登记号:r.trial_id,药物:mol(r).name,分期:stages[r.stage],筛选标准:r.eligibility,
+      人群:o.population||r.population,访视:r.visit,终点:o.key,单位:o.unit,方案:r.dose,实验组:o.values?.[0],对照组:o.values?.[1],
+      实验组分母:o.n?.[0],对照组分母:o.n?.[1],组间估计:o.estimate,CI下限:o.ci?.[0],CI上限:o.ci?.[1],P值:o.p,
+      统计状态:status(r),表图:o.locator,来源:url(r.source_id)
+    }))));
+  }
+  if(stages[params.get('stage')])el('ad-stage').value=params.get('stage');
+  el('ad-filters').addEventListener('change',render);
+  render();
+}
+
+function exportChart(id,graph,name,rows){
+  const host=el(id);
+  downloadControl(host,name+'.csv',()=>rows);
+  plotControl(host,graph,name,rows.length>0);
+}
+async function curves(){
+  const controls=el('curves-controls');
+  const series=Map.groupBy(db.curves,c=>c.comparison_id);
+  controls.innerHTML=option('cdr-trial','试验',[all(),...[...series.keys()].map(k=>[k,name(trial.get(comparison.get(k).trial_id))])],'all')+
+    option('cdr-mode','显示',[['arms','双组绝对变化'],['delta','同访视组间差'],['slowing','同访视相对减缓']],'arms');
+  async function render(){
+    const filter=field('cdr-trial'),mode=field('cdr-mode'),traces=[],exports=[];
+    let k=0;
+    for(const [id,group] of series){
+      const color=palette[k++];
+      if(filter!=='all'&&filter!==id)continue;
+      const [a,b]=[...group].sort((l,r)=>l.arm-r.arm),comp=comparison.get(id),title=name(trial.get(comp.trial_id));
+      const contrast=value(comp,'cdr-sb');
+      const changes=a.points.map((p,i)=>{
+        const ctl=b.points[i], delta=i===a.points.length-1?contrast.estimate:p.value-ctl.value;
+        return {...p,value:mode==='delta'?delta:slowing(delta,p.value,ctl.value),n:null,
+          error_points:p.error_points==null?null:p.error_points+ctl.error_points};
+      });
+      for(const [j,points] of (mode==='arms'?[a.points,b.points]:[changes]).entries()){
+        const label=title+(mode==='arms'?(j===0?' · '+mol(comp).name:' · 安慰剂'):'');
+        for(const p of points)exports.push({试验:title,系列:label,原始访视:p.time,访视单位:a.time_unit,绘图月:asMonths(p.time,a.time_unit),
+          人群:comp.population,值:p.value,单位:mode==='slowing'?'%':'分',样本数:p.n,观测:p.origin,读图误差分:p.error_points,来源:url(a.source_id)});
+        traces.push({type:'scatter',mode:'lines+markers',name:label,x:points.map(p=>asMonths(p.time,a.time_unit)),
+          y:points.map(p=>p.value),connectgaps:false,line:{color,width:2.4,dash:j?'dash':'solid'},
+          marker:{size:7,symbol:points.map(p=>p.origin==='published'?'circle':'circle-open')},
+          customdata:points.map(p=>[p.time,a.time_unit,p.n??'—',p.origin==='published'?'原文精确值':'原图数字化']),
+          hovertemplate:'%{fullData.name}<br>%{customdata[0]} %{customdata[1]} · %{y:.2f}<br>n=%{customdata[2]} · %{customdata[3]}<extra></extra>'});
+      }
+    }
+    const y=mode==='arms'?'CDR-SB 较基线变化（分）':mode==='delta'?'CDR-SB 组间差（分）':'相对恶化减缓（%）';
+    const graph=await chart('cdr-chart',traces,{x:'治疗月数',y,height:small.matches?430:450,margin:{t:35,b:95,l:66,r:20},
+      title:{text:'原图实际访视 · 空心为数字化读数',font:{size:13}}});
+    exportChart('cdr-export',graph,'cdr-sb-progression',exports);
+  }
+  controls.addEventListener('change',()=>void render());
+  await render();
+}
+async function clearance(){
+  const host=el('clearance-controls');
+  host.innerHTML=option('pet-cohort','人群配对',[['study','纳入试验层面关联'],['matched','限完全相同分析集']],'study')+
+    option('pet-effect','临床效应',[['absolute','CDR-SB 组间差（分）'],['relative','相对恶化减缓（%）']],'absolute');
+  async function render(){
+    const relative=field('pet-effect')==='relative';
+    const points=db.comparisons.flatMap(r=>{
+      const p=value(r,'amyloid'),c=value(r,'cdr-sb');
+      if(!p||!c||(field('pet-cohort')==='matched'&&!p.match_population))return [];
+      const y=relative?slowing(c.estimate,...c.values):c.estimate;
+      return y==null?[]:[{r,p,c,x:-p.estimate,y}];
+    });
+    el('clearance-scope').textContent=points.length?
+      '横轴为同试验内较安慰剂的 Aβ 下降，CDR-SB 较安慰剂负差表示恶化较慢。空心点表示 PET 和临床人群不完全相同。':
+      '当前没有同分析集、同访视的已核实样本。可切回试验级关联，查看 PET 亚组与临床结果。';
+    const labels=points.map(({r,p,x,y})=>{
+      const t=name(trial.get(r.trial_id));
+      const lines=small.matches?[t,`${r.visit} · ${status(r)}`]:
+        [mol(r).name+' · '+t,`${r.visit} · ${status(r)}`,r.dose,r.population+'／PET 子样本'];
+      return {id:r.id,week:x,value:y,lines};
+    });
+    const traces=points.length?[{type:'scatter',mode:'markers',x:points.map(p=>p.x),y:points.map(p=>p.y),
+      marker:{size:12,symbol:points.map(p=>p.p.match_population?'circle':'circle-open'),
+        color:points.map(p=>p.r.status==='met'?'#146d65':'#a36643')},
+      text:labels.map(l=>l.lines.join('<br>')),
+      customdata:points.map((p,i)=>i),
+      hovertemplate:'%{text}<br>Aβ 下降 %{x:.2f} CL · 纵轴 %{y:.2f}<extra></extra>'
+    }]:[];
+    const values=points.map(p=>p.y);
+    const extent=relative?[Math.min(-6,...values),Math.max(36,...values)+4]:[Math.min(-.85,...values),Math.max(.05,...values)+.03];
+    const graph=await chart('amyloid-chart',traces,{height:small.matches?540:500,xaxis:{...axes,title:'Aβ PET 相对安慰剂下降（Centiloid）',range:[18,115]},
+      yaxis:{...axes,title:relative?'相对恶化减缓（%）':'CDR-SB 组间差（分）',range:extent},showlegend:false,margin:{t:33,b:75,l:68,r:25}});
+    const annotate=()=>window.Plotly.relayout(graph,{annotations:annotateReport(graph,labels,{}).placements});
+    graph.removeAllListeners?.('plotly_relayout');
+    if(labels.length){
+      await annotate();
+      graph.on('plotly_relayout',event=>{
+        if(!Object.keys(event).every(k=>k.startsWith('annotations')))requestAnimationFrame(annotate);
+      });
+    }
+    exportChart('amyloid-export',graph,'amyloid-and-clinical-benefit',points.map(({r,p,c,x,y})=>({
+      试验:name(trial.get(r.trial_id)),登记号:r.trial_id,药物:mol(r).name,方案:r.dose,访视:r.visit,PET人群:p.population,临床人群:r.population,
+      同分析人群:p.match_population?'是':'否，试验级关联',CL下降:x,临床效应:y,临床单位:relative?'%':'分',CDRSB下限:c.ci?.[0],CDRSB上限:c.ci?.[1],
+      主要终点:r.primary,状态:status(r),来源:url(r.source_id)
+    })));
+    el('amyloid-point').replaceChildren();
+    handlePoint(graph,event=>{
+      const {r,p,c}=points[event.customdata];
+      el('amyloid-point').innerHTML=`<strong>${escape(name(trial.get(r.trial_id)))}</strong>
+        <p>${escape(r.dose)} · ${escape(r.visit)} · ${escape(status(r))}</p>
+        <p>PET · ${escape(p.population)} ${escape(p.n?.join(' / ')||'')} · ${escape(p.locator)}</p>
+        <p>CDR-SB · ${escape(r.population)} · ${escape(ci(c))} ${link(r.source_id)}</p>`;
+    });
+  }
+  host.addEventListener('change',()=>void render());
+  await render();
+}
+
+function other(){
+  const safety=db.comparisons.flatMap(r=>r.observations.filter(o=>markers[o.key]).map(o=>[
+    escape(name(trial.get(r.trial_id))),escape(markers[o.key]),escape(o.n.map((n,i)=>`${o.events[i]}/${n} (${fmt(o.values[i])}%)`).join(' / ')),
+    escape(r.visit),link(r.source_id,o.locator)]));
+  el('aria-table').innerHTML=rowTable(['试验','安全性指标','实验组／安慰剂','观察期','原文'],safety)+
+    '<details><summary>按 APOE ε4 分层的 ARIA-E</summary>'+rowTable(['试验及亚组','实验组／安慰剂','原件'],
+      db.apoe_safety.map(r=>[escape(name(trial.get(comparison.get(r.comparison_id).trial_id))+' · '+r.label),
+        escape(r.events.map((e,i)=>`${e}/${r.denominators[i]} (${fmt(100*e/r.denominators[i])}%)`).join(' / ')),
+        link(r.source_id,r.locator)]))+'</details>';
+  el('label-table').innerHTML=rowTable(['产品及地区','获批用法','MRI 监测','说明书'],db.labels.map(r=>[
+    escape(db.products[r.product_id].name+' · '+r.region),escape(r.scope),escape(r.mri),link(r.source_id)]));
+  el('event-table').innerHTML=rowTable(['试验与分析集','定义','HR','CI','分析','来源'],db.comparisons.flatMap(r=>r.observations
+    .filter(o=>o.key==='adprogress').map(o=>[escape(name(trial.get(r.trial_id))+' · '+r.population),escape('CDR-G 进入下一疾病分期'),
+      escape(fmt(o.estimate)),escape(ci(o)),escape(o.method),link(r.source_id,o.locator)])));
+  el('ad-pipeline').innerHTML=rowTable(['试验及登记','分子','阶段及范围','登记状态','证据','主要完成日'],db.trials.map(t=>[
+    sourceLink('https://clinicaltrials.gov/study/'+t.id,name(t))+caption(t.id),
+    escape(t.molecule_ids.map(id=>db.molecules[id].name).join('、')),escape(t.phases.join(' / ')+' · '+(stages[t.ad_stage]||'分期以原登记为准')),
+    escape(t.status),db.comparisons.some(r=>r.trial_id===t.id)?'已收录数值比较':t.result_status==='failed'?link(t.result_source_id,'未达主要终点 · 结果公告'):'登记资料',
+    escape((t.completion_basis==='ESTIMATED'?'登记预计 · ':'')+(t.primary_completion||'—'))]))+
+    '<h3>下一代机制证据</h3>'+rowTable(['药物／登记','人群及剂量','公开证据','原件'],db.next_mechanisms.map(r=>[
+      escape(db.molecules[r.molecule_id].name+' · '+r.trial_id),escape(r.group),escape(r.finding),link(r.source_id)]));
+  el('ad-diagnostics').innerHTML=`<ol class="ad-funnel">${db.funnel.map(s=>`<li>${escape(s)}</li>`).join('')}</ol>
+    <p>血液标志物有助于初步路径分流，PET 和 CSF 可用于病理确认。实际使用范围、参考标准与检测通量依产品、机构和地区而异。</p>`+
+    rowTable(['产品和适用人群','参考标准','样本','PPV','NPV','仅明确结果敏感度／特异度','不确定结果','来源'],db.diagnostics.map(r=>[
+      escape(r.product)+caption(r.scope),escape(r.comparator),fmt(r.n),fmt(r.ppv)+'%',fmt(r.npv)+'%',fmt(r.sensitivity_definite)+'% / '+fmt(r.specificity_definite)+'%',escape(r.indeterminate),
+      link(r.source_id)+(r.followup_source_id?' · '+link(r.followup_source_id,'批次召回记录'):'')]))+
+    '<p class="muted">PPV 和 NPV 取自原验证人群，受先验患病率和不确定结果处理影响。敏感度及特异度排除 98 例不确定结果后计算，适用范围限于明确判定者。该路径未假设患者转化率。</p><p class="ad-figure-sources"><a href="../../ivd-icl/">检验与 IVD</a><a href="../../medical-devices/">医疗器械</a><a href="../../medical-services/">医疗服务</a></p>';
+  el('ad-commercial').innerHTML=rowTable(['产品','地区','期间','金额（百万原币）','公司口径','来源'],db.sales.map(r=>[
+    escape(db.products[r.product_id].name),escape(r.region),escape(r.period),escape(fmt(r.million)+' '+r.currency),
+    escape(r.geo_scope||r.income_type||'产品收入'),link(r.source_id)]))+
+    rowTable(['产品','地区','日期或期间','监管事项','适用范围','来源'],db.events.sort((a,b)=>b.period.localeCompare(a.period)).map(r=>[
+      escape(db.products[r.product_id].name),escape(r.region),escape(r.period),escape(actionNames[r.action_kind]||r.action_kind),escape(r.scope),link(r.source_id)]))+
+    rowTable(['合作／交易','公开日期','首付款（原币百万）','口径','来源'],db.deals.map(r=>[
+      escape(r.title),escape(r.period),escape(r.upfront_million==null?'—':r.upfront_million+' '+r.currency),escape(r.scope),link(r.source_id)]));
+  const sales=el('sales');
+  async function renderSales(){
+    const rows=db.sales.filter(r=>r.region==='world'&&r.window==='quarter'&&r.currency==='USD'&&r.income_type==='product');
+    const trace=[...Map.groupBy(rows,r=>r.product_id)].map(([id,series],i)=>{
+      const map=new Map(series.map(r=>[r.period,r.million]));
+      const ordinal=p=>4*Number(p.slice(0,4))+Number(p.at(-1))-1;
+      const nums=series.map(r=>ordinal(r.period)), min=Math.min(...nums),max=Math.max(...nums);
+      const x=Array.from({length:max-min+1},(_,i)=>`${Math.floor((min+i)/4)}Q${(min+i)%4+1}`);
+      return {type:'scatter',mode:'lines+markers',name:db.products[id].name,x,y:x.map(p=>map.get(p)??null),
+        line:{color:palette[i]},connectgaps:false};
+    });
+    const graph=await chart('ad-sales-chart',trace,{x:'财务季度',y:'百万美元',title:{text:'全球产品收入 · 每季披露口径',font:{size:14}}});
+    exportChart('ad-sales-export',graph,'alzheimers-worldwide-product-sales',rows.map(r=>({
+      产品:db.products[r.product_id].name,期间:r.period,百万美元:r.million,收入口径:r.geo_scope,来源:url(r.source_id)
+    })));
+  }
+  sales.addEventListener('toggle',()=>{if(sales.open)void renderSales();});
+  if(location.hash==='#sales')sales.open=true;
+  el('source-index').innerHTML=`<p><a href="../evidence/alzheimers.json">规范化证据与访视记录 JSON</a> · <a href="../endpoints/library.json">临床指标词典 JSON</a></p><p class="muted">研究快照 ${escape(db.as_of)}。病例范围、版本及经核验数值均随原文保留。</p>`+
+    rowTable(['原始来源','发表日期','原文位置','原件版本哈希'],Object.entries(db.sources).map(([id,s])=>[
+      link(id),escape(s.published||'—'),escape(s.locator||'—'),escape(s.sha256?.slice(0,16)||'—')]));
+}
+mountPathway();
+clinical();
+other();
+await Promise.all([curves(),clearance()]);
+document.documentElement.dataset.alzheimers='ready';

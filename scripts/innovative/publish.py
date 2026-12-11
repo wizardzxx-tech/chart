@@ -5,10 +5,11 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import json
 
-from innovative.model import TABLES, validate, source
-from innovative.immunology import evidence, merged, view as immunology_view
+from innovative.model import TABLES, evidence, validate, source
+from innovative.immunology import merged, view as immunology_view
 from innovative.registry import ACTIVE, merge
 from innovative.oncology_publish import oncology_view
+from innovative.alzheimers import view as alzheimer_view
 
 SECTOR = "innovative-drugs"
 OUT = f"v2/{SECTOR}"
@@ -22,7 +23,7 @@ II_FDA="innovative.immunology-fda-actions"
 
 
 def glp_topic(record):
-    return record.get("topic") not in {"oncology", "immunology"}
+    return record.get("topic") not in {"oncology", "immunology", "alzheimers"}
 CMS="innovative.cms-partd"
 NOVO="innovative.novo-sales"
 LILLY="innovative.lilly-sales"
@@ -125,7 +126,7 @@ def build(site,today=None,review_tasks=None):
     updates=folder/"public-data"
     src=index(db["sources"])
     future_trial={}
-    for r in (r for feed in (TRIALS, ONC_TRIALS, II_TRIALS) for r in rows(updates/f"{feed}.json")):
+    for r in (r for feed in (TRIALS, ONC_TRIALS, II_TRIALS, "innovative.alzheimers-trial-versions") for r in rows(updates/f"{feed}.json")):
         item=r["item"]
         previous_row=future_trial.get(item["id"])
         if not previous_row or (item.get("updated") or "")>(previous_row.get("updated") or ""):
@@ -138,7 +139,7 @@ def build(site,today=None,review_tasks=None):
             trial_rows[k]={**(old or {}),**item}
             if old:
                 trial_rows[k]["registry_ids"] = sorted(set(old["registry_ids"]) | set(item["registry_ids"]))
-            if old and old.get("topic") in {"oncology", "immunology"}:
+            if old and old.get("topic") in {"oncology", "immunology", "alzheimers"}:
                 trial_rows[k]["indication_ids"]=sorted(set(old.get("indication_ids", ())) | set(item.get("indication_ids", ())))
             if old and old.get("short_name"):
                 trial_rows[k]["short_name"]=old["short_name"]
@@ -189,7 +190,7 @@ def build(site,today=None,review_tasks=None):
     clinical_sources.update(r["development_source_id"] for r in db["trial_results"] if r.get("development_source_id"))
     sales_sources={r["source_id"] for r in db["product_sales"]}
     target_ids={r["trial_id"] for r in db["trial_arms"]}
-    clinical_trials=[{**r,"short":short_title(r,db["trial_arms"],db["trial_results"],src)} for r in db["trials"] if r["id"] in target_ids and r.get("topic")!="immunology"]
+    clinical_trials=[{**r,"short":short_title(r,db["trial_arms"],db["trial_results"],src)} for r in db["trials"] if r["id"] in target_ids and r.get("topic") not in {"immunology", "alzheimers"}]
     summary={"as_of":now.isoformat(),"tracked_molecules":len(db["molecules"]),"trial_count":len(db["trials"]),
              "active_molecules":len({m for t in active for m in t["molecule_ids"]}),"active_trials":len(active),
              "active_china":sum(china_site(t) for t in active),"fda_initial":len(first_approvals),
@@ -198,17 +199,19 @@ def build(site,today=None,review_tasks=None):
              "sources":{s:src[s] for s in clinical_sources},"sales_sources":{s:src[s] for s in sales_sources},
              "table_counts":{name:len(records) for name,records in db.items()},
              **{k:db[k] for k in ("molecules","products","companies","indications")}}
-    glp_active=[r for r in active if any(glp_topic(ids["molecules"][m]) for m in r["molecule_ids"])]
+    glp_active=[r for r in active if glp_topic(r) and any(glp_topic(ids["molecules"][m]) for m in r["molecule_ids"])]
     summary["glp1"]={
         "active_molecules":len({m for r in glp_active for m in r["molecule_ids"] if glp_topic(ids["molecules"][m])}),
         "active_trials":len(glp_active), "active_china":sum(china_site(t) for t in glp_active),
-        "next_catalyst":next((r for r in db["catalysts"] if glp_topic(ids["molecules"][r["molecule_id"]])),None),
+        "next_catalyst":next((r for r in db["catalysts"] if glp_topic(ids["molecules"][r["molecule_id"]]) and glp_topic(ids["trials"][r["trial_id"]])),None),
     }
     oncology=folder/"beyond-pd1"
     if oncology.is_dir():
         put(oncology/"research.json",oncology_view(ids,now,review_tasks))
     if seeds.get("pathway_nodes"):
         put(folder/"immunology/research.json",immunology_view(ids,now,seeds["layout"]))
+    if seeds.get("alzheimer_research"):
+        put(folder/"alzheimers/research.json", alzheimer_view(ids, seeds["alzheimer_research"], now))
     put(folder/"summary.json",summary)
     return summary
 

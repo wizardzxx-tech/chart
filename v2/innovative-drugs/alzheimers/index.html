@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿尔茨海默病 · 创新药研究</title>
+<link rel="stylesheet" href="../platform.css"><link rel="stylesheet" href="alzheimers.css">
+<script src="../../dashboard/vendor/plotly-basic-2.35.2.min.js" defer></script><script type="module" src="research.js"></script>
+</head>
+<body id="top">
+<header class="site-head"><nav class="wrap" aria-label="站点导航"><a href="../../">医药行业公开数据库</a><a href="../">创新药研究平台</a><a href="../endpoints/?disease=alzheimers">临床指标知识库</a><a href="../../catalog/">数据目录</a></nav></header>
+<main class="wrap">
+<div class="title"><h1>阿尔茨海默病</h1><p>比较疾病进展、病理标志物与安全性，追踪早期阿尔茨海默病治疗及诊断路径。</p></div>
+<nav class="jump" aria-label="章节导航"><a href="#endpoint-guide">指标解读</a><a href="#pathology">机制</a><a href="#readouts">关键临床</a><a href="#progression">疾病进展</a><a href="#clearance">清除与临床获益</a><a href="#safety">ARIA</a><a href="#pipeline">管线与原始数据</a></nav>
+<section id="endpoint-guide"><div id="ad-endpoint-guide" class="endpoint-guide"></div></section>
+<section id="pathology" class="panel"><h2>病理机制与治疗靶点</h2>
+<p class="muted">实线表示直接分子关系或加工顺序，虚线表示模型或疾病关联。点选节点可查看临床证据与来源。</p>
+<div class="controls"><label>机制泳道<select id="map-lane"></select></label><button type="button" id="map-export">下载 SVG</button></div>
+<div id="pathology-map"></div><div class="data-point" id="map-detail" aria-live="polite"></div>
+</section>
+<section id="readouts" class="panel"><h2>关键临床结果</h2>
+<div id="ad-filters" class="controls"></div><p id="ad-count" class="muted" role="status"></p><div id="ad-readouts"></div><div class="toolbar" id="ad-export"></div>
+<p class="muted">变化与风险按各自分析人群和访视显示。CDR-SB 的较小正值表示平均恶化较慢。iADRS 的较小负值表示平均恶化较慢。</p>
+</section>
+<section id="progression" class="panel"><h2>CDR-SB 疾病进展</h2>
+<div id="curves-controls" class="controls"></div>
+<p class="muted">曲线只连接原图实际访视，末次访视使用论文精确值。TRAILBLAZER-ALZ 2 周数转换为月仅为对齐显示。组间差和相对减缓均在同一访视内计算。</p>
+<div id="cdr-chart" class="chart"></div><div id="cdr-export" class="toolbar"></div>
+<details><summary>临床分期进展时间</summary><div id="event-table"></div></details>
+</section>
+<section id="clearance" class="panel"><h2>Aβ 清除与临床获益</h2>
+<div class="controls" id="clearance-controls"></div><p class="muted" id="clearance-scope">开放标记表示 PET 亚组与临床分析集不同。图中仅展示试验级关联。</p>
+<div id="amyloid-chart" class="chart"></div><div id="amyloid-export" class="toolbar"></div><div id="amyloid-point" class="data-point" aria-live="polite"></div>
+</section>
+<section id="safety" class="panel"><h2>ARIA 安全性与给药</h2>
+<p class="muted">随机试验安全性分母按至少接受一次治疗的人群。监管监测与给药方案按地区列在下方。</p>
+<div id="aria-table"></div><details><summary>批准用法与 MRI 监测</summary><div id="label-table"></div></details>
+</section>
+<section id="pipeline" class="panel"><h2>管线、诊断与商业化</h2>
+<details id="pipeline-detail"><summary>完整登记管线与研究阶段</summary><div id="ad-pipeline"></div></details>
+<details id="diagnostics"><summary>诊断及治疗路径</summary><div id="ad-diagnostics"></div></details>
+<details id="sales"><summary>商业化、审批及授权</summary><div id="ad-commercial"></div><div id="ad-sales-chart" class="chart"></div><div id="ad-sales-export" class="toolbar"></div></details>
+<details id="sources"><summary>原始数据与版本</summary><div id="source-index"></div></details>
+</section>
+<footer class="footer"><a href="#top">返回顶部 ↑</a></footer>
+</main>
+</body>
+</html>

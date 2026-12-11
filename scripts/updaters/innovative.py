@@ -4,7 +4,8 @@ import json
 import re
 
 from innovative.model import alias_index, key, read, source
-from innovative.registry import IMMUNOLOGY_CONDITIONS, ONCOLOGY_CONDITIONS, normalize, pages, params, terms, watch_conditions
+from innovative.registry import (ALZHEIMER_CONDITIONS, IMMUNOLOGY_CONDITIONS,
+                                 ONCOLOGY_CONDITIONS, alzheimer_watch, normalize, pages, params, terms, watch_conditions)
 from innovative.oncology_sales import merck_reports, parse_merck
 from innovative.sales import FRED, NOVO, fx_quarters, novo_links, novo_report, period_end, product
 from research.checks import unit
@@ -19,15 +20,18 @@ def packed(item, provenance, basis, period, identifier=None):
 
 def trial_versions(spec,http,start,end):
     alias=alias_index(read("molecules"))
+    alias[key("Semagludtide")] = "semaglutide"  # EVOKE register spelling
     since=start if spec.get("backfill") else max(start,(date.fromisoformat(end)-timedelta(days=28)).isoformat())
     found={}
     checked=[]
     record_units={}
     scope=spec.get("scope")
-    conditions={"oncology": ONCOLOGY_CONDITIONS, "immunology": IMMUNOLOGY_CONDITIONS}.get(scope)
+    conditions={"oncology": ONCOLOGY_CONDITIONS, "immunology": IMMUNOLOGY_CONDITIONS, "alzheimers": ALZHEIMER_CONDITIONS}.get(scope)
     for molecule in read("molecules"):
         watched=set(molecule.get("watch_immunology", ())) if scope=="immunology" else watch_conditions(molecule)
-        if ((conditions and not watched) or (not conditions and molecule.get("topic") in {"oncology","immunology"})):
+        if scope=="alzheimers":
+            watched=alzheimer_watch(molecule)
+        if ((conditions and not watched) or (not conditions and molecule.get("topic") in {"oncology","immunology","alzheimers"})):
             continue
         identity=molecule["id"]
         try:
@@ -40,6 +44,8 @@ def trial_versions(spec,http,start,end):
                 for trial in pg["studies"]:
                     row, src=normalize(trial,alias)
                     if row and row.get("updated") and since<=row["updated"]<=end:
+                        if not conditions and "alzheimers" in row["indication_ids"]:
+                            continue
                         if conditions:
                             if not watched.intersection(row["indication_ids"]):
                                 continue

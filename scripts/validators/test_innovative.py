@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from innovative.model import TABLES, alias_index, read, validate
-from innovative.publish import events, latest_sales
+from innovative.publish import events, glp_topic, latest_sales
 from innovative.registry import merge, normalize
 
 
@@ -64,7 +64,7 @@ class InnovativeDataTests(unittest.TestCase):
         for name,total in (("novo",60895),("lilly",17163)):
             quarter=[r for r in sales.values() if r["company_id"]==name and r["period"]=="2026Q3"
                      and r["region"]=="world" and r["window"]=="quarter" and r["basis"]=="reported"
-                     and self.rows["products"][r["product_id"]].get("topic") not in {"immunology", "oncology"}]
+                     and glp_topic(self.rows["products"][r["product_id"]])]
             self.assertEqual(sum(r["million"] for r in quarter),total)
         item=sales["lilly/mounjaro/world/2026Q3/quarter/reported"]
         us=sales["lilly/mounjaro/us/2026Q3/quarter/reported"]["million"]

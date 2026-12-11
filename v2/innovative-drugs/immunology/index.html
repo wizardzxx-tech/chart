@@ -47,6 +47,7 @@
 <button type="button" data-disease="copd" aria-pressed="false">COPD · 慢阻肺</button>
 </nav>
 <div class="toolbar disease-nav" id="antibody-navigation" aria-label="抗体介导疾病"></div>
+<div id="ii-endpoint-guide" class="endpoint-guide"></div>
 <section id="antibody-report" class="panel" hidden>
   <div class="section-heading"><div><h3 id="ab-title"></h3><p class="muted" id="ab-note"></p></div>
     <div class="toolbar"><button type="button" id="ab-csv">下载筛选 CSV</button><a href="#signaling" id="ab-path-link">抗体通路</a></div></div>
@@ -146,7 +147,8 @@
   <p class="muted">疗效终点、停药人数与满足两项要求的无药缓解分别展示。同一研究历次披露及可能重叠的病例不可加总。</p></div>
   <button type="button" id="reset-csv">下载筛选 CSV</button></div>
   <div class="toolbar"><label>机制<select id="reset-mechanism"></select></label><label>研究设计<select id="reset-design"></select></label>
-  <label>疾病<select id="reset-disease"></select></label></div>
+  <div id="reset-endpoint-guide" class="endpoint-guide"></div>
+<label>疾病<select id="reset-disease"></select></label></div>
   <h4>Drug-free Remission Landscape</h4><div id="reset-table"></div>
   <details id="reset-analytics"><summary>Immune Reconstitution Swimmer Plot</summary>
   <div class="toolbar"><label>数据单位<select id="reset-view"><option value="patient">CASTLE 患者级实测访视</option><option value="cohort">公开队列汇总</option></select></label>

@@ -153,6 +153,8 @@ class Catalog:
             href = f"../innovative-drugs/beyond-pd1/?product={quote(key.split('/')[-1])}#sales"
         if topic == "innovative-drugs" and points and key.startswith("immunology-sales/"):
             href = f"../innovative-drugs/immunology/?product={quote(key.split('/')[-1])}#sales"
+        if topic == 'innovative-drugs' and points and key.startswith('alzheimers-sales/'):
+            href = '../innovative-drugs/alzheimers/#sales'
         if topic == 'dashboard' and points:
             href = f'../dashboard/?macro={quote(key,safe="")}#macro-selection'
             title += f' · {frequency}'
@@ -171,11 +173,16 @@ class Catalog:
         target = row.get('data_url')
         topic = row['topic']
         ident = stable_key(topic, row['dataset_id'])
+        href = f'../{topic}/#{row["section"]}'
+        if row["dataset_id"].startswith("innovative.alzheimer"):
+            href = "../innovative-drugs/alzheimers/"
+        elif row["dataset_id"] == "innovative.endpoint-library":
+            href = "../innovative-drugs/endpoints/"
         self.rows[ident] = {'id': ident, 'topic': topic, 'sector': self.topics.get(topic, topic), 'title': row['label'],
                             'company': '', 'frequency': FREQUENCIES.get(row['data_frequency'], row['data_frequency']),
                             'kind': 'dataset', 'latest': row.get('latest_data_period'), 'years': [],
                             'source': row.get('source') or row['source_url'], 'scope': row['source_name'],
-                            'target': f'../{topic}/#{row["section"]}', 'asset': target}
+                            'target': href, 'asset': target}
 
 
 def display_frequency(row):
@@ -395,6 +402,23 @@ def build(site):
     dashboard_series(catalog,dashboard)
     trade_series(catalog,dashboard)
     sector_history(catalog,read,dashboard)
+    if (v2/'innovative-drugs/alzheimers/research.json').exists():
+        alzheimer = read('innovative-drugs/alzheimers/research.json')
+        by_product = defaultdict(list)
+        for row in alzheimer['sales']:
+            if row['region'] == 'world' and row['window'] == 'quarter' and row['income_type'] == 'product':
+                by_product[row['product_id'], row['currency']].append(row)
+        for (product, currency), series in by_product.items():
+            values = {r['period']:r['million'] for r in series}
+            points = []
+            for r in series:
+                period = r['period']
+                prior = str(int(period[:4])-1) + period[4:]
+                change, reason = delta(r['million'], values.get(prior), '%')
+                points.append({'p':period,'v':r['million'],'change':change,'source':alzheimer['sources'][r['source_id']]['url'],
+                               'tier':1,'updated':alzheimer['as_of'],'change_state':reason,'change_basis':'同品牌同地区上年同季'})
+            catalog.add('innovative-drugs','alzheimers-sales/'+product,alzheimer['products'][product]['name']+' · 全球产品收入',
+                        '季度',currency+' 百万',points,series[0]['geo_scope'])
     financial_series(catalog,dashboard,read('pharmacy/public-data/financials.standard.json')['records'],
                      read('update-center/financial-coverage.json')['fields'])
     snapshots = {}

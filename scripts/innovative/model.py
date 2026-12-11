@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 import re
 import unicodedata
-from innovative.immunology import IMMUNOLOGY_TABLES, evidence, merged, validate_immunology
+from innovative.immunology import IMMUNOLOGY_TABLES, evidence as immunology_evidence, merged, validate_immunology
+from innovative.alzheimers import TABLES as ALZHEIMER_TABLES, evidence as alzheimer_evidence
 from innovative.oncology import ONCOLOGY_TABLES, validate_oncology
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -29,6 +30,7 @@ TABLES = {
     "sources": {},
     **ONCOLOGY_TABLES,
     **IMMUNOLOGY_TABLES,
+    **ALZHEIMER_TABLES,
 }
 
 
@@ -45,6 +47,13 @@ def source(url, title, *, raw=None, published=None, period=None, kind="primary",
     return {k: v for k, v in {"id": digest(url.encode())[:20], "url": url, "title": title,
                              "sha256": digest(raw) if raw else None, "published": published,
                              "period": period, "kind": kind, "locator": locator}.items() if v is not None}
+
+
+def evidence(data):
+    immunology = immunology_evidence(data)
+    alzheimers = alzheimer_evidence(data)
+    joined = {name: merged(immunology.get(name, ()), alzheimers.get(name, ())) for name in TABLES}
+    return {**immunology, **joined, **({"alzheimer_research": alzheimers["research"]} if alzheimers else {})}
 
 
 def read(name):

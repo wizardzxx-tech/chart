@@ -1,3 +1,4 @@
+import {connectEndpointGuide} from '../endpoint-guide.js';
 import {pathway,legend,relations,direct} from './pathway.js';
 import {renderFixed, fixedConfig} from './fixed-report.js';
 import {marketSeries, convertUSD} from './commercial.js';
@@ -135,8 +136,11 @@ function signalTable(){
   el('signals-table').innerHTML=makeTable(['细胞因子','受体',...axis,'来源'],db.signals.map(r=>
     row([safe(r.ligand),safe(r.receptor),...axis.map(s=>r.primary.includes(s)?'●':r.auxiliary.includes(s)?'○':'—'),source(r.source_id,'原件')])));
 }
+const setEndpointGuide=connectEndpointGuide(el('ii-endpoint-guide'),el('clinical'),'ad');
+connectEndpointGuide(el('reset-endpoint-guide'),el('reset-endpoint-guide')?.closest('section'),'immune-reset');
 function report(d){
   disease=d;
+  setEndpointGuide(d);
   switchIBD(d);
   const isRespiratory=switchRespiratory(d);
   const isAntibody=switchAntibody(d);

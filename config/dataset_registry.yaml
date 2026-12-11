@@ -2604,3 +2604,80 @@ datasets:
   - 通路方向与证据来源、组间试验人群及访视、药物净销售及合作收入分别核对。
   review_required: true
   section: datasets
+- dataset_id: innovative.endpoint-library
+  topic: innovative-drugs
+  label: 临床指标与解读知识库
+  source_name: 临床原著、登记与监管指南
+  source_url: https://www.fda.gov/drugs/drug-alerts-and-statements/fda-issues-guidance-regarding-drug-development-early-alzheimers-disease
+  source_format: JSON
+  data_frequency: irregular
+  check_frequency: manual
+  latest_data_period: '2026-12-11'
+  local_data_path: v2/innovative-drugs/endpoints/library.json
+  updater_script: null
+  automation_level: manual_or_ai_review
+  validation_rules:
+  - 指标、疾病、方向、版本与个体临床阈值均绑定原文。
+  review_required: true
+  section: research
+- dataset_id: innovative.alzheimers-evidence
+  topic: innovative-drugs
+  label: 阿尔茨海默病临床、病理与商业化研究
+  source_name: 原始临床论文、说明书及公司财报
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10352931/
+  source_format: JSON
+  data_frequency: irregular
+  check_frequency: manual
+  latest_data_period: '2026-12-11'
+  local_data_path: v2/innovative-drugs/evidence/alzheimers.json
+  related_paths:
+  - v2/innovative-drugs/data/alzheimer_comparisons.json
+  - v2/innovative-drugs/alzheimers/research.json
+  updater_script: null
+  automation_level: manual_or_ai_review
+  validation_rules:
+  - 保留对照、正式检验、失败研究、ARIA 分母和 PET 亚组。
+  - 原图数字化记录读图误差和文件哈希，年度与季度销售独立。
+  review_required: true
+  section: research
+- dataset_id: innovative.alzheimers-trial-versions
+  topic: innovative-drugs
+  label: 阿尔茨海默病临床登记版本
+  source_name: ClinicalTrials.gov
+  source_url: https://clinicaltrials.gov/api/v2
+  source_format: JSON
+  data_frequency: irregular
+  check_frequency: weekly
+  latest_data_period: —
+  local_data_path: v2/innovative-drugs/public-data/innovative.alzheimers-trial-versions.json
+  updater_script: scripts/updaters/innovative.py
+  adapter: innovative
+  feed: trials
+  scope: alzheimers
+  automation_level: fully_automated
+  validation_rules:
+  - 登记分期、状态及更新日期依原文；不推算疗效结果。
+  review_required: false
+  section: research
+  view: records
+  chart_binding: true
+  incremental_start: '2015-01-01'
+  max_rows_per_check: 12000
+- dataset_id: innovative.alzheimers-discovery
+  topic: innovative-drugs
+  label: 阿尔茨海默病登记结果与研究变动待审核
+  source_name: ClinicalTrials.gov
+  source_url: https://clinicaltrials.gov/api/v2
+  source_format: JSON
+  data_frequency: irregular
+  check_frequency: weekly
+  latest_data_period: —
+  local_data_path: v2/innovative-drugs/evidence/alzheimers.json
+  updater_script: scripts/updaters/innovative_review.py
+  adapter: innovative_review
+  feed: alzheimers-notices
+  automation_level: manual_or_ai_review
+  validation_rules:
+  - 新登记与结果修订按原始内容哈希进入审核。
+  review_required: true
+  section: research

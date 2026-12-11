@@ -18,3 +18,13 @@
   #clinical-filters .clinical-primary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   #clinical-filters .clinical-primary select{max-width:100%;width:100%}
 }
+
+.endpoint-guide { margin: 14px 0 18px; padding: 14px 16px; background: #f3f7f7; border-radius: 6px; color: #293f4b; }
+.endpoint-guide:empty { display: none; }
+.endpoint-guide h3 { margin: 0 0 6px; font-size: 1rem; }
+.endpoint-guide p { margin: 5px 0; font-size: .9rem; }
+.endpoint-core { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(170px,100%),1fr)); gap: 8px; margin: 9px 0; }
+.endpoint-core dt { font-weight: 700; }
+.endpoint-core dd { margin: 2px 0; font-size: .85rem; }
+.endpoint-definition { padding: .65rem 0; border-top: 1px solid #dce6e5; }
+.endpoint-definition p { margin: .5rem 0; }

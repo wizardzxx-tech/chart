@@ -1,13 +1,14 @@
 // Draw the reviewed relations on a deterministic lane/column grid.
 const ns='http://www.w3.org/2000/svg';
 const style={
+  processing:['#337d7c','', 'arrow'],
   activation:['#667d8a','', 'arrow'], suppression:['#78527e','', 'stop'],
   feedback:['#876a36','6 3','arrow'], shared:['#2c6989','2 3','arrow'],
   context:['#806a4b','6 3 1 3','arrow'], association:['#89958e','2 4','arrow'],
   secretion:['#667d8a','', 'arrow'], binding:['#2c6989','', 'arrow'],
   differentiation:['#667d8a','', 'arrow'], synergy:['#876a36','5 3',''],
 };
-export const relations={activation:'激活',suppression:'抑制',feedback:'反馈',shared:'共享亚基 / 受体',
+export const relations={processing:'加工／剪切',activation:'激活',suppression:'抑制',feedback:'反馈',shared:'共享亚基 / 受体',
   context:'间接调节 / 情境依赖',association:'疾病关联',secretion:'分泌或细胞因子来源',binding:'结合',
   differentiation:'分化或细胞调节',synergy:'协同'};
 export const direct=new Set(['activation','binding','shared']);

@@ -6,14 +6,18 @@ from xml.etree import ElementTree
 from bs4 import BeautifulSoup
 
 from innovative.model import alias_index, digest, read
-from innovative.registry import CT_API, IMMUNOLOGY_CONDITIONS, ONCOLOGY_CONDITIONS, indication, normalize, pages, params, terms, watch_conditions
+from innovative.registry import (CT_API, ALZHEIMER_CONDITIONS, IMMUNOLOGY_CONDITIONS,
+                                 ONCOLOGY_CONDITIONS, alzheimer_watch, indication, normalize, pages, params, terms, watch_conditions)
 from innovative.sales import LILLY
 from updaters.http import SourceUnavailable
 
 
 def clinical_notices(http,start,end,topic="oncology"):
     since=max(start,(date.fromisoformat(end)-timedelta(days=28)).isoformat())
-    if topic=="immunology":
+    if topic=="alzheimers":
+        conditions=ALZHEIMER_CONDITIONS
+        scope=[m for m in read("molecules") if alzheimer_watch(m)]
+    elif topic=="immunology":
         conditions=IMMUNOLOGY_CONDITIONS
         scope=[m for m in read("molecules") if m.get("watch_immunology")]
     else:
@@ -26,6 +30,8 @@ def clinical_notices(http,start,end,topic="oncology"):
     for m in scope:
         try:
             watched=set(m["watch_immunology"]) if topic=="immunology" else watch_conditions(m)
+            if topic=="alzheimers":
+                watched=alzheimer_watch(m)
             query=params(terms(m))
             query["query.cond"]=" OR ".join(conditions[k] for k in sorted(watched))
             query["query.term"]+=f" AND AREA[LastUpdatePostDate]RANGE[{since},{end}]"
@@ -53,6 +59,8 @@ def clinical_notices(http,start,end,topic="oncology"):
                     # Hash content relevant to independent evidence review, excluding availability timestamps.
                     partial=record.get("resultsSection") if has_results else record["protocolSection"]
                     indicators=("自免随机组应答、安全性与分析人群" if has_results else "自免新登记、药物及适应症") if topic=="immunology" else ("肿瘤组间结果、数据截止日及统计层级" if has_results else "肿瘤新登记、方案及治疗场景")
+                    if topic=="alzheimers":
+                        indicators="阿尔茨海默病原始结果；核对终点、分期、访视、ARIA 和分析人群" if has_results else "阿尔茨海默病新登记，核对分期及试验角色"
                     notices[nct]={"title":p["identificationModule"]["briefTitle"],"published":publish_day,"period":publish_day,
                         "url":endpoint,"indicators":indicators,
                         "featured_review_candidate":bool(phase_iii),f"{topic}_indications":sorted(indications),
@@ -187,7 +195,7 @@ def collect(spec,http,start,end):
     if spec["feed"] == "immunology-publications":
         since = max(start, (date.fromisoformat(end)-timedelta(days=45)).isoformat())
         return immunology_publications(spec, http, since, end)
-    if spec["feed"] in {"oncology-notices","immunology-notices"}:
+    if spec["feed"] in {"oncology-notices","immunology-notices","alzheimers-notices"}:
         return clinical_notices(http,start,end,spec["feed"].removesuffix("-notices"))
     if spec["feed"]=="new-trials":
         since=max(start,(date.fromisoformat(end)-timedelta(days=28)).isoformat())
