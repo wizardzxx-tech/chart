@@ -84,7 +84,7 @@ def indication(conditions):
         ("asthma", r"\basthma\b"),
         ("copd", r"chronic obstructive pulmonary disease|\bcopd\b"),
         ("gmg", r"myasthenia gravis"),
-        ("igan", r"iga nephropathy|glomerulonephritis,? iga|\bigan\b"),
+        ("igan", r"(?:iga|immunoglobulin a) nephropathy|glomerulonephritis,? iga|\bigan\b"),
         ("sle", r"systemic lupus|\bsle\b"),
         ("ln", r"lupus nephritis"),
         ("cidp", r"chronic inflammatory demyelinating poly(?:radiculo)?neuropathy|\bcidp\b"),

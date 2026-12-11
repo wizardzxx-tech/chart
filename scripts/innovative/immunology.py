@@ -135,6 +135,12 @@ def validate_immunology(ids):
         if row.get("topic") == "immunology" and (not row.get("published") or
                 any(row["molecule_id"] not in ids["trials"][trial]["molecule_ids"] for trial in row["trial_ids"])):
             raise ValueError(f"Invalid immunology company guidance {row['id']}")
+        if row.get("event_type") == "fda_target_action" and (
+            row.get("indication_id") not in ids["trials"][row["trial_id"]]["indication_ids"]
+            or row.get("precision") != "day" or row.get("date_relation") not in {"on", "no_later_than"}
+            or row.get("region") != "US" or row["id"] in ids["regulatory_events"]
+        ):
+            raise ValueError(f"Invalid FDA review date {row['id']}")
 
 
     validate_respiratory(ids)
@@ -165,6 +171,15 @@ def validate_antibody(ids):
                     or (single and values[1] is not None) or (sizes and len(sizes) != 2)
                     or (ci and (obs["estimate"] is None or not ci[0] <= obs["estimate"] <= ci[1] or not obs["ci_level"]))):
                 raise ValueError(f"Invalid antibody outcome {row['id']}/{obs['key']}")
+            if obs.get("analysis_status") == "pending" and (
+                values != [None, None] or any(obs.get(k) is not None for k in ("n", "estimate", "ci", "ci_level", "p"))
+            ):
+                raise ValueError(f"Pending endpoint contains results {row['id']}/{obs['key']}")
+            if obs.get("effect_type") == "adjusted_percent_difference" and (
+                not placebo or obs["key"] != "upcr_pct" or obs["estimate"] is None
+                or not ci or not all(v is not None for v in values)
+            ):
+                raise ValueError(f"Unscoped adjusted UPCR effect {row['id']}/{obs['key']}")
             if obs["statistic"] and "geometric" in obs["statistic"].lower() and obs["estimate"] <= 0:
                 raise ValueError(f"Invalid geometric ratio {row['id']}")
             if any(src not in ids["sources"] for src in obs.get("supporting_source_ids", ())):

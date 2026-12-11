@@ -46,9 +46,10 @@ function metricUnit(p){
   if(p.key==='egfr_delta'||p.key==='egfr_time_weighted_delta')return ' mL/min/1.73 m²';
   return '%';
 }
-export function proteinuriaEffect(row,outcome){
-  return row.design==='randomized_placebo'&&['upcr_pct','upcr_ratio'].includes(outcome.key)&&ratioResult(outcome)&&outcome.estimate>0
-    ?(1-outcome.estimate)*100:null;
+export function proteinuriaEffect(row,outcome,estimate=outcome.estimate){
+  if(row.design!=='randomized_placebo'||!['upcr_pct','upcr_ratio'].includes(outcome.key)||!Number.isFinite(estimate))return null;
+  if(outcome.effect_type==='adjusted_percent_difference')return -estimate;
+  return ratioResult(outcome)&&estimate>0?(1-estimate)*100:null;
 }
 export function fixedMGEffect(row,p){
   return row.design==='randomized_placebo'&&p.key==='mg_adl'&&p.role==='primary'&&Number.isFinite(p.week)&&
@@ -80,17 +81,19 @@ export function setupAntibody(api){
   const trialUrl=id=>'https://clinicaltrials.gov/study/'+id;
   const signed=(v,places=2)=>v==null?'—':(v>0?'+':'')+num(v,places);
   const unitValue=(v,unit,places=2)=>v==null?'—':num(v,places)+unit;
-  const paired=(p,unit=metricUnit(p))=>p.values.map(v=>unitValue(v,unit)).join(' vs ');
+  const paired=(p,unit=metricUnit(p))=>p.values.map(v=>p.key==='upcr_pct'&&Number.isFinite(v)
+    ?v.toLocaleString('zh-CN',{minimumFractionDigits:1,maximumFractionDigits:2})+unit:unitValue(v,unit)).join(' vs ');
   const nText=n=>n?.some(x=>x!=null)?n.map(x=>num(x,0)).join(' vs '):'—';
   const ci=(p,lim=p.ci)=>lim?` · ${p.ci_level}% CI ${num(lim[0],3)}–${num(lim[1],3)}`:'';
   const emphasize=r=>r.status==='failed'?'resp-failed':r.status==='met'?'resp-met':'';
   const sourceUrl=id=>db.sources[id]?.url;
   const metricsIn=(r,predicate)=>r.metrics.filter(predicate);
   function display(r,p){
+    if(p.analysis_status==='pending')return `<div class="ab-outcome">${safe(p.label)} · <strong>结果待公布</strong><small>${safe(p.analysis_layer)} · ${source(p.source_id,'登记方案')}</small></div>`;
     const displayEffect=proteinuriaEffect(r,p);
     const pval=p.p?(' · P '+safe(p.p)):'';
     const estimate=(p.number_kind==='events'||p.statistic==='HR'||p.statistic==='RR')?num(p.estimate,3):signed(p.estimate,3);
-    const effect=p.estimate==null?'':displayEffect==null
+    const effect=p.estimate==null?'':displayEffect==null||p.effect_type==='adjusted_percent_difference'
       ? `<small>${safe(p.statistic||'效应')} ${estimate}${ci(p)}${pval}</small>`
       : `<small>相对安慰剂下降 ${num(displayEffect,1)}%${p.ci?` · ${p.ci_level}% CI ${num((1-p.ci[1])*100,1)}–${num((1-p.ci[0])*100,1)}%`:''}${pval}</small>`;
     return `<div class="ab-outcome">${safe(labels[p.key]||p.label)} · <strong>${paired(p)}</strong><small>${safe(p.window)} · n=${nText(p.n)}${p.analysis_layer?' · '+safe(p.analysis_layer):''}</small>${effect}</div>`;
@@ -107,7 +110,7 @@ export function setupAntibody(api){
       regimen:r.dose,route:r.route,retreatment:r.repeat,design:r.design,setting:r.setting,population:r.population,background:r.background,
       status:r.status,evidence_status:evidenceStatus(r),control:r.control,endpoint:p?.key,name:p?.label,role:p?.role,window:p?.window,study_week:p?.week,
       visit_day:p?.visit_day,day_origin:p?.day_origin,plot_conversion:p?.plot_conversion,analysis_type:p?.analysis_type,analysis_layer:p?.analysis_layer,
-      start_week:p?.start_week,end_week:p?.end_week,number_kind:p?.number_kind,supporting_sources:p?.supporting_source_ids?.map(sourceUrl).join(' | '),
+      start_week:p?.start_week,end_week:p?.end_week,analysis_status:p?.analysis_status,effect_type:p?.effect_type,number_kind:p?.number_kind,supporting_sources:p?.supporting_source_ids?.map(sourceUrl).join(' | '),
       active:p?.values?.[0],control_value:p?.values?.[1],n_active:p?.n?.[0],n_control:p?.n?.[1],statistic:p?.statistic,effect:p?.estimate,
       percent_placebo_adjusted:p?proteinuriaEffect(r,p):null,confidence_level:p?.ci_level,ci_lower:p?.ci?.[0],ci_upper:p?.ci?.[1],
       p_value:p?.p,definition:p?.definition,baseline:r.baseline?JSON.stringify(r.baseline):null,source:sourceUrl(p?.source_id||r.source_id),
@@ -143,6 +146,10 @@ export function setupAntibody(api){
       safe(p.label),display(r,p),safe(p.definition),source(p.source_id,'原件')]));
     el('ab-kidney-events').hidden=disease!=='igan'||!eventRows.length;
     el('ab-kidney-table').innerHTML=eventRows.length?table(['试验','长期临床事件','实验组 vs 对照','事件定义','原件'],eventRows,true):'';
+    const reviewDates=db.immunology_catalysts.filter(r=>r.event_type==='fda_target_action'&&r.indication_id===disease);
+    el('ab-review').hidden=!reviewDates.length;
+    el('ab-review-table').innerHTML=reviewDates.length?table(['药物','审评事项','FDA 目标决定日','来源'],reviewDates.map(r=>[
+      safe(product(r).name),safe(r.label),safe((r.date_relation==='no_later_than'?'不晚于 ':'')+r.period),source(r.source_id,'公告')]),true):'';
     const molecules=new Set(shown.map(r=>r.molecule_id));
     const dosing=shown.filter(r=>r.route&&r.repeat).map(r=>[safe(product(r).name),safe(r.label),safe(r.dose),safe(r.repeat),source(r.source_id,'原件')]);
     const approvals=db.approvals.filter(r=>r.indication_id===disease&&molecules.has(r.molecule_id||r.molecule_ids?.[0]));
@@ -236,11 +243,14 @@ export function setupAntibody(api){
       plot(traces,{xaxis:{title:'治疗周数',rangemode:'tozero'},yaxis:{title:absolute?'较基线变化（分）':'安慰剂调整后变化（分）',zeroline:true}});
     }else if(mode==='upcr'){
       el('ab-chart-title').textContent='相对安慰剂 UPCR 降幅';
-      el('ab-chart-note').textContent='降幅 = 1 − 原文几何均值比。按月报告的访视换算为近似周数，CSV 保留原访视。主动对照及单臂结果保留于表格。';
+      el('ab-chart-note').textContent='优先取原文模型调整后的相对降幅。若原文给出几何均值比，则以 1 减去该比值。按月报告的访视换算为近似周数，CSV 保留原访视。';
       const matches=shown.flatMap(r=>r.metrics.filter(p=>proteinuriaEffect(r,p)!=null&&visit(p)!=null).map(p=>({r,p})));
-      const observations=matches.map(({r,p})=>({x:visit(p),y:proteinuriaEffect(r,p),lo:p.ci?(1-p.ci[1])*100:null,
-        hi:p.ci?(1-p.ci[0])*100:null,label:`${r.label} · ${p.window} · ${num(proteinuriaEffect(r,p),1)}%${ci(p)}`,
-        mechanism:product(r).mechanism,color:palette[r.status]||'#245a86'}));
+      const observations=matches.map(({r,p})=>{
+        const y=proteinuriaEffect(r,p),lo=p.ci?proteinuriaEffect(r,p,p.ci[1]):null,hi=p.ci?proteinuriaEffect(r,p,p.ci[0]):null;
+        const interval=lo!=null&&hi!=null?` · ${p.ci_level}% CI ${num(lo,1)}–${num(hi,1)}%`:'';
+        return {x:visit(p),y,lo,hi,label:`${r.label} · ${p.window} · ${num(y,1)}%${interval}`,
+          mechanism:product(r).mechanism,color:palette[r.status]||'#245a86'};
+      });
       chartRows=matches.map(({r,p})=>({...csvRow(r,p),plot_week:visit(p)}));
       plot([...Map.groupBy(observations,o=>o.mechanism)].map(([name,rows])=>marker(rows,rows[0].color,name)),
         {xaxis:{title:'治疗周数（M9 按日历月近似）',rangemode:'tozero'},yaxis:{title:'相对安慰剂降低（%）',zeroline:true}});

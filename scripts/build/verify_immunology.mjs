@@ -385,6 +385,34 @@ export async function verifyImmunology(page,url,check){
       'Export lacks endpoint provenance');
     return 'Confirmed VISIONARY windows, ORIGIN 3 event counts and PROTECT comparator';
   },true);
+  await check('IgAN RAINIER readout and distinct FDA review dates',async()=>{
+    await page.goto(url(path+'?disease=igan#antibody-report').href);
+    const rainier=page.locator('#ab-table tbody tr').filter({has:page.locator('a[href$="/NCT06564142"]')});
+    await rainier.waitFor();
+    assert(await rainier.count()===1,'RAINIER must appear as one comparison');
+    const row=await rainier.innerText();
+    assert(row.includes('-52.0% vs -4.3%')&&row.includes('131 vs 68')&&row.includes('-49.8')&&row.includes('-58.6')&&row.includes('-39.2')&&row.includes('结果待公布'),
+      'Missing RAINIER interim effects, denominators or pending kidney endpoint');
+    assert(await rainier.locator('a[href*="42912669"]').count()>0,'RAINIER publication link missing from the report');
+    await page.waitForFunction(()=>document.querySelector('#ab-plot')?.data?.length);
+    const point=await page.locator('#ab-plot').evaluate(div=>{
+      for(const trace of div.data){
+        const i=trace.text.findIndex(value=>value.includes('RAINIER'));
+        if(i>=0)return [trace.x[i],trace.y[i],trace.error_y.arrayminus[i],trace.error_y.array[i]];
+      }
+    });
+    assert(point?.every((value,i)=>Math.abs(value-[36,49.8,10.6,8.8][i])<1e-8),'RAINIER graph recomputed or flipped the published contrast');
+    const review=page.locator('#ab-review-table tbody tr');
+    assert(await review.count()===2,'FDA review dates should use the separate schedule');
+    assert((await review.nth(0).innerText()).includes('不晚于 2027-02-28')&&await review.nth(0).locator('a[href$="/35541"]').count()===1,'Wrong Vertex review date or source');
+    assert((await review.nth(1).innerText()).includes('转常规批准')&&(await review.nth(1).innerText()).includes('2027-04-06')&&await review.nth(1).locator('a[href*="voyxact-sBLA"]').count()===1,
+      'Wrong Voyxact review date or source');
+    const approved=await page.locator('#ab-regimen').textContent();
+    assert(approved.includes('2025-11-25')&&!approved.includes('2027-02-28')&&!approved.includes('2027-04-06'),'A FDA target date entered the approval table');
+    assert(db.antibody_comparisons.filter(r=>r.trial_id==='NCT06564142').length===1,'RAINIER duplicate in research data');
+    assert(db.approvals.every(r=>!['2027-02-28','2027-04-06'].includes(r.period)), 'FDA target dates cannot be approval events');
+    return 'Verified single interim comparison, exact signed model effect and CI, pending W104 and distinct PDUFA dates';
+  },true);
   await check('Immunology matched gMG filters and healthy pharmacodynamics',async()=>{
     await page.goto(url(path+'?disease=gmg#antibody-report').href);
     await page.waitForFunction(()=>document.querySelector('#ab-plot').data?.some(t=>t.text?.some(x=>x.includes('D43'))));
