@@ -73,7 +73,16 @@ class AlzheimerContracts(unittest.TestCase):
         expected = [100*tp/(tp+fp),100*tn/(tn+fn),100*tp/(tp+fn),100*tn/(tn+fp)]
         self.assertEqual([round(r,1) for r in expected],
                          [diag[k] for k in ("ppv","npv","sensitivity_definite","specificity_definite")])
-        keys = [(r["product_id"],r["period"],r["region"],r["window"]) for r in self.report["sales"]]
+        keys = [(r["product_id"],r["period"],r["region"],r["window"],r["income_type"]) for r in self.report["sales"]]
         self.assertEqual(len(keys),len(set(keys)))
+        sales = {r["id"]: r for r in self.report["sales"]}
+        for row in sales.values():
+            if row.get("input_ids"):
+                inputs = [sales[key] for key in row["input_ids"]]
+                self.assertEqual([x["period"] for x in inputs],[f"{row['period']}Q{i}" for i in range(1,5)])
+                for x in inputs:
+                    self.assertEqual([x[k] for k in ("product_id","region","currency","income_type")],
+                                     [row[k] for k in ("product_id","region","currency","income_type")])
+                self.assertEqual(sum(x["million"] for x in inputs), row["million"])
         leq = [r for r in self.report["sales"] if (r["product_id"],r["period"],r["region"])==("leqembi","2026Q3","world")]
         self.assertEqual([(r["million"],r["company_id"],r["income_type"]) for r in leq], [(202,"eisai","product")])

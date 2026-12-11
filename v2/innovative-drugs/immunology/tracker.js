@@ -136,8 +136,7 @@ function signalTable(){
   el('signals-table').innerHTML=makeTable(['细胞因子','受体',...axis,'来源'],db.signals.map(r=>
     row([safe(r.ligand),safe(r.receptor),...axis.map(s=>r.primary.includes(s)?'●':r.auxiliary.includes(s)?'○':'—'),source(r.source_id,'原件')])));
 }
-const setEndpointGuide=connectEndpointGuide(el('ii-endpoint-guide'),el('clinical'),'ad');
-connectEndpointGuide(el('reset-endpoint-guide'),el('reset-endpoint-guide')?.closest('section'),'immune-reset');
+let setEndpointGuide;
 function report(d){
   disease=d;
   setEndpointGuide(d);
@@ -639,6 +638,8 @@ async function init(){
   option('sales-brand',[...products],params.get('product')||'dupixent');
   if(products.has(params.get('product')))el('sales-trends').open=true;
   const requested=params.get('disease');
+  setEndpointGuide=connectEndpointGuide(el('ii-endpoint-guide'),el('clinical'),'ad');
+  connectEndpointGuide(el('reset-endpoint-guide'),el('reset-endpoint-guide')?.closest('section'),'immune-reset');
   report(requested in diseaseEndpoint||respiratoryDiseases.has(requested)||db.antibody_comparisons?.some(r=>r.indication_id===requested)?requested:'ad');
   el('load-status').textContent=`数据整理日期 ${db.as_of} · ${db.comparisons.length} 项配对观测`;
 }

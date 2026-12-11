@@ -7,7 +7,7 @@ import {download,downloadControl,plotControl} from '../../assets/research-export
 
 const stages={early:'有症状早期 · MCI／轻度 AD 痴呆',preclinical:'临床前 · 病理阳性无症状',later:'轻至中度或中度阶段',inherited:'遗传型研究队列'};
 const outcomes={met:'达到主要终点',failed:'未达主要终点',mixed:'共同主要终点结果不一致'};
-const actionNames={initial:'首次获批',traditional_approval:'完全批准',approval_announced:'公告获批',sc_initiation_approval:'皮下起始治疗获批',commercial_discontinuation:'停止商业化',application_withdrawn:'撤回上市申请',accelerated_approval:'加速批准'};
+const actionNames={initial:'首次获批',commercial_launch:'开始商业供应',traditional_approval:'完全批准',approval_announced:'公告获批',sc_initiation_approval:'皮下起始治疗获批',commercial_discontinuation:'停止商业化',application_withdrawn:'撤回上市申请',accelerated_approval:'加速批准'};
 const markers={ 'aria-e':'ARIA-E（MRI）','aria-h':'ARIA-H（MRI）','symptomatic-aria-e':'症状性 ARIA-E',
   'intracerebral-hemorrhage':'脑内出血 >1 cm',infusion:'输液相关反应'};
 const palette=['#15645d','#335fc0','#8a5a8d','#7a571d'];
@@ -273,9 +273,11 @@ function other(){
       escape(r.product)+caption(r.scope),escape(r.comparator),fmt(r.n),fmt(r.ppv)+'%',fmt(r.npv)+'%',fmt(r.sensitivity_definite)+'% / '+fmt(r.specificity_definite)+'%',escape(r.indeterminate),
       link(r.source_id)+(r.followup_source_id?' · '+link(r.followup_source_id,'批次召回记录'):'')]))+
     '<p class="muted">PPV 和 NPV 取自原验证人群，受先验患病率和不确定结果处理影响。敏感度及特异度排除 98 例不确定结果后计算，适用范围限于明确判定者。该路径未假设患者转化率。</p><p class="ad-figure-sources"><a href="../../ivd-icl/">检验与 IVD</a><a href="../../medical-devices/">医疗器械</a><a href="../../medical-services/">医疗服务</a></p>';
-  el('ad-commercial').innerHTML=rowTable(['产品','地区','期间','金额（百万原币）','公司口径','来源'],db.sales.map(r=>[
-    escape(db.products[r.product_id].name),escape(r.region),escape(r.period),escape(fmt(r.million)+' '+r.currency),
-    escape(r.geo_scope||r.income_type||'产品收入'),link(r.source_id)]))+
+  el('ad-commercial').innerHTML=rowTable(['产品','地区','期间','频次','金额（百万原币）','公司口径','来源'],[...db.sales].sort((a,b)=>b.period.localeCompare(a.period)).map(r=>[
+    escape(db.products[r.product_id].name),escape(r.region),escape(r.period),escape(r.window==='annual'?'全年':'单季'),escape(fmt(r.million)+' '+r.currency),
+    escape(r.geo_scope||r.income_type||'产品收入'),link(r.source_id)+(r.input_ids?' · '+r.input_ids.map(id=>db.sales.find(s=>s.id===id)).map(s=>link(s.source_id,s.period)).join(' '):'')]))+
+    '<h3>公开标价与支付覆盖</h3>'+rowTable(['产品','地区','披露时点','口径','适用范围','来源'],db.commercial_access.map(r=>[
+      escape(r.product),escape(r.region),escape(r.period),escape(r.type),escape(r.basis),link(r.source_id)]))+
     rowTable(['产品','地区','日期或期间','监管事项','适用范围','来源'],db.events.sort((a,b)=>b.period.localeCompare(a.period)).map(r=>[
       escape(db.products[r.product_id].name),escape(r.region),escape(r.period),escape(actionNames[r.action_kind]||r.action_kind),escape(r.scope),link(r.source_id)]))+
     rowTable(['合作／交易','公开日期','首付款（原币百万）','口径','来源'],db.deals.map(r=>[
