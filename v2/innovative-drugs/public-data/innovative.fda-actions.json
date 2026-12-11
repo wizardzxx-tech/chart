@@ -1,48 +1,48 @@
 {
   "dataset_id": "innovative.fda-actions",
-  "updated_at": "2026-12-01T12:26:30+00:00",
+  "updated_at": "2026-12-11T00:23:12+00:00",
   "source_files": [
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22DULAGLUTIDE%22&limit=100&skip=0",
-      "sha256": "957c2ac3f62837d2136b3769ec66e175bdd3e4fd50a47be4c4011b120266d4d9",
+      "sha256": "09cab21f10b66818406cc5dae89599db75638c77a216edfb37771a4f463ef5b3",
       "bytes": 20147,
-      "etag": "W/\"4eb3-0mm4eaYCzUlusj788Li4w3NPFBY\""
+      "etag": "W/\"4eb3-vJoGQ81rIDsTsBc5LYQwOMoceGM\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22INSULIN+DEGLUDEC%22&limit=100&skip=0",
-      "sha256": "23e31091c2c6581a07f15bd6f15d77dc5716e831b64343ece46b3424b9a15658",
+      "sha256": "bdc35a642cff067f9c45bd53b3b8cdad46ee08d7f25d973e9ef46537ef6c43eb",
       "bytes": 42186,
-      "etag": "W/\"a4ca-RHTtRqTYeikkhFFu4ZBgiD0UTiM\""
+      "etag": "W/\"a4ca-mOA2zaaY/d7n28UAVaLm/broIHM\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22LIRAGLUTIDE%22&limit=100&skip=0",
-      "sha256": "2a7b0651b758b8d6e9e49b45c49de0cb4f4fc2b01807d55103c8261216730f91",
+      "sha256": "65243de364639cbf9f61eafaa57792a871b32aa7ce8a0905165d51e53dd97c35",
       "bytes": 85005,
-      "etag": "W/\"14c0d-nhTkcPr7pJ6twPEqsZMBilQMK6Y\""
+      "etag": "W/\"14c0d-QAl8cpZT8M8WanwaCkqMzkVu6Yc\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22LIXISENATIDE%22&limit=100&skip=0",
-      "sha256": "c9524133c3c0be16b59ee3e64c6352d054dcdabcd888d94d124361b3f9d3f1dc",
+      "sha256": "dcda7666f49f79ea6cf3f287147049be1cf8e4193bcc10de0c58a7bb508cf074",
       "bytes": 20747,
-      "etag": "W/\"510b-/VSEu3kFgnomakLdh/C57mAsh1A\""
+      "etag": "W/\"510b-UEjonkcALkG7KTO64lz5Ja5CMns\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22ORFORGLIPRON+CALCIUM%22&limit=100&skip=0",
-      "sha256": "705315d02ad8436d55049d2be8e1a5468871192850edc48abc09332d200f6cfa",
+      "sha256": "92babb383c75cbcd7a168a3b20ebdb6c49f37fb107531a2518070c6fbf8294ca",
       "bytes": 6720,
-      "etag": "W/\"1a40-A3NwgIjqCaAg7Q9cDKHmdUu+DEA\""
+      "etag": "W/\"1a40-PhjZUm0ipFp0s9eDcdFXUt6Z71c\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22SEMAGLUTIDE%22&limit=100&skip=0",
-      "sha256": "e4b2c7e2d4008ed3cae48a54497b2cc1d7921cbe6561cd66ef51cb438d0a9bda",
-      "bytes": 64888,
-      "etag": "W/\"fd78-zDawLZYrAk/i5oDWaZE1qc3o78Y\""
+      "sha256": "a9754aaa156cfdf04dc28f6304989d7c5671555a5803ae53643e65bb2d91a6ed",
+      "bytes": 66584,
+      "etag": "W/\"10418-4+HMNgoelx1rG7sbmgBhYsBNZxU\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22TIRZEPATIDE%22&limit=100&skip=0",
-      "sha256": "fc0d1429ce7aadd657bac88feeabec2b7e13df224323080ee74d58fe69ffecbf",
-      "bytes": 50238,
-      "etag": "W/\"c43e-EKeJlq8kMnfJ/AjvZXmQEtx8Knw\""
+      "sha256": "6ecc368c203642450f8f73d38c9dc02d53ff0a3cb019ae33e4b39daec74a0303",
+      "bytes": 50684,
+      "etag": "W/\"c5fc-L5lNXs4pqwqksd+DpzVsebq4Lwc\""
     }
   ],
   "records": [
@@ -2518,6 +2518,68 @@
         "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
         "title": "Drugs@FDA NDA215866",
         "sha256": "9deb27969bc9e089d93abf232c6a290fbde0207ca6a2460e9f7af402bbedf03c",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA213051/SUPPL/32/2026-12-02",
+      "period": "2026-12-02",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA213051/SUPPL/32/2026-12-02",
+        "application": "NDA213051",
+        "submission": "32",
+        "period": "2026-12-02",
+        "source_id": "905c76ad9027c087bcf6",
+        "brand": "OZEMPIC / RYBELSUS",
+        "product_id": null,
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "905c76ad9027c087bcf6",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+        "title": "Drugs@FDA NDA213051",
+        "sha256": "15cacab86997ee98ba8a276cc56dd19a63dcaf8ef174b58cb17a56fab6094f2d",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA213051/SUPPL/35/2026-12-02",
+      "period": "2026-12-02",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA213051/SUPPL/35/2026-12-02",
+        "application": "NDA213051",
+        "submission": "35",
+        "period": "2026-12-02",
+        "source_id": "905c76ad9027c087bcf6",
+        "brand": "OZEMPIC / RYBELSUS",
+        "product_id": null,
+        "molecule_ids": [
+          "semaglutide"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "905c76ad9027c087bcf6",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
+        "title": "Drugs@FDA NDA213051",
+        "sha256": "15cacab86997ee98ba8a276cc56dd19a63dcaf8ef174b58cb17a56fab6094f2d",
         "kind": "fda_registry",
         "locator": "Drugs@FDA application submission metadata"
       }
