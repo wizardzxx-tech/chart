@@ -1,0 +1,940 @@
+{
+  "dataset_id": "innovative.alzheimers-trial-versions",
+  "updated_at": "2026-12-11T08:16:09+00:00",
+  "source_files": [
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Lecanemab+OR+BAN2401+OR+Leqembi+OR+Lecanemab+IV+OR+Lecanemab+SC&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "f803fda8444583f9405b78570a2165723a16795c7e71095558f62523c5b374dd",
+      "bytes": 8773,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Donanemab+OR+LY3002813+OR+Kisunla&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "c17ef1248f8dec3b4fc809ac9e71c50f8c1cdd3c4efdf17686414a6f99370bbc",
+      "bytes": 14289,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Aducanumab+OR+BIIB037+OR+Aduhelm+OR+Aducanumab+%28BIIB037%29&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Gantenerumab+OR+RO4909832&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "d737f827b2887b5f120af1670ced5f226ffc2bb56991b9329ccaf10e2dcc3104",
+      "bytes": 3557,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Solanezumab+OR+LY2062430&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "d737f827b2887b5f120af1670ced5f226ffc2bb56991b9329ccaf10e2dcc3104",
+      "bytes": 3557,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Crenezumab+OR+MABT5102A&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Remternetug+OR+LY3372993+OR+Remternetug+%28IV%29+OR+Remternetug+%28SC%29&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "ff621568ef2878f081c583f4a561ba118a1479e78189e33efd605c7738f79a1e",
+      "bytes": 12140,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Trontinemab+OR+RO7126209+OR+RG6102&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "10e9b2d93213538624e68fd0aeb961b3798e57dbd74493fd81f527880a7f9589",
+      "bytes": 12916,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Semorinemab+OR+RO7105705+OR+RG6100&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tilavonemab+OR+ABBV-8E12&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Gosuranemab+OR+BIIB092+OR+BMS-986168&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=E2814&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "69896820f5a8e736125e31368bf7078cf9f17f3ffc86242403fde949ac7db44f",
+      "bytes": 6178,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Diranersen+OR+BIIB080+OR+IONIS-MAPTRx+OR+IONIS+MAPTRx&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=AL002&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Lanabecestat+OR+LY3314814+OR+AZD3293&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=%E7%94%98%E9%9C%B2%E7%89%B9%E9%92%A0+OR+GV-971+OR+Sodium+Oligomannate+OR+Sodium+Oligo-mannurarate+OR+Sodium+Oligo-mannurarate+%28GV-971%29+OR+GV-971+Capsule&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Semaglutide+OR+NN9535+OR+Ozempic+OR+Wegovy+OR+Rybelsus&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+    }
+  ],
+  "records": [
+    {
+      "id": "NCT01760005/2026-11-19/ad4502f3bb588657",
+      "period": "2026-11-19",
+      "source": "https://clinicaltrials.gov/study/NCT01760005",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT01760005",
+        "registry_ids": [
+          "NCT01760005"
+        ],
+        "protocol": "DIAN-TU-001 (Master)",
+        "secondary_ids": [
+          "The Alzheimer's Association",
+          "U01AG042791",
+          "2013-000307-17",
+          "R01AG046179",
+          "REec-2014-0817",
+          "The Alzheimer's Association",
+          "GHR Foundation",
+          "Alzheimer's Association",
+          "The Alzheimer's Association",
+          "R56AG053267",
+          "U01AG059798",
+          "R01AG053267"
+        ],
+        "title": "Dominantly Inherited Alzheimer Network Trial: An Opportunity to Prevent Dementia. A Study of Potential Disease Modifying Treatments in Individuals at Risk for or With a Type of Early Onset Alzheimer's Disease Caused by a Genetic Mutation. Master Protocol DIAN-TU-001",
+        "molecule_ids": [
+          "e2814",
+          "gantenerumab",
+          "lecanemab",
+          "solanezumab"
+        ],
+        "sponsor": "Washington University School of Medicine",
+        "indication_ids": [
+          "alzheimers"
+        ],
+        "conditions": [
+          "Alzheimers Disease",
+          "Dementia",
+          "Alzheimers Disease, Familial"
+        ],
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Brazil",
+          "Canada",
+          "Colombia",
+          "France",
+          "Germany",
+          "Ireland",
+          "Italy",
+          "Japan",
+          "Netherlands",
+          "Puerto Rico",
+          "Spain",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2013-01-03",
+        "start": "2012-12",
+        "primary_completion": "2028-04",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-19",
+        "source_id": "6d4433cb3155edacbc8c",
+        "version": "ad4502f3bb588657a86c0397be9494ebf9123ac7b2b43c07bdc84c5e359ca965",
+        "topic": "alzheimers"
+      },
+      "provenance": {
+        "id": "6d4433cb3155edacbc8c",
+        "url": "https://clinicaltrials.gov/study/NCT01760005",
+        "title": "ClinicalTrials.gov NCT01760005",
+        "sha256": "ad4502f3bb588657a86c0397be9494ebf9123ac7b2b43c07bdc84c5e359ca965",
+        "published": "2026-11-19",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT05269394/2026-11-19/85d075d59ba53398",
+      "period": "2026-11-19",
+      "source": "https://clinicaltrials.gov/study/NCT05269394",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT05269394",
+        "registry_ids": [
+          "NCT05269394"
+        ],
+        "protocol": "DIAN-TU-001 (E2814)",
+        "secondary_ids": [
+          "The Alzheimer's Association",
+          "U01AG042791",
+          "2013-000307-17",
+          "R01AG046179",
+          "REec-2014-0817",
+          "The Alzheimer's Association",
+          "GHR Foundation",
+          "Alzheimer's Association",
+          "The Alzheimer's Association",
+          "R56AG053267",
+          "U01AG059798",
+          "R01AG053267",
+          "R01AG068319",
+          "The Alzheimer's Association",
+          "The Alzheimer's Association"
+        ],
+        "title": "Dominantly Inherited Alzheimer Network Trial: An Opportunity to Prevent Dementia. A Study of Potential Disease Modifying Treatments in Individuals With a Type of Early Onset Alzheimer's Disease Caused by a Genetic Mutation (DIAN-TU)",
+        "molecule_ids": [
+          "e2814",
+          "lecanemab"
+        ],
+        "sponsor": "Washington University School of Medicine",
+        "indication_ids": [
+          "alzheimers"
+        ],
+        "conditions": [
+          "Alzheimers Disease",
+          "Dementia",
+          "Alzheimers Disease, Familial"
+        ],
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Brazil",
+          "Canada",
+          "Colombia",
+          "Germany",
+          "Ireland",
+          "Italy",
+          "Japan",
+          "Mexico",
+          "Netherlands",
+          "Puerto Rico",
+          "Spain",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2022-03-08",
+        "start": "2021-12-22",
+        "primary_completion": "2028-04",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-19",
+        "source_id": "9a3419c5fbcf0035f738",
+        "version": "85d075d59ba533981b36006f57fd53ff4973c217d1f1024edb521004e5c64546",
+        "topic": "alzheimers"
+      },
+      "provenance": {
+        "id": "9a3419c5fbcf0035f738",
+        "url": "https://clinicaltrials.gov/study/NCT05269394",
+        "title": "ClinicalTrials.gov NCT05269394",
+        "sha256": "85d075d59ba533981b36006f57fd53ff4973c217d1f1024edb521004e5c64546",
+        "published": "2026-11-19",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT05552157/2026-11-19/cc308de03a760af1",
+      "period": "2026-11-19",
+      "source": "https://clinicaltrials.gov/study/NCT05552157",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT05552157",
+        "registry_ids": [
+          "NCT05552157"
+        ],
+        "protocol": "DIAN-TU-002 (Master)",
+        "secondary_ids": [
+          "5U01AG059798"
+        ],
+        "title": "A Study of Potential Disease Modifying Treatments in Individuals at Risk for or With a Type of Early Onset AD Caused by a Genetic Mutation",
+        "molecule_ids": [
+          "remternetug"
+        ],
+        "sponsor": "Washington University School of Medicine",
+        "indication_ids": [
+          "alzheimers"
+        ],
+        "conditions": [
+          "Alzheimers Disease",
+          "Dementia",
+          "Alzheimers Disease, Familial"
+        ],
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Canada",
+          "Colombia",
+          "France",
+          "Germany",
+          "Italy",
+          "Mexico",
+          "Netherlands",
+          "New Zealand",
+          "Puerto Rico",
+          "South Korea",
+          "Spain",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2022-09-23",
+        "start": "2024-11-22",
+        "primary_completion": "2034-03-30",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-19",
+        "source_id": "1f335f5d6058c7a7e0bf",
+        "version": "cc308de03a760af120b63d5d117a4ff4909373e6de8db71a48fb611c993f495f",
+        "topic": "alzheimers"
+      },
+      "provenance": {
+        "id": "1f335f5d6058c7a7e0bf",
+        "url": "https://clinicaltrials.gov/study/NCT05552157",
+        "title": "ClinicalTrials.gov NCT05552157",
+        "sha256": "cc308de03a760af120b63d5d117a4ff4909373e6de8db71a48fb611c993f495f",
+        "published": "2026-11-19",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06384573/2026-11-19/9687143f64ec6e97",
+      "period": "2026-11-19",
+      "source": "https://clinicaltrials.gov/study/NCT06384573",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06384573",
+        "registry_ids": [
+          "NCT06384573"
+        ],
+        "protocol": "DIAN-TU-003",
+        "secondary_ids": [
+          "The Alzheimer's Association"
+        ],
+        "title": "DIAN-TU Amyloid Removal Trial (ART) in Dominantly Inherited Alzheimer's Disease",
+        "molecule_ids": [
+          "lecanemab"
+        ],
+        "sponsor": "Washington University School of Medicine",
+        "indication_ids": [
+          "alzheimers"
+        ],
+        "conditions": [
+          "Alzheimer's Disease",
+          "Dementia",
+          "Alzheimer's Disease, Familial"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Australia",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2024-04-25",
+        "start": "2024-06-10",
+        "primary_completion": "2030-06",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-19",
+        "source_id": "6808e92c2b8055074cf2",
+        "version": "9687143f64ec6e97da289274e529a9c00ef38b2be4eccd406f4fb438b9378fea",
+        "topic": "alzheimers"
+      },
+      "provenance": {
+        "id": "6808e92c2b8055074cf2",
+        "url": "https://clinicaltrials.gov/study/NCT06384573",
+        "title": "ClinicalTrials.gov NCT06384573",
+        "sha256": "9687143f64ec6e97da289274e529a9c00ef38b2be4eccd406f4fb438b9378fea",
+        "published": "2026-11-19",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06647498/2026-11-19/9c56b757f3f13979",
+      "period": "2026-11-19",
+      "source": "https://clinicaltrials.gov/study/NCT06647498",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06647498",
+        "registry_ids": [
+          "NCT06647498"
+        ],
+        "protocol": "DIAN-TU-002 (REM)",
+        "secondary_ids": [
+          "5U01AG059798"
+        ],
+        "title": "A Study of a Potential Disease Modifying Treatment in Individuals at Risk for or With a Type of Early Onset AD Caused by a Genetic Mutation",
+        "molecule_ids": [
+          "remternetug"
+        ],
+        "sponsor": "Washington University School of Medicine",
+        "indication_ids": [
+          "alzheimers"
+        ],
+        "conditions": [
+          "Alzheimers Disease",
+          "Dementia",
+          "Alzheimers Disease, Familial"
+        ],
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Canada",
+          "Colombia",
+          "France",
+          "Germany",
+          "Italy",
+          "Mexico",
+          "New Zealand",
+          "Puerto Rico",
+          "South Korea",
+          "Spain",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2024-10-17",
+        "start": "2024-11-22",
+        "primary_completion": "2034-03",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-19",
+        "source_id": "dd4cbdda08b4cd9e690d",
+        "version": "9c56b757f3f139797ff06c1ec8c214398425bba2110b86ad1509e60cfe5aa2e6",
+        "topic": "alzheimers"
+      },
+      "provenance": {
+        "id": "dd4cbdda08b4cd9e690d",
+        "url": "https://clinicaltrials.gov/study/NCT06647498",
+        "title": "ClinicalTrials.gov NCT06647498",
+        "sha256": "9c56b757f3f139797ff06c1ec8c214398425bba2110b86ad1509e60cfe5aa2e6",
+        "published": "2026-11-19",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06653153/2026-11-23/0dd0dfc5f86d750a",
+      "period": "2026-11-23",
+      "source": "https://clinicaltrials.gov/study/NCT06653153",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06653153",
+        "registry_ids": [
+          "NCT06653153"
+        ],
+        "protocol": "27183",
+        "secondary_ids": [
+          "J1G-MC-LAKI",
+          "2024-515656-20-00"
+        ],
+        "title": "A Study of Remternetug (LY3372993) in Early Alzheimer's Disease (TRAILRUNNER-ALZ 3)",
+        "molecule_ids": [
+          "remternetug"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "alzheimers"
+        ],
+        "conditions": [
+          "Alzheimer's Disease"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Australia",
+          "Canada",
+          "China",
+          "Japan",
+          "Puerto Rico",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2024-10-22",
+        "start": "2024-10-24",
+        "primary_completion": "2029-04",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-23",
+        "source_id": "6c4c4b9be0475fde573b",
+        "version": "0dd0dfc5f86d750a76a994cc308720f91aebbe491bc48b8e29f95f4e8a6a4a15",
+        "topic": "alzheimers"
+      },
+      "provenance": {
+        "id": "6c4c4b9be0475fde573b",
+        "url": "https://clinicaltrials.gov/study/NCT06653153",
+        "title": "ClinicalTrials.gov NCT06653153",
+        "sha256": "0dd0dfc5f86d750a76a994cc308720f91aebbe491bc48b8e29f95f4e8a6a4a15",
+        "published": "2026-11-23",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07167966/2026-11-25/166909bd7ff6e7ab",
+      "period": "2026-11-25",
+      "source": "https://clinicaltrials.gov/study/NCT07167966",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07167966",
+        "registry_ids": [
+          "NCT07167966"
+        ],
+        "protocol": "ATRI-014-A",
+        "secondary_ids": [
+          "R01AG078457"
+        ],
+        "title": "Alzheimer's Tau Platform: Regimen A - AADvac1",
+        "molecule_ids": [
+          "donanemab"
+        ],
+        "sponsor": "Paul S. Aisen",
+        "indication_ids": [
+          "alzheimers"
+        ],
+        "conditions": [
+          "Preclinical Alzheimer's Disease",
+          "Prodromal Alzheimer's Disease",
+          "Alzheimer Disease"
+        ],
+        "phases": [
+          "PHASE2"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "ENROLLING_BY_INVITATION",
+        "first_posted": "2025-09-11",
+        "start": "2026-11-03",
+        "primary_completion": "2028-08-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-25",
+        "source_id": "20794b959d48de81c935",
+        "version": "166909bd7ff6e7abae50efabd637bf75772cd25e36c9bbe1a93e2d35cfe51f7b",
+        "topic": "alzheimers"
+      },
+      "provenance": {
+        "id": "20794b959d48de81c935",
+        "url": "https://clinicaltrials.gov/study/NCT07167966",
+        "title": "ClinicalTrials.gov NCT07167966",
+        "sha256": "166909bd7ff6e7abae50efabd637bf75772cd25e36c9bbe1a93e2d35cfe51f7b",
+        "published": "2026-11-25",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07838155/2026-11-25/90fc0e44cc1e02fb",
+      "period": "2026-11-25",
+      "source": "https://clinicaltrials.gov/study/NCT07838155",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07838155",
+        "registry_ids": [
+          "NCT07838155"
+        ],
+        "protocol": "27847",
+        "secondary_ids": [
+          "I5T-IN-AACX"
+        ],
+        "title": "A Study of Donanemab (LY3002813) in Participants With Early Symptomatic Alzheimer's Disease",
+        "molecule_ids": [
+          "donanemab"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "alzheimers"
+        ],
+        "conditions": [
+          "Alzheimer Disease"
+        ],
+        "phases": [
+          "PHASE4"
+        ],
+        "countries": [
+          "India"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "first_posted": "2026-09-24",
+        "start": "2026-11",
+        "primary_completion": "2030-09",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-25",
+        "source_id": "c2fe47051db28022dcc2",
+        "version": "90fc0e44cc1e02fb295a2b037dd55f5b7fdf2ea3d9c8193c2ff2c41dad3228b1",
+        "topic": "alzheimers"
+      },
+      "provenance": {
+        "id": "c2fe47051db28022dcc2",
+        "url": "https://clinicaltrials.gov/study/NCT07838155",
+        "title": "ClinicalTrials.gov NCT07838155",
+        "sha256": "90fc0e44cc1e02fb295a2b037dd55f5b7fdf2ea3d9c8193c2ff2c41dad3228b1",
+        "published": "2026-11-25",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07169578/2026-11-30/a405737e01df6d20",
+      "period": "2026-11-30",
+      "source": "https://clinicaltrials.gov/study/NCT07169578",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07169578",
+        "registry_ids": [
+          "NCT07169578"
+        ],
+        "protocol": "WN45443",
+        "secondary_ids": [
+          "2024-518006-40-00"
+        ],
+        "title": "A Study of Trontinemab in Participants With Early Symptomatic Alzheimer's Disease",
+        "molecule_ids": [
+          "trontinemab"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "alzheimers"
+        ],
+        "conditions": [
+          "Alzheimers Disease"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Brazil",
+          "Canada",
+          "China",
+          "France",
+          "Germany",
+          "Italy",
+          "Japan",
+          "Poland",
+          "Spain",
+          "Taiwan",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2025-09-12",
+        "start": "2025-09-17",
+        "primary_completion": "2028-02-14",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-30",
+        "source_id": "b5973ed2ff3714791c4e",
+        "version": "a405737e01df6d20684af00198e26d8379771ef847a42c806326a33ab7dede14",
+        "topic": "alzheimers"
+      },
+      "provenance": {
+        "id": "b5973ed2ff3714791c4e",
+        "url": "https://clinicaltrials.gov/study/NCT07169578",
+        "title": "ClinicalTrials.gov NCT07169578",
+        "sha256": "a405737e01df6d20684af00198e26d8379771ef847a42c806326a33ab7dede14",
+        "published": "2026-11-30",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07170150/2026-11-30/a83afe770f5a7cd2",
+      "period": "2026-11-30",
+      "source": "https://clinicaltrials.gov/study/NCT07170150",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07170150",
+        "registry_ids": [
+          "NCT07170150"
+        ],
+        "protocol": "WN45447",
+        "secondary_ids": [
+          "2024-518008-33-00"
+        ],
+        "title": "A Clinical Trial of Trontinemab in Participants With Early Symptomatic Alzheimer's Disease",
+        "molecule_ids": [
+          "trontinemab"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "alzheimers"
+        ],
+        "conditions": [
+          "Alzheimers Disease"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Brazil",
+          "Canada",
+          "Denmark",
+          "France",
+          "Germany",
+          "Italy",
+          "Japan",
+          "Netherlands",
+          "Poland",
+          "South Korea",
+          "Spain",
+          "Switzerland",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2025-09-12",
+        "start": "2025-11-12",
+        "primary_completion": "2028-02-14",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-11-30",
+        "source_id": "99f32718efd7d52d66e9",
+        "version": "a83afe770f5a7cd2b091e4166b7af5ae7f46583235496d95778289d317e2f721",
+        "topic": "alzheimers"
+      },
+      "provenance": {
+        "id": "99f32718efd7d52d66e9",
+        "url": "https://clinicaltrials.gov/study/NCT07170150",
+        "title": "ClinicalTrials.gov NCT07170150",
+        "sha256": "a83afe770f5a7cd2b091e4166b7af5ae7f46583235496d95778289d317e2f721",
+        "published": "2026-11-30",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06911944/2026-12-01/c449b5c6dab0d3ef",
+      "period": "2026-12-01",
+      "source": "https://clinicaltrials.gov/study/NCT06911944",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06911944",
+        "registry_ids": [
+          "NCT06911944"
+        ],
+        "protocol": "ATRI-016",
+        "secondary_ids": [
+          "5R33AG066543"
+        ],
+        "title": "Amyloid Lowering for Alzheimer's in Down's With Donanemab Investigation",
+        "molecule_ids": [
+          "donanemab"
+        ],
+        "sponsor": "Michael Rafii, MD, PhD",
+        "indication_ids": [
+          "alzheimers"
+        ],
+        "conditions": [
+          "Down Syndrome (DS)",
+          "Down Syndrome (Trisomy 21)",
+          "Alzheimer Disease",
+          "Amyloid Beta Protein"
+        ],
+        "phases": [
+          "PHASE4"
+        ],
+        "countries": [
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-04-04",
+        "start": "2026-10-09",
+        "primary_completion": "2028-12-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-01",
+        "source_id": "627fcd33ffb0704ebe2f",
+        "version": "c449b5c6dab0d3ef8555f0ffb9405478fd137682d4ef27733ec29328363d7dec",
+        "topic": "alzheimers"
+      },
+      "provenance": {
+        "id": "627fcd33ffb0704ebe2f",
+        "url": "https://clinicaltrials.gov/study/NCT06911944",
+        "title": "ClinicalTrials.gov NCT06911944",
+        "sha256": "c449b5c6dab0d3ef8555f0ffb9405478fd137682d4ef27733ec29328363d7dec",
+        "published": "2026-12-01",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07717411/2026-12-07/1fe21e834c187a66",
+      "period": "2026-12-07",
+      "source": "https://clinicaltrials.gov/study/NCT07717411",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07717411",
+        "registry_ids": [
+          "NCT07717411"
+        ],
+        "protocol": "WN46072",
+        "secondary_ids": [],
+        "title": "A Study of Trontinemab in Cognitively Unimpaired Individuals at Risk for Progression to Symptomatic Alzheimer's Disease",
+        "molecule_ids": [
+          "trontinemab"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "alzheimers"
+        ],
+        "conditions": [
+          "Alzheimer's Disease"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "Brazil",
+          "Canada",
+          "Chile",
+          "China",
+          "Japan",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-07-21",
+        "start": "2026-10-02",
+        "primary_completion": "2032-07-30",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-07",
+        "source_id": "ddfa758c736df3cf3487",
+        "version": "1fe21e834c187a669b60f7f6f86b542e7cdbcbc1c181acb07f5af01b9ceeb6ac",
+        "topic": "alzheimers"
+      },
+      "provenance": {
+        "id": "ddfa758c736df3cf3487",
+        "url": "https://clinicaltrials.gov/study/NCT07717411",
+        "title": "ClinicalTrials.gov NCT07717411",
+        "sha256": "1fe21e834c187a669b60f7f6f86b542e7cdbcbc1c181acb07f5af01b9ceeb6ac",
+        "published": "2026-12-07",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT05508789/2026-12-08/dee9518fff377f48",
+      "period": "2026-12-08",
+      "source": "https://clinicaltrials.gov/study/NCT05508789",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT05508789",
+        "registry_ids": [
+          "NCT05508789"
+        ],
+        "protocol": "18442",
+        "secondary_ids": [
+          "I5T-MC-AACO",
+          "2025-522340-40-00"
+        ],
+        "title": "A Study of Donanemab (LY3002813) in Participants With Early Symptomatic Alzheimer's Disease (TRAILBLAZER-ALZ 5)",
+        "molecule_ids": [
+          "donanemab"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "alzheimers"
+        ],
+        "conditions": [
+          "Alzheimer Disease",
+          "Dementia",
+          "Brain Diseases",
+          "Central Nervous System Diseases",
+          "Nervous System Diseases",
+          "Tauopathies",
+          "Neurodegenerative Diseases",
+          "Neurocognitive Disorders",
+          "Mental Disorders"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "Argentina",
+          "Australia",
+          "China",
+          "Poland",
+          "South Korea",
+          "Spain",
+          "Taiwan",
+          "United Kingdom"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2022-08-19",
+        "start": "2022-10-10",
+        "primary_completion": "2028-05",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-08",
+        "source_id": "ed95d5bdfc8cdb1a773f",
+        "version": "dee9518fff377f48bd4289f20c43da787904a0a86974d0bb2581a7a3e781fe81",
+        "topic": "alzheimers"
+      },
+      "provenance": {
+        "id": "ed95d5bdfc8cdb1a773f",
+        "url": "https://clinicaltrials.gov/study/NCT05508789",
+        "title": "ClinicalTrials.gov NCT05508789",
+        "sha256": "dee9518fff377f48bd4289f20c43da787904a0a86974d0bb2581a7a3e781fe81",
+        "published": "2026-12-08",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    }
+  ]
+}
