@@ -1,4 +1,5 @@
-import {all,chart,el,escape,fmt,handlePoint,index,option,rowTable,sourceLink,readAsset} from '../components.js';
+import {all,chart,el,escape,fmt,handlePoint,index,openLazy,option,rowTable,sourceLink,readAsset} from '../components.js';
+import {riskHorizon} from '../beyond-pd1/analytics.js';
 import {annotateReport} from '../clinical-report-layout.js';
 import {connectEndpointGuide} from '../endpoint-guide.js';
 import {pathway,relations} from '../immunology/pathway.js';
@@ -106,7 +107,7 @@ function clinical(){
       试验:name(trial.get(r.trial_id)),登记号:r.trial_id,药物:mol(r).name,分期:stages[r.stage],筛选标准:r.eligibility,
       人群:o.population||r.population,访视:r.visit,终点:o.key,单位:o.unit,方案:r.dose,实验组:o.values?.[0],对照组:o.values?.[1],
       实验组分母:o.n?.[0],对照组分母:o.n?.[1],组间估计:o.estimate,CI下限:o.ci?.[0],CI上限:o.ci?.[1],P值:o.p,
-      统计状态:status(r),表图:o.locator,来源:url(r.source_id)
+      统计状态:status(r),表图:o.locator,来源:url(o.source_id||r.source_id)
     }))));
   }
   if(stages[params.get('stage')])el('ad-stage').value=params.get('stage');
@@ -164,7 +165,7 @@ async function clearance(){
     const relative=field('pet-effect')==='relative';
     const points=db.comparisons.flatMap(r=>{
       const p=value(r,'amyloid'),c=value(r,'cdr-sb');
-      if(!p||!c||(field('pet-cohort')==='matched'&&!p.match_population))return [];
+      if(r.featured===false||!p||!c||(field('pet-cohort')==='matched'&&!p.match_population))return [];
       const y=relative?slowing(c.estimate,...c.values):c.estimate;
       return y==null?[]:[{r,p,c,x:-p.estimate,y}];
     });
@@ -199,18 +200,49 @@ async function clearance(){
     exportChart('amyloid-export',graph,'amyloid-and-clinical-benefit',points.map(({r,p,c,x,y})=>({
       试验:name(trial.get(r.trial_id)),登记号:r.trial_id,药物:mol(r).name,方案:r.dose,访视:r.visit,PET人群:p.population,临床人群:r.population,
       同分析人群:p.match_population?'是':'否，试验级关联',CL下降:x,临床效应:y,临床单位:relative?'%':'分',CDRSB下限:c.ci?.[0],CDRSB上限:c.ci?.[1],
-      主要终点:r.primary,状态:status(r),来源:url(r.source_id)
+      主要终点:r.primary,状态:status(r),来源:url(p.source_id||r.source_id)
     })));
     el('amyloid-point').replaceChildren();
     handlePoint(graph,event=>{
       const {r,p,c}=points[event.customdata];
       el('amyloid-point').innerHTML=`<strong>${escape(name(trial.get(r.trial_id)))}</strong>
         <p>${escape(r.dose)} · ${escape(r.visit)} · ${escape(status(r))}</p>
-        <p>PET · ${escape(p.population)} ${escape(p.n?.join(' / ')||'')} · ${escape(p.locator)}</p>
+        <p>PET · ${escape(p.population)} ${escape(p.n?.join(' / ')||'')} · ${link(p.source_id||r.source_id,p.locator)}</p>
         <p>CDR-SB · ${escape(r.population)} · ${escape(ci(c))} ${link(r.source_id)}</p>`;
     });
   }
   host.addEventListener('change',()=>void render());
+  await render();
+}
+
+async function progression(){
+  const controls=el('progression-controls');
+  const cohorts=index(db.progression_curves.map(row=>({...row,id:row.comparison_id})));
+  controls.innerHTML=option('progress-cohort','分析人群',[...cohorts.values()].map(row=>[row.id,row.population]),'NCT04437511/main')+
+    option('progress-risk-floor','共同风险集下限',[['0','显示原图全程'],['100','每组至少 100 人'],['400','每组至少 400 人'],['500','每组至少 500 人']],'0');
+  async function render(){
+    const row=cohorts.get(field('progress-cohort')),limit=Number(field('progress-risk-floor'));
+    const c=comparison.get(row.comparison_id), effect=value(c,'adprogress');
+    const horizon=Math.min(...row.arms.map(arm=>riskHorizon({...arm,origin:row.origin},{points:row.risk_days.map((day,i)=>({month:day,at_risk:arm.number_at_risk[i]}))},limit)??0));
+    const series=['Donanemab','安慰剂'];
+    const colors=['#ae5e13','#16626a'];
+    const axesText='进入下一 CDR-G 分期的累计比例（%）';
+    const selected=row.arms.map(arm=>arm.points.filter(([day])=>day<=horizon));
+    const graph=await chart('progression-chart',horizon>0?selected.map((points,i)=>({type:'scatter',mode:'lines',name:series[i],
+      x:points.map(p=>p[0]),y:points.map(p=>p[1]),line:{shape:'hv',color:colors[i],width:2.2},
+      hovertemplate:'%{fullData.name}<br>第 %{x} 天 · %{y:.1f}%（读图）<extra></extra>'})):[],
+      {x:'距基线天数',y:axesText,title:{text:'TRAILBLAZER-ALZ 2 · 原图数字化',font:{size:14}},margin:{t:42,b:82,r:20,l:66}});
+    el('progression-method').innerHTML=`${escape(row.analysis)}。HR ${fmt(effect.estimate)}（${escape(ci(effect))}）。${link(row.source_id,row.locator+' · 原图与风险集')}<br>${escape(row.method)} 读图误差约 ±${row.reading_error_pp} 个百分点、±${row.time_error_days} 天。${limit?`按两组共同满足下限的最后一个实报时点截断至第 ${horizon} 天。`:''}`;
+    el('progression-risk').innerHTML=rowTable(['原图风险集',...row.risk_days.map(day=>day+' 天')],row.arms.map(arm=>[
+      escape(series[arm.arm]),...arm.number_at_risk.map(r=>escape(fmt(r)))]));
+    const rows=horizon>0?selected.flatMap((points,i)=>points.map(([day,pct])=>({
+      试验:'TRAILBLAZER-ALZ 2',人群:row.population,方案:series[i],天:day,累计进展百分比:pct,观察类型:'原图数字化',
+      读图误差百分点:row.reading_error_pp,时间误差天:row.time_error_days,原文风险集:row.arms[i].number_at_risk[row.risk_days.indexOf(day)],
+      HR:effect.estimate,CI下限:effect.ci[0],CI上限:effect.ci[1],图号:row.locator,原件哈希:db.sources[row.source_id].sha256,来源:url(row.source_id)
+    }))):[];
+    exportChart('progression-export',graph,'cdr-g-time-to-progression',rows);
+  }
+  controls.addEventListener('change',()=>void render());
   await render();
 }
 
@@ -225,9 +257,9 @@ function other(){
         link(r.source_id,r.locator)]))+'</details>';
   el('label-table').innerHTML=rowTable(['产品及地区','获批用法','MRI 监测','说明书'],db.labels.map(r=>[
     escape(db.products[r.product_id].name+' · '+r.region),escape(r.scope),escape(r.mri),link(r.source_id)]));
-  el('event-table').innerHTML=rowTable(['试验与分析集','定义','HR','CI','分析','来源'],db.comparisons.flatMap(r=>r.observations
+  el('event-table').innerHTML=rowTable(['试验与分析集','定义','HR','CI','进展事件／分析分母','分析','来源'],db.comparisons.flatMap(r=>r.observations
     .filter(o=>o.key==='adprogress').map(o=>[escape(name(trial.get(r.trial_id))+' · '+r.population),escape('CDR-G 进入下一疾病分期'),
-      escape(fmt(o.estimate)),escape(ci(o)),escape(o.method),link(r.source_id,o.locator)])));
+      escape(fmt(o.estimate)),escape(ci(o)),escape(o.event_counts?.map((count,i)=>`${count}/${o.n[i]}`).join(' / ')||'—'),escape(o.method),link(r.source_id,o.locator)])));
   el('ad-pipeline').innerHTML=rowTable(['试验及登记','分子','阶段及范围','登记状态','证据','主要完成日'],db.trials.map(t=>[
     sourceLink('https://clinicaltrials.gov/study/'+t.id,name(t))+caption(t.id),
     escape(t.molecule_ids.map(id=>db.molecules[id].name).join('、')),escape(t.phases.join(' / ')+' · '+(stages[t.ad_stage]||'分期以原登记为准')),
@@ -273,5 +305,9 @@ function other(){
 mountPathway();
 clinical();
 other();
+openLazy('progression-events',progression,'#progression-events');
+window.addEventListener('hashchange',()=>{
+  if(location.hash==='#progression-events')el('progression-events').open=true;
+});
 await Promise.all([curves(),clearance()]);
 document.documentElement.dataset.alzheimers='ready';

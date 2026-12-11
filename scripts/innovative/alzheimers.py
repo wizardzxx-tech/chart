@@ -38,6 +38,8 @@ def validate(ids, research):
             if result["key"] == "amyloid":
                 if result["unit"] != "Centiloid" or not result.get("population") or "match_population" not in result:
                     raise ValueError(f"Unscoped PET result: {c['id']}")
+                if result.get("source_id") and result["source_id"] not in sources:
+                    raise ValueError(f"Missing PET source: {c['id']}")
                 if result["match_population"] and result["population"] != c["population"]:
                     raise ValueError(f"PET population mismatch: {c['id']}")
             if "events" in result:
@@ -61,6 +63,24 @@ def validate(ids, research):
         for point in points:
             if not isfinite(point["value"]) or (point["origin"] == "digitized" and point["error_points"] is None):
                 raise ValueError(f"Invalid digital observation: {curve['id']}")
+    for curve in research.get("progression_curves", ()):
+        comparison = comparisons[curve["comparison_id"]]
+        source = sources[curve["source_id"]]
+        risk_days = curve["risk_days"]
+        if (curve["population"] != comparison["population"] or not source.get("sha256")
+                or not any(r["key"] == "adprogress" for r in comparison["observations"])
+                or curve["origin"] != "digitized" or curve["reading_error_pp"] <= 0
+                or [arm["arm"] for arm in curve["arms"]] != [0, 1]
+                or risk_days != sorted(set(risk_days))):
+            raise ValueError(f"Unscoped clinical progression curve: {comparison['id']}")
+        for arm in curve["arms"]:
+            days, incidence = zip(*arm["points"])
+            risk = arm["number_at_risk"]
+            if (list(days) != sorted(set(days)) or not all(0 <= r <= 100 for r in incidence)
+                    or list(incidence) != sorted(incidence) or days[0] != 0 or incidence[0] != 0
+                    or max(risk_days) > days[-1] or len(risk) != len(risk_days)
+                    or risk != sorted(risk, reverse=True) or min(risk) <= 0):
+                raise ValueError(f"Invalid time-to-event steps or risk table: {comparison['id']}")
     for item in research["diagnostics"]:
         if item["n"] <= 0 or not item.get("comparator") or item["source_id"] not in sources:
             raise ValueError("Diagnostic study missing sample, reference standard or source")
@@ -78,8 +98,9 @@ def view(ids, research, now):
     trial_ids = {t["id"] for t in trials}
     catalysts = [r for r in ids["catalysts"].values() if r["trial_id"] in trial_ids]
     sources = {r["source_id"] for r in (*trials, *comparisons, *events, *sales, *deals, *catalysts,
-               *research["curves"], *research["pathway"]["edges"], *research["diagnostics"], *research["labels"])}
+               *research["curves"], *research.get("progression_curves", ()), *research["pathway"]["edges"], *research["diagnostics"], *research["labels"])}
     sources |= {r["source_id"] for r in (*research.get("apoe_safety", ()), *research.get("next_mechanisms", ()))}
+    sources |= {r["source_id"] for c in comparisons for r in c["observations"] if r.get("source_id")}
     sources |= {t["result_source_id"] for t in trials if t.get("result_source_id")}
     sources |= {r["followup_source_id"] for r in research["diagnostics"] if r.get("followup_source_id")}
     return {**research, "as_of": now.isoformat(), "trials": trials, "comparisons": comparisons,

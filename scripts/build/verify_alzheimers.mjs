@@ -68,10 +68,26 @@ export async function verifyAlzheimers(page,url,check){
     const [csv]=await Promise.all([page.waitForEvent('download'), page.locator('#amyloid-export').getByRole('button',{name:'下载筛选 CSV'}).click()]);
     const text=await readFile(await csv.path(),'utf8');
     assert.match(text,/GRADUATE I.*66\.44/);
+    assert.match(text,/TRAILBLAZER-ALZ 2.*86\.33.*figure/);
     const [image]=await Promise.all([page.waitForEvent('download'),pdf.click()]);
     const png=await readFile(await image.path());
     assert.ok(png.readUInt32BE(16)>=1600);
     return 'Exact final contrasts, trial-level PET scopes, selected CSV and 2× PNG';
+  },true);
+  await check('alzheimers/actual-progression-curves-and-risk-cutoff',async()=>{
+    await ready(page,url,'#progression-events');
+    const graph=page.locator('#progression-chart');
+    await graph.locator('.main-svg').first().waitFor();
+    await page.waitForFunction(()=>document.querySelector('#progression-chart').data?.length===2);
+    assert.deepEqual(await graph.evaluate(g=>g.data.map(t=>t.y.at(-1))),[25.6,36.4]);
+    assert.match(await page.locator('#progression-method').innerText(),/HR 0\.63.*0\.51.*0\.77/);
+    assert.match(await page.locator('#progression-risk').innerText(),/474.*462/s);
+    await page.locator('#progress-risk-floor').selectOption('500');
+    await page.waitForFunction(()=>document.querySelector('#progression-chart').data.every(t=>t.x.at(-1)===360));
+    await page.locator('#progress-cohort').selectOption('NCT04437511/low-tau');
+    await page.waitForFunction(()=>document.querySelector('#progression-chart').data.every(t=>t.x.at(-1)===120));
+    assert.match(await page.locator('#progression-method').innerText(),/HR 0\.61/);
+    return 'Digitized CDR-G progression, exact published risk sets, cohort selection and no extrapolation past common risk horizon';
   },true);
   await check('alzheimers/pathway-safety-diagnostics-and-commerce',async()=>{
     await ready(page,url);

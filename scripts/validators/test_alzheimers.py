@@ -43,6 +43,23 @@ class AlzheimerContracts(unittest.TestCase):
             self.assertEqual(comp["status"],"failed")
             self.assertEqual(next(r["estimate"] for r in comp["observations"] if r["key"]=="amyloid"),expected)
 
+    def test_donanemab_pet_population_and_progression_risk_sets(self):
+        comparisons = self.ids["alzheimer_comparisons"]
+        for key, expected, n in (("main", -86.33, [614, 690]), ("low-tau", -88.2, [433, 470])):
+            row = comparisons[f"NCT04437511/{key}"]
+            amyloid = next(result for result in row["observations"] if result["key"] == "amyloid")
+            self.assertEqual((amyloid["estimate"], amyloid["n"], amyloid["match_population"]), (expected, n, False))
+            self.assertAlmostEqual(amyloid["values"][0] - amyloid["values"][1], expected)
+            for i, role in enumerate(("active", "placebo")):
+                normalized = self.ids["trial_results"][f"NCT04437511/{key}/amyloid/{role}"]
+                self.assertEqual((normalized["value"], normalized["analysis_n"]), (amyloid["values"][i], n[i]))
+        main, low = self.report["progression_curves"]
+        self.assertEqual(main["risk_days"], [60, 120, 180, 240, 360, 480])
+        self.assertEqual([arm["number_at_risk"][-1] for arm in main["arms"]], [474, 462])
+        self.assertEqual([arm["number_at_risk"][-1] for arm in low["arms"]], [335, 345])
+        self.assertEqual([arm["points"][-1] for arm in main["arms"]], [[540, 25.6], [540, 36.4]])
+        self.assertIn("/figure/", self.report["sources"][main["source_id"]]["url"])
+
     def test_actual_visits_and_original_checksum(self):
         for curve in self.report["curves"]:
             periods = [p["time"] for p in curve["points"]]
