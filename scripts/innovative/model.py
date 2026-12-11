@@ -97,8 +97,12 @@ def validate(db):
                 if refs & registry_ids:
                     raise ValueError(f"Duplicate registered trial {row['id']}")
                 registry_ids |= refs
-                if any(m not in by_id["molecules"] for m in row["molecule_ids"]):
+                candidates = set(row["molecule_ids"])
+                active_controls = set(row.get("active_comparator_molecule_ids", ()))
+                if (candidates | active_controls) - by_id["molecules"].keys():
                     raise ValueError(f"Unknown molecule for {row['id']}")
+                if candidates & active_controls:
+                    raise ValueError(f"Comparator-only molecule counted as investigational for {row['id']}")
             if name == "trial_results":
                 arm = by_id["trial_arms"][row["arm_id"]]
                 comparator = by_id["trial_arms"].get(row.get("comparator_arm_id"))

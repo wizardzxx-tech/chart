@@ -7,7 +7,7 @@ import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from innovative.model import TABLES, alias_index, read, validate
 from innovative.publish import events, latest_sales
-from innovative.registry import merge
+from innovative.registry import merge, normalize
 
 
 class InnovativeDataTests(unittest.TestCase):
@@ -31,6 +31,33 @@ class InnovativeDataTests(unittest.TestCase):
         result=merge([row,peer,different])
         self.assertEqual(len(result),2)
         self.assertEqual(set(result[0]["registry_ids"]),{"NCT00000001","NCT00000002","CTR00000001"})
+
+    def test_ibi3042_experimental_role_and_t2d_in_registry_projection(self):
+        nct = "NCT07975344"
+        protocol = {
+            "identificationModule": {"nctId": nct, "briefTitle": "IBI3042 Study in Type 2 Diabetes Mellitus Participants"},
+            "designModule": {"studyType": "INTERVENTIONAL", "phases": ["PHASE1"]},
+            "conditionsModule": {"conditions": ["Diabetes Mellitus (Type 2)"]},
+            "statusModule": {"lastUpdatePostDateStruct": {"date": "2026-12-04"}},
+            "armsInterventionsModule": {
+                "armGroups": [
+                    {"label": "Semaglutide", "type": "ACTIVE_COMPARATOR"},
+                    {"label": "Investigational Drug: IBI3042", "type": "EXPERIMENTAL"},
+                ],
+                "interventions": [
+                    {"name": "Semaglutide", "armGroupLabels": ["Semaglutide"]},
+                    {"name": "IBI3042", "armGroupLabels": ["Investigational Drug: IBI3042"]},
+                ],
+            },
+        }
+        normalized, _ = normalize({"protocolSection": protocol}, alias_index(self.db["molecules"]))
+        seed = self.rows["trials"][nct]
+        for field, expected in (("molecule_ids", ["ibi3042"]), ("active_comparator_molecule_ids", ["semaglutide"]),
+                                ("indication_ids", ["t2d"]), ("phases", ["PHASE1"])):
+            self.assertEqual((normalized[field], seed[field]), (expected, expected))
+        comparator = self.rows["trial_arms"][f"{nct}/active-comparator"]
+        self.assertEqual((comparator["molecule_id"], comparator["role"], comparator["route"]),
+                         ("semaglutide", "comparator", "oral"))
 
     def test_sales_and_currency_aggregation(self):
         sales=self.rows["product_sales"]

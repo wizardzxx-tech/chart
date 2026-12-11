@@ -38,6 +38,7 @@ def oncology_view(ids, now, review_tasks=None):
         values.sort(key=lambda r:r["id"])
     used = {r[field] for rows in tables.values() for r in rows
             for field in ("source_id", "status_source_id", "baseline_source_id", "landmark_source_id") if r.get(field)}
+    used.update(s for r in tables["trial_comparisons"] for s in r.get("context_source_ids", ()))
     tables["sources"] = [ids["sources"][i] for i in sorted(used)]
     tables["companies"] = [ids["companies"][i] for i in sorted(
         {m["company_id"] for m in molecules if m.get("company_id")} |

@@ -136,7 +136,9 @@ async function mountSales(summary){
 
 async function mountPipeline(summary){
   const mol=index(summary.molecules),companies=index(summary.companies),indications=index(summary.indications);
-  const trials=(await table('trials')).filter(r=>r.molecule_ids.some(id=>!['oncology','immunology'].includes(mol.get(id)?.topic)));
+  const [registered,arms]=await Promise.all([table('trials'),table('trial_arms')]);
+  const trials=registered.filter(r=>r.molecule_ids.some(id=>!['oncology','immunology'].includes(mol.get(id)?.topic)));
+  const controls=Map.groupBy(arms.filter(a=>a.role==='comparator'),a=>a.trial_id);
   const countryOptions=[['cn','含中国站点或 CTR'],['intl','其他或地区未披露']];
   const search=params.get('molecule')||'';
   el('pipeline-filters').innerHTML=[
@@ -152,14 +154,19 @@ async function mountPipeline(summary){
   const body=el('pipeline-table').querySelector('tbody');
   let filtered=[],page=0,step=20;
   const names=r=>r.molecule_ids.map(id=>mol.get(id)).filter(Boolean);
-  const exportRows=()=>filtered.map(r=>({'分子':names(r).map(m=>m.name).join(' / '),'登记号':r.registry_ids.join(' / '),
+  const comparators=r=>(r.active_comparator_molecule_ids||[]).map(id=>{
+    const arm=controls.get(r.id)?.find(a=>a.molecule_id===id);
+    const route=arm?.route==='oral'?'口服 ':arm?.route==='injection'?'注射 ':'';
+    return route+(mol.get(id)?.name||id);
+  }).join(' / ');
+  const exportRows=()=>filtered.map(r=>({'分子':names(r).map(m=>m.name).join(' / '),'活性对照':comparators(r),'登记号':r.registry_ids.join(' / '),
     '方案号':r.protocol,'申办方':r.sponsor,'阶段':r.phases?.join(' / '),'适应症':r.indication_ids?.map(i=>indications.get(i)?.name).join(' / '),
     '国家与地区':r.countries?.join(' / '),'登记状态':r.status,'主要完成日':r.primary_completion,'完成日期性质':r.completion_basis,
     '首次公示':r.first_posted,'修订日期':r.updated,'版本SHA-256':r.version,'来源':`https://clinicaltrials.gov/study/${r.id}`}));
   el('pipeline-page').innerHTML='<button type="button" id="pipeline-prev">上一页</button><span id="pipeline-position"></span><button type="button" id="pipeline-next">下一页</button>';
   function show(){
     body.innerHTML=filtered.slice(page*step,(page+1)*step).map(r=>`<tr>
-    <td>${escape(names(r).map(m=>m.name).join(' / '))}</td><td>${sourceLink('https://clinicaltrials.gov/study/'+r.id,r.registry_ids.join(' / '))}<br>${escape(r.title)}<br><small>${escape(r.protocol)}</small></td>
+    <td>${escape(names(r).map(m=>m.name).join(' / '))}${comparators(r)?`<br><small>活性对照：${escape(comparators(r))}</small>`:''}</td><td>${sourceLink('https://clinicaltrials.gov/study/'+r.id,r.registry_ids.join(' / '))}<br>${escape(r.title)}<br><small>${escape(r.protocol)}</small></td>
     <td>${escape(r.sponsor||'—')}</td><td>${escape(r.phases?.join(' / ')||'未披露')}</td><td>${escape(r.indication_ids?.map(i=>indications.get(i)?.name).join(' / ')||'—')}</td>
     <td>${r.countries?.length?escape(r.countries.join(' / ')):'未披露'}</td><td>${escape(r.status||'见登记')}</td>
     <td>${escape(r.primary_completion||'—')} <small>${r.completion_basis==='ESTIMATED'?'预计':r.completion_basis==='ACTUAL'?'实际':''}</small></td></tr>`).join('');
@@ -189,13 +196,23 @@ async function mountPipeline(summary){
   filter();
 }
 
+const milestoneNames={initial:'首次获批',indication_expansion:'适应症扩展获批',
+  application_accepted:'上市申请获受理',commercial_launch:'启动商业供货'};
 async function mountEvents(summary){
   const [approval,catalysts,sources]=await Promise.all([table('regulatory_events'),table('catalysts'),table('sources')]);
   const found=index(sources),products=index(summary.products),molecules=index(summary.molecules);
-  el('events-content').innerHTML='<h3>登记预计完成日期</h3>'+rowTable(['预计日期','分子','试验','依据'],catalysts.filter(r=>!['oncology','immunology'].includes(molecules.get(r.molecule_id)?.topic)).slice(0,40).map(r=>
-    [escape(r.period),escape(molecules.get(r.molecule_id)?.name),escape(r.trial_id),sourceLink(found.get(r.source_id)?.url,'登记预计')]))+
-    '<h3>已核实监管动作</h3>'+rowTable(['日期','地区','药品','申请','类型','原件'],approval.filter(r=>!['oncology','immunology'].includes(products.get(r.product_id)?.topic)&&!r.molecule_ids?.some(id=>molecules.get(id)?.topic==='oncology')).sort((a,b)=>b.period.localeCompare(a.period)).slice(0,40).map(r=>
-    [escape(r.period),escape(r.region),escape(products.get(r.product_id)?.name||r.brand),escape(r.application),escape(r.action_kind),sourceLink(found.get(r.source_id)?.url)]));
+  const events=approval.filter(r=>!['oncology','immunology'].includes(products.get(r.product_id)?.topic)&&
+    !r.molecule_ids?.some(id=>molecules.get(id)?.topic==='oncology'))
+    .sort((a,b)=>b.period.localeCompare(a.period));
+  const rows=events=>rowTable(['日期','地区','药品','适应症或申请范围','类型','申请号','原件'],events.map(r=>[
+    escape(r.period),escape(r.region),escape(products.get(r.product_id)?.name||r.brand),
+    escape(r.scope||summary.indications.find(i=>i.id===r.indication_id)?.name),
+    escape(milestoneNames[r.action_kind]||r.action_kind),escape(r.application),sourceLink(found.get(r.source_id)?.url)
+  ]));
+  el('events-content').innerHTML='<h3>中国监管及商业化节点</h3>'+rows(events.filter(r=>r.region==='CN'))+
+    '<h3>其他地区已核实监管动作</h3>'+rows(events.filter(r=>r.region!=='CN').slice(0,40))+
+    '<h3>登记预计完成日期</h3>'+rowTable(['预计日期','分子','试验','依据'],catalysts.filter(r=>!['oncology','immunology'].includes(molecules.get(r.molecule_id)?.topic)).slice(0,40).map(r=>
+    [escape(r.period),escape(molecules.get(r.molecule_id)?.name),escape(r.trial_id),sourceLink(found.get(r.source_id)?.url,'登记预计')]));
 }
 async function mountMarket(summary){
   const [spending,deals,sources,patents]=await Promise.all([table('utilization_pricing'),table('licensing_deals'),table('sources'),table('patent_exclusivity')]);

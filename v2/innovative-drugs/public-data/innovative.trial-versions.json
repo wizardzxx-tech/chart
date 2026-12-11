@@ -10358,6 +10358,57 @@
         "kind": "registry",
         "locator": "protocolSection (selected fields)"
       }
+    },
+    {
+      "id": "NCT07975344/2026-12-04/9116b2909b23afc2",
+      "period": "2026-12-04",
+      "source": "https://clinicaltrials.gov/study/NCT07975344",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07975344",
+        "registry_ids": [
+          "NCT07975344"
+        ],
+        "protocol": "CIBI3042B102",
+        "secondary_ids": [],
+        "title": "IBI3042 Study in Type 2 Diabetes Mellitus Participants",
+        "molecule_ids": [
+          "ibi3042"
+        ],
+        "active_comparator_molecule_ids": [
+          "semaglutide"
+        ],
+        "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+        "indication_ids": [
+          "t2d"
+        ],
+        "conditions": [
+          "Diabetes Mellitus (Type 2)"
+        ],
+        "phases": [
+          "PHASE1"
+        ],
+        "countries": [
+          "China"
+        ],
+        "status": "NOT_YET_RECRUITING",
+        "first_posted": "2026-12-04",
+        "start": "2026-12-11",
+        "primary_completion": "2027-03-08",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-04",
+        "source_id": "86d91522fb38f3511eba",
+        "version": "9116b2909b23afc262375beb7889ca9ae35c302e000b36eba2760f99cdec12e3"
+      },
+      "provenance": {
+        "id": "86d91522fb38f3511eba",
+        "url": "https://clinicaltrials.gov/study/NCT07975344",
+        "title": "ClinicalTrials.gov NCT07975344",
+        "sha256": "9116b2909b23afc262375beb7889ca9ae35c302e000b36eba2760f99cdec12e3",
+        "published": "2026-12-04",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
     }
   ]
 }

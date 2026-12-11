@@ -4,7 +4,7 @@ import {downloadControl,plotControl} from '../../assets/research-export.js';
 import {effectRetention,matchEndpoints,rank,salesKey,salesSeries} from './analytics.js';
 import {mountSurvival} from './survival-view.js';
 import {mountSurvivalResearch} from './survival-research.js';
-import {groupReadouts,mountReadouts} from './readouts.js';
+import {groupReadouts,mountReadouts,regulatoryLabels} from './readouts.js';
 import {initAdvancedResearch,mountReportContext} from './report-context.js';
 
 const mechanism={
@@ -288,7 +288,7 @@ function mountEndpoints(data){
       error_x:ciEnabled?errorArray(rs.map(r=>r.PFS)):undefined,error_y:ciEnabled?errorArray(rs.map(r=>r.OS)):undefined,
       customdata:rs.map(r=>[r.PFS.id,r.OS.id]),text:rs.map(r=>{
         const c=data.comparison.get(r.PFS.comparison_id),n=data.arm.get(c.experimental_arm_id).n,nn=data.arm.get(c.control_arm_id)?.n;
-        return `${escape(title(data,c))} · ${escape(armName(data,c.experimental_arm_id))}<br>PFS ${hr(r.PFS.hr)} · ${ci(r.PFS)} · ${r.PFS.cutoff||'截止日未披露'}<br>OS ${hr(r.OS.hr)} · ${ci(r.OS)} · ${r.OS.cutoff||'截止日未披露'}<br>随机 n=${fmt(n)}／${fmt(nn)}`;
+        return `${escape(title(data,c))} · ${escape(armName(data,c.experimental_arm_id))}<br>PFS ${hr(r.PFS.hr)} · ${ci(r.PFS)} · ${r.PFS.cutoff||'截止日未披露'}<br>OS ${hr(r.OS.hr)} · ${ci(r.OS)} · ${states[r.OS.result_status]} · ${r.OS.cutoff||'截止日未披露'}<br>随机 n=${fmt(n)}／${fmt(nn)}`;
       }),hovertemplate:'%{text}<extra></extra>'}));
     labels=report?both.map(({PFS,OS})=>{
       const c=data.comparison.get(PFS.comparison_id);
@@ -459,8 +459,9 @@ function renderRaw(data){
     const s=segments.get(r.segment_id);
     return [escape(data.setting.get(s.setting_id).name),escape(s.region),s.eligible_patients==null?'待核实':fmt(s.eligible_patients),escape(paths[r.path]),'待核实',fmt(r.modeled_revenue)];
   }));
-  el('raw-tables').innerHTML='<h3>审批记录</h3>'+rowTable(['日期','区域','产品或申请','范围','依据'],[...data.regulatory_events].sort((a,b)=>b.period.localeCompare(a.period)).map(r=>[
-    escape(r.period),escape(r.region),escape(data.product.get(r.product_id)?.name||r.brand||r.application),escape(r.scope||r.action_kind),link(data,r.source_id,'监管或披露原件')]))+
+  el('raw-tables').innerHTML='<h3>监管节点</h3>'+rowTable(['日期','区域','产品或申请','类型','范围','依据'],[...data.regulatory_events].sort((a,b)=>b.period.localeCompare(a.period)).map(r=>[
+    escape(r.date_basis?`${r.period} · ${r.date_basis}`:r.period),escape(r.region),escape(data.product.get(r.product_id)?.name||r.brand||r.application),
+    escape(regulatoryLabels[r.action_kind]||r.action_kind),escape(r.scope),link(data,r.source_id,'监管或披露原件')]))+
     '<h3 class="section-title">专利及监管独占</h3>'+rowTable(['产品','地区','保护类型','到期年','来源'],data.patent_exclusivity.map(r=>[
       escape(data.product.get(r.product_id)?.name),escape(r.region),escape(r.type),fmt(r.expiry_year),link(data,r.source_id,'原件')]))+
     '<h3 class="section-title">标准治疗及地区标签</h3>'+rowTable(['治疗场景','生效','地区','方案','证据'],data.standard_of_care.map(r=>[

@@ -136,6 +136,8 @@ def build(site,today=None,review_tasks=None):
         old=trial_rows.get(k)
         if old is None or (item.get("updated") or "")>(old.get("updated") or ""):
             trial_rows[k]={**(old or {}),**item}
+            if old:
+                trial_rows[k]["registry_ids"] = sorted(set(old["registry_ids"]) | set(item["registry_ids"]))
             if old and old.get("topic") in {"oncology", "immunology"}:
                 trial_rows[k]["indication_ids"]=sorted(set(old.get("indication_ids", ())) | set(item.get("indication_ids", ())))
             if old and old.get("short_name"):
@@ -176,8 +178,13 @@ def build(site,today=None,review_tasks=None):
                       "fda":sum(t["period"].startswith(str(year)) for t in first_approvals.values()) if first_approvals else None})
     development={m:"registered" for t in db["trials"] if china_site(t) and "obesity" in t.get("indication_ids",[]) for m in t["molecule_ids"]}
     for r in db["regulatory_events"]:
-        if r["region"]=="CN" and r.get("indication_id")=="obesity" and r["action_kind"] in ("initial","indication_expansion"):
-            development[ids["products"][r["product_id"]]["molecule_id"]]="approved"
+        if r["region"] != "CN" or r.get("indication_id") != "obesity":
+            continue
+        molecule = ids["products"][r["product_id"]]["molecule_id"]
+        if r["action_kind"] in ("initial", "indication_expansion"):
+            development[molecule] = "approved"
+        elif r["action_kind"] == "application_accepted" and development.get(molecule) != "approved":
+            development[molecule] = "application_accepted"
     clinical_sources={r["source_id"] for r in db["trial_results"]}
     clinical_sources.update(r["development_source_id"] for r in db["trial_results"] if r.get("development_source_id"))
     sales_sources={r["source_id"] for r in db["product_sales"]}

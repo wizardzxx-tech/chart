@@ -267,7 +267,7 @@ export async function verifyOncology(page,url,check){
     const viewport=page.viewportSize();
     try {
       await page.setViewportSize({width:390,height:840});
-      for(const [tumor,expected,counts] of [['tnbc','KEYNOTE-355',5],['urothelial','EV-302',4],['sclc','IMpower133',6]]){
+      for(const [tumor,expected,counts] of [['tnbc','KEYNOTE-355',6],['urothelial','EV-302',4],['sclc','IMpower133',6]]){
         await page.goto(url(path+'?tumor='+tumor).href);
         await page.locator('html[data-oncology="ready"]').waitFor();
         const rows=page.locator('#key-readouts .readout-row');
@@ -354,5 +354,30 @@ export async function verifyOncology(page,url,check){
         assert.equal(png.readUInt32BE(20),height);
       }
     } finally {if(viewport)await page.setViewportSize(viewport);}
+  },true);
+  await check('oncology/optitrop-breast03-china-first-line',async()=>{
+    await page.goto(url(path+'?tumor=tnbc#key-readouts').href);
+    await page.locator('html[data-oncology="ready"]').waitFor();
+    await page.locator('#readout-line').selectOption('1L');
+    await page.locator('#readout-region').selectOption('中国');
+    const row=page.locator('#readout-content .readout-row');
+    assert.equal(await row.count(),1);
+    assert.equal(await row.getAttribute('data-comparison'),'NCT06279364/main');
+    assert.match(await row.locator('.readout-n').innerText(),/537/);
+    assert.match(await row.locator('.readout-pfs-med').innerText(),/12\.1\s*\/\s*6/);
+    assert.match(await row.locator('.readout-pfs-hr').innerText(),/0\.41[\s\S]*0\.32–0\.52/);
+    assert.match(await row.locator('.readout-state').innerText(),/尚不成熟/);
+    assert.doesNotMatch(await row.locator('.readout-arms').innerText(),/帕博利珠|Pembrolizumab/i);
+    await row.locator('.readout-toggle').click();
+    const detail=page.locator('#'+await row.locator('.readout-toggle').getAttribute('aria-controls'));
+    assert.match(await detail.innerText(),/CTR20240413／NCT06279364/);
+    assert.match(await detail.innerText(),/99\.8%[\s\S]*7 人[\s\S]*期中[\s\S]*2026-03-25/);
+    assert.match(await detail.innerText(),/2026-07-30[\s\S]*已受理[\s\S]*优先审评/);
+    assert.equal(await detail.getByRole('link',{name:/SABCS 2026/}).getAttribute('href'),'https://sabcs.org/events/2026/general-session-1-2/');
+    assert.equal(await detail.locator('a[href="https://doi.org/10.1056/NEJMoa2611997"]').count(),1);
+    assert.equal(await detail.locator('a[href*="2026073000762.pdf"]').count(),2);
+    await page.locator('#readout-region').selectOption('全球');
+    assert.equal(await page.locator('#readout-content [data-comparison="NCT06279364/main"]').count(),0);
+    return 'One China first-line comparison, prespecified interim PFS, immature OS and separate CDE milestones';
   },true);
 }

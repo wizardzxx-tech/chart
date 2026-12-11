@@ -21,8 +21,12 @@ IMMUNOLOGY_CONDITIONS = {
     "ssc": '"Systemic Sclerosis" OR "Scleroderma"', "ra": '"Rheumatoid Arthritis"',
 }
 FIELDS = ("NCTId,BriefTitle,OverallStatus,Phase,LeadSponsorName,OrgStudyId,SecondaryId,Condition,"
-          "InterventionName,InterventionOtherName,StartDate,PrimaryCompletionDate,PrimaryCompletionDateType,"
+          "InterventionName,InterventionOtherName,InterventionArmGroupLabel,ArmGroupLabel,ArmGroupType,"
+          "StartDate,PrimaryCompletionDate,PrimaryCompletionDateType,"
           "StudyFirstPostDate,LastUpdatePostDate,LocationCountry,StudyType")
+
+# Preserve legacy associations elsewhere until their experimental and control arms are reviewed.
+ROLE_AWARE_TRIALS = {"NCT07975344"}
 
 
 def terms(molecule):
@@ -83,7 +87,7 @@ def indication(conditions):
         ("ssc", r"systemic sclerosis|systemic scleroderma|diffuse cutaneous scleroderma"),
         ("ra", r"rheumatoid arthritis"),
         ("obesity", r"obes|overweight|weight management"),
-        ("t2d", r"type\s*(?:2|ii)\s+diabetes|diabetes mellitus, type 2|t2d"),
+        ("t2d", r"type\s*(?:2|ii)\s+diabetes|diabetes mellitus[, (]+type 2|t2d"),
         ("cvd", r"cardiovascular|heart failure|coronary|atheroscler"),
         ("ckd", r"kidney disease|ckd|renal impairment"),
         ("mash", r"steatohepatitis|steatotic liver|nafld|nash|mash"),
@@ -103,23 +107,36 @@ def normalize(item, aliases):
     identification = p["identificationModule"]
     if p.get("designModule", {}).get("studyType") != "INTERVENTIONAL":
         return None, None
-    mapped = set()
-    for arm in p.get("armsInterventionsModule", {}).get("interventions", []):
-        names = [arm["name"], *arm.get("otherNames", [])]
+    nct = identification["nctId"]
+    mapped, comparators = set(), set()
+    arms = p.get("armsInterventionsModule", {})
+    arm_types = {arm["label"]: arm["type"] for arm in arms.get("armGroups", []) if arm.get("type")}
+    role_aware = nct in ROLE_AWARE_TRIALS
+    if role_aware and not arm_types:
+        raise ValueError(f"Missing intervention arm roles for {nct}")
+    for intervention in arms.get("interventions", []):
+        destination = mapped
+        if role_aware:
+            roles = {arm_types.get(label) for label in intervention.get("armGroupLabels", [])}
+            if "EXPERIMENTAL" not in roles:
+                if "ACTIVE_COMPARATOR" not in roles:
+                    continue
+                destination = comparators
+        names = [intervention["name"], *intervention.get("otherNames", [])]
         for name in names:
             normalized = key(name)
             if normalized in aliases:
-                mapped.add(aliases[normalized])
+                destination.add(aliases[normalized])
                 continue
-            # Strip the dose only from exact name + numeric strength. Comparator and combination text stays intact.
+            # Strip the dose only from an exact name followed by its numeric strength.
             prefix = re.split(r"\s+\d+(?:\.\d+)?\s*(?:mg|mcg|µg|mg/ml)\b", name, maxsplit=1, flags=re.I)
-            if len(prefix)>1 and not prefix[1].strip() and key(prefix[0]) in aliases:
-                mapped.add(aliases[key(prefix[0])])
+            if len(prefix) > 1 and not prefix[1].strip() and key(prefix[0]) in aliases:
+                destination.add(aliases[key(prefix[0])])
     if not mapped:
         return None, None
-    if "cagrilintide" in mapped and "semaglutide" in mapped and any("cagrisema" in key(x["name"]) for x in p["armsInterventionsModule"]["interventions"]):
+    if {"cagrilintide", "semaglutide"} <= mapped and any("cagrisema" in key(x["name"]) for x in arms["interventions"]):
         mapped.add("cagrisema")
-    nct = identification["nctId"]
+    control = {"active_comparator_molecule_ids": sorted(comparators - mapped)} if role_aware else {}
     status = p["statusModule"]
     secondary = [a["id"] for a in identification.get("secondaryIdInfos", []) if a.get("id")]
     protocol = identification.get("orgStudyIdInfo", {}).get("id")
@@ -129,7 +146,7 @@ def normalize(item, aliases):
     src = source(f"https://clinicaltrials.gov/study/{nct}", f"ClinicalTrials.gov {nct}",
                  raw=raw, published=updated, kind="registry", locator="protocolSection (selected fields)")
     return {"id":nct, "registry_ids":registry_ids, "protocol":protocol,"secondary_ids":secondary,
-            "title":identification["briefTitle"], "molecule_ids":sorted(mapped),
+            "title":identification["briefTitle"], "molecule_ids":sorted(mapped), **control,
             "sponsor":p.get("sponsorCollaboratorsModule", {}).get("leadSponsor",{}).get("name"),
             "indication_ids":indication(p.get("conditionsModule",{}).get("conditions", [])),
             "conditions":p.get("conditionsModule",{}).get("conditions",[]), "phases":p["designModule"].get("phases",[]),

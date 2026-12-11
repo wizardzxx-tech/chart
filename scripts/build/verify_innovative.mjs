@@ -266,4 +266,30 @@ export async function verifyInnovative(page,url,check){
     assert.match(await page.locator('#market-content').textContent(),/2024/);
     return 'Mounjaro USD 10,723 million, pipeline filter and separately reported CMS spending';
   },true);
+  await check('innovative/ibi3042-trial-and-china-milestones',async()=>{
+    await go('innovative-drugs/glp1/?molecule=IBI3042#pipeline');
+    const row=page.locator('#pipeline-table tbody tr').filter({hasText:'NCT07975344'});
+    await row.waitFor();
+    await page.locator('#pipeline-phase').selectOption('PHASE1');
+    await page.locator('#pipeline-condition').selectOption('t2d');
+    assert.equal(await row.count(),1);
+    assert.match(await row.innerText(),/IBI3042[\s\S]*活性对照：口服 Semaglutide[\s\S]*PHASE1[\s\S]*糖尿病/);
+    assert.equal(await row.locator('a').getAttribute('href'),'https://clinicaltrials.gov/study/NCT07975344');
+    await page.locator('#pipeline-search').fill('Semaglutide');
+    assert.equal(await row.count(),0);
+    await page.locator('#events-open summary').click();
+    const events=page.locator('#events-content table').first();
+    await events.waitFor();
+    for(const [date,drug,action,href] of [
+      ['2026-11-10','奥氟格列隆','首次获批','https://www.prnasia.com/story/559357-1.shtml'],
+      ['2026-12-04','奥氟格列隆','启动商业供货','https://www.prnasia.com/story/559357-1.shtml'],
+      ['2026-11-02','HDM1002','上市申请获受理','https://static.cninfo.com.cn/finalpage/2026-11-04/1225656253.PDF#page=1'],
+    ]){
+      const event=events.locator('tbody tr').filter({hasText:date}).filter({hasText:drug});
+      assert.equal(await event.count(),1);
+      assert.match(await event.innerText(),new RegExp(action));
+      assert.equal(await event.locator('a').getAttribute('href'),href);
+    }
+    return 'IBI3042 phase I T2D attribution and three sourced China milestones';
+  },true);
 }

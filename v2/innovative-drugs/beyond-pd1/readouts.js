@@ -1,4 +1,4 @@
-import {el,escape,fmt,rowTable} from '../components.js';
+import {all,el,escape,fmt,option,rowTable} from '../components.js';
 import {cohortKey,rank,isKM} from './analytics.js';
 import {exportReadoutImage,exportReadoutWorkbook,hrBackground} from './readout-export.js';
 
@@ -7,6 +7,8 @@ const headings=[['asset','药物及企业'],['tech','技术路线'],['trial','�
   ['arms','实验组／对照组'],['n','样本量'],['pfs-med','中位 PFS（月）'],['pfs-hr','PFS HR'],['os-med','中位 OS（月）'],
   ['os-hr','OS HR'],['state','OS 状态／成熟度']];
 const endpointNames=['PFS','OS'];
+const lines={'1L':'一线','2L+':'后线',adjuvant:'辅助',perioperative:'围手术期'};
+export const regulatoryLabels={application_accepted:'已受理',priority_review:'优先审评',initial:'首次获批',indication_expansion:'适应症扩展获批',approval:'获批'};
 const number=v=>Number.isFinite(v)?fmt(v):'未披露';
 const effect=v=>Number.isFinite(v)?v.toFixed(2):'—';
 const maturity=r=>{
@@ -87,7 +89,7 @@ function mainRow(data,row,ui,i){
   const values=[emphasis(names)+tag(companies),
     `<span class="readout-route">${escape(ui.labelFor(c))}</span>`,
     `<button class="readout-toggle" type="button" aria-expanded="false" aria-controls="${detail}">${escape(ui.title(data,c))}</button>`+tag(phasesLabel),
-    emphasis(setting.name)+tag((pfs||os).population),
+    emphasis(setting.name)+tag([c.region,(pfs||os).population].filter(Boolean).join(' · ')),
     `${escape(ui.armName(data,c.experimental_arm_id))}${tag(c.control_arm_id?ui.armName(data,c.control_arm_id):'单臂')}`,
     emphasis(fmt(n))+(split?tag(split):''),emphasis(median(pfs,c.control_arm_id)),estimate(pfs,ui)+badge(pfs,ui,'readout-pfs-state')+updatedBadge(row,pfs,ui),
     emphasis(median(os,c.control_arm_id)),estimate(os,ui)+updatedBadge(row,os,ui),
@@ -108,10 +110,17 @@ function detail(data,row,ui){
   const availableCurves=versions.filter(r=>curves.has(r.id));
   const regimen=[c.experimental_arm_id,c.control_arm_id].filter(Boolean).map(id=>ui.armName(data,id));
   const source=ui.link(data,trial.source_id,trial.registry_ids.join('／'));
+  const contextLinks=(c.context_source_ids||[]).map(id=>ui.link(data,id)).join(' · ');
+  const milestones=data.regulatory_events.filter(r=>r.trial_id===c.trial_id);
   return `<div class="readout-detail-body"><div class="readout-detail-header"><div>
     <p><b>实验组</b> ${escape(regimen[0])}</p><p><b>对照组</b> ${escape(regimen[1]||'单臂')}</p>
     <p>${escape([trial.sponsor,c.region,setting.stage,setting.drivers,setting.prior_therapy].filter(Boolean).join(' · '))} ${source}</p>
-    <p class="muted">${escape(c.design)}</p></div>
+    <p class="muted">${escape(c.design)}</p>
+    ${c.eligibility?`<p><b>入组条件</b> ${escape(c.eligibility)}</p>`:''}
+    ${c.interpretation?`<p>${escape(c.interpretation)}</p>`:''}
+    ${contextLinks?`<p>${contextLinks}</p>`:''}
+    ${milestones.length?`<p><b>中国审评</b> ${milestones.map(r=>
+      `${escape(r.period)}（${escape(r.date_basis)}） ${ui.link(data,r.source_id,regulatoryLabels[r.action_kind]||r.action_kind)}`).join(' · ')}</p>`:''}</div>
     ${availableCurves.length?`<div class="readout-curve-links">${availableCurves.map(r=>
       `<a href="#km" data-km-analysis="${escape(r.id)}">查看 ${escape(r.endpoint)} KM${r.cutoff?` · ${escape(r.cutoff)}`:''}</a>`).join('')}</div>`:
       '<small>本分析集暂无公开 KM 曲线。</small>'}</div>
@@ -142,7 +151,7 @@ function exportGroup(groups,data,ui){
     const status=[testLabel(os,ui),fraction!=null?fmt(fraction*100)+'%':null].filter(Boolean).join('\n');
     const hrText=r=>[effect(r?.hr),ci(r),r===pfs?testLabel(pfs,ui):null,updateText(row,r,ui)].filter(Boolean).join('\n');
     const values=[asset(data,c,ui).join('\n'),ui.labelFor(c),[ui.title(data,c),trial.phases.map(p=>phases[p]).filter(Boolean).join(' / ')].join('\n'),
-      [data.setting.get(c.setting_id).name,(pfs||os).population].join('\n'),[ui.armName(data,c.experimental_arm_id),ui.armName(data,c.control_arm_id)].join('\n'),
+      [data.setting.get(c.setting_id).name,c.region,(pfs||os).population].filter(Boolean).join('\n'),[ui.armName(data,c.experimental_arm_id),ui.armName(data,c.control_arm_id)].join('\n'),
       [fmt(n),split].filter(Boolean).join('\n'),median(pfs,c.control_arm_id),hrText(pfs),median(os,c.control_arm_id),hrText(os),status];
     const details=[label,ui.title(data,c),trial.registry_ids.join('／'),(pfs||os).population,n, ...[pfs,os].flatMap(r=>{
       const update=updatedResult(row,r);
@@ -161,6 +170,17 @@ export function mountReadouts(data,ui){
   const preferred=(data.report_review?.selection?.[data.tumor]||[]).flatMap(id=>rows.filter(r=>r.comparison.id===id));
   const selected=preferred.length?preferred:rows.slice(0,8);
   let expanded=false,visible=selected,groups;
+  const params=new URLSearchParams(location.search);
+  const lineOptions=[...new Set(rows.map(r=>data.setting.get(r.comparison.setting_id).line).filter(Boolean))];
+  const regions=[...new Set(rows.map(r=>r.comparison.region).filter(Boolean))];
+  el('readout-scope').innerHTML=
+    (lineOptions.length?option('readout-line','治疗线数',[all(),...lineOptions.map(line=>[line,lines[line]||line])],params.get('line')):'')+
+    (regions.length?option('readout-region','试验地区',[all(),...regions.map(region=>[region,region])],
+      params.get('region')==='CN'?'中国':params.get('region')):'');
+  const inScope=({comparison:c})=>{
+    const line=el('readout-line')?.value||'all',region=el('readout-region')?.value||'all';
+    return (line==='all'||data.setting.get(c.setting_id).line===line)&&(region==='all'||c.region===region);
+  };
   const grouping=el('readout-group'),xlsx=el('readout-xlsx'),png=el('readout-png');
   const groupLabel=row=>grouping.value==='asset'?asset(data,row.comparison,ui).filter(Boolean).join(' · '):
     data.setting.get(row.comparison.setting_id).name;
@@ -170,14 +190,16 @@ export function mountReadouts(data,ui){
     numericHeaders,exportGroup(groups,data,ui)));
   png.addEventListener('click',()=>exportReadoutImage(filename(),exportTitle(),headings.map(([,label])=>label),exportGroup(groups,data,ui)));
   function render(){
-    groups=Map.groupBy(expanded?rows:selected,groupLabel);
+    const eligible=rows.filter(inScope);
+    const featured=selected.filter(inScope);
+    groups=Map.groupBy(expanded||!featured.length?eligible:featured,groupLabel);
     visible=[...groups.values()].flat();
     xlsx.disabled=png.disabled=!visible.length;
     let i=0;
     el('readout-count').textContent=`${visible.length} 个分析人群 · ${new Set(visible.map(r=>r.comparison.id)).size} 项治疗比较`;
     button.textContent=expanded?'返回精选':'查看全部结果';
     button.setAttribute('aria-pressed',String(expanded));
-    button.hidden=selected.length===rows.length;
+    button.hidden=!featured.length||featured.length===eligible.length;
     table.innerHTML=visible.length?`<table class="readouts" role="table" aria-describedby="readout-method">
       <thead role="rowgroup"><tr role="row">${headings.map(([,label])=>`<th scope="col" role="columnheader">${label}</th>`).join('')}</tr></thead>
       ${[...groups].map(([label,records])=>`<tbody role="rowgroup"><tr class="readout-group-heading"><th scope="rowgroup" colspan="${headings.length}">${escape(label)}</th></tr>
@@ -185,6 +207,7 @@ export function mountReadouts(data,ui){
   }
   button.addEventListener('click',()=>{expanded=!expanded;render();});
   grouping.addEventListener('change',render);
+  el('readout-scope').addEventListener('change',()=>{expanded=false;render();});
   table.addEventListener('click',event=>{
     const anchor=event.target.closest('a[data-km-analysis]');
     if(anchor){
