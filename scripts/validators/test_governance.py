@@ -38,3 +38,10 @@ class Controls(unittest.TestCase):
         self.assertEqual(inspect(row,{'A','B'},now),('partial',1,2))
         self.assertEqual(inspect(row,{'B'},now)[0],'failed')
         self.assertEqual(inspect(row,{'A'},'2027-01-01T00:00:00+00:00')[0],'stale')
+
+    def test_feed_suppresses_container_drift(self):
+        from build.feed import additions
+        prior={'id':'NCT1/v1','item':{'id':'NCT1'},'period':'2026-10-01'}
+        changed=dict(prior,id='NCT1/v2',version='different',period='2026-10-02')
+        self.assertEqual(additions('innovative.trial-versions',[prior],[changed]),[])
+        self.assertEqual(additions('innovative.trial-versions',[],[prior,changed]),['NCT1/v2'])

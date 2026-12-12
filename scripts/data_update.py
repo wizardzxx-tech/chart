@@ -379,6 +379,10 @@ def main():
             if re.fullmatch(r"\d{4}-\d{2}-\d{2}", period):
                 event["stale"] = (date.fromisoformat(TODAY) - date.fromisoformat(period)).days > max_age
         if not args.dry_run and output:
+            from build.feed import additions
+            keys=additions(name,read_json(output[0], {"records":[]})["records"],output[1]["records"])
+            if keys:
+                event['feed_additions']=keys
             save(*output)
         state["recent_log"] = [*state["recent_log"], {k: event[k] for k in ("time", "status", "detail", "period")}][-12:]
         report_items.append(event)

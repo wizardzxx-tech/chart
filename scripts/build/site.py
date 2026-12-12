@@ -65,6 +65,8 @@ def build(destination):
     ivd_views(destination)
     catalog(destination)
     pipeline(ROOT,destination,state,tasks)
+    from build.feed import build as feed
+    feed(ROOT,destination,tasks)
     (destination / "v2/update-center/status.json").write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n")
     # Pages is hosted below /chart/. Avoid origin-root /favicon.ico requests.
     for page in destination.rglob('*.html'):
