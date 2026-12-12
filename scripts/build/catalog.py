@@ -124,7 +124,9 @@ def stable_key(topic, key):
 
 
 def currency(unit):
-    if unit in ('元','亿元','万元') or unit.startswith(('元／','亿元／')):
+    if re.fullmatch(r'(?:USD|CNY|GBP|CHF|DKK|EUR|JPY|HKD) (?:百万|原币)',unit):
+        return unit.split()[0]
+    if unit in ('元','亿元','万元') or unit.startswith(('元／','亿元／','万元／')):
         return 'CNY'
     if unit.startswith('美元'):
         return 'USD'

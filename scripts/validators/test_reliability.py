@@ -18,6 +18,13 @@ class Reliability(unittest.TestCase):
         r.update(status='Source unavailable')
         self.assertEqual(classify(r,'2025-03-02')[0],'source_failed')
         self.assertIsNone(release(dict(r,latest_data_period='2028（目标）')))
+    def test_currency_metadata(self):
+        from build.catalog import currency
+        for code in ('USD','GBP','EUR','CHF','DKK'):
+            self.assertEqual(currency(code+' 百万'),code)
+        self.assertEqual(currency('万元／吨'),'CNY')
+        self.assertEqual(currency('美元／kg'),'USD')
+        self.assertEqual(currency('万吨'),'')
     def test_materiality(self):
         spec={'dataset_id':'innovative.oncology-sales'}
         r={'item':{'million':17},'provenance':{'sha256':'a','url':'abc'}}
