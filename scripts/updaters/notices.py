@@ -75,14 +75,17 @@ def collect(spec, http, start, end):
     urls=[url]
     if spec.get('dataset_id')=='services.activity':
         urls+=['https://www.nhc.gov.cn/mohwsbwstjxxzx/tjtjnj/tjsj_list.shtml',
+               'https://www.nhc.gov.cn/zwgkzt/yuebao1/list.shtml',
                'https://hc.nc.gov.cn/ncwjw/gktjsj/bmxxgk_list.shtml']
+    if spec.get('dataset_id')=='insulin.nmpa-notices':
+        urls.append('https://www.nmpa.gov.cn/yaopin/ypggtg/index.html')
     errors=[]
     notices=[]
     for candidate in urls:
         try:
             body=http.get(candidate)
             notices=notices_from_html(body,candidate,spec["title_pattern"])
-            if notices or spec.get("allow_empty_index"):
+            if notices or (len(urls)==1 and spec.get("allow_empty_index")):
                 break
             errors.append("未识别公告 · "+urlsplit(candidate).hostname)
         except SourceUnavailable as error:

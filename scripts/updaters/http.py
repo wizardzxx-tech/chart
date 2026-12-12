@@ -52,6 +52,10 @@ class HTTP:
                     for header, label in (("ETag", "etag"), ("Last-Modified", "last_modified")):
                         if header in response.headers:
                             entry[label] = response.headers[header]
+                    from datetime import datetime, timezone
+                    from research.evidence import archive
+                    entry.update(retrieved_at=datetime.now(timezone.utc).isoformat(),extractor="6.2B",
+                                 archived=archive(response.url,body,entry["sha256"]))
                     self.evidence.append(entry)
                     self.cache[key] = bytes(body)
                     return self.cache[key]

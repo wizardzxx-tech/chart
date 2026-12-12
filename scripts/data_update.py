@@ -378,6 +378,8 @@ def main():
         report_items.append(event)
         print(f"{name:30} {status:24} {detail}", flush=True)
     from research.disclosure_checks import reconcile_documents
+    from research.evidence import policy_review
+    policy_review(ROOT,tasks,now)
     from research.governance import review
     review(ROOT,tasks,now)
     reconcile_documents(ROOT,states.values(),tasks,now)

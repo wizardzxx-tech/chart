@@ -1,0 +1,824 @@
+{
+ "as_of": "2026-12-12T16:18:18.003538+00:00",
+ "policies": [
+  {
+   "province": "北京",
+   "indices": [
+    "https://ybj.beijing.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "天津",
+   "indices": [
+    "https://ybj.tj.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "河北",
+   "indices": [
+    "https://ylbzj.hebei.gov.cn/",
+    "https://ylbzj.hebei.gov.cn/category/31",
+    "https://ylbzj.hebei.gov.cn/category/200"
+   ],
+   "policy": "征求意见稿",
+   "rows": 658,
+   "attachment": "原表哈希一致",
+   "effective": null,
+   "document": {
+    "url": "https://ylbzj.hebei.gov.cn/content/5643",
+    "http": 200,
+    "retrieved": "2026-12-12T16:16:55.408488+00:00",
+    "sha256": "4173c63be6a127ad70c4b3fdcd2b8ee0ae40f06a2b1c78ddf8b75fe336b4ad61",
+    "tier": "official",
+    "publisher": "河北医保局",
+    "period": null,
+    "published": "2026-11-20",
+    "locator": "公告正文",
+    "extractor": "6.2B",
+    "storage": "metadata"
+   },
+   "files": [
+    {
+     "url": "https://ylbzj.hebei.gov.cn/cms/upload/1067175a-63ef-42a5-b9fc-0d8b3eaea017.xlsx",
+     "http": 200,
+     "retrieved": "2026-12-12T16:16:55.212565+00:00",
+     "sha256": "38d243425e0dcc79e4f7f31e7803af23476dafe061d21a0db3e352289cf32838",
+     "tier": "official",
+     "publisher": "河北医保局",
+     "period": null,
+     "published": "2026-11-20",
+     "locator": "hb_1.xlsx",
+     "extractor": "6.2B",
+     "storage": "metadata"
+    }
+   ],
+   "prior_hash": "38d243425e0dcc79e4f7f31e7803af23476dafe061d21a0db3e352289cf32838"
+  },
+  {
+   "province": "山西",
+   "indices": [
+    "https://ybj.shanxi.gov.cn/",
+    "https://ybj.shanxi.gov.cn/xxfb/fdzdgknr/tzgg/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "内蒙古",
+   "indices": [
+    "https://ylbzj.nmg.gov.cn/",
+    "https://ylbzj.nmg.gov.cn/xwzx/tzgg/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "辽宁",
+   "indices": [
+    "https://ybj.ln.gov.cn/",
+    "https://ybj.ln.gov.cn/ybj/zxzx/tzgg/index.shtml",
+    "https://ybj.ln.gov.cn/ybj/zwgk/zcwjyjd/index.shtml",
+    "https://ybj.ln.gov.cn/ybj/hdjl/yjzj/index.shtml"
+   ],
+   "policy": "征求意见稿",
+   "rows": 653,
+   "attachment": "链接失效",
+   "effective": null,
+   "document": {
+    "url": "http://caivd-org.cn/webfile/file/20261019/20261019184199589958.pdf",
+    "http": 404,
+    "retrieved": "2026-12-12T16:16:55.604628+00:00",
+    "sha256": null,
+    "tier": "reprint",
+    "publisher": "辽宁医保局",
+    "period": null,
+    "published": "2026-10-19",
+    "locator": "公告正文",
+    "extractor": "6.2B",
+    "storage": "metadata"
+   },
+   "files": [
+    {
+     "url": "http://caivd-org.cn/webfile/file/20261019/20261019184199589958.pdf",
+     "http": 404,
+     "retrieved": "2026-12-12T16:16:55.604628+00:00",
+     "sha256": null,
+     "tier": "reprint",
+     "publisher": "辽宁医保局",
+     "period": null,
+     "published": "2026-10-19",
+     "locator": "liaoning.pdf",
+     "extractor": "6.2B",
+     "storage": "metadata"
+    }
+   ],
+   "prior_hash": "795f5c03369a65f510c6a14a1f0157db89a9b9ab0754ec3593cc921585281608"
+  },
+  {
+   "province": "吉林",
+   "indices": [
+    "https://ybj.jl.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "黑龙江",
+   "indices": [
+    "https://ylbzj.hlj.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "上海",
+   "indices": [
+    "https://ybj.sh.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "江苏",
+   "indices": [
+    "https://ybj.jiangsu.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "浙江",
+   "indices": [
+    "https://ybj.zj.gov.cn/",
+    "https://ybj.zj.gov.cn/col/col1229228999/index.html"
+   ],
+   "policy": "征求意见稿",
+   "rows": 638,
+   "attachment": "链接失效",
+   "effective": null,
+   "document": {
+    "url": "http://caivd-org.cn/article.asp?id=19415",
+    "http": 404,
+    "retrieved": "2026-12-12T16:16:55.643626+00:00",
+    "sha256": null,
+    "tier": "reprint",
+    "publisher": "浙江医保局",
+    "period": null,
+    "published": "2026-10-30",
+    "locator": "公告正文",
+    "extractor": "6.2B",
+    "storage": "metadata"
+   },
+   "files": [
+    {
+     "url": "http://caivd-org.cn/webfile/file/20261030/20261030231119801980.pdf",
+     "http": 404,
+     "retrieved": "2026-12-12T16:16:55.642993+00:00",
+     "sha256": null,
+     "tier": "reprint",
+     "publisher": "浙江医保局",
+     "period": null,
+     "published": "2026-10-30",
+     "locator": "zt.pdf",
+     "extractor": "6.2B",
+     "storage": "metadata"
+    }
+   ],
+   "prior_hash": "93d8f988480895d3eb974a9ab09d3ecef7db4844f3df56e863031ca72b948644"
+  },
+  {
+   "province": "安徽",
+   "indices": [
+    "https://ybj.ah.gov.cn/"
+   ],
+   "policy": "征求意见稿",
+   "rows": 659,
+   "attachment": "链接失效",
+   "effective": null,
+   "document": {
+    "url": "http://caivd-org.cn/article.asp?id=19409",
+    "http": 404,
+    "retrieved": "2026-12-12T16:16:55.604228+00:00",
+    "sha256": null,
+    "tier": "reprint",
+    "publisher": "安徽医保局",
+    "period": null,
+    "published": "2026-10-16",
+    "locator": "公告正文",
+    "extractor": "6.2B",
+    "storage": "metadata"
+   },
+   "files": [
+    {
+     "url": "http://caivd-org.cn/webfile/file/20261017/20261017092371517151.doc",
+     "http": 404,
+     "retrieved": "2026-12-12T16:16:55.565143+00:00",
+     "sha256": null,
+     "tier": "reprint",
+     "publisher": "安徽医保局",
+     "period": null,
+     "published": "2026-10-16",
+     "locator": "ah_new.doc",
+     "extractor": "6.2B",
+     "storage": "metadata"
+    }
+   ],
+   "prior_hash": "313b70ca3a1cfff737e8d07a6090d05f0e28c3513adf170a5e653e8dd661cf34"
+  },
+  {
+   "province": "福建",
+   "indices": [
+    "https://ybj.fujian.gov.cn/",
+    "https://ybj.fujian.gov.cn/zwgk/zcwjzw/",
+    "https://ybj.fujian.gov.cn/zwgk/gsgg/",
+    "https://ybj.fujian.gov.cn/zwgk/zcjd/bmzcwjjd/",
+    "https://ybj.fujian.gov.cn/hdjl/yjzj/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "江西",
+   "indices": [
+    "https://ybj.jiangxi.gov.cn/",
+    "https://ybj.jiangxi.gov.cn/jxsylbzj/col/col28422/index.html",
+    "https://ybj.jiangxi.gov.cn/jxsylbzj/col/col27600/index.html"
+   ],
+   "policy": "征求意见稿",
+   "rows": 658,
+   "attachment": "链接失效",
+   "effective": null,
+   "document": {
+    "url": "http://caivd-org.cn/article.asp?id=19412",
+    "http": 404,
+    "retrieved": "2026-12-12T16:16:55.562322+00:00",
+    "sha256": null,
+    "tier": "reprint",
+    "publisher": "江西医保局",
+    "period": null,
+    "published": "2026-10-19",
+    "locator": "公告正文",
+    "extractor": "6.2B",
+    "storage": "metadata"
+   },
+   "files": [
+    {
+     "url": "http://caivd-org.cn/webfile/file/20261019/2026101920460780780.xlsx",
+     "http": 404,
+     "retrieved": "2026-12-12T16:16:55.469341+00:00",
+     "sha256": null,
+     "tier": "reprint",
+     "publisher": "江西医保局",
+     "period": null,
+     "published": "2026-10-19",
+     "locator": "jx_new.xlsx",
+     "extractor": "6.2B",
+     "storage": "metadata"
+    }
+   ],
+   "prior_hash": "29fc338856fe3f0c36de916b2aa4eec8152a83a6e6fc955a1485494acf422b94"
+  },
+  {
+   "province": "山东",
+   "indices": [
+    "http://ybj.shandong.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "河南",
+   "indices": [
+    "https://ylbz.henan.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "湖北",
+   "indices": [
+    "https://ybj.hubei.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "湖南",
+   "indices": [
+    "https://ybj.hunan.gov.cn/"
+   ],
+   "policy": "公示稿",
+   "rows": 0,
+   "attachment": "已取得，待复核",
+   "effective": null,
+   "document": {
+    "url": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/t20261210_34123172.html",
+    "http": 200,
+    "retrieved": "2026-12-12T16:17:19.109125+00:00",
+    "sha256": "f0096ca4010ccd92956d2ee680d57168111e5373f92b09044e63accfaaf8f7f7",
+    "tier": "official",
+    "publisher": "湖南医保局",
+    "period": null,
+    "published": "2026-12-10",
+    "locator": "公示时间及附件1至4",
+    "extractor": "6.2B",
+    "storage": "metadata"
+   },
+   "files": [
+    {
+     "url": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/34123172/files/3bcef5d5c84247b2a572e3f22e22e49a.xlsx",
+     "http": 200,
+     "retrieved": "2026-12-12T16:18:18.003639+00:00",
+     "sha256": "c685d9b1676c8aa1fc8718131bea55a2fc7b6582620b6dc5589fe292e0e47b7b",
+     "tier": "official",
+     "publisher": "湖南医保局",
+     "period": null,
+     "published": "2026-12-10",
+     "locator": "价格表!A4:M790",
+     "extractor": "6.2B",
+     "storage": "metadata"
+    },
+    {
+     "url": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/34123172/files/f32aff269d134735b629601f5fa1b18e.xlsx",
+     "http": 200,
+     "retrieved": "2026-12-12T16:18:18.003723+00:00",
+     "sha256": "def22ec883331b138b82a97e3cd4571bc0d4740faceda9db05d5be3b649f0cd3",
+     "tier": "official",
+     "publisher": "湖南医保局",
+     "period": null,
+     "published": "2026-12-10",
+     "locator": "2.湖南省检验类医疗服务价格项目废止表",
+     "extractor": "6.2B",
+     "storage": "metadata"
+    },
+    {
+     "url": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/34123172/files/b22b18b171204c1da7d96bc3aaa44756.xlsx",
+     "http": 200,
+     "retrieved": "2026-12-12T16:18:18.003861+00:00",
+     "sha256": "b153f7d77218a2c2fd5dc958bb7c264b9eb1ca4004f4c902d3d8c17532350f52",
+     "tier": "official",
+     "publisher": "湖南医保局",
+     "period": null,
+     "published": "2026-12-10",
+     "locator": "3.湖南省检验类医疗服务价格项目映射关系表",
+     "extractor": "6.2B",
+     "storage": "metadata"
+    },
+    {
+     "url": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/34123172/files/98b5399f23814f5f9d26c4cd65a6cc06.xls",
+     "http": 200,
+     "retrieved": "2026-12-12T16:18:18.253891+00:00",
+     "sha256": "80d56afe42929d7a7cfbb6b075ec8e9d2a1164f9b8c47dfef57301bfbae7c040",
+     "tier": "official",
+     "publisher": "湖南医保局",
+     "period": null,
+     "published": "2026-12-10",
+     "locator": "4.检验项目价格建议及在用检测试剂情况反馈表",
+     "extractor": "6.2B",
+     "storage": "metadata"
+    }
+   ],
+   "consultation": [
+    "2026-12-11",
+    "2026-12-17"
+   ]
+  },
+  {
+   "province": "广东",
+   "indices": [
+    "https://hsa.gd.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "广西",
+   "indices": [
+    "https://ybj.gxzf.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "海南",
+   "indices": [
+    "https://ybj.hainan.gov.cn/",
+    "https://ybj.hainan.gov.cn/xxgk/zcwj/",
+    "https://ybj.hainan.gov.cn/xxgk/tzgg/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "重庆",
+   "indices": [
+    "https://ylbzj.cq.gov.cn/",
+    "https://ylbzj.cq.gov.cn/zwgk_535/zfxxgkml/zcwj_291934/",
+    "https://ylbzj.cq.gov.cn/igixmj/gkyjzj/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "四川",
+   "indices": [
+    "https://ylbzj.sc.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "贵州",
+   "indices": [
+    "https://ybj.guizhou.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "云南",
+   "indices": [
+    "https://ybj.yn.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "西藏",
+   "indices": [
+    "https://ylbzj.xizang.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "陕西",
+   "indices": [
+    "https://ybj.shaanxi.gov.cn/",
+    "https://ybj.shaanxi.gov.cn/zfxxgk/fdzdgknr/zcwj/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "甘肃",
+   "indices": [
+    "https://ylbz.gansu.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "青海",
+   "indices": [
+    "https://ybj.qinghai.gov.cn/",
+    "https://ybj.qinghai.gov.cn/tzgg.htm"
+   ],
+   "policy": "正式公布",
+   "rows": 782,
+   "attachment": "原表哈希一致",
+   "effective": "2026-12-01",
+   "document": {
+    "url": "https://ybj.qinghai.gov.cn/20261118/90601f3830ca483aa71e86fab8e1ff6c/c.html",
+    "http": 200,
+    "retrieved": "2026-12-12T16:16:55.090743+00:00",
+    "sha256": "b93acce6c05db1ed0a1ad8255bfc0ce0b8256aad5ca66c5e376d3f87b453c059",
+    "tier": "official",
+    "publisher": "青海医保局",
+    "period": null,
+    "published": "2026-11-18",
+    "locator": "公告正文",
+    "extractor": "6.2B",
+    "storage": "metadata"
+   },
+   "files": [
+    {
+     "url": "https://ybj.qinghai.gov.cn/20261118/90601f3830ca483aa71e86fab8e1ff6c/2026111890601f3830ca483aa71e86fab8e1ff6c_17961f3f7cf5d24a769683c3c1c7789acf.xlsx",
+     "http": 200,
+     "retrieved": "2026-12-12T16:16:54.965690+00:00",
+     "sha256": "0bb67ca263b3188f0ec2057ebb3779db33530a8880f0437abf837aabd621137e",
+     "tier": "official",
+     "publisher": "青海医保局",
+     "period": null,
+     "published": "2026-11-18",
+     "locator": "检验类立项指南",
+     "extractor": "6.2B",
+     "storage": "metadata"
+    }
+   ],
+   "prior_hash": "0bb67ca263b3188f0ec2057ebb3779db33530a8880f0437abf837aabd621137e"
+  },
+  {
+   "province": "宁夏",
+   "indices": [
+    "https://ylbz.nx.gov.cn/"
+   ],
+   "policy": null,
+   "rows": 0,
+   "attachment": "待核实",
+   "effective": null
+  },
+  {
+   "province": "新疆",
+   "indices": [
+    "https://ylbzj.xinjiang.gov.cn/",
+    "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/list.shtml"
+   ],
+   "policy": "征求意见稿",
+   "rows": 783,
+   "attachment": "原表哈希一致",
+   "effective": null,
+   "document": {
+    "url": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202611/0e53565f3e8842038a25169308287f64.shtml",
+    "http": 200,
+    "retrieved": "2026-12-12T16:16:55.124713+00:00",
+    "sha256": "e1e86488e49fd713a4000b0ef32abbdb0a7884989b73a9c5aeb45daf53feb4ca",
+    "tier": "official",
+    "publisher": "新疆医保局",
+    "period": null,
+    "published": "2026-11-23",
+    "locator": "公告正文",
+    "extractor": "6.2B",
+    "storage": "metadata"
+   },
+   "files": [
+    {
+     "url": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202611/0e53565f3e8842038a25169308287f64/files/附件1.检验类医疗服务价格项目（征求意见稿）.xlsx",
+     "http": 200,
+     "retrieved": "2026-12-12T16:16:55.103332+00:00",
+     "sha256": "c1a6c1a3f342ec3fddc396b5e80d1fbce5e5d0d7e772c4597747dbbdd1a1852d",
+     "tier": "official",
+     "publisher": "新疆医保局",
+     "period": null,
+     "published": "2026-11-23",
+     "locator": "Sheet1",
+     "extractor": "6.2B",
+     "storage": "metadata"
+    }
+   ],
+   "prior_hash": "c1a6c1a3f342ec3fddc396b5e80d1fbce5e5d0d7e772c4597747dbbdd1a1852d"
+  }
+ ],
+ "routes": [
+  {
+   "url": "https://www.nhc.gov.cn/mohwsbwstjxxzx/s2906/new_list.shtml",
+   "http": 412,
+   "retrieved": "2026-12-12T16:16:55.678292+00:00",
+   "sha256": null,
+   "tier": "primary",
+   "publisher": "国家卫健委",
+   "period": null,
+   "published": null,
+   "locator": "目录",
+   "extractor": "6.2B",
+   "storage": "metadata",
+   "status": "访问失败"
+  },
+  {
+   "url": "https://www.nmpa.gov.cn/xxgk/ggtg/ypggtg/index.html",
+   "http": 404,
+   "retrieved": "2026-12-12T16:16:55.845790+00:00",
+   "sha256": null,
+   "tier": "primary",
+   "publisher": "国家药监局",
+   "period": null,
+   "published": null,
+   "locator": "目录",
+   "extractor": "6.2B",
+   "storage": "metadata",
+   "status": "失效"
+  },
+  {
+   "url": "https://investor.lilly.com/financial-information/quarterly-results",
+   "http": 403,
+   "retrieved": "2026-12-12T16:16:55.679125+00:00",
+   "sha256": null,
+   "tier": "primary",
+   "publisher": "礼来",
+   "period": null,
+   "published": null,
+   "locator": "目录",
+   "extractor": "6.2B",
+   "storage": "metadata",
+   "status": "访问失败"
+  },
+  {
+   "url": "https://www.nhc.gov.cn/zwgkzt/pwstj/list.shtml",
+   "http": 412,
+   "retrieved": "2026-12-12T16:16:57.486734+00:00",
+   "sha256": null,
+   "tier": "official_backup",
+   "publisher": "国家卫健委",
+   "period": null,
+   "published": null,
+   "locator": "目录",
+   "extractor": "6.2B",
+   "storage": "metadata",
+   "status": "访问失败"
+  },
+  {
+   "url": "https://www.nhc.gov.cn/mohwsbwstjxxzx/tjtjnj/tjsj_list.shtml",
+   "http": 412,
+   "retrieved": "2026-12-12T16:16:57.565576+00:00",
+   "sha256": null,
+   "tier": "official_backup",
+   "publisher": "国家卫健委",
+   "period": null,
+   "published": null,
+   "locator": "目录",
+   "extractor": "6.2B",
+   "storage": "metadata",
+   "status": "访问失败"
+  },
+  {
+   "url": "https://hc.nc.gov.cn/ncwjw/gktjsj/bmxxgk_list.shtml",
+   "http": 200,
+   "retrieved": "2026-12-12T16:16:57.638964+00:00",
+   "sha256": "6c6dd83fde996e0e749f5af55f93fc78904b7768b30f74d0b3a00b371412a5de",
+   "tier": "reprint",
+   "publisher": "南昌卫健委",
+   "period": null,
+   "published": null,
+   "locator": "目录",
+   "extractor": "6.2B",
+   "storage": "metadata",
+   "status": "待核实"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm",
+   "http": 403,
+   "retrieved": "2026-12-12T16:16:57.715504+00:00",
+   "sha256": null,
+   "tier": "official_backup",
+   "publisher": "SEC",
+   "period": null,
+   "published": null,
+   "locator": "目录",
+   "extractor": "6.2B",
+   "storage": "metadata",
+   "status": "访问失败"
+  },
+  {
+   "url": "https://data.sec.gov/submissions/CIK0000059478.json",
+   "http": 403,
+   "retrieved": "2026-12-12T16:16:57.837355+00:00",
+   "sha256": null,
+   "tier": "official_backup",
+   "publisher": "SEC",
+   "period": null,
+   "published": null,
+   "locator": "目录",
+   "extractor": "6.2B",
+   "storage": "metadata",
+   "status": "访问失败"
+  },
+  {
+   "url": "https://www.prnewswire.com/news-releases/lilly-reports-third-quarter-2026-financial-results-raises-full-year-guidance-and-highlights-regulatory-progress-across-the-portfolio-302922907.html",
+   "http": 200,
+   "retrieved": "2026-12-12T16:16:58.284974+00:00",
+   "sha256": "dd05dda8fd309e0b765da158957a642295359fcf346f00f13646faf1ce77f232",
+   "tier": "reprint",
+   "publisher": "礼来",
+   "period": "2026Q3",
+   "published": "2026-10-29",
+   "locator": "Key Products · Mounjaro / Zepbound · three months & nine months",
+   "extractor": "6.2B",
+   "storage": "metadata",
+   "verified": "单季 10723 / 5352，累计 29328 / 14440，百万美元",
+   "status": "可访问"
+  },
+  {
+   "url": "https://www.prnewswire.com/news/eli-lilly-and-company/",
+   "http": 200,
+   "retrieved": "2026-12-12T16:16:58.778124+00:00",
+   "sha256": "945762f5eb17a455deebea77999063bb60f1765856b2d327d02b19bfb7a312f0",
+   "tier": "reprint",
+   "publisher": "礼来",
+   "period": null,
+   "published": null,
+   "locator": "目录",
+   "extractor": "6.2B",
+   "storage": "metadata",
+   "status": "可访问"
+  },
+  {
+   "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202406&cmdCode=30024100&flowCode=M&maxRecords=500",
+   "http": 200,
+   "retrieved": "2026-12-12T16:16:59.181543+00:00",
+   "sha256": "835c7ce13961dd7810851142d8281ca73764f7e4b4320e36e9a127db98b267c8",
+   "tier": "primary",
+   "publisher": "UN Comtrade",
+   "period": "2024-06-01",
+   "published": null,
+   "locator": "30024100/202406/M",
+   "extractor": "6.2B",
+   "storage": "metadata",
+   "verified": "历史查询返回，不能替代可用月份目录",
+   "status": "可访问"
+  },
+  {
+   "url": "https://www.nhc.gov.cn/zwgkzt/yuebao1/list.shtml",
+   "http": 412,
+   "retrieved": "2026-12-12T16:17:19.109453+00:00",
+   "sha256": null,
+   "tier": "official_backup",
+   "publisher": "国家卫健委",
+   "period": null,
+   "published": null,
+   "locator": "目录",
+   "extractor": "6.2B",
+   "storage": "metadata",
+   "status": "访问失败"
+  },
+  {
+   "url": "https://www.nhc.gov.cn/mohwsbwstjxxzx/tjzxtjsj/tjsj_list.shtml",
+   "http": 412,
+   "retrieved": "2026-12-12T16:18:18.003538+00:00",
+   "sha256": null,
+   "tier": "official_backup",
+   "publisher": "国家卫健委",
+   "period": null,
+   "published": null,
+   "locator": "目录",
+   "extractor": "6.2B",
+   "storage": "metadata",
+   "status": "访问失败"
+  },
+  {
+   "url": "https://www.nhc.gov.cn/mohwsbwstjxxzx/s7967/new_list.shtml",
+   "http": 412,
+   "retrieved": "2026-12-12T16:18:18.003436+00:00",
+   "sha256": null,
+   "tier": "official_backup",
+   "publisher": "国家卫健委",
+   "period": null,
+   "published": null,
+   "locator": "目录",
+   "extractor": "6.2B",
+   "storage": "metadata",
+   "status": "访问失败"
+  },
+  {
+   "url": "https://www.chyyyygl.com/jingpinwenzhang/10247.html",
+   "http": 200,
+   "retrieved": "2026-12-12T16:18:18.003040+00:00",
+   "sha256": "ce3adc3fb1544eab2b308fb3eac9d9c19dff273d69f3a0f00916bbc8825669d1",
+   "tier": "reprint",
+   "publisher": "医院运营管理网",
+   "period": null,
+   "published": null,
+   "locator": "目录",
+   "extractor": "6.2B",
+   "storage": "metadata",
+   "status": "失效"
+  }
+ ]
+}

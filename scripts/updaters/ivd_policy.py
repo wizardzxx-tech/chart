@@ -79,7 +79,10 @@ def national(spec, http, start, end):
         discovered, checks, warnings, queued = {}, [], [], []
         issues = []
         try:
+            valid=[]
             for index in dict.fromkeys(urls[1:] + urls[:1]):
+                if index==urls[0] and valid:
+                    continue
                 try:
                     raw = client.get(index)
                     visible = BeautifulSoup(raw, 'html.parser')
@@ -89,14 +92,16 @@ def national(spec, http, start, end):
                         if start <= row['published'] <= end:
                             discovered[row['url']] = row
                     # A fallback homepage cannot prove there were no new policies.
-                    if not discovered and index == urls[0] and len(urls)>1:
+                    if not discovered and index == urls[0]:
                         issues.append('备用首页未检出带日期的匹配公告')
                         continue
-                    checks.append(unit(province, 'provincial policy catalog', end, 'records' if discovered else 'no_new',
-                                       count=len(discovered), detail=index))
-                    break
+                    valid.append(index)
                 except (SourceUnavailable, ValueError) as error:
                     issues.append(str(error))
+            if valid:
+                checks.append(unit(province,'provincial policy catalog',end,'records' if discovered else 'no_new',
+                                   count=len(discovered),detail=' / '.join(valid)))
+                warnings.extend(f'{province} · {issue}' for issue in issues)
             if not checks:
                 reason = '；'.join(issues)
                 warnings.append(f'{province} · {reason}')

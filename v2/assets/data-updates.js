@@ -125,7 +125,9 @@ function renderCenter(root, datasets) {
           const list=node('details'),rows=item.province_coverage;
           const success=rows.filter(r=>['no_new','records'].includes(r.catalog)).length;
           list.append(node('summary',rows.length+' 省级目录 · 读到 '+success+' 个'));
-          for(const p of rows)list.append(link(p.province+' · '+({records:'检出公告',no_new:'未检出新增',failed:'访问或解析失败'}[p.catalog]||'未检查')+' · '+p.policy,p.urls[1]||p.urls[0]));
+          const coverage=item.policy_summary;
+          if(coverage)info.append(node('span',`发现 ${coverage.discovered}/31（含草案） · 入库 ${coverage.stored}/31 · 正式 ${coverage.official}/31 · 原表复验 ${coverage.verified}/31`,'update-sub'));
+          for(const p of rows)list.append(link(p.province+' · '+({records:'检出公告',no_new:'未检出新增',failed:'访问或解析失败'}[p.catalog]||'未检查')+' · '+p.policy,p.document||p.urls[1]||p.urls[0]));
           info.append(list);
         }
         if(item.trade_coverage){

@@ -40,12 +40,16 @@ def build(destination):
         if item['dataset_id'] == 'financials.standard' and finance and finance > (item.get('last_success') or ''):
             item.update(last_success=finance, chart_applied_at=finance)
     from research.disclosure_checks import reconcile_documents
+    from research.evidence import policy_review
+    policy_review(ROOT,tasks,state['generated_at'])
     from research.governance import review
     review(ROOT,tasks,state['generated_at'])
     reconcile_documents(ROOT,state['datasets'],tasks,state['generated_at'])
     reconcile(state["datasets"], tasks)
     from build.reliability import apply
     apply(destination, ROOT, state)
+    from research.evidence import publish
+    publish(ROOT,destination,state)
     (destination / "v2/update-center/status.json").write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n")
     batches = revision_batches(ROOT, tasks)
     summary = [{**{k: v for k, v in batch.items() if k != "tasks"}, "open_tasks": len(batch["tasks"]),
