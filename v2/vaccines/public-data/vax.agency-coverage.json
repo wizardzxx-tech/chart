@@ -1,10 +1,10 @@
 {
   "dataset_id": "vax.agency-coverage",
-  "updated_at": "2026-12-11T10:08:04+00:00",
+  "updated_at": "2026-12-12T12:23:11+00:00",
   "source_files": [
     {
       "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
-      "sha256": "0647b4b1c2d9abad614f62d583001067e58c2165c97dceac0818bd0e6faaf5b5",
+      "sha256": "53c4978f6237d7ea3b931a02bc05ac21bce8c01399869deeaa92d430f6ed2cdd",
       "bytes": 67734
     },
     {
@@ -19,8 +19,8 @@
     },
     {
       "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=4028813a1d225be5011d2265474b0004",
-      "sha256": "e852bada6da0f0464251be3e86da2d9bc8d5c6067494e2a6ef92a4fa3111a18f",
-      "bytes": 257041
+      "sha256": "0cedc6b0ed36a807e027981ced3088db1f16b1b81921f8143016c36a6060306c",
+      "bytes": 257530
     },
     {
       "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGsByJG&parameter1=4028813a1d225be5011d226a9159001c",
@@ -126,6 +126,11 @@
       "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=4028813a1d225be5011d2265474b0004&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258823%25E6%2597%25A5%25E8%2587%25B311%25E6%259C%258829%25E6%2597%25A5",
       "sha256": "a9cdae57c16fb82a9d7be31aac557cb044a9a8a91b66f9b43f4695517f9ebe3d",
       "bytes": 24939
+    },
+    {
+      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=4028813a1d225be5011d2265474b0004&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258829%25E6%2597%25A5%25E8%2587%25B312%25E6%259C%258806%25E6%2597%25A5",
+      "sha256": "fad58db18f4bbc610aaad3404e77659e3167e6b64f34f483eec71ef09a68c47d",
+      "bytes": 37183
     },
     {
       "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=4028813a1d225be5011d226a9159001c&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258823%25E6%2597%25A5%25E8%2587%25B32026%25E5%25B9%25B411%25E6%259C%258829%25E6%2597%25A5",
@@ -2632,7 +2637,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -2691,7 +2696,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -2751,7 +2756,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -2806,7 +2811,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -2872,7 +2877,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -2930,7 +2935,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -2985,7 +2990,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -3040,7 +3045,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -3094,7 +3099,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -3152,7 +3157,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -3210,7 +3215,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -3265,7 +3270,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -3325,7 +3330,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -3385,7 +3390,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -3404,7 +3409,7 @@
         "blood"
       ],
       "authorized_scope": null,
-      "registry_latest": "2026-11-29",
+      "registry_latest": "2026-12-06",
       "status": "records",
       "reports": [
         {
@@ -3417,17 +3422,28 @@
           ],
           "certificate_count": 22,
           "sha256": "a9cdae57c16fb82a9d7be31aac557cb044a9a8a91b66f9b43f4695517f9ebe3d"
+        },
+        {
+          "start": "2026-11-29",
+          "end": "2026-12-06",
+          "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=4028813a1d225be5011d2265474b0004&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258829%25E6%2597%25A5%25E8%2587%25B312%25E6%259C%258806%25E6%2597%25A5",
+          "published": "2026-12-11",
+          "publication_dates": [
+            "2026-12-11"
+          ],
+          "certificate_count": 36,
+          "sha256": "fad58db18f4bbc610aaad3404e77659e3167e6b64f34f483eec71ef09a68c47d"
         }
       ],
       "missing_fields": {
-        "issued": 22,
-        "manufacturer": 22
+        "issued": 58,
+        "manufacturer": 58
       },
       "uncovered_days": [],
       "open_publication_days": [],
       "unassigned": {
         "vax": 0,
-        "blood": 0
+        "blood": 36
       },
       "verified_week_counts": {
         "blood": 22
@@ -3443,7 +3459,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -3503,7 +3519,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -3565,7 +3581,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -3623,7 +3639,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -3687,7 +3703,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -3752,7 +3768,7 @@
         },
         "blood": {
           "required_agencies": 20,
-          "verified_agencies": 11,
+          "verified_agencies": 10,
           "complete": false,
           "batches": null
         }
@@ -3801,12 +3817,12 @@
         "vax": 72,
         "blood": 7
       },
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -3859,12 +3875,12 @@
       "verified_week_counts": {
         "blood": 4
       },
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -3922,12 +3938,12 @@
       "verified_week_counts": {
         "blood": 13
       },
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -3977,12 +3993,12 @@
         "blood": 0
       },
       "verified_week_counts": {},
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4032,12 +4048,12 @@
         "blood": 0
       },
       "verified_week_counts": {},
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4087,12 +4103,12 @@
         "blood": 0
       },
       "verified_week_counts": {},
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4145,12 +4161,12 @@
       "verified_week_counts": {
         "vax": 2
       },
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4200,12 +4216,12 @@
         "blood": 0
       },
       "verified_week_counts": {},
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4260,12 +4276,12 @@
         "blood": 0
       },
       "verified_week_counts": {},
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4318,12 +4334,12 @@
       "verified_week_counts": {
         "blood": 4
       },
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4373,12 +4389,12 @@
         "blood": 0
       },
       "verified_week_counts": {},
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4428,12 +4444,12 @@
         "blood": 0
       },
       "verified_week_counts": {},
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4493,12 +4509,12 @@
         "blood": 2
       },
       "verified_week_counts": {},
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4551,12 +4567,12 @@
       "verified_week_counts": {
         "blood": 13
       },
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4579,39 +4595,38 @@
       "authorization_source": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfJgtz",
       "scope_observed": [],
       "authorized_scope": null,
-      "registry_latest": "2026-11-29",
-      "status": "uncovered",
-      "reports": [],
-      "missing_fields": {},
-      "uncovered_days": [
-        "2026-11-30",
-        "2026-12-01",
-        "2026-12-02",
-        "2026-12-03",
-        "2026-12-04",
-        "2026-12-05",
-        "2026-12-06"
+      "registry_latest": "2026-12-06",
+      "status": "records",
+      "reports": [
+        {
+          "start": "2026-11-29",
+          "end": "2026-12-06",
+          "source": "https://bio.nidc.org.cn/pqf/search.do?formAction=listGsxq&parameter1=4028813a1d225be5011d2265474b0004&parameter2=%25E7%25AD%25BE%25E5%258F%2591%25E6%2597%25A5%25E6%259C%259F%25EF%25BC%259A2026%25E5%25B9%25B411%25E6%259C%258829%25E6%2597%25A5%25E8%2587%25B312%25E6%259C%258806%25E6%2597%25A5",
+          "published": "2026-12-11",
+          "publication_dates": [
+            "2026-12-11"
+          ],
+          "certificate_count": 36,
+          "sha256": "fad58db18f4bbc610aaad3404e77659e3167e6b64f34f483eec71ef09a68c47d"
+        }
       ],
-      "open_publication_days": [
-        "2026-11-30",
-        "2026-12-01",
-        "2026-12-02",
-        "2026-12-03",
-        "2026-12-04",
-        "2026-12-05",
-        "2026-12-06"
-      ],
+      "missing_fields": {
+        "issued": 36,
+        "manufacturer": 36
+      },
+      "uncovered_days": [],
+      "open_publication_days": [],
       "unassigned": {
         "vax": 0,
-        "blood": 0
+        "blood": 36
       },
       "verified_week_counts": {},
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4673,12 +4688,12 @@
       "verified_week_counts": {
         "blood": 20
       },
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4739,12 +4754,12 @@
       "verified_week_counts": {
         "blood": 4
       },
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4797,12 +4812,12 @@
       "verified_week_counts": {
         "blood": 20
       },
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4855,12 +4870,12 @@
       "verified_week_counts": {
         "vax": 1
       },
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
@@ -4913,12 +4928,12 @@
         "blood": 88
       },
       "verified_week_counts": {},
-      "verified_agencies": 10,
+      "verified_agencies": 11,
       "registered_agencies": 20,
       "national": {
         "vax": {
           "required_agencies": 20,
-          "verified_agencies": 8,
+          "verified_agencies": 9,
           "complete": false,
           "batches": null
         },
