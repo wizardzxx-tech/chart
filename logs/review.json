@@ -24770,6 +24770,40 @@
         "after": "9cf7b074f5635588097018037e9f302428c18cd85d29c0594a2e562b67e47c37",
         "impact": "none"
       }
+    },
+    "42a1208485dd2c7b9b486c1d": {
+      "dataset_id": "ivd.policy-provinces",
+      "topic": "ivd-icl",
+      "first_seen": "2026-12-12T16:26:41+00:00",
+      "status": "open",
+      "title": "湖南 · 关于规范检验类医疗服务价格项目的公示",
+      "url": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/t20261210_34123172.html",
+      "period": "2026-12-10",
+      "published": "2026-12-10",
+      "dataset_checksum": "19a1a987b38ef2890c986d44e094ab636a186c590765cece728cca26ca03f3f7",
+      "attachments": [
+        {
+          "url": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/34123172/files/3bcef5d5c84247b2a572e3f22e22e49a.xlsx",
+          "sha256": "c685d9b1676c8aa1fc8718131bea55a2fc7b6582620b6dc5589fe292e0e47b7b"
+        },
+        {
+          "url": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/34123172/files/98b5399f23814f5f9d26c4cd65a6cc06.xls",
+          "sha256": "80d56afe42929d7a7cfbb6b075ec8e9d2a1164f9b8c47dfef57301bfbae7c040"
+        },
+        {
+          "url": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/34123172/files/b22b18b171204c1da7d96bc3aaa44756.xlsx",
+          "sha256": "b153f7d77218a2c2fd5dc958bb7c264b9eb1ca4004f4c902d3d8c17532350f52"
+        },
+        {
+          "url": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/34123172/files/f32aff269d134735b629601f5fa1b18e.xlsx",
+          "sha256": "def22ec883331b138b82a97e3cd4571bc0d4740faceda9db05d5be3b649f0cd3"
+        }
+      ],
+      "revision": false,
+      "indicators": "公示稿，待核价格基准、层级、映射和正式文件",
+      "priority": "P1",
+      "classification": "document",
+      "blocker_reason": "待核原件、披露期及提取字段"
     }
   }
 }
