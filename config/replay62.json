@@ -1,0 +1,2150 @@
+{
+ "BLA761034": {
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA761034%22&limit=1",
+  "at": "2026-12-12T15:02:59.470384+00:00",
+  "sha256": "2b9b18725d78f45b1906a286878c2fbd24a895d16f3a97302b47ea89c0fb0d95",
+  "application_hash": "060e4583e27881c8159315b91984ba1e7501e7fd97eacdc16382adfb7e0f4d5f",
+  "tasks": [
+   "0d8ce4bb9634293a7fa33c12",
+   "11fb9d245eaaa47417205064",
+   "194c3da155e37c2a5c4a3d9b",
+   "197ccce1be9ad25446ee87ba",
+   "2539ce3b3f0f978e7ff965cc",
+   "2bc3b2d11add209c21efec2b",
+   "3655f74e57b4dc244bca5a00",
+   "42e547883d79e725bbf014f4",
+   "433cd87d8054d6d82cd8550e",
+   "54b5ae84a77b329640cf0ab4",
+   "60e005ebcde05b8832e62cb9",
+   "66435e81dff1aae08d4a7518",
+   "6b03d88df6440b25d281d067",
+   "6d09406e16674ce5a51dce8c",
+   "7049a8cc1fb61eb0d791a208",
+   "8231ae7297dbe66221fac08b",
+   "84ca90b222f7beb75c3e36ea",
+   "875f9f848198b4ecb829df02",
+   "899018d018325339a52ff634",
+   "899404e0553bea3d63a2da52",
+   "8c79ac4b83b03656a65104ab",
+   "96ee6fcfa641b05f06543170",
+   "9839f3ba7e21f2f645a6a81b",
+   "a36572e087af8d434fada332",
+   "a7beeb3361554eaadd858ff6",
+   "a8b3aa04235c95e5a860b9ea",
+   "ab059ae11ec26190e3f5c4e6",
+   "abc9b61fc73d8394edd72927",
+   "ac31bf689bd66c2280166f0d",
+   "b72a1c19a9b9c1c19a8050be",
+   "b94e8626d8aed8b9cf8b4fbe",
+   "bc649a1f444c049fc2445313",
+   "be372b2769ce5cbb586b5be3",
+   "cb2f313637953212ec51d91d",
+   "cc74645afdbae15b02d94bbc",
+   "ce9d789a091d4fe39bf9adbb",
+   "d58999b7c9f125f2f306dd26",
+   "e10e5c8deb1ed34fa5d54234",
+   "e751a08e70fa483c2518d62b",
+   "ea5d7d112ac67eadceb97340",
+   "ee1f7bbc11f84dfaf7c433a9",
+   "f0bed2f2c405c8a105e69e25"
+  ],
+  "labels": {
+   "BLA761034/SUPPL/13": [
+    [
+     "58587",
+     "20190507",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761034s013lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/58": [
+    [
+     "83649",
+     "20251003",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761034s058lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/11": [
+    [
+     "54720",
+     "20180628",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/761034s011lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/62": [
+    [
+     "85940",
+     "20260518",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761034s062lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/8": [
+    [
+     "54667",
+     "20180621",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/761034s008lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/38": [
+    [
+     "66273",
+     "20210218",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761034s033s034s035s036s037s038lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/44": [
+    [
+     "68959",
+     "20211012",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761034s044lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/36": [
+    [
+     "66271",
+     "20210218",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761034s033s034s035s036s037s038lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/50": [
+    [
+     "72785",
+     "20221205",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761034s050lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/28": [
+    [
+     "64150",
+     "20200730",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761034s028lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/42": [
+    [
+     "69075",
+     "20211022",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761034Orig1s042lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/34": [
+    [
+     "66269",
+     "20210218",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761034s033s034s035s036s037s038lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/18": [
+    [
+     "57936",
+     "20190308",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761034s018lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/32": [
+    [
+     "65727",
+     "20201223",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761034s031s032lbl.pdf"
+    ]
+   ],
+   "BLA761034/ORIG/1": [
+    [
+     "40639",
+     "20160518",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2016/761034Orig1s000lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/14": [
+    [
+     "58585",
+     "20190507",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761034s014lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/20": [
+    [
+     "65219",
+     "20201113",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761034s020lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/59": [
+    [
+     "84190",
+     "20251118",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761034s059lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/12": [
+    [
+     "54739",
+     "20180702",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/761034s012lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/65": [
+    [
+     "87424",
+     "20261013",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761034s065lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/57": [
+    [
+     "83144",
+     "20250820",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761034s057lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/10": [
+    [
+     "54614",
+     "20180620",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/761034s010lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/49": [
+    [
+     "74251",
+     "20230515",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761034s049s051lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/9": [
+    [
+     "56640",
+     "20181206",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/761034s009lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/47": [
+    [
+     "72856",
+     "20221212",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761034s047lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/61": [
+    [
+     "85973",
+     "20260519",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761034s061lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/53": [
+    [
+     "78255",
+     "20240425",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761034s053lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/5": [
+    [
+     "52965",
+     "20180314",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/761034s005lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/37": [
+    [
+     "66272",
+     "20210218",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761034s033s034s035s036s037s038lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/51": [
+    [
+     "74252",
+     "20230515",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761034s049s051lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/29": [
+    [
+     "64814",
+     "20201002",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761034s029lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/3": [
+    [
+     "54008",
+     "20180503",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/761034s003lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/43": [
+    [
+     "69965",
+     "20220125",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761034s043lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/35": [
+    [
+     "66270",
+     "20210218",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761034s033s034s035s036s037s038lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/1": [
+    [
+     "48094",
+     "20170424",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/761034s001lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/27": [
+    [
+     "63085",
+     "20200518",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761034s027lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/41": [
+    [
+     "67076",
+     "20210416",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761034s041lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/19": [
+    [
+     "58028",
+     "20190319",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761034s019lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/33": [
+    [
+     "66268",
+     "20210218",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761034s033s034s035s036s037s038lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/25": [
+    [
+     "63352",
+     "20200529",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761034s025lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/31": [
+    [
+     "65724",
+     "20201223",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761034s031s032lbl.pdf"
+    ]
+   ],
+   "BLA761034/SUPPL/21": [
+    [
+     "61140",
+     "20191203",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761034s021lbl.pdf"
+    ]
+   ]
+  }
+ },
+ "BLA761055": {
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA761055%22&limit=1",
+  "at": "2026-12-12T15:03:03.333504+00:00",
+  "sha256": "be853e48c9c3d67817e1b70d87beef5c098a6579fbcce19ddf10e28f82776926",
+  "application_hash": "c5a5ef9a43f5312f4819b1a06776049c878672de4809034bba2e0440bd6af19c",
+  "tasks": [
+   "0634fc44359083c448f8582f",
+   "0725e29a0657d53569795f52",
+   "09cae0337215938285eda189",
+   "0ead502700762c525ae3f7c6",
+   "1338b7142361e7b91b6971db",
+   "137925cb4a5843ccb5dc2618",
+   "1a7adaac8639f167ab440fa5",
+   "1c412e6f558af86cada41e64",
+   "24c173e74b7d5c5b340cbd08",
+   "2934e08f6fa7b92e8c052c6c",
+   "2d7591f08f90af6d4657369b",
+   "30335c44c945885f37871ee4",
+   "4ed85d7d28a8d8c40a8772df",
+   "5821b28e301b50bd597be554",
+   "59f4ff196da52b8325418998",
+   "5abe3f12f8c281a0a51ab0e6",
+   "62ed1f004ba60261d7fa01f8",
+   "6fc9c1093fd2943cd5b905aa",
+   "7d5e5b4123b58f852d4efc11",
+   "8f9f2f7fd8fc3e516182443b",
+   "948c2c1e1c790ddcefbf4012",
+   "9a784a63a0d7079d4dedcf3a",
+   "9d65b180b1eb8eaeb23e636b",
+   "b092ea38c5e4b3c784117e03",
+   "b6840fd0dbc6af25cc87f621",
+   "cbbac94dc8a4f434f62332f9",
+   "cd5b5ab30bce4aeaa40f986a",
+   "d0e1fd1ae1dbea1abf78b740",
+   "d2345e76a07328ea45a4d306",
+   "d2786cf736e13528c340154d",
+   "da8c6fa45fa0d100f344b620",
+   "e25f37e2afaff093bd5173d4",
+   "e39fd7352c7926f255ab7ca1"
+  ],
+  "labels": {
+   "BLA761055/ORIG/1": [
+    [
+     "47774",
+     "20170330",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/761055lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/51": [
+    [
+     "81962",
+     "20250424",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761055s051lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/35": [
+    [
+     "68848",
+     "20211001",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761055s035lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/27": [
+    [
+     "69774",
+     "20211227",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761055s021s027s033lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/33": [
+    [
+     "69773",
+     "20211227",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761055s021s027s033lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/17": [
+    [
+     "63670",
+     "20200623",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761055s015s017lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/31": [
+    [
+     "69110",
+     "20211025",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761055s031lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/76": [
+    [
+     "87125",
+     "20260902",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761055Orig1s076lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/15": [
+    [
+     "63671",
+     "20200623",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761055s015s017lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/82": [
+    [
+     "85728",
+     "20260421",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761055s082lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/21": [
+    [
+     "69775",
+     "20211227",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761055s021s027s033lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/74": [
+    [
+     "85740",
+     "20260424",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761055s074lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/66": [
+    [
+     "79596",
+     "20240916",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761055s066lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/72": [
+    [
+     "81963",
+     "20250424",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761055s072lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/64": [
+    [
+     "79762",
+     "20240930",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761055s064lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/70": [
+    [
+     "82615",
+     "20250620",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761055s070lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/54": [
+    [
+     "75657",
+     "20231003",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761055s054lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/46": [
+    [
+     "72424",
+     "20221019",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761055s046lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/44": [
+    [
+     "72178",
+     "20220929",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761055s044lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/50": [
+    [
+     "74776",
+     "20230719",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761055s050lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/42": [
+    [
+     "71257",
+     "20220608",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761055s042lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/7": [
+    [
+     "56046",
+     "20181022",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/761055s007lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/40": [
+    [
+     "71128",
+     "20220523",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761055s040lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/5": [
+    [
+     "51028",
+     "20180111",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/761055s005lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/16": [
+    [
+     "67824",
+     "20210615",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761055s016lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/3": [
+    [
+     "53650",
+     "20180411",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/761055s003lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/75": [
+    [
+     "85139",
+     "20260224",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761055s075lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/14": [
+    [
+     "59189",
+     "20190627",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761055s014lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/20": [
+    [
+     "63308",
+     "20200527",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761055s020lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/59": [
+    [
+     "78134",
+     "20240415",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761055s059lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/12": [
+    [
+     "57951",
+     "20190311",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761055s012lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/57": [
+    [
+     "77306",
+     "20240126",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761055s057lbl.pdf"
+    ]
+   ],
+   "BLA761055/SUPPL/55": [
+    [
+     "77214",
+     "20240116",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761055s055lbl.pdf"
+    ]
+   ]
+  }
+ },
+ "BLA761069": {
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA761069%22&limit=1",
+  "at": "2026-12-12T15:03:07.408577+00:00",
+  "sha256": "2ff860184b91ce95860c739e9d47d2a06c456b63854d373781db84d9ed29d535",
+  "application_hash": "e3218cf3541a44d78fc6506fcc2da7c2dbf12c04fbdedf09ee2907f2aa853411",
+  "tasks": [
+   "03696ffe5067b35acd8d71a7",
+   "048d52533cf4232270e3b84b",
+   "10404ea9a017bc265ecf66c3",
+   "1e17deccf660d06cb0d9fa10",
+   "1e7a16d8271499be02e13520",
+   "3817d9d3410ad0450a416206",
+   "407713119e3405107101febd",
+   "461aa1f621a613ed2a00ec8f",
+   "4918d4c8c7311d067f1df487",
+   "4a9783153e24b7ca2bb8bdda",
+   "5fd5b45933abf2d433f00134",
+   "646b057e7326216423284f15",
+   "653a8ba1f89aac0d2a268c86",
+   "6750620b543adfbc461e9905",
+   "689a281fbd07cd28168f17e3",
+   "68b39b7c8c52fd8eab403b5d",
+   "764631a9bb9821e236b72952",
+   "8e2b65111bed7ebbc33b70db",
+   "93e9e12f1d8664c74e34935e",
+   "9e8f24a070f9df1ef01f6d81",
+   "a929ee2df0a2bd1e769cfbe0",
+   "b9bbc093cfe9430584990cba",
+   "c05d4f0c5bf83ba4882d1768",
+   "e88a628885ede770973f932d",
+   "ebc521aaa1b017784ed86a73",
+   "ee1bc4479a05e700fd8de23c",
+   "f219dd20e417c0b97dc7921b",
+   "f39a364eea80d58fa3eae77c",
+   "f94bff00d4741973b6b67208"
+  ],
+  "labels": {
+   "BLA761069/SUPPL/23": [
+    [
+     "65270",
+     "20201119",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761069s023s024s025lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/13": [
+    [
+     "59388",
+     "20190722",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761069s013lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/48": [
+    [
+     "78252",
+     "20240425",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761069s048lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/60": [
+    [
+     "87109",
+     "20260901",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761069s060lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/52": [
+    [
+     "84340",
+     "20251128",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761069s052lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/44": [
+    [
+     "77183",
+     "20240104",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761069s044lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/36": [
+    [
+     "72470",
+     "20221026",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761069s036lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/50": [
+    [
+     "81778",
+     "20250331",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761069s050lbl.pdf"
+    ]
+   ],
+   "BLA761069/ORIG/1": [
+    [
+     "48172",
+     "20170501",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2017/761069s000lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/28": [
+    [
+     "68123",
+     "20210719",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761069s028lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/42": [
+    [
+     "74551",
+     "20230620",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761069s042lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/18": [
+    [
+     "62355",
+     "20200330",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761069s018lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/32": [
+    [
+     "71050",
+     "20220512",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761069s032lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/24": [
+    [
+     "65271",
+     "20201119",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761069s023s024s025lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/16": [
+    [
+     "72621",
+     "20221116",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761069Orig1s016lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/20": [
+    [
+     "63451",
+     "20200608",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761069s020lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/59": [
+    [
+     "87812",
+     "20261124",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761069s059lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/12": [
+    [
+     "65210",
+     "20201113",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761069s012lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/49": [
+    [
+     "80508",
+     "20241205",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761069s049lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/47": [
+    [
+     "79228",
+     "20240729",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761069s047lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/53": [
+    [
+     "86084",
+     "20260601",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761069s053lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/45": [
+    [
+     "78805",
+     "20240614",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761069s045lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/2": [
+    [
+     "52668",
+     "20180216",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/761069s002lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/51": [
+    [
+     "81396",
+     "20250303",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761069s051lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/29": [
+    [
+     "66354",
+     "20210224",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761069s029lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/43": [
+    [
+     "79437",
+     "20240820",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761069s043lbledt.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/35": [
+    [
+     "72012",
+     "20220902",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761069s035lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/33": [
+    [
+     "72604",
+     "20221110",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761069s033lbl.pdf"
+    ]
+   ],
+   "BLA761069/SUPPL/25": [
+    [
+     "65272",
+     "20201119",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761069s023s024s025lbl.pdf"
+    ]
+   ]
+  }
+ },
+ "BLA761105": {
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA761105%22&limit=1",
+  "at": "2026-12-12T15:03:10.009324+00:00",
+  "sha256": "3e617fb73269c8407be74d725514dd5b33e24cba1e8779dc8b7b25c33c59033e",
+  "application_hash": "c77c523c39d38b69ec796977567af315b8e6d07790a5badaf200332c1d07a981",
+  "tasks": [
+   "0719de8b29c68a1152b8c79e",
+   "24e7a8a4ca15a10c4898b9ed",
+   "2a57068c2f37db6ebe4643a7",
+   "4225fd0f3d92e93ae5570679",
+   "58f6532fdbecdee88119ffe9",
+   "5ddbb9b094580a6c7c04efb5",
+   "5fbac92c6730923f44bf316b",
+   "66e1897dba42bf6f8d127674",
+   "77fe171fa974e2e9c93f992d",
+   "9313e6c7313704e53636d1e7",
+   "9ff2c8d843719a135698ac09",
+   "ae82e68316c8aa99b0a66d23",
+   "c09f4505c4b1cf09b6485e76",
+   "c343997b8f767323bce9c44f",
+   "cdc9494a7553cd8498443836",
+   "d1c37c2805bc600f3f05e9a7",
+   "fc360ab93f6dd6076bc883a6"
+  ],
+  "labels": {
+   "BLA761105/SUPPL/9": [
+    [
+     "67197",
+     "20210428",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761105s009s010lbl.pdf"
+    ]
+   ],
+   "BLA761105/SUPPL/5": [
+    [
+     "62222",
+     "20200323",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/761105s005lbl.pdf"
+    ]
+   ],
+   "BLA761105/SUPPL/38": [],
+   "BLA761105/SUPPL/44": [
+    [
+     "86281",
+     "20260617",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761105s044lbl.pdf"
+    ]
+   ],
+   "BLA761105/ORIG/1": [
+    [
+     "58369",
+     "20190423",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/761105s000lbl.pdf"
+    ]
+   ],
+   "BLA761105/SUPPL/42": [
+    [
+     "85343",
+     "20260312",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761105s042lbl.pdf"
+    ]
+   ],
+   "BLA761105/SUPPL/18": [
+    [
+     "72155",
+     "20220927",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761105s018lbl.pdf"
+    ]
+   ],
+   "BLA761105/SUPPL/32": [
+    [
+     "77182",
+     "20240104",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761105s032lbl.pdf"
+    ]
+   ],
+   "BLA761105/SUPPL/16": [
+    [
+     "71356",
+     "20220621",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761105s016lbl.pdf"
+    ]
+   ],
+   "BLA761105/SUPPL/14": [
+    [
+     "69969",
+     "20220125",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761105s014lbl.pdf"
+    ]
+   ],
+   "BLA761105/SUPPL/10": [
+    [
+     "67196",
+     "20210428",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761105s009s010lbl.pdf"
+    ]
+   ],
+   "BLA761105/SUPPL/47": [
+    [
+     "85490",
+     "20260324",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761105s047lbl.pdf"
+    ]
+   ],
+   "BLA761105/SUPPL/39": [
+    [
+     "83294",
+     "20250905",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761105s039,761262s011lbl.pdf"
+    ]
+   ],
+   "BLA761105/SUPPL/53": [
+    [
+     "87569",
+     "20261027",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761105s053lbl.pdf"
+    ]
+   ],
+   "BLA761105/SUPPL/45": [
+    [
+     "86467",
+     "20260706",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761105s045lbl.pdf"
+    ]
+   ],
+   "BLA761105/SUPPL/29": [
+    [
+     "78856",
+     "20240620",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761105s029,761262s007lbl.pdf"
+    ]
+   ],
+   "BLA761105/SUPPL/27": [
+    [
+     "77729",
+     "20240306",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761105s027,761262s008lbl.pdf"
+    ]
+   ]
+  }
+ },
+ "BLA761262": {
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA761262%22&limit=1",
+  "at": "2026-12-12T15:03:13.222551+00:00",
+  "sha256": "9a566715635c16217db1223b0551f02e01e18b8ef311760bdeb2f58605364e24",
+  "application_hash": "d266f71b6e485bdd4883e512bcc9d036e7d391a6c59e51179153e08ef5dbc88e",
+  "tasks": [
+   "1d7a66d6cf5a1103f7caff0f",
+   "46c73262c7d4708cadf0df9e",
+   "5575c216d1ed197978fa3b78",
+   "801f030fb40c1da3c2aaad29",
+   "8f5ddb6406ffcab17f9e1375",
+   "96a56f4bdf483ba863b77438",
+   "ac3c440f9a8dc7181ece96fb",
+   "c850600ffa823d2952cf4735",
+   "ce4ffd4084780199d221ba55",
+   "d6f8be16c04b3b286f179710",
+   "de7fef2114077a5758bc05eb",
+   "eb84f376b2d8f95131dd3b5e"
+  ],
+  "labels": {
+   "BLA761262/SUPPL/1": [
+    [
+     "72157",
+     "20220927",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761262s001lbl.pdf"
+    ]
+   ],
+   "BLA761262/SUPPL/14": [
+    [
+     "85344",
+     "20260312",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761262s014lbl.pdf"
+    ]
+   ],
+   "BLA761262/SUPPL/10": [],
+   "BLA761262/ORIG/1": [
+    [
+     "72744",
+     "20221128",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/761262s000lblUpdated.pdf"
+    ]
+   ],
+   "BLA761262/SUPPL/8": [
+    [
+     "77730",
+     "20240306",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761105s027,761262s008lbl.pdf"
+    ]
+   ],
+   "BLA761262/SUPPL/19": [
+    [
+     "87654",
+     "20261106",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761105s053;761262s019lbl.pdf"
+    ]
+   ],
+   "BLA761262/SUPPL/17": [
+    [
+     "85491",
+     "20260324",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761262s017lbl.pdf"
+    ]
+   ],
+   "BLA761262/SUPPL/15": [
+    [
+     "86282",
+     "20260617",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761262s015lbl.pdf"
+    ]
+   ],
+   "BLA761262/SUPPL/11": [
+    [
+     "83296",
+     "20250905",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761105s039,761262s011lbl.pdf"
+    ]
+   ],
+   "BLA761262/SUPPL/7": [
+    [
+     "78858",
+     "20240620",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761105s029,761262s007lbl.pdf"
+    ]
+   ],
+   "BLA761262/SUPPL/5": [
+    [
+     "77181",
+     "20240104",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761262s005lbl.pdf"
+    ]
+   ],
+   "BLA761262/SUPPL/16": [
+    [
+     "86469",
+     "20260706",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761262s016lbl.pdf"
+    ]
+   ]
+  }
+ },
+ "BLA761381": {
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA761381%22&limit=1",
+  "at": "2026-12-12T15:03:17.730369+00:00",
+  "sha256": "1cd1e2055394d25dec3ff227e42b71ccdfe8d25b6ed683448b987f827bb6fb14",
+  "application_hash": "50a987f2d422fa547dddddcf71afc3a807494f3207398b8221cd8edffdaf2a30",
+  "tasks": [
+   "084c3adb665278605c607e20",
+   "1617e2eca22aab9303d18452",
+   "7d4bee7457834b574caadc70",
+   "9b4be13371e0dcddb268b032",
+   "cd9f45892b860dcc39005adf",
+   "f1a36b90704d70df07129d47"
+  ],
+  "labels": {
+   "BLA761381/SUPPL/8": [
+    [
+     "82399",
+     "20250602",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761381s008lbl.pdf"
+    ]
+   ],
+   "BLA761381/ORIG/1": [
+    [
+     "80780",
+     "20250613",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761381Orig1s000correctedlbl.pdf"
+    ]
+   ],
+   "BLA761381/SUPPL/2": [
+    [
+     "83942",
+     "20251028",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761381s002lbl.pdf"
+    ]
+   ],
+   "BLA761381/SUPPL/5": [
+    [
+     "84312",
+     "20251125",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761381s005lbl.pdf"
+    ]
+   ],
+   "BLA761381/SUPPL/12": [
+    [
+     "85949",
+     "20260518",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761381s012lbl.pdf"
+    ],
+    [
+     "85950",
+     "20260518",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761381s012lbl.pdf"
+    ]
+   ],
+   "BLA761381/SUPPL/1": [
+    [
+     "83941",
+     "20251028",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761381s001lbl.pdf"
+    ]
+   ]
+  }
+ },
+ "BLA761394": {
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22BLA761394%22&limit=1",
+  "at": "2026-12-12T15:03:20.806510+00:00",
+  "sha256": "91e215fdc5c085dc2fecb4afacb932beaa2a6ca47fb4b52b86855fea443ce075",
+  "application_hash": "737ec62e81d1ee8450a414ff2f7ebf447faeca99d840e27b2bd87f5dc770a9b0",
+  "tasks": [
+   "5597c266469918dddd075e0e",
+   "5f161214610cd24c9fc1810a"
+  ],
+  "labels": {
+   "BLA761394/SUPPL/3": [
+    [
+     "86132",
+     "20260602",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761394s003lbl.pdf"
+    ]
+   ],
+   "BLA761394/SUPPL/6": [
+    [
+     "87948",
+     "20261208",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761394s006lbl.pdf"
+    ]
+   ],
+   "BLA761394/ORIG/1": [
+    [
+     "80876",
+     "20250117",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761394s000lbl.pdf"
+    ]
+   ]
+  }
+ },
+ "NDA211675": {
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA211675%22&limit=1",
+  "at": "2026-12-12T15:03:24.294237+00:00",
+  "sha256": "2680b9a4ac2b8dd2eb5214ff878246ec957f87db6502b8b37b2206ff57b511ed",
+  "application_hash": "27f028aaee3db1f06cbe32fdc130f7db9e1596212ee101906467bfaeca790c2c",
+  "tasks": [
+   "0aa7881fc4129fc6637a3cdd",
+   "1103b908ba38aac826581ad4",
+   "1ebf9ec80915b35d6b6cd171",
+   "24bc3d9d03895a73f0f3f5e6",
+   "351bbce271314e55811cb4b1",
+   "642e31ea6053ccca312145a7",
+   "76cdf12cd1ab1ffa2a218921",
+   "7999b84984002d6541e3d6bf",
+   "98e5ee6a4d0e452113c28e5a",
+   "9abf37f1487c65aa69a7de96",
+   "9d5a52be05c6d3fab38804b3",
+   "a524ac405cd2cf45329b3751",
+   "adfa05778464f3a70c2924fe",
+   "c13a7ecdfb5e782779dcde6e",
+   "c5243ac0f944490b98020451",
+   "cc9da29ad621d9dd43fca6fb",
+   "cf6958115f6792777cf31b13",
+   "d3b75c0a56d7a9762a273644",
+   "dc01a1e43e806379475f1423",
+   "ebc6c299512f665edd3b69e8",
+   "f573987cb07a16835daebd52",
+   "fc9fe945ffe49a1c68beed87"
+  ],
+  "labels": {
+   "NDA211675/SUPPL/22": [
+    [
+     "78287",
+     "20240429",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/211675s021s022lbl.pdf"
+    ]
+   ],
+   "NDA211675/ORIG/1": [
+    [
+     "59734",
+     "20190816",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/211675s000lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/12": [
+    [
+     "73982",
+     "20230412",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/211675s012lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/10": [
+    [
+     "72472",
+     "20221026",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/211675s010lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/8": [
+    [
+     "69483",
+     "20211207",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/211675s008lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/37": [
+    [
+     "87922",
+     "20261207",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/211675s037lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/29": [
+    [
+     "83273",
+     "20250903",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211675Orig1s029lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/4": [
+    [
+     "69917",
+     "20220119",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/211675s004lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/27": [
+    [
+     "81749",
+     "20250327",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211675s027,218347s002lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/19": [
+    [
+     "76577",
+     "20231115",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/211675s019lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/2": [
+    [
+     "69569",
+     "20211215",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/211675s002s005lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/25": [
+    [
+     "82036",
+     "20250429",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211675s025lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/17": [
+    [
+     "74625",
+     "20230626",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/211675s017lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/15": [
+    [
+     "74312",
+     "20230518",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/211675s015lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/21": [
+    [
+     "78286",
+     "20240429",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/211675s021s022lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/7": [
+    [
+     "70565",
+     "20220321",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/211675s007lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/5": [
+    [
+     "69568",
+     "20211215",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/211675s002s005lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/28": [
+    [
+     "83745",
+     "20251014",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211675Orig1s028,218347Orig1s005lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/3": [
+    [
+     "70886",
+     "20220502",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/211675s003lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/34": [
+    [
+     "86481",
+     "20260706",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218347Orig1s008,211675Orig1s034lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/1": [
+    [
+     "63884",
+     "20200713",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2020/211675s001lbl.pdf"
+    ]
+   ],
+   "NDA211675/SUPPL/32": [
+    [
+     "87921",
+     "20261207",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/211675s032lbl.pdf"
+    ]
+   ]
+  }
+ },
+ "NDA213051": {
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA213051%22&limit=1",
+  "at": "2026-12-12T15:03:27.635947+00:00",
+  "sha256": "3b65249e625f75cf91857db1786e80dc15414fe126ed078c7d2a307c0f27778d",
+  "application_hash": "15cacab86997ee98ba8a276cc56dd19a63dcaf8ef174b58cb17a56fab6094f2d",
+  "tasks": [
+   "08d1b799dbb7a9e118a138b1",
+   "45ed01f40ffe63bee444ddc0",
+   "51c59e5c4f058913546f58ea",
+   "7697343a87ac59dfead3a893",
+   "91b5e446fb4fe19da5974d15",
+   "95010e1694763aad3014d13a",
+   "ddbc55ecadf6045417502576",
+   "fcb7bdd423620287a3314299"
+  ],
+  "labels": {
+   "NDA213051/SUPPL/29": [
+    [
+     "83832",
+     "20251020",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/213051s024,s028s029lbl.pdf"
+    ]
+   ],
+   "NDA213051/SUPPL/35": [
+    [
+     "87910",
+     "20261207",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/213051s032s035lbl.pdf"
+    ]
+   ],
+   "NDA213051/SUPPL/1": [
+    [
+     "61591",
+     "20200117",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/213182s000,213051s001lbl.pdf"
+    ]
+   ],
+   "NDA213051/SUPPL/23": [
+    [
+     "80140",
+     "20241105",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/213051s023lbl.pdf"
+    ]
+   ],
+   "NDA213051/SUPPL/21": [
+    [
+     "80545",
+     "20250211",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/213051Orig1s020,213051Orig1s021lbl.pdf"
+    ]
+   ],
+   "NDA213051/SUPPL/11": [
+    [
+     "71296",
+     "20220614",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/213051s011lbl.pdf"
+    ]
+   ],
+   "NDA213051/SUPPL/6": [
+    [
+     "67412",
+     "20210505",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/213051s006lbl.pdf"
+    ]
+   ],
+   "NDA213051/SUPPL/28": [
+    [
+     "83830",
+     "20251020",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/213051s024,s028s029lbl.pdf"
+    ]
+   ],
+   "NDA213051/SUPPL/18": [
+    [
+     "77299",
+     "20240125",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/213051s018lbl.pdf"
+    ]
+   ],
+   "NDA213051/SUPPL/32": [
+    [
+     "87911",
+     "20261207",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/213051s032s035lbl.pdf"
+    ]
+   ],
+   "NDA213051/ORIG/1": [
+    [
+     "60077",
+     "20190920",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/213051s000lbl.pdf"
+    ]
+   ],
+   "NDA213051/SUPPL/24": [
+    [
+     "83828",
+     "20251020",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/213051s024,s028s029lbl.pdf"
+    ]
+   ],
+   "NDA213051/SUPPL/30": [
+    [
+     "84949",
+     "20260731",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/213051Orig1s030lbl.pdf"
+    ]
+   ],
+   "NDA213051/SUPPL/20": [
+    [
+     "80546",
+     "20250211",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/213051Orig1s020,213051Orig1s021lbl.pdf"
+    ]
+   ],
+   "NDA213051/SUPPL/12": [
+    [
+     "73157",
+     "20230113",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/213051s012lbl.pdf"
+    ]
+   ]
+  }
+ },
+ "NDA215866": {
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA215866%22&limit=1",
+  "at": "2026-12-12T15:03:30.791095+00:00",
+  "sha256": "2a7019e1b4219c033dd9d8305566f9653db9748fb66b991d88be5f01d0a5417c",
+  "application_hash": "b001d493746a9328c29db1933c03616979771f5a63f0bc9c9810c908f974efde",
+  "tasks": [
+   "0266b62784eb355f6a08de86",
+   "0a2924760302607d470ed01a",
+   "1dc967fd61f5a8548d842918",
+   "244788d51fe748ff0bc5ca92",
+   "6d85a898008331f9b8adceaa",
+   "70e3147994865ee0d4b87f20",
+   "80e55a832be00ac9679ebec7",
+   "8cce4c47b46a8e37beb043d9",
+   "ac4a4c3bdc8eff51ad145032",
+   "c9a6de5dc1f40b1f8322843c"
+  ],
+  "labels": {
+   "NDA215866/SUPPL/15": [
+    [
+     "80137",
+     "20241105",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215866s010s015s022lbl.pdf"
+    ]
+   ],
+   "NDA215866/SUPPL/6": [
+    [
+     "74960",
+     "20230731",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/215866Orig1s002s006lbl.pdf"
+    ]
+   ],
+   "NDA215866/ORIG/1": [
+    [
+     "71068",
+     "20220513",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/215866s000lbl.pdf"
+    ]
+   ],
+   "NDA215866/SUPPL/2": [
+    [
+     "74959",
+     "20230731",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/215866Orig1s002s006lbl.pdf"
+    ]
+   ],
+   "NDA215866/SUPPL/52": [
+    [
+     "87076",
+     "20260901",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866Orig1s052lbl.pdf"
+    ]
+   ],
+   "NDA215866/SUPPL/44": [
+    [
+     "87100",
+     "20260901",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf"
+    ]
+   ],
+   "NDA215866/SUPPL/34": [
+    [
+     "83557",
+     "20250926",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/215866s034lbl.pdf"
+    ]
+   ],
+   "NDA215866/SUPPL/22": [
+    [
+     "80136",
+     "20241105",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215866s010s015s022lbl.pdf"
+    ]
+   ],
+   "NDA215866/SUPPL/9": [
+    [
+     "84797",
+     "20260121",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s009lbl.pdf"
+    ]
+   ],
+   "NDA215866/SUPPL/10": [
+    [
+     "80138",
+     "20241105",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215866s010s015s022lbl.pdf"
+    ]
+   ],
+   "NDA215866/SUPPL/39": [
+    [
+     "84507",
+     "20251223",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/215866s039lbl.pdf"
+    ]
+   ],
+   "NDA215866/SUPPL/45": [
+    [
+     "87101",
+     "20260901",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf"
+    ]
+   ],
+   "NDA215866/SUPPL/41": [
+    [
+     "84721",
+     "20260108",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s041lbl.pdf"
+    ]
+   ],
+   "NDA215866/SUPPL/31": [
+    [
+     "82379",
+     "20250602",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/215866s031lbl.pdf"
+    ]
+   ]
+  }
+ },
+ "NDA217806": {
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA217806%22&limit=1",
+  "at": "2026-12-12T15:03:34.215066+00:00",
+  "sha256": "474c6e45fd12f3136549f565c6403a4aa157acc5476377ee5219ae4fd0d1567b",
+  "application_hash": "6d48d50e91838c43d885031d511529c121ad01f17bf4088e64f419bb7af1ba27",
+  "tasks": [
+   "02d6ead419f3a5e70ce306bc",
+   "0d907cb69c51ec1dcb9db8c6",
+   "1e4bc5ad7b0d2a3edd81b86a",
+   "2aeedde1380396f0d30a652f",
+   "322afea7c95539a846cade36",
+   "35c884cab27fc9826e7732e2",
+   "3ccaff5d659c02b69e6c9248",
+   "40c8e87fe2338a045d0f16a2",
+   "559fd0aa51b6647e122c2c18",
+   "a313e42bc25a0718159790cc",
+   "c9147be26b5e886282185b56",
+   "de606a21cb769ac4494e37e5",
+   "df7bdcc3e8e11fa9c36ff91f",
+   "f1baf1bcd0e8d298b7ead6b8"
+  ],
+  "labels": {
+   "NDA217806/SUPPL/41": [
+    [
+     "87180",
+     "20260910",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806Orig1s041correctedlbl.pdf"
+    ]
+   ],
+   "NDA217806/SUPPL/19": [
+    [
+     "79938",
+     "20241021",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s005s006s011s015s019lbl.pdf"
+    ]
+   ],
+   "NDA217806/SUPPL/6": [
+    [
+     "79936",
+     "20241021",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s005s006s011s015s019lbl.pdf"
+    ]
+   ],
+   "NDA217806/SUPPL/31": [
+    [
+     "83555",
+     "20250926",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/217806s031lbl.pdf"
+    ]
+   ],
+   "NDA217806/SUPPL/15": [
+    [
+     "79952",
+     "20241021",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s005s006s011s015s019lbl.pdf"
+    ]
+   ],
+   "NDA217806/SUPPL/2": [
+    [
+     "84795",
+     "20260121",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806s002lbl.pdf"
+    ]
+   ],
+   "NDA217806/SUPPL/13": [
+    [
+     "80674",
+     "20241220",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s013lbl.pdf"
+    ]
+   ],
+   "NDA217806/SUPPL/11": [
+    [
+     "79937",
+     "20241021",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s005s006s011s015s019lbl.pdf"
+    ]
+   ],
+   "NDA217806/SUPPL/50": [
+    [
+     "87077",
+     "20260901",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806Orig1s050lbl.pdf"
+    ]
+   ],
+   "NDA217806/SUPPL/42": [
+    [
+     "85191",
+     "20260302",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806s042lbl.pdf"
+    ]
+   ],
+   "NDA217806/SUPPL/5": [
+    [
+     "79935",
+     "20241021",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s005s006s011s015s019lbl.pdf"
+    ]
+   ],
+   "NDA217806/SUPPL/3": [
+    [
+     "78015",
+     "20240401",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s003lbl.pdf"
+    ]
+   ],
+   "NDA217806/SUPPL/20": [
+    [
+     "81191",
+     "20250210",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/217806Orig1s020lbl.pdf"
+    ]
+   ],
+   "NDA217806/ORIG/1": [
+    [
+     "76538",
+     "20231108",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf"
+    ]
+   ],
+   "NDA217806/SUPPL/37": [
+    [
+     "84723",
+     "20260108",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806s037lbl.pdf"
+    ]
+   ]
+  }
+ },
+ "NDA218347": {
+  "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number%3A%22NDA218347%22&limit=1",
+  "at": "2026-12-12T15:03:37.365505+00:00",
+  "sha256": "af9bb8e5e17bbba1be044de4ab092d57476912366ccfaa927a74fb0b60e2d520",
+  "application_hash": "1b2ebc8e34a60765856d879edc6677c5c6d8d38dd96c2449b973997f9313999a",
+  "tasks": [
+   "39528b5775286a510a0850a2",
+   "41ade63b79b52cba92507aa4",
+   "41c08f27871cd8a8a435989f",
+   "635571cb01920f69beeb7d7d",
+   "9064ab51a3ad5cf5e386c318",
+   "df655fadd91d26fc756b09fc",
+   "f0ebce5ea48ea4b41ad50742"
+  ],
+  "labels": {
+   "NDA218347/ORIG/1": [
+    [
+     "78289",
+     "20240429",
+     "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/218347s000lbl.pdf"
+    ]
+   ],
+   "NDA218347/SUPPL/5": [
+    [
+     "83747",
+     "20251014",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211675Orig1s028,218347Orig1s005lbl.pdf"
+    ]
+   ],
+   "NDA218347/SUPPL/3": [
+    [
+     "85995",
+     "20260521",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218347Orig1s003lbl.pdf"
+    ]
+   ],
+   "NDA218347/SUPPL/11": [
+    [
+     "87925",
+     "20261207",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218347s011lbl.pdf"
+    ]
+   ],
+   "NDA218347/SUPPL/8": [
+    [
+     "86480",
+     "20260706",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218347Orig1s008,211675Orig1s034lbl.pdf"
+    ]
+   ],
+   "NDA218347/SUPPL/6": [
+    [
+     "87924",
+     "20261207",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218347s006lbl.pdf"
+    ]
+   ],
+   "NDA218347/SUPPL/2": [
+    [
+     "81751",
+     "20250327",
+     "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211675s027,218347s002lbl.pdf"
+    ]
+   ]
+  }
+ },
+ "2936240000": {
+  "url": "https://hsguilei.com/hs/2936240000",
+  "at": "2026-12-12T15:03:44.761347+00:00",
+  "sha256": "9b95b0573369a5cd58124d1d6221e7a8450d636c7c35c4d9e8997d2a103d7334",
+  "conflicts": {
+   "3116aa53109e18c012a16d19": 13935100.0,
+   "978bfe746169bd79e0ed25a9": 11004600.0,
+   "cc41867de16d966981db11d5": 12342400.0,
+   "0447f8661d8c2e3351d08ada": 15973200.0,
+   "4cad156a89fe508360517ec4": 17502900.0,
+   "855b57d8d8489ebb340cad87": 16525200.0,
+   "38b2a6f075f4734a164a8c4f": 12803600.0,
+   "21fc5a8aec2e32cd8d14a430": 11269100.0,
+   "2a487452f721349dc0e0c961": 12485300.0,
+   "56c3237c9c15953c95d00924": 11663300.0,
+   "5693ba61a704b5a7f55c05e8": 12654400.0,
+   "206b3c014997afac0817d119": 8875000.0,
+   "25fb1c53a18d3c78e0126d38": 1022600.0,
+   "e4da4943089aa2bdbd4ecdd9": 544200.0,
+   "7e35d9ceed1402bf9360e357": 682600.0,
+   "eb8a11f279b96011ba9b9ccb": 1407700.0,
+   "381d7b0d2d62dcb5642c8433": 877600.0,
+   "bf0a26b0e5859c548e1e85da": 1139100.0,
+   "d2bcc20810586944f2f3688b": 2010800.0,
+   "fded3339279802f0a4682883": 1498800.0,
+   "a4a451d0ab5a86f435f6d1b0": 1581500.0,
+   "6c9d753a4cf656f9b51b3f45": 1394600.0,
+   "3bbb166339f3a830e00165a1": 1291500.0,
+   "5c6fb0077b1bb8e89b16f1d8": 1317600.0
+  }
+ },
+ "2936280000": {
+  "url": "https://hsguilei.com/hs/2936280000",
+  "at": "2026-12-12T15:03:48.241970+00:00",
+  "sha256": "a16141e86f1c8d4a1a7a736a4229d9d53ea0776fa5d380ef0eea5db0b15b185b",
+  "conflicts": {
+   "552a6dce18214a6f3c2b8605": 96674200.0,
+   "b6e6c820e197d82c08a150b9": 91202400.0,
+   "516f2fb9ddb4d86a433e57cc": 102000000.0,
+   "12983d7abd8e5fd643de4001": 121000000.0,
+   "f2cacae9f7edf8dc285ecba7": 117000000.0,
+   "648ef4cdf648f01e38587dee": 89357200.0,
+   "f808dd61f6808719e39f0ebe": 87467100.0,
+   "52167b465b719bcd0048d3ac": 69067400.0,
+   "4ee204092a805ffbe0216bf8": 91512100.0,
+   "c44a818ce451c3bec3780c84": 108000000.0,
+   "0b1f326b7a5d06ba87ec178c": 101000000.0,
+   "31e4e42c41efab8b7d3b81e6": 87907600.0,
+   "975413233419c7784fa53e0e": 6083800.0,
+   "fe5a357a328ffe5d67457d86": 3996200.0,
+   "01b8e2d176aaf6beea67e64d": 2788600.0,
+   "a5a77323689795aeb8bc4a89": 5444900.0,
+   "be3a6f35ce03968edb770e39": 7622700.0,
+   "c4ec5c1a0b2db4f3288ad10f": 5352400.0,
+   "2bb9acf1f7c90b133ec6aec8": 5595900.0,
+   "ecbf292c6e3450abd6418f81": 4253000.0,
+   "f0f07f51172c27e4a3171f78": 2712200.0,
+   "4ec33fb3ab0a7a28cb934dbd": 2696300.0,
+   "72d635c6400fef42d2032b86": 4220600.0,
+   "e178b3211504948bf536033e": 4098600.0
+  }
+ },
+ "2936290000": {
+  "url": "https://hsguilei.com/hs/2936290000",
+  "at": "2026-12-12T15:03:51.686499+00:00",
+  "sha256": "85be4aa669bc360991b4ad41d23eb3501ed9494303516a34700c4a34b1738290",
+  "conflicts": {
+   "056bf1963ea692c5d3cbc585": 56881300.0,
+   "182fa4939917135e836496b2": 47834600.0,
+   "51d8eb46e527313cf1d5f0bd": 51292000.0,
+   "6ab3ba3639651e482cf65cf2": 74276400.0,
+   "73d78ad3a75b8f6e5913d5ff": 62215700.0,
+   "440eb0f63ff9bf76cda13c68": 63364200.0,
+   "9197ac6b296861d9073bad5f": 57560200.0,
+   "f45813847abb90df0a93efe8": 47014000.0,
+   "10865838f0b406f177fcc4b9": 57605800.0,
+   "f61a2e76ac17208b6f9e5e10": 55742900.0,
+   "de94014469506dc7f4da604c": 46587300.0,
+   "8337880cb6bb1b0ecfaa3a4d": 42521000.0,
+   "b2506ce81359bc62fc92b778": 3703200.0,
+   "e106ce8d66da1f1695601331": 3142000.0,
+   "16de733296a1b154327aa6aa": 4300800.0,
+   "3796eb2869b7bbf934151213": 4193000.0,
+   "06707931123031800a83c5a4": 1762300.0,
+   "08d59c9331539647be0f3ed0": 2056300.0,
+   "63bbb47dbd8dfd70a96a7f35": 3032800.0,
+   "aba507420fbf3d741380ec87": 830400.0,
+   "16a96facdf28e478eb37cb74": 2773100.0,
+   "5e9c04db56d90c160ee000b6": 1927800.0,
+   "97b2b7bb57d989423f83ff7d": 1573100.0,
+   "d8b640e82c7a3c85c28613f5": 2182500.0
+  }
+ },
+ "3002410011": {
+  "url": "https://hsguilei.com/hs/3002410011",
+  "at": "2026-12-12T15:03:54.117382+00:00",
+  "sha256": "d826fdaf72962c33fce26d75779fe80478ab1ad37668d9dd4c6549763963f278",
+  "conflicts": {
+   "b5eb02b67a8812f3a04f428e": 40686100.0,
+   "09a10a5c474ce4c9d347b09e": 42418200.0,
+   "49bb8c82c1a734c4d4a6f23e": 28541100.0,
+   "8075a2b31556a8fca760df8c": 71078300.0,
+   "aa8557833f1b00a2f9d28f01": 21558500.0,
+   "3c237315266b3583f99478b0": 32295600.0,
+   "72e59cbe5ef418c5a74bcaa8": 13911800.0,
+   "d07dcc94c5de1c80a90e3799": 9163300.0,
+   "725326f64dd4b32f36381f7f": 19964500.0,
+   "897bcd18cc3b9411ae2b9590": 21464000.0,
+   "f5096e9ae9364fa396a6f7e0": 20281500.0,
+   "ea428cbe31bb99b9f4569d6a": 23580400.0,
+   "3aff54bfbf8657a1332f3f29": 149000000.0,
+   "1008c39698a1f24d29a51bf9": 85838500.0,
+   "5414d9b72af72f4e4e24467c": 49786500.0,
+   "4cdd7ab65b669a607b1083f5": 81554300.0,
+   "b29b25688271afd5deac41bf": 61787300.0,
+   "ea0257c9396c2686760facf0": 50384900.0,
+   "4feb6b8012bf42db6a41fe46": 49501100.0,
+   "562bc80425ef0704dd0caaae": 43308200.0,
+   "4fed8ad56579d53ce3a9e8fa": 62578100.0,
+   "3f05cd4fa90ef8cee4e737e5": 58512500.0,
+   "12bd20f724d7895dbf093bad": 65861100.0,
+   "539b8865fec02893e589b822": 22009100.0
+  }
+ },
+ "3002410090": {
+  "url": "https://hsguilei.com/hs/3002410090",
+  "at": "2026-12-12T15:03:56.780002+00:00",
+  "sha256": "afd5c04c7b6cca2767357b7a1d38373ce810c712f10b99df138674dee80d660a",
+  "conflicts": {
+   "080c4f4cb040c84cc51f36b2": 40686100.0,
+   "a39b78b87ec49923c22b9abe": 42418200.0,
+   "a4fbc8311759bf6aa41978ef": 28541100.0,
+   "80cb673c85d414632d5cb3a4": 71078300.0,
+   "7929b3c1842158192a5530de": 21558500.0,
+   "13c58ac0e44d916429d3f0c9": 32295600.0,
+   "595fa3d42d15523f3bc700a2": 13911800.0,
+   "ad62155d08b7b8232f0524f6": 9163300.0,
+   "57b777a0c2349736d7047ce9": 19964500.0,
+   "917ee748a34a1dc484f1ecb4": 21464000.0,
+   "9445539723910c8eaf360316": 20281500.0,
+   "0e3e80aa3e8546deb7a325b5": 23580400.0,
+   "d44e7028940cdfc44019585f": 149000000.0,
+   "d3627d1c1cdf53ede08a0fd9": 85838500.0,
+   "781344e7af181f6b71c50c93": 49786500.0,
+   "8d111ce1fd30abf25c8ea0a2": 81554300.0,
+   "0692040c506ae0a2038a04df": 61787300.0,
+   "8e0da7be15417acc0ee210c0": 50384900.0,
+   "445906c60cc3a10839527715": 49501100.0,
+   "95def1d0c103958118f1a5ab": 43308200.0,
+   "e22eb5ec9aa79e5c151911ca": 62578100.0,
+   "db264471e5fad0084ffa324f": 58512500.0,
+   "be1c6b277dd604319167368f": 65861100.0,
+   "10f7cc4f26b924033c61e64d": 22009100.0
+  }
+ },
+ "3822190090": {
+  "url": "https://hsguilei.com/hs/3822190090",
+  "at": "2026-12-12T15:03:59.971227+00:00",
+  "sha256": "2d29c7cefe4eb34ed718d9581aa132d60fd749e5696cf82aab2d21b1819ddb97",
+  "conflicts": {
+   "805d1fb622396f0e8c40a013": 246000000.0,
+   "d6e0ffc26655e2a8bd993f34": 195000000.0,
+   "c5c31e0f0ac8f6ef7a99eff2": 195000000.0,
+   "6dc5251c86d47b9869f8f493": 210000000.0,
+   "e9856fc9d4f285f57d85319b": 177000000.0,
+   "04c524ac644aa8e89f4e9bd4": 176000000.0,
+   "0a89b01b72c7f2ceb82d0356": 167000000.0,
+   "afe319235fedc769ead1100d": 141000000.0,
+   "7a7e6985fd112849ebea3830": 150000000.0,
+   "6fd5cd3e71849e50862969a9": 220000000.0,
+   "5479e19c74828dfba6b56f3f": 179000000.0,
+   "1871424a61869916c08bd619": 150000000.0,
+   "3e0fe6bd701729e3a16dd26b": 437000000.0,
+   "a7960ea8590872a2db190c45": 313000000.0,
+   "611a1b0bcec5b25967d41ddc": 332000000.0,
+   "a6275acf4d5fcfa5ada9bdf7": 374000000.0,
+   "0e3005e0dc0bcfd8e325dc46": 306000000.0,
+   "f6e0b8cfdf4b607cf35a05e2": 290000000.0,
+   "6efdda3ba397511196cb8d7e": 412000000.0,
+   "0d1ac03efa085ce6ae2575ea": 189000000.0,
+   "37fcedfaef9a0b5f67abfae4": 267000000.0,
+   "a5b06e5b248392b8104ae38f": 380000000.0,
+   "f9e9d2c0a29add2d5268432f": 359000000.0,
+   "ee57359b0edb08efd8d7b2af": 287000000.0
+  }
+ },
+ "9018129110": {
+  "url": "https://hsguilei.com/hs/9018129110",
+  "at": "2026-12-12T15:04:02.381284+00:00",
+  "sha256": "f99c4ce7359be77d001ffc6ee078062c35a7675a1e574366947b134633abade5",
+  "conflicts": {}
+ },
+ "9018129190": {
+  "url": "https://hsguilei.com/hs/9018129190",
+  "at": "2026-12-12T15:04:05.532380+00:00",
+  "sha256": "b591d00ce5690794ad84c541105506929ab3f7d90a6a4faa8bc3039ddf52b22d",
+  "conflicts": {
+   "9bcb07819be6e3ba5b5d83e8": 111000000.0,
+   "aa20056b6750433e1305a3b9": 94552600.0,
+   "0f4760590c88bde3789ec5f8": 103000000.0,
+   "e83e6247f2e88bbb09da5585": 129000000.0,
+   "fd1e5fb0f1132632a4ed0085": 103000000.0,
+   "08ba696a305e79ddec69c868": 108000000.0,
+   "0369af83bd66dc3901dbd694": 114000000.0,
+   "7d830d777c877cc0081b65c5": 76947300.0,
+   "179f95680706546058a6dd59": 92486800.0,
+   "275f238d72d2df1f665e31e5": 119000000.0,
+   "a51d2befe00179137ac80a1f": 120000000.0,
+   "d40c53972ed0c75800d798db": 78163200.0,
+   "f4e34f3845c88bdb17e40226": 29838500.0,
+   "99c53d2406a27e6f3adc2cd3": 24293600.0,
+   "15486dfdc62fd1be124c6ef6": 27759600.0,
+   "fb29f7e11afe55ae6bff69b4": 27796400.0,
+   "d6a47ee1cff6cf49417bece4": 20768700.0,
+   "8e4362abbdb14c99db5f558a": 24722100.0,
+   "6df0dc071617923554774f1f": 27989300.0,
+   "4f6f7d1c790fb562f82f32a4": 23657600.0,
+   "ae4bbd71a041a9c32031189b": 24990000.0,
+   "a1568ea6e13316e4198f5e22": 31477100.0,
+   "4a960a165494800a77415f74": 22250600.0,
+   "573d48edd76fa818db87501c": 23866300.0
+  }
+ },
+ "9018131000": {
+  "url": "https://hsguilei.com/hs/9018131000",
+  "at": "2026-12-12T15:04:08.748033+00:00",
+  "sha256": "df456534d0a0d64b0c6608d8c9d11aa40b873fd0c75595cf924d6129d34e5f70",
+  "conflicts": {}
+ },
+ "9018390000": {
+  "url": "https://hsguilei.com/hs/9018390000",
+  "at": "2026-12-12T15:04:12.931089+00:00",
+  "sha256": "ebb00188deac6264ca9f7b1b48619d1a892e659b9b3d6ef6241f23721d283deb",
+  "conflicts": {
+   "11dd6d37f11b5d54b2fa7e4c": 259000000.0,
+   "c796966e178c46766955c400": 250000000.0,
+   "017c26d45dd8e1ae59436eca": 263000000.0,
+   "53877c8e9ab24a4a41bf605c": 261000000.0,
+   "5c74727f32c6ffabe5ad00e6": 249000000.0,
+   "04aeaf4b03412599e42b6e13": 230000000.0,
+   "b731118e317dfd0efaff69c2": 205000000.0,
+   "d48eb8faed3122d644a87945": 193000000.0,
+   "558159da4cc93e36f8f133a6": 239000000.0,
+   "b51d3709d0156ebd8be98e4d": 253000000.0,
+   "ddd38acf7840c61f13eae8d1": 240000000.0,
+   "2ed5906d2e3e3cdea7d6c6ae": 199000000.0,
+   "8e51570547be7fe736d2ed4f": 148000000.0,
+   "fa604f06580bbaa6cb3a0932": 145000000.0,
+   "2775bb0a8698b25c303354d7": 167000000.0,
+   "a518731433ea1b0a50bb105e": 167000000.0,
+   "e29cc25e5f145df1b9549add": 141000000.0,
+   "a95b3cad492fa51ee7d0c219": 156000000.0,
+   "cd2906755bd01ee23b9f60d2": 177000000.0,
+   "b9fe153698887452106fe65b": 124000000.0,
+   "1519734d357665bf2b17c3c9": 112000000.0,
+   "d8b616006d0d31d2b5e96494": 177000000.0,
+   "0de9b71f8b703f3501a0ec1f": 147000000.0,
+   "f7d6a63b4159ec7df5318a42": 142000000.0
+  }
+ },
+ "9021901100": {
+  "url": "https://hsguilei.com/hs/9021901100",
+  "at": "2026-12-12T15:04:15.312185+00:00",
+  "sha256": "4f35ae6b6e714ed18052fc3eb3a308c5d10d5281e262ede4ea80c3197fef1a3b",
+  "conflicts": {
+   "0fc7b87758c8e359e888fc76": 9205600.0,
+   "ba83035cfb57d4ba7c099616": 7214500.0,
+   "49177d008aac9e6859154b82": 8296400.0,
+   "9dcbe964b62713898c0e0af1": 7668400.0,
+   "9ba951849e1eacbd85f09590": 7657700.0,
+   "09fc2523f61b0b1f8df030bb": 8076800.0,
+   "2293cef998a6e5a9425c1377": 8691500.0,
+   "c501eea29584996e73224eff": 6381900.0,
+   "2295ab13e86a1866caf3c029": 8818000.0,
+   "5366d804b53eaf97beb414ea": 8252500.0,
+   "7faa6dec584aba05424bc80b": 6596900.0,
+   "c0d375a12247239385925c5f": 7703800.0,
+   "5f5b3a0d258bf0b3365219e9": 34878900.0,
+   "5488fe04c3614f7872862101": 40955300.0,
+   "80f93e40e9bc79bea9b2b1a9": 52023200.0,
+   "dc3181b13a12696a6fff8e71": 48534300.0,
+   "be4a6b6002e2ae04d5a10ed7": 29873000.0,
+   "2314ea0118dd07447fca6c16": 45282600.0,
+   "43e69fb085d3e81d8a14031a": 44297700.0,
+   "13b86c026042d57d13c9a635": 32952200.0,
+   "06753b46f937f23742d6ee6b": 33233700.0,
+   "64d1b6926aa24c1ee7a156b6": 43640600.0,
+   "35c7461f6d87a99a7cf8b9ff": 34495600.0,
+   "e99cf2eb26e89d92551995bb": 51538600.0
+  }
+ },
+ "9022120000": {
+  "url": "https://hsguilei.com/hs/9022120000",
+  "at": "2026-12-12T15:04:19.215841+00:00",
+  "sha256": "70b8ae254729f1784e815283ea1c19a9d451747eb5d482ab9639aa51879fa30e",
+  "conflicts": {}
+ },
+ "9027899090": {
+  "url": "https://hsguilei.com/hs/9027899090",
+  "at": "2026-12-12T15:04:23.064565+00:00",
+  "sha256": "9d7d14aef65ba68966e4d7b2aeba54d9ec25da4b7bae79a981ed5ecd5f90fe60",
+  "conflicts": {
+   "7b0bd9f9599d3d3cddb896f0": 126000000.0,
+   "b39ef1cf41f8d4a4833301fb": 106000000.0,
+   "8c87f5ae388243248e6b143c": 119000000.0,
+   "bcaaa83c58a97e79bf859ee6": 138000000.0,
+   "51cba94ed455d49f6f141b9b": 92961900.0,
+   "303c979ddf686b62d6136f89": 105000000.0,
+   "9eb8bb191ef0231dbffd1726": 89998100.0,
+   "f9c79d088edb321be0ce9ba6": 77481600.0,
+   "c274b81e5e50249b5727f58b": 99536200.0,
+   "13db8c5d81651067f009bde7": 114000000.0,
+   "999dcfbd23bc44c91e2d989f": 92590100.0,
+   "6064fde2688b5d7d1519aeea": 85914700.0,
+   "ea188bb3c929561e0a44134a": 157000000.0,
+   "0db94d299af22a707e23fb15": 106000000.0,
+   "47193027a9fea10e422f82df": 108000000.0,
+   "9171d6fee2a8fe82a50c0d37": 117000000.0,
+   "13d5f40487f33d29a9479398": 81743800.0,
+   "c513204e26d4d14e9762ba4d": 106000000.0,
+   "9508a4a118eec90fa94ba35a": 101000000.0,
+   "ea76c78eaf1c474bb8a95b11": 76472800.0,
+   "b36625f567531fffea404ea3": 67849700.0,
+   "a4a539fd191cb7bf0807f13a": 182000000.0,
+   "80e5e2c7c0b45c82d7851176": 112000000.0,
+   "879063bf476904f583b1e67b": 118000000.0
+  }
+ }
+}

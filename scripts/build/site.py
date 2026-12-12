@@ -40,6 +40,8 @@ def build(destination):
         if item['dataset_id'] == 'financials.standard' and finance and finance > (item.get('last_success') or ''):
             item.update(last_success=finance, chart_applied_at=finance)
     from research.disclosure_checks import reconcile_documents
+    from research.governance import review
+    review(ROOT,tasks,state['generated_at'])
     reconcile_documents(ROOT,state['datasets'],tasks,state['generated_at'])
     reconcile(state["datasets"], tasks)
     from build.reliability import apply

@@ -35,7 +35,7 @@ def material(row, spec):
     result = {key:value for key,value in row.items() if key not in metadata}
     # Dynamic HTML changes on every visit. Compare all disclosure fields and
     # the full payload except the container digest. Retain raw hashes in receipts.
-    if (spec.get('dataset_id')=='innovative.oncology-sales'
+    if ((spec.get('dataset_id')=='innovative.oncology-sales' or spec.get('dataset_id','').endswith('fda-actions'))
             and isinstance(result.get('provenance'),dict)):
         result['provenance']={k:v for k,v in result['provenance'].items() if k!='sha256'}
     return result
@@ -70,7 +70,8 @@ def validate_records(spec, rows, previous, end):
         old = existing.get(item["id"])
         if old == item:
             continue
-        if old is not None and (metadata_fields or "approved_revision" in old or spec.get("dataset_id")=="innovative.oncology-sales"):
+        if old is not None and (metadata_fields or "approved_revision" in old or spec.get("dataset_id")=="innovative.oncology-sales"
+                                or spec.get("dataset_id","").endswith("fda-actions")):
             values = material(item,spec)
             prior_values = material(old,spec)
             if values == prior_values:

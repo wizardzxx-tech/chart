@@ -67,6 +67,8 @@ def fda_actions(spec,http,start,end):
     records={}
     checked=[]
     record_units={}
+    from research.governance import label_index
+    labels={}
     compounds=("semaglutide","tirzepatide","liraglutide","dulaglutide","orforglipron","orforglipron calcium",
                "exenatide","lixisenatide","insulin degludec","pramlintide")
     if spec.get("scope")=="oncology":
@@ -103,8 +105,14 @@ def fda_actions(spec,http,start,end):
                     if not re.fullmatch(r"(NDA|BLA|ANDA)\d{6}",application) or application in seen:
                         raise ValueError("Duplicate or invalid FDA application")
                     seen.add(application)
+                    for k,v in label_index(app).items():
+                        if labels.setdefault(k,v)!=v:
+                            raise ValueError("FDA label conflict")
                     for row,src in fda_application(app,by_id,known):
                         if start<=row["period"]<=end:
+                            prior=batch.get(row["id"]) or records.get(row["id"])
+                            if prior and prior['item']!=row:
+                                raise ValueError("FDA submission conflict")
                             batch[row["id"]]=packed(row,src,"FDA approval decision",row["period"])
                 skip+=len(response["results"])
                 if skip>expect:
@@ -115,7 +123,7 @@ def fda_actions(spec,http,start,end):
                                 latest=max((r["period"] for r in batch.values()),default=None),count=len(batch)))
         except (SourceUnavailable,ValueError,KeyError) as error:
             checked.append(unit(compound,"molecule",end,"failed",detail=error))
-    return {"records":list(records.values()),"checks":checked,"record_units":record_units}
+    return {"records":list(records.values()),"checks":checked,"record_units":record_units,"labels":labels}
 
 
 def fda_application(app,known_products,aliases):

@@ -179,6 +179,10 @@ def check_one(spec, state, http, args, tasks, now):
                 "before":{k:record[k] for k in ("selling","quarter","ttm")},
                 "after":{k:corrected[k] for k in ("selling","sga","quarter","ttm")}})
             old["records"][i]=corrected
+    conflicts={}
+    if name.endswith('fda-actions'):
+        from research.governance import fda_guard
+        candidates, conflicts=fda_guard(ROOT, old['records'], response)
     reviewed_revisions=[]
     if "checks" in response:
         existing = {row["id"]:row for row in old["records"]}
@@ -192,8 +196,12 @@ def check_one(spec, state, http, args, tasks, now):
             accepted = []
             for row in rows:
                 published = existing.get(row["id"])
-                if published is not None and material(row,spec) != material(published,spec):
-                    stamp = sha256(dump_json(material(row,spec))).hexdigest()
+                comparison=material(row,spec)
+                if row["id"] in conflicts:
+                    published,old_labels,new_labels=conflicts[row["id"]]
+                    comparison=dict(comparison, prior_id=published["id"], labels=new_labels)
+                if published is not None and (row["id"] in conflicts or comparison != material(published,spec)):
+                    stamp = sha256(dump_json(comparison)).hexdigest()
                     key = sha256((name+"/"+row["id"]+"/"+stamp).encode()).hexdigest()[:24]
                     proof=confirmed_cms_revision(spec,row,published,stamp,http.evidence)
                     if proof:
@@ -203,7 +211,9 @@ def check_one(spec, state, http, args, tasks, now):
                     tasks.setdefault(key, {"title":f'{name} · {row["id"]} 历史修订',
                         "dataset_id":name,"topic":spec["topic"],"url":row["source"],"period":row["period"],
                         "first_seen":now,"status":"open","revision":True,"row_id":row["id"],
-                        "candidate_sha256":stamp,"unit_id":identifier})
+                        "candidate_sha256":stamp,"unit_id":identifier,
+                        "before":published,"after":row,"impact":[spec["topic"],name,row["id"]],
+                        **({"before_labels":old_labels,"after_labels":new_labels} if row["id"] in conflicts else {})})
                     if task:
                         if tasks[key]["status"] == "open":
                             task.setdefault("pre_review_status", task["status"])
@@ -368,6 +378,8 @@ def main():
         report_items.append(event)
         print(f"{name:30} {status:24} {detail}", flush=True)
     from research.disclosure_checks import reconcile_documents
+    from research.governance import review
+    review(ROOT,tasks,now)
     reconcile_documents(ROOT,states.values(),tasks,now)
     reconcile(states.values(), tasks)
     report = {"time": now, "dry_run": args.dry_run, "results": report_items,
