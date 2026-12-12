@@ -18551,6 +18551,22 @@
       "topic": "innovative-drugs",
       "first_seen": "2026-12-11T10:08:04+00:00",
       "status": "open"
+    },
+    "2b78956f614ffaa65d7dd6e7": {
+      "title": "A Study of Different Donanemab (LY3002813) Dosing Regimens in Adults With Early Alzheimer's Disease (TRAILBLAZER-ALZ 6)",
+      "published": "2026-12-11",
+      "period": "2026-12-11",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT05738486",
+      "indicators": "阿尔茨海默病原始结果；核对终点、分期、访视、ARIA 和分析人群",
+      "featured_review_candidate": true,
+      "alzheimers_indications": [
+        "alzheimers"
+      ],
+      "dataset_checksum": "efbea82134865804a0557a6740ebbda1a1f2a5d49877b84179a45315ebc8bebe",
+      "dataset_id": "innovative.alzheimers-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-12T00:51:12+00:00",
+      "status": "open"
     }
   }
 }

@@ -1,108 +1,108 @@
 {
   "dataset_id": "innovative.alzheimers-trial-versions",
-  "updated_at": "2026-12-11T08:16:09+00:00",
+  "updated_at": "2026-12-12T00:51:12+00:00",
   "source_files": [
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Lecanemab+OR+BAN2401+OR+Leqembi+OR+Lecanemab+IV+OR+Lecanemab+SC&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
-      "sha256": "f803fda8444583f9405b78570a2165723a16795c7e71095558f62523c5b374dd",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Lecanemab+OR+BAN2401+OR+Leqembi+OR+Lecanemab+IV+OR+Lecanemab+SC&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "3cf157f3c97d337b288a52be4844c895447dac8458d6c5d64473c91353b6fc0f",
       "bytes": 8773,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Donanemab+OR+LY3002813+OR+Kisunla&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
-      "sha256": "c17ef1248f8dec3b4fc809ac9e71c50f8c1cdd3c4efdf17686414a6f99370bbc",
-      "bytes": 14289,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Donanemab+OR+LY3002813+OR+Kisunla&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "75ed7e8d3b5a9f0b425624b0dc7e43cd5297950ff7ab604fb254f5162a26aa1d",
+      "bytes": 17717,
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Aducanumab+OR+BIIB037+OR+Aduhelm+OR+Aducanumab+%28BIIB037%29&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Aducanumab+OR+BIIB037+OR+Aduhelm+OR+Aducanumab+%28BIIB037%29&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Gantenerumab+OR+RO4909832&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Gantenerumab+OR+RO4909832&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
       "sha256": "d737f827b2887b5f120af1670ced5f226ffc2bb56991b9329ccaf10e2dcc3104",
       "bytes": 3557,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Solanezumab+OR+LY2062430&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Solanezumab+OR+LY2062430&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
       "sha256": "d737f827b2887b5f120af1670ced5f226ffc2bb56991b9329ccaf10e2dcc3104",
       "bytes": 3557,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Crenezumab+OR+MABT5102A&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Crenezumab+OR+MABT5102A&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Remternetug+OR+LY3372993+OR+Remternetug+%28IV%29+OR+Remternetug+%28SC%29&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
-      "sha256": "ff621568ef2878f081c583f4a561ba118a1479e78189e33efd605c7738f79a1e",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Remternetug+OR+LY3372993+OR+Remternetug+%28IV%29+OR+Remternetug+%28SC%29&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "23e405b749c568894507acbcf486e029dab55632637d849c5642eae5534be861",
       "bytes": 12140,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Trontinemab+OR+RO7126209+OR+RG6102&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
-      "sha256": "10e9b2d93213538624e68fd0aeb961b3798e57dbd74493fd81f527880a7f9589",
-      "bytes": 12916,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Trontinemab+OR+RO7126209+OR+RG6102&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "8140b53648b2292141d69e3273b95accd318cc78c3697bc796720127f94f936f",
+      "bytes": 17596,
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Semorinemab+OR+RO7105705+OR+RG6100&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Semorinemab+OR+RO7105705+OR+RG6100&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tilavonemab+OR+ABBV-8E12&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tilavonemab+OR+ABBV-8E12&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Gosuranemab+OR+BIIB092+OR+BMS-986168&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Gosuranemab+OR+BIIB092+OR+BMS-986168&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=E2814&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=E2814&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
       "sha256": "69896820f5a8e736125e31368bf7078cf9f17f3ffc86242403fde949ac7db44f",
       "bytes": 6178,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Diranersen+OR+BIIB080+OR+IONIS-MAPTRx+OR+IONIS+MAPTRx&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Diranersen+OR+BIIB080+OR+IONIS-MAPTRx+OR+IONIS+MAPTRx&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=AL002&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=AL002&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Lanabecestat+OR+LY3314814+OR+AZD3293&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Lanabecestat+OR+LY3314814+OR+AZD3293&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=%E7%94%98%E9%9C%B2%E7%89%B9%E9%92%A0+OR+GV-971+OR+Sodium+Oligomannate+OR+Sodium+Oligo-mannurarate+OR+Sodium+Oligo-mannurarate+%28GV-971%29+OR+GV-971+Capsule&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
-      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
-      "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=%E7%94%98%E9%9C%B2%E7%89%B9%E9%92%A0+OR+GV-971+OR+Sodium+Oligomannate+OR+Sodium+Oligo-mannurarate+OR+Sodium+Oligo-mannurarate+%28GV-971%29+OR+GV-971+Capsule&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "sha256": "378085373e9a6b81071e2a6d6087ce57ae2e1bbf7d5cf23a2f9db422f5d11de4",
+      "bytes": 3922,
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Semaglutide+OR+NN9535+OR+Ozempic+OR+Wegovy+OR+Rybelsus&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Semaglutide+OR+NN9535+OR+Ozempic+OR+Wegovy+OR+Rybelsus&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Alzheimer+Disease%22+OR+%22Alzheimer%27s+Disease%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     }
   ],
   "records": [
@@ -932,6 +932,128 @@
         "title": "ClinicalTrials.gov NCT05508789",
         "sha256": "dee9518fff377f48bd4289f20c43da787904a0a86974d0bb2581a7a3e781fe81",
         "published": "2026-12-08",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT04639050/2026-12-11/82a0f4d1e5fca46c",
+      "period": "2026-12-11",
+      "source": "https://clinicaltrials.gov/study/NCT04639050",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT04639050",
+        "registry_ids": [
+          "NCT04639050"
+        ],
+        "protocol": "BP42155",
+        "secondary_ids": [
+          "2020-002477-98",
+          "2023-509678-52-00"
+        ],
+        "title": "Brainshuttle AD: A Multiple Ascending Dose Study to Investigate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of RO7126209 Following Intravenous Infusion in Participants With Prodromal or Mild to Moderate Alzheimer's Disease",
+        "molecule_ids": [
+          "trontinemab"
+        ],
+        "sponsor": "Hoffmann-La Roche",
+        "indication_ids": [
+          "alzheimers"
+        ],
+        "conditions": [
+          "Alzheimers Disease"
+        ],
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "countries": [
+          "Australia",
+          "Canada",
+          "Chile",
+          "Japan",
+          "Poland",
+          "South Korea",
+          "Spain",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2020-11-20",
+        "start": "2021-03-15",
+        "primary_completion": "2027-07-31",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-11",
+        "source_id": "7600adc933aacaed2a29",
+        "version": "82a0f4d1e5fca46c59fb9a05ad68a5a00da33d9116fecbffbfd911b107569da2",
+        "topic": "alzheimers"
+      },
+      "provenance": {
+        "id": "7600adc933aacaed2a29",
+        "url": "https://clinicaltrials.gov/study/NCT04639050",
+        "title": "ClinicalTrials.gov NCT04639050",
+        "sha256": "82a0f4d1e5fca46c59fb9a05ad68a5a00da33d9116fecbffbfd911b107569da2",
+        "published": "2026-12-11",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT05738486/2026-12-11/e2232b686c69e363",
+      "period": "2026-12-11",
+      "source": "https://clinicaltrials.gov/study/NCT05738486",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT05738486",
+        "registry_ids": [
+          "NCT05738486"
+        ],
+        "protocol": "18648",
+        "secondary_ids": [
+          "I5T-MC-AACQ",
+          "2022-502268-18-00",
+          "U1111-1285-9438"
+        ],
+        "title": "A Study of Different Donanemab (LY3002813) Dosing Regimens in Adults With Early Alzheimer's Disease (TRAILBLAZER-ALZ 6)",
+        "molecule_ids": [
+          "donanemab"
+        ],
+        "sponsor": "Eli Lilly and Company",
+        "indication_ids": [
+          "alzheimers"
+        ],
+        "conditions": [
+          "Alzheimer's Disease",
+          "Dementia",
+          "Brain Diseases",
+          "Central Nervous System Diseases",
+          "Nervous System Diseases",
+          "Neurodegenerative Diseases",
+          "Neurocognitive Disorders",
+          "Mental Disorders"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "ACTIVE_NOT_RECRUITING",
+        "first_posted": "2023-02-22",
+        "start": "2023-02-28",
+        "primary_completion": "2024-05-16",
+        "completion_basis": "ACTUAL",
+        "updated": "2026-12-11",
+        "source_id": "ad5e799bb32681e9420f",
+        "version": "e2232b686c69e3634867adb4a815194d9d6a09f82c6042ae55ef45f79a983ac9",
+        "topic": "alzheimers"
+      },
+      "provenance": {
+        "id": "ad5e799bb32681e9420f",
+        "url": "https://clinicaltrials.gov/study/NCT05738486",
+        "title": "ClinicalTrials.gov NCT05738486",
+        "sha256": "e2232b686c69e3634867adb4a815194d9d6a09f82c6042ae55ef45f79a983ac9",
+        "published": "2026-12-11",
         "kind": "registry",
         "locator": "protocolSection (selected fields)"
       }
