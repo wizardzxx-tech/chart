@@ -1,360 +1,360 @@
 {
   "dataset_id": "innovative.immunology-trial-versions",
-  "updated_at": "2026-12-11T10:08:04+00:00",
+  "updated_at": "2026-12-12T01:47:16+00:00",
   "source_files": [
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Povetacicept+OR+ALPN-303+OR+VX-143&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22",
-      "sha256": "8d3f6d024bc39298d7c4350f24d747a99a9f13ce2e4b8725f62a08d640fe78e4",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Povetacicept+OR+ALPN-303+OR+VX-143&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22",
+      "sha256": "cbf20cfbb5b7cf4ac70ba992062b25b72c4229c91be95114e3bf8063bac5850c",
       "bytes": 2368,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Dupilumab+OR+REGN668+OR+SAR231893&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Atopic+Dermatitis%22+OR+Asthma+OR+%22Chronic+Obstructive+Pulmonary+Disease%22+OR+COPD",
-      "sha256": "da989775b24fde21c9bbb653ebc48ab0bc22f54964aa575504e06836b0be62b9",
-      "bytes": 14318,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Dupilumab+OR+REGN668+OR+SAR231893&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Atopic+Dermatitis%22+OR+Asthma+OR+%22Chronic+Obstructive+Pulmonary+Disease%22+OR+COPD",
+      "sha256": "10e4976f6b3f8805d095a868ccf524c8a6d8d00ecf5a5bf14f7d42ca6532a184",
+      "bytes": 13376,
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Stapokibart+OR+CM310&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Atopic+Dermatitis%22+OR+Asthma",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Stapokibart+OR+CM310&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Atopic+Dermatitis%22+OR+Asthma",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Rademikibart+OR+CBP-201&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Atopic+Dermatitis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Rademikibart+OR+CBP-201&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Atopic+Dermatitis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tralokinumab+OR+tralokinumab-ldrm&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Atopic+Dermatitis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tralokinumab+OR+tralokinumab-ldrm&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Atopic+Dermatitis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Lebrikizumab+OR+LY3650150+OR+lebrikizumab-lbkz&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Atopic+Dermatitis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Lebrikizumab+OR+LY3650150+OR+lebrikizumab-lbkz&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Atopic+Dermatitis%22",
       "sha256": "2892b54c47040431bb4042c23474fc916f093013798140bbd0d4672cd5462d02",
       "bytes": 3470,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Nemolizumab+OR+nemolizumab-ilto&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Atopic+Dermatitis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Nemolizumab+OR+nemolizumab-ilto&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Atopic+Dermatitis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Upadacitinib+OR+ABT-494&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Atopic+Dermatitis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Upadacitinib+OR+ABT-494&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Atopic+Dermatitis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Abrocitinib+OR+PF-04965842&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Atopic+Dermatitis%22",
-      "sha256": "a10b5fbf94934011aec0af0afafcd25c4c18b30ac6c3ebf93b06457037ad3189",
-      "bytes": 1064,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Abrocitinib+OR+PF-04965842&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Atopic+Dermatitis%22",
+      "sha256": "52c2a9c481647aebac134d2c2f9354f77f56b3e965bba6677273c157bb15b15f",
+      "bytes": 2978,
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Risankizumab+OR+BI+655066+OR+risankizumab-rzaa&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
-      "sha256": "e6e72d435396eff0bf5c60d72a14f84c1b26e09462a585f00453f4cb6e40ca6f",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Risankizumab+OR+BI+655066+OR+risankizumab-rzaa&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "sha256": "b2b8519fc054e8720080839fe49e8dcb4784ea28574a864683b79581ac0dbe49",
       "bytes": 11797,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Guselkumab+OR+CNTO+1959&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Guselkumab+OR+CNTO+1959&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
       "sha256": "0c2f5ef0ac663e0c60deafbffb48dc017e572057e2fdc8ab4e96276c6487b7a5",
       "bytes": 2427,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Ustekinumab+OR+CNTO+1275&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
-      "sha256": "947f342d0b89118013d519692e758b59346f8f8e272e8783bbfe3d7a5017dae9",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Ustekinumab+OR+CNTO+1275&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "sha256": "a0132172ec001acacfd5a6f985633f7a4dce145e37679cbea0d17021c8c3bb71",
       "bytes": 12362,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Secukinumab+OR+AIN457&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Secukinumab+OR+AIN457&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Bimekizumab+OR+bimekizumab-bkzx&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
-      "sha256": "b35871827bdb4f45da68a7bf41ef239d77fb90243fb13174b772b2015d7ef67c",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Bimekizumab+OR+bimekizumab-bkzx&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "sha256": "7d3aed858c15b176e31f861dfb2c2740c553af78812cc1ea95c83ca4bee313c5",
       "bytes": 8526,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Deucravacitinib+OR+BMS-986165&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Deucravacitinib+OR+BMS-986165&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
       "sha256": "aa65cefb552e8e9d477be7ec1629805b8575d83686f47ddf5684fcb7c7bfaeef",
       "bytes": 16117,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Adalimumab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
-      "sha256": "423a899e13a1459a67a469c0de7e987089a2731044f49b721c89d272f7acf2d2",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Adalimumab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "sha256": "437a79ea78aed7cae715bce2c2cccf580dd94c50c87d4f71c4b5e8d169deec70",
       "bytes": 3805,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tezepelumab+OR+tezepelumab-ekko&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=Asthma+OR+%22Chronic+Obstructive+Pulmonary+Disease%22+OR+COPD",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tezepelumab+OR+tezepelumab-ekko&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=Asthma+OR+%22Chronic+Obstructive+Pulmonary+Disease%22+OR+COPD",
       "sha256": "8e3449f64ff0321b596cbc3c24f561a2a3ace60adeeb9fec65fc2f96bb346c5b",
       "bytes": 8032,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Mepolizumab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=Asthma+OR+%22Chronic+Obstructive+Pulmonary+Disease%22+OR+COPD",
-      "sha256": "438ca1cfc75a4d6c8a62d4fdccd1423fd1cfdc93aaab047102095e73b9a09a8d",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Mepolizumab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=Asthma+OR+%22Chronic+Obstructive+Pulmonary+Disease%22+OR+COPD",
+      "sha256": "7f3b5abf1279941072649e33fd5c22b824f9a62cf589952e2aa1836f5a561b4e",
       "bytes": 10077,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Benralizumab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=Asthma+OR+%22Chronic+Obstructive+Pulmonary+Disease%22+OR+COPD",
-      "sha256": "dcb520ee35e33f4a2cc6529107c76869e693e929d2b64bb0bd6dc3ed7cc59553",
-      "bytes": 17644,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Benralizumab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=Asthma+OR+%22Chronic+Obstructive+Pulmonary+Disease%22+OR+COPD",
+      "sha256": "9c9dba003819fb2c3b94dc3720573de8f122d8e3dcf566c605bc80bdca6e58a5",
+      "bytes": 14430,
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Anifrolumab+OR+anifrolumab-fnia&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
-      "sha256": "18a786bedcea010113cf77a90310d7cfab12e8583f527211e0f26904731833fb",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Anifrolumab+OR+anifrolumab-fnia&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "sha256": "760f8d8b9fd4fa91e5ace32b19bc6682a24f705d99e085288f4264d481e425af",
       "bytes": 20174,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Belimumab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Belimumab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
       "sha256": "efbf968ea7b4ef8b779622ad4c6b1257c02de16eec7c65121d5ad5efed9676fb",
       "bytes": 3147,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Telitacicept+OR+RC18&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Myasthenia+Gravis%22+OR+%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22+OR+%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Telitacicept+OR+RC18&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Myasthenia+Gravis%22+OR+%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22+OR+%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Efgartigimod+OR+efgartigimod+alfa+OR+efgartigimod+alfa-fcab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Chronic+Inflammatory+Demyelinating+Polyneuropathy%22+OR+CIDP+OR+%22Myasthenia+Gravis%22+OR+%22Immune+Thrombocytopenia%22+OR+%22Idiopathic+Thrombocytopenic+Purpura%22",
-      "sha256": "17bd6001e7732f0615c61c8ea8fc08fb7276556ba147f9f47b759c0e72c524c6",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Efgartigimod+OR+efgartigimod+alfa+OR+efgartigimod+alfa-fcab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Chronic+Inflammatory+Demyelinating+Polyneuropathy%22+OR+CIDP+OR+%22Myasthenia+Gravis%22+OR+%22Immune+Thrombocytopenia%22+OR+%22Idiopathic+Thrombocytopenic+Purpura%22",
+      "sha256": "88f41039654f7b4425a7d58834274ccf4621f72344234f85a71bdf0f9af8106a",
       "bytes": 6769,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Rozanolixizumab+OR+rozanolixizumab-noli&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Myasthenia+Gravis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Rozanolixizumab+OR+rozanolixizumab-noli&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Myasthenia+Gravis%22",
       "sha256": "499ead066de283fe0004937d951936ffde0dcc47425f2d43b08beb337e59b98d",
       "bytes": 3122,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Rocatinlimab+OR+KHK4083+OR+AMG+451&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Atopic+Dermatitis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Rocatinlimab+OR+KHK4083+OR+AMG+451&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Atopic+Dermatitis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Amlitelimab+OR+KY1005&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Atopic+Dermatitis%22",
-      "sha256": "2c534cf0b1a980efe2b80c55ca9be0c5d620080f427962520f6cbd68bad2efb7",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Amlitelimab+OR+KY1005&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Atopic+Dermatitis%22",
+      "sha256": "d598b37deb496aa5c8dccc0753b0e6c440a059a91843e674263af30af642f412",
       "bytes": 29925,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Vunakizumab+OR+SHR-1314&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Vunakizumab+OR+SHR-1314&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Picankibart+OR+IBI112&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Picankibart+OR+IBI112&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Ixekizumab+OR+LY2439821&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Ixekizumab+OR+LY2439821&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
       "sha256": "6ae64c7a05275a2c724e2d88a999cc49bcdce8027c1d0a5abf32f3b71dd89c8c",
       "bytes": 5705,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tildrakizumab+OR+MK-3222+OR+SCH+900222&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tildrakizumab+OR+MK-3222+OR+SCH+900222&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Brodalumab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Brodalumab&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=SHR-1819&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Atopic+Dermatitis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=SHR-1819&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Atopic+Dermatitis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=KT-621&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Atopic+Dermatitis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=KT-621&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Atopic+Dermatitis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Zasocitinib+OR+TAK-279+OR+NDI-034858&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Zasocitinib+OR+TAK-279+OR+NDI-034858&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22",
       "sha256": "5260fe338b40a5e330ace966aaa57a29318e28f0ab3f7798025bed127fde3f20",
       "bytes": 2391,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tulisokibart+OR+MK-7240+OR+PRA023&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Crohn+Disease%22+OR+%22Ulcerative+Colitis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Tulisokibart+OR+MK-7240+OR+PRA023&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Crohn+Disease%22+OR+%22Ulcerative+Colitis%22",
       "sha256": "0ee69268415596d65d5ab0ee84840bb2e6a0dafdc5788f9cc3eaf175d77de7c8",
       "bytes": 14254,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Duvakitug+OR+TEV-48574+OR+SAR447189&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Crohn+Disease%22+OR+%22Ulcerative+Colitis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Duvakitug+OR+TEV-48574+OR+SAR447189&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Crohn+Disease%22+OR+%22Ulcerative+Colitis%22",
       "sha256": "894fb073defc65608b847632035c40543ebb9ba55b625a642e5382c9b9eacd9a",
       "bytes": 32234,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Afimkibart+OR+PF-06480605+OR+RVT-3101+OR+RO7790121&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Crohn+Disease%22+OR+%22Ulcerative+Colitis%22",
-      "sha256": "0019d1fe62fd47d3f437f469214ce1dde71b5f5497e059ff410a2aeb7e53f325",
-      "bytes": 28577,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Afimkibart+OR+PF-06480605+OR+RVT-3101+OR+RO7790121&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Crohn+Disease%22+OR+%22Ulcerative+Colitis%22",
+      "sha256": "1ebe34855ec77f77ad1cbb37415d9d9f2550ac3f6039e554847437675605967d",
+      "bytes": 18526,
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=GB20&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Crohn+Disease%22+OR+%22Ulcerative+Colitis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=GB20&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Crohn+Disease%22+OR+%22Ulcerative+Colitis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Nipocalimab+OR+Imaavy&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Myasthenia+Gravis%22+OR+%22Systemic+Lupus+Erythematosus%22",
-      "sha256": "68ff5e4c43c4f038e897aa5122d0deca3f62c9c0034a74ae4f4ce6538ffd8f1e",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Nipocalimab+OR+Imaavy&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Myasthenia+Gravis%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "sha256": "8f8b062b71b44843f0aa16a01cf7d058303008beb3e786e7645d3ac8a4f9b59f",
       "bytes": 9093,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Batoclimab+OR+HBM9161+OR+IMVT-1401+OR+HL161&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Chronic+Inflammatory+Demyelinating+Polyneuropathy%22+OR+CIDP+OR+%22Myasthenia+Gravis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Batoclimab+OR+HBM9161+OR+IMVT-1401+OR+HL161&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Chronic+Inflammatory+Demyelinating+Polyneuropathy%22+OR+CIDP+OR+%22Myasthenia+Gravis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=IMVT-1402&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Myasthenia+Gravis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=IMVT-1402&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Myasthenia+Gravis%22",
       "sha256": "2315de810022e1b65b08573e8637022e3d85bdf75d3adca574fdb3ede0f79353",
       "bytes": 3803,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Atacicept+OR+Trutakna&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22+OR+%22Systemic+Lupus+Erythematosus%22",
-      "sha256": "2f903204a925f2f80e380fac2c1399b93e48545c2e5cf8494428180472610ce2",
-      "bytes": 1137,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Atacicept+OR+Trutakna&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "bytes": 31,
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Sibeprenlimab+OR+Voyxact+OR+VIS649&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Sibeprenlimab+OR+Voyxact+OR+VIS649&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22",
       "sha256": "aa3872b1036d56e461eb2eacc1a9e7a330e9e37804d7a14c502e9b25dfca9075",
       "bytes": 2319,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Zigakibart+OR+BION-1301&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22",
-      "sha256": "6d499d4e23b6b8a163c09d8c51d4ba5bad48c59bfd2f649855116760158c23b2",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Zigakibart+OR+BION-1301&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22",
+      "sha256": "f9fa403faef235f6aeb4987f89359f16281cf01bdaf9ab0b707aa9a89125f0ad",
       "bytes": 5008,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Iptacopan+OR+Fabhalta&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22",
-      "sha256": "c0b7d8bfc9d8c684b0d763f02035d415c4b55f56bb3e0c65d2a69c67aacb5318",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Iptacopan+OR+Fabhalta&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22IgA+Nephropathy%22+OR+%22Glomerulonephritis+IgA%22",
+      "sha256": "3d1c888a9224194918ce4999a60c163a454f12be46e8e0cf193e2cdf091c97ae",
       "bytes": 7275,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Obinutuzumab+OR+Gazyva+OR+Gazyvaro&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Lupus+Nephritis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Obinutuzumab+OR+Gazyva+OR+Gazyvaro&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Lupus+Nephritis%22",
       "sha256": "06de45baa1d30611ac7a27ba423644accfd016ccb02de1885164292d701f93d0",
       "bytes": 2889,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Zorpocabtagene+autoleucel+OR+MB-CART19.1+OR+Zorpo-cel&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Inflammatory+Myopathy%22+OR+%22Dermatomyositis%22+OR+%22Polymyositis%22+OR+%22Systemic+Lupus+Erythematosus%22+OR+%22Systemic+Sclerosis%22+OR+%22Scleroderma%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Zorpocabtagene+autoleucel+OR+MB-CART19.1+OR+Zorpo-cel&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Inflammatory+Myopathy%22+OR+%22Dermatomyositis%22+OR+%22Polymyositis%22+OR+%22Systemic+Lupus+Erythematosus%22+OR+%22Systemic+Sclerosis%22+OR+%22Scleroderma%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=GC012F+OR+AZD0120&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=GC012F+OR+AZD0120&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
       "sha256": "91e1dfc3ac7639e7f83dba6e3c2ea91f47f23122d34f28908d20d6b707b150d1",
       "bytes": 1592,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=KYV-101&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22+OR+%22Systemic+Sclerosis%22+OR+%22Scleroderma%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=KYV-101&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22+OR+%22Systemic+Sclerosis%22+OR+%22Scleroderma%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Rapcabtagene+autoleucel+OR+YTB323+OR+Rap-cel&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Rapcabtagene+autoleucel+OR+YTB323+OR+Rap-cel&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Resecabtagene+autoleucel+OR+CABA-201+OR+Rese-cel&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Myasthenia+Gravis%22+OR+%22Inflammatory+Myopathy%22+OR+%22Dermatomyositis%22+OR+%22Polymyositis%22+OR+%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22+OR+%22Systemic+Sclerosis%22+OR+%22Scleroderma%22",
-      "sha256": "ce89bc5c456bd3de87c8f6245f5249bc8e26ec02495458defa3200a57e9be267",
-      "bytes": 4358,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Resecabtagene+autoleucel+OR+CABA-201+OR+Rese-cel&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Myasthenia+Gravis%22+OR+%22Inflammatory+Myopathy%22+OR+%22Dermatomyositis%22+OR+%22Polymyositis%22+OR+%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22+OR+%22Systemic+Sclerosis%22+OR+%22Scleroderma%22",
+      "sha256": "c35b2fc0ddd4c4235e44688cc79009dcfc0684844394e44a2a0524a84d61522d",
+      "bytes": 1788,
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=ICG318&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=ICG318&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22",
       "sha256": "aec496ea73d7a7b2121c3fd417accb6eb53127b49cb36d19bba70f4a69819850",
       "bytes": 1189,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Teclistamab+OR+Tecvayli&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22+OR+%22Systemic+Sclerosis%22+OR+%22Scleroderma%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Teclistamab+OR+Tecvayli&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Lupus+Nephritis%22+OR+%22Systemic+Lupus+Erythematosus%22+OR+%22Systemic+Sclerosis%22+OR+%22Scleroderma%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Blinatumomab+OR+Blincyto&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Rheumatoid+Arthritis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Blinatumomab+OR+Blincyto&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Rheumatoid+Arthritis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Mosunetuzumab+OR+Lunsumio&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Systemic+Lupus+Erythematosus%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=Mosunetuzumab+OR+Lunsumio&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Systemic+Lupus+Erythematosus%22",
       "sha256": "f5b38b3115ff0cc0169a0706b777d6b4b25a81d7fe272dfc787f5e86758cea05",
       "bytes": 1550,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=SIM0712&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Atopic+Dermatitis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=SIM0712&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Atopic+Dermatitis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=ICP-332&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Atopic+Dermatitis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=ICP-332&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Atopic+Dermatitis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=D-2570&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22+OR+%22Ulcerative+Colitis%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=D-2570&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Plaque+Psoriasis%22+OR+%22Psoriasis%22+OR+%22Ulcerative+Colitis%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     },
     {
-      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=YK012&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-13%2C2026-12-11%5D&query.cond=%22Systemic+Lupus+Erythematosus%22",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=YK012&pageSize=80&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CPhase%2CLeadSponsorName%2COrgStudyId%2CSecondaryId%2CCondition%2CInterventionName%2CInterventionOtherName%2CInterventionArmGroupLabel%2CArmGroupLabel%2CArmGroupType%2CStartDate%2CPrimaryCompletionDate%2CPrimaryCompletionDateType%2CStudyFirstPostDate%2CLastUpdatePostDate%2CLocationCountry%2CStudyType&query.term=AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BLastUpdatePostDate%5DRANGE%5B2026-11-14%2C2026-12-12%5D&query.cond=%22Systemic+Lupus+Erythematosus%22",
       "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
       "bytes": 31,
-      "etag": "\"0/0.34.1/mxhdyoaw-gzip\""
+      "etag": "\"0/0.34.1/mxitekig-gzip\""
     }
   ],
   "records": [
@@ -7651,6 +7651,118 @@
         "title": "ClinicalTrials.gov NCT07923383",
         "sha256": "baf8d2644edb04f8d0a321b094643cb88a9e23f178e549c482754467116570b3",
         "published": "2026-12-10",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT06807281/2026-12-11/d51523a7bee3c2f5",
+      "period": "2026-12-11",
+      "source": "https://clinicaltrials.gov/study/NCT06807281",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT06807281",
+        "registry_ids": [
+          "NCT06807281"
+        ],
+        "protocol": "B7451031",
+        "secondary_ids": [
+          "2023-509124-18-00"
+        ],
+        "title": "A Long-term Study of the Medicine Called Abrocitinib in Children Aged 2 Years and Older With Moderate to Severe Eczema",
+        "molecule_ids": [
+          "abrocitinib"
+        ],
+        "sponsor": "Pfizer",
+        "indication_ids": [
+          "ad"
+        ],
+        "conditions": [
+          "Atopic Dermatitis"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "countries": [
+          "China",
+          "Hungary",
+          "Japan",
+          "Mexico",
+          "Poland",
+          "Spain",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2025-02-04",
+        "start": "2025-12-02",
+        "primary_completion": "2032-02-22",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-11",
+        "source_id": "fdae3591268d99589699",
+        "version": "d51523a7bee3c2f5b551c0372b23071e427726137fae535a6b211707fac5085c",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "fdae3591268d99589699",
+        "url": "https://clinicaltrials.gov/study/NCT06807281",
+        "title": "ClinicalTrials.gov NCT06807281",
+        "sha256": "d51523a7bee3c2f5b551c0372b23071e427726137fae535a6b211707fac5085c",
+        "published": "2026-12-11",
+        "kind": "registry",
+        "locator": "protocolSection (selected fields)"
+      }
+    },
+    {
+      "id": "NCT07587658/2026-12-11/79fbd8c2d07539a5",
+      "period": "2026-12-11",
+      "source": "https://clinicaltrials.gov/study/NCT07587658",
+      "basis": "ClinicalTrials.gov version",
+      "item": {
+        "id": "NCT07587658",
+        "registry_ids": [
+          "NCT07587658"
+        ],
+        "protocol": "R668-COPD-2491",
+        "secondary_ids": [
+          "2025-524392-23-00"
+        ],
+        "title": "This After Market Study is Seeing if Dupilumab Plus Usual Standard of Care (SOC) is Better Than Usual Care Alone for Adult Participants After a Severe Chronic Obstructive Pulmonary Disease (COPD) Flare-Up Requiring Hospitalization",
+        "molecule_ids": [
+          "dupilumab"
+        ],
+        "sponsor": "Regeneron Pharmaceuticals",
+        "indication_ids": [
+          "copd"
+        ],
+        "conditions": [
+          "Chronic Obstructive Pulmonary Disease (COPD)"
+        ],
+        "phases": [
+          "PHASE4"
+        ],
+        "countries": [
+          "Belgium",
+          "Canada",
+          "Spain",
+          "United Kingdom",
+          "United States"
+        ],
+        "status": "RECRUITING",
+        "first_posted": "2026-05-14",
+        "start": "2026-10-06",
+        "primary_completion": "2028-07-30",
+        "completion_basis": "ESTIMATED",
+        "updated": "2026-12-11",
+        "source_id": "a0c1dbcab8323fb32725",
+        "version": "79fbd8c2d07539a5c8b92cd6ae3b2a9da1b54055d4cd4ee3229362fb89789cdf",
+        "topic": "immunology"
+      },
+      "provenance": {
+        "id": "a0c1dbcab8323fb32725",
+        "url": "https://clinicaltrials.gov/study/NCT07587658",
+        "title": "ClinicalTrials.gov NCT07587658",
+        "sha256": "79fbd8c2d07539a5c8b92cd6ae3b2a9da1b54055d4cd4ee3229362fb89789cdf",
+        "published": "2026-12-11",
         "kind": "registry",
         "locator": "protocolSection (selected fields)"
       }

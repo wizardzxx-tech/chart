@@ -1,72 +1,72 @@
 {
   "dataset_id": "innovative.oncology-fda-actions",
-  "updated_at": "2026-12-02T02:21:34+00:00",
+  "updated_at": "2026-12-12T01:47:16+00:00",
   "source_files": [
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22ATEZOLIZUMAB%22&limit=100&skip=0",
-      "sha256": "ac87e2a2a781cac6a1e5bff0b2da74a3c0b6d38bc7bf75f3840bee089a9224c4",
+      "sha256": "e7b38c836b46567e23580c6a1df08132130d5a46c0016136d002aa6a690afac3",
       "bytes": 40994,
-      "etag": "W/\"a022-DLJldl2fRzHTYNEdy6yoJbjBVnM\""
+      "etag": "W/\"a022-LeKi6hoKnECvle9vmXLO/V/FpJc\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22CEMIPLIMAB-RWLC%22&limit=100&skip=0",
-      "sha256": "2951af8e22db2cff0ba6ab99162326e03a1bcc055025241d6cbb2bfc32121da0",
+      "sha256": "d85b62bd1aa1b51c26d89c8ec3411e7e452a19f7c5d4de786b179df71f055594",
       "bytes": 16148,
-      "etag": "W/\"3f14-Vh0x46yy8AAx+CAQUnIv+LdG6e8\""
+      "etag": "W/\"3f14-IdOHXLZZ5kB01lhKv7TOTA26prY\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22DATOPOTAMAB+DERUXTECAN-DLNK%22&limit=100&skip=0",
-      "sha256": "9a89693edbfb78e710a5eba2df1dcb89c2a9dcbdb5f67b36b476df7f99806352",
-      "bytes": 6079,
-      "etag": "W/\"17bf-uBgnLf3yGPK8ybt3ljGRo3il/g8\""
+      "sha256": "5aa9fe9f5b85dad65b8169f3587faa759788300226722da423a03a098f981f64",
+      "bytes": 7144,
+      "etag": "W/\"1be8-kTzuP/3b/aW7YlNMcn3lZyObYPg\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22DURVALUMAB%22&limit=100&skip=0",
-      "sha256": "3abe3b76e847bd50178ddc00a09de32beb9d7aabcdf09c7d079110d4872eee33",
-      "bytes": 27456,
-      "etag": "W/\"6b40-x3ueTcuqIUUAUTuallEOXh0mve8\""
+      "sha256": "8bb690a063acbe41637d6d48e25b4943ad519ecc76fc7633ad18c409e9a50ecd",
+      "bytes": 27569,
+      "etag": "W/\"6bb1-3hyGP4fENL9pt1WuNGnwsplVzAo\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22IPILIMUMAB%22&limit=100&skip=0",
-      "sha256": "71fd89ace93ca29c39390252d278c6ee05aa935d1399e825a924a2950989bce0",
+      "sha256": "58bffebe82958ada787e2eded2c326a656906ecfc982ceda88bb21328f0d8b83",
       "bytes": 38839,
-      "etag": "W/\"97b7-xHesBAayeSB7zbHHf0GhDIplxbU\""
+      "etag": "W/\"97b7-bg03Fsd3HA5SFiEcQcNB2I0x+5E\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22NIVOLUMAB%22&limit=100&skip=0",
-      "sha256": "058b4d44013e3174f4598d31a28b5c74821d854e0a76ad935e2c1c4d95176ada",
+      "sha256": "11c60a7319c7731a43cf271ecea5aeded1bda3c0f8947ab57bfe20c45f6990da",
       "bytes": 100043,
-      "etag": "W/\"186cb-4geMYkA1EKahYwNxLzkwktSZbkc\""
+      "etag": "W/\"186cb-4SSWwSdPiH7necZbFdhYOBjy3Qs\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22PEMBROLIZUMAB%22&limit=100&skip=0",
-      "sha256": "d285ab6de6ed8e0358b60b0d90bbea2f7a781680383f94b2895d5f303cff0f8e",
+      "sha256": "5309e2ece3087f4e4a20641c4042752725dedac0f88d53bf1d4e62ea12b155fe",
       "bytes": 132775,
-      "etag": "W/\"206a7-5ur8hHlOBr7/44gk4Hpi7skaJPw\""
+      "etag": "W/\"206a7-+pIlqrelbWe5/q7PLz139TIIcu4\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22RELATLIMAB-RMBW%22&limit=100&skip=0",
-      "sha256": "bdb78b718df4ef8ee1ccde33dac6e2b36417835c01376bceac7e83cb04b9a7d6",
+      "sha256": "e4140143cdc4b467878ff0d7e703e92082398cef4c50f64fa15f51c2fa8cd2f1",
       "bytes": 6161,
-      "etag": "W/\"1811-sbl+Z33T2Gxg0fiiTvvXLSYl2c0\""
+      "etag": "W/\"1811-binlkWoz+lFeLAYQx7oOFg1reF0\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22SACITUZUMAB+GOVITECAN-HZIY%22&limit=100&skip=0",
-      "sha256": "18a36b0699f2d28da515059282757a73c6c1b08056cd9edcb7ace4f8e8ae742a",
+      "sha256": "5929848706d14ee24ff3e267a6491bcea9186484e744b94290c2fb3d7147c7b1",
       "bytes": 11965,
-      "etag": "W/\"2ebd-2e8zBrDXSQV2QZtGimIdFqwfQMg\""
+      "etag": "W/\"2ebd-OFaWR3BHZL7Y0prZTct5ixo5tfE\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22TISLELIZUMAB-JSGR%22&limit=100&skip=0",
-      "sha256": "cf0cb0d1683af60f7b0aea24f0e9beda1900128ef6a99a18c335a4d5294e53c5",
+      "sha256": "8a30a3fc718ab9567d32a26330d78de4c09ec05ff917a4fc08891e383cfa35f7",
       "bytes": 17005,
-      "etag": "W/\"426d-ABAVJEFSS7IE0MRVd9/OEuQHg3g\""
+      "etag": "W/\"426d-2RtEIq2CKK7R1jUuCpL8+PyVolI\""
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22TORIPALIMAB-TPZI%22&limit=100&skip=0",
-      "sha256": "d92952c13ae276b247638ae7941ccb28f05e39b4311c7713180c2c69157313ad",
+      "sha256": "360550ddbfda4fc3f9d7ac7331c4281128975d0d3bd5b244e4bc3a51b9e4fae6",
       "bytes": 6551,
-      "etag": "W/\"1997-uqn1mTwc9LedpOO88HDZDVRNOEc\""
+      "etag": "W/\"1997-Ppa3GJGy8aY3srA0+moJlX5fRFw\""
     }
   ],
   "records": [
@@ -12119,6 +12119,37 @@
         "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761069",
         "title": "Drugs@FDA BLA761069",
         "sha256": "a53a980f292becb0595cdd595262b3d0e3a75256bbfdfb6bab5cd62a9b7d5bc7",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "BLA761394/SUPPL/6/2026-12-04",
+      "period": "2026-12-04",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761394",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "BLA761394/SUPPL/6/2026-12-04",
+        "application": "BLA761394",
+        "submission": "6",
+        "period": "2026-12-04",
+        "source_id": "317bc26f5c76071cd9ac",
+        "brand": "DATROWAY",
+        "product_id": "datroway",
+        "molecule_ids": [
+          "dato-dxd"
+        ],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "317bc26f5c76071cd9ac",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761394",
+        "title": "Drugs@FDA BLA761394",
+        "sha256": "737ec62e81d1ee8450a414ff2f7ebf447faeca99d840e27b2bd87f5dc770a9b0",
         "kind": "fda_registry",
         "locator": "Drugs@FDA application submission metadata"
       }
