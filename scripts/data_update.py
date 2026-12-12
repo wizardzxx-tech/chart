@@ -160,7 +160,7 @@ def check_one(spec, state, http, args, tasks, now):
         count = sum(task["dataset_id"] == name and task["status"] == "open" for task in tasks.values())
         if count:
             return "Pending review", f"{count} 份来源文件待审核。", output, archive
-        if spec.get("adapter") in {"ivd_policy", "innovative_review"} and response.get("warnings"):
+        if spec.get("adapter") in {"ivd_policy", "innovative_review", "notices"} and response.get("warnings"):
             return "Partial success", "部分公告或原始附件检查失败。", output, archive
         return "No new data", "已检查官方目录。", output, archive
 
@@ -339,7 +339,10 @@ def main():
                     f'{item["id"]}: {item.get("detail",item["status"])}'
                     for item in checks if item["status"] in PROBLEM]]
                 if status in ("Updated","No new data","Pending review"):
-                    status = "Partial success" if coverage["successful"] or coverage["previously_verified"] else "Source unavailable"
+                    if coverage["pending_revision"] and not (coverage["failed"] or coverage["uncovered"]):
+                        status = "Pending review"
+                    else:
+                        status = "Partial success" if coverage["successful"] or coverage["previously_verified"] else "Source unavailable"
                     detail = f'{detail} 成功 {coverage["successful"]}/{coverage["configured"]}，失败 {coverage["failed"]}，未覆盖 {coverage["uncovered"]}，修订待审 {coverage["pending_revision"]}。'
         state |= {"status": status, "detail": detail, "last_checked": now}
         if os.environ.get("GITHUB_ACTIONS") == "true" and status in ("Updated", "No new data", "Pending review", "Partial success"):
@@ -364,6 +367,8 @@ def main():
         state["recent_log"] = [*state["recent_log"], {k: event[k] for k in ("time", "status", "detail", "period")}][-12:]
         report_items.append(event)
         print(f"{name:30} {status:24} {detail}", flush=True)
+    from research.disclosure_checks import reconcile_documents
+    reconcile_documents(ROOT,states.values(),tasks,now)
     reconcile(states.values(), tasks)
     report = {"time": now, "dry_run": args.dry_run, "results": report_items,
               "counts": dict(Counter(row["status"] for row in report_items))}

@@ -1,3 +1,4 @@
+import {jsonResource} from '../assets/research-series.js';
 import { mountCompanyTrend } from '../pharmacy/company-trend.js';
 
 const number = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
@@ -212,9 +213,7 @@ function mountActivity(data, network) {
 }
 
 async function start() {
-  const responses = await Promise.all(['company-operations.json', 'company-network.json'].map(url => fetch(url)));
-  if (responses.some(response => !response.ok)) throw new Error('经营数据下载失败');
-  const [data, network] = await Promise.all(responses.map(response => response.json()));
+  const [data,network] = await Promise.all(['company-operations','company-network'].map(name=>jsonResource('ophthalmology/'+name+'.json')));
   mountBusiness(data);
   mountActivity(data, network);
 }

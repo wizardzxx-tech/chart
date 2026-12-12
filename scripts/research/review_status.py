@@ -26,6 +26,10 @@ def reconcile(states, tasks):
             counts['pending_revision'] += len(units - checked_units)
         if not (previous or units or state.get('status') == 'Pending review'):
             continue
+        if (state['status']=='Source unavailable' and units and checks
+                and all(t['status']=='pending_revision' for t in checks)
+                and all(t.get('last_ok')==state.get('last_checked') and t.get('last_ok') for t in checks)):
+            state['status']='Pending review'
         if state['status'] in ('Validation failed', 'Source unavailable', 'Manual update required'):
             continue
         state['quality_notes'] = [note for note in state.get('quality_notes', [])

@@ -166,6 +166,13 @@ def build(site,today=None,review_tasks=None):
     db["sources"]=list(src.values())
     guidance = [r for r in seeds.get("catalysts", ()) if int(r["period"][:4]) in range(now.year, now.year+3)]
     db["catalysts"]=sorted((*events(db["trials"],now), *guidance), key=lambda r:(r["period"],r["id"]))
+    # Preserve legacy foreign keys. Public cross-topic joins use the canonical key.
+    disease_keys={'ad':'atopic-dermatitis','alzheimers':'alzheimer-disease',
+                  'uc':'ulcerative-colitis','urothelial':'urothelial-carcinoma'}
+    for row in db['indications']:
+        row['disease_id']=disease_keys.get(row['id'],row['id'])
+    if len({r['disease_id'] for r in db['indications']})!=len(db['indications']):
+        raise ValueError('Ambiguous cross-topic disease key')
     ids=validate(db)
     for name,records in db.items():
         write_table(data/f"{name}.json",records)

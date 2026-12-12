@@ -32,7 +32,13 @@ def indexed(rows, *, allow_identical=False):
 
 def material(row, spec):
     metadata = set(spec.get("contract",{}).get("comparison_metadata",[])) | {"approved_revision"}
-    return {key:value for key,value in row.items() if key not in metadata}
+    result = {key:value for key,value in row.items() if key not in metadata}
+    # Dynamic HTML changes on every visit. Compare all disclosure fields and
+    # the full payload except the container digest. Retain raw hashes in receipts.
+    if (spec.get('dataset_id')=='innovative.oncology-sales'
+            and isinstance(result.get('provenance'),dict)):
+        result['provenance']={k:v for k,v in result['provenance'].items() if k!='sha256'}
+    return result
 
 
 def validate_records(spec, rows, previous, end):
@@ -64,7 +70,7 @@ def validate_records(spec, rows, previous, end):
         old = existing.get(item["id"])
         if old == item:
             continue
-        if old is not None and (metadata_fields or "approved_revision" in old):
+        if old is not None and (metadata_fields or "approved_revision" in old or spec.get("dataset_id")=="innovative.oncology-sales"):
             values = material(item,spec)
             prior_values = material(old,spec)
             if values == prior_values:

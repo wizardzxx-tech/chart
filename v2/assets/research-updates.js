@@ -1,12 +1,11 @@
+import {jsonResource} from '../assets/research-series.js';
 const root = new URL('../', import.meta.url);
 const topic = document.body.dataset.updateTopic;
 const number = Intl.NumberFormat('zh-CN',{maximumFractionDigits:2});
 const elem=(tag,text)=>{const el=document.createElement(tag); if(text!=null)el.textContent=text;return el;};
 const format=v=>v==null?'—':number.format(v);
 const get=async path=>{
-  const response=await fetch(new URL(path,root));
-  if(!response.ok) return null;
-  return response.json();
+  return jsonResource(path).catch(()=>null);
 };
 
 function table(container, headers, rows) {

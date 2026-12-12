@@ -32,3 +32,12 @@
 .update-controls label{min-width:0;max-width:100%}
 
 .update-provenance select,.update-center-panel select{max-width:100%;min-width:0}
+
+.update-controls{align-items:end}
+.update-controls button{border:1px solid #17675d;border-radius:6px;background:#126157;color:white;padding:.6rem .9rem;cursor:pointer}
+.update-controls button:disabled{opacity:.55;cursor:default}
+.update-center-panel .update-scroll td:nth-child(2){min-width:10rem}
+.update-center-panel .update-scroll th,.update-center-panel .update-scroll td{overflow-wrap:anywhere}
+.update-center-panel .update-scroll td:nth-child(2) strong{color:#085d58;font-size:.92rem}
+.update-center-panel .update-scroll summary{cursor:pointer}
+@media(max-width:600px){.update-controls label{max-width:100%}.update-center-panel .site-nav{flex-wrap:wrap}}

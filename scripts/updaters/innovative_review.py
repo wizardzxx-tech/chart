@@ -215,6 +215,51 @@ def collect(spec,http,start,end):
                         "url":f"{CT_API}/studies/{nct}","indicators":"新增分子候选、申办方及受体映射",
                         "dataset_checksum":digest(json.dumps(trial,sort_keys=True).encode())})
         return {"notices":notices}
+    try:
+        return lilly_workbooks(http,end)
+    except SourceUnavailable as primary:
+        return lilly_notices(http,start,end,str(primary))
+
+
+def lilly_notices(http,start,end,primary):
+    """Lilly-authored wire release. Discovery only, no automatic sales writes."""
+    import re
+    from calendar import monthrange
+    from urllib.parse import urljoin
+    base='https://www.prnewswire.com/news/eli-lilly-and-company/'
+    doc=BeautifulSoup(http.get(base),'html.parser')
+    pattern=r'lilly-reports-(first|second|third|fourth)-quarter-(20[0-9]{2})-financial-results'
+    found={}
+    for a in doc.select('a[href^="/news-releases/lilly-reports-"]'):
+        m=re.search(pattern,a['href'])
+        if not m:
+            continue
+        url=urljoin(base,a['href'])
+        raw=http.get(url)
+        article=BeautifulSoup(raw,'html.parser')
+        title=article.select_one('h1')
+        stamp=article.select_one('meta[name=date]')
+        if not title or not stamp or not article.select_one('article'):
+            continue
+        text=' '.join(article.article.stripped_strings)
+        if 'Eli Lilly and Company' not in text or 'NYSE' not in text or 'LLY' not in text:
+            continue
+        year=int(m[2])
+        month=3*('first','second','third','fourth').index(m[1])+3
+        period=date(year,month,monthrange(year,month)[1]).isoformat()
+        published=date.fromisoformat(stamp['content'][:10]).isoformat()
+        if not re.search(m[1]+r'.quarter '+m[2],title.get_text(),re.I) or not period<=published<=end:
+            continue
+        if published>=start:
+            found[url]=dict(title=title.get_text(strip=True),url=url,period=period,published=published,
+                indicators='礼来发布稿，仅供核实季度收入。核对 SEC 原件后人工审核。',source_document=base,
+                dataset_checksum=digest(text.encode()),source_sha256=digest(raw))
+    if not found:
+        raise SourceUnavailable(primary+' · 备用目录未检出窗口内可核验的礼来季报')
+    return {'notices':list(found.values()),'warnings':[primary+' · 采用公司发布稿，仅供审核']}
+
+
+def lilly_workbooks(http,end):
     raw=http.get(LILLY)
     doc=BeautifulSoup(raw,"html.parser")
     entries=doc.find_all("a",string=lambda t:t and "Financial Workbook" in t.title())

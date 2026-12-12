@@ -71,8 +71,28 @@ def reporting_end(title, published):
 
 def collect(spec, http, start, end):
     url = spec["source_url"]
-    body = http.get(url)
-    notices = notices_from_html(body, url, spec["title_pattern"])
+    from updaters.http import SourceUnavailable
+    urls=[url]
+    if spec.get('dataset_id')=='services.activity':
+        urls+=['https://www.nhc.gov.cn/mohwsbwstjxxzx/tjtjnj/tjsj_list.shtml',
+               'https://hc.nc.gov.cn/ncwjw/gktjsj/bmxxgk_list.shtml']
+    errors=[]
+    notices=[]
+    for candidate in urls:
+        try:
+            body=http.get(candidate)
+            notices=notices_from_html(body,candidate,spec["title_pattern"])
+            if notices or spec.get("allow_empty_index"):
+                break
+            errors.append("未识别公告 · "+urlsplit(candidate).hostname)
+        except SourceUnavailable as error:
+            if len(urls)==1:
+                raise
+            errors.append(str(error))
+    if not notices and len(urls)>1 and len(errors)==len(urls):
+        if all(not msg.startswith('未识别') for msg in errors):
+            raise SourceUnavailable(' / '.join(errors))
+        raise ValueError(' / '.join(errors))
     if not notices and not spec.get("allow_empty_index"):
         raise ValueError("Official listing did not expose parseable report links")
     tasks = []
@@ -84,4 +104,9 @@ def collect(spec, http, start, end):
             continue
         tasks.append({**notice, "period": period, "indicators": spec["label"],
                       "revision": revision})
+    if errors:
+        for task in tasks:
+            task['source_document']=candidate
+            task['indicators']+=' · 备用公告目录，须人工核对原表及统计范围'
+        return {"notices":tasks,"warnings":errors}
     return {"notices": tasks}

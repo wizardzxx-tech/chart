@@ -7,7 +7,9 @@ import sys
 
 site=Path(sys.argv[1])
 output=Path(sys.argv[2])
-files=["update-center/status.json","biosimilars/data/medicare.json","medical-insurance/trends.json",
+files=["update-center/status.json","update-center/index.html","assets/data-updates.js","assets/data-updates.css",
+       "assets/research-updates.js","assets/customs-trade.js","api/research.js","medical-insurance/medical-insurance.js",
+       "ophthalmology/company-operations.js","ophthalmology/ophthalmology.js","innovative-drugs/data/indications.json","biosimilars/data/medicare.json","medical-insurance/trends.json",
        "vaccines/center-updates.json","blood-products/center-updates.json",
        "update-center/financial-coverage.json","update-center/operating-review.json","update-center/operating-metrics.json",
        "dashboard/dashboard.json", "index.html", "dashboard/index.html", "dashboard/dashboard.js", "dashboard/dashboard.css", "assets/chart-reading.js",

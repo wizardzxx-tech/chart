@@ -39,7 +39,11 @@ def build(destination):
     for item in state['datasets']:
         if item['dataset_id'] == 'financials.standard' and finance and finance > (item.get('last_success') or ''):
             item.update(last_success=finance, chart_applied_at=finance)
+    from research.disclosure_checks import reconcile_documents
+    reconcile_documents(ROOT,state['datasets'],tasks,state['generated_at'])
     reconcile(state["datasets"], tasks)
+    from build.reliability import apply
+    apply(destination, ROOT, state)
     (destination / "v2/update-center/status.json").write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n")
     batches = revision_batches(ROOT, tasks)
     summary = [{**{k: v for k, v in batch.items() if k != "tasks"}, "open_tasks": len(batch["tasks"]),
@@ -53,6 +57,12 @@ def build(destination):
     diagnostics(ROOT, destination)
     ivd_views(destination)
     catalog(destination)
+    # Pages is hosted below /chart/. Avoid origin-root /favicon.ico requests.
+    for page in destination.rglob('*.html'):
+        markup=page.read_text()
+        if '<head>' in markup and 'rel="icon"' not in markup:
+            icon="""<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23086e67'/%3E%3Cpath stroke='white' stroke-width='4' d='M8 24V14m8 10V6m8 18V10'/%3E%3C/svg%3E">"""
+            page.write_text(markup.replace('<head>','<head>'+icon,1))
 
 
 if __name__ == "__main__":

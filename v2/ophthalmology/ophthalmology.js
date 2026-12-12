@@ -1,3 +1,4 @@
+import {jsonResource} from '../assets/research-series.js';
 import { mountCompanyTrend } from '../pharmacy/company-trend.js';
 
 const section = document.querySelector('#company-network');
@@ -43,9 +44,7 @@ function disclosure(url) {
 }
 
 async function start() {
-  const response = await fetch('company-network.json');
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const companies = (await response.json()).map(company => ({
+  const companies = (await jsonResource('ophthalmology/company-network.json')).map(company => ({
     ...company, records: new Map(company.records.map(record => [record.end, record]))
   }));
   const actualDates = [...new Set(companies.flatMap(company => [...company.records.keys()]))].sort();

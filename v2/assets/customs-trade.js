@@ -1,3 +1,4 @@
+import {jsonResource} from '../assets/research-series.js';
 import { mountCompanyTrend } from '../pharmacy/company-trend.js';
 
 const root = document.querySelector('#customs-trade');
@@ -85,9 +86,7 @@ function observation(row,partner,product,includeUnflagged) {
 }
 
 async function readData(file) {
-  const response=await fetch(new URL(file,document.baseURI));
-  if(!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.json();
+  return structuredClone(await jsonResource(new URL(file,document.baseURI).href));
 }
 
 function mountRecent(recent,products) {

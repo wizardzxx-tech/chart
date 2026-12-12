@@ -157,7 +157,7 @@ function report(d){
   for(const [id,field] of [['bench-context','background'],['bench-mechanism','mechanism'],['bench-population','population'],['bench-window','window']]){
     option(id,selectOptions(rows.map(r=>r[field])),'all');
   }
-  el('benchmark-title').textContent=({ad:'AD 疗效参照图',pso:'银屑病疗效参照图',uc:'溃疡性结肠炎诱导缓解',crohns:'克罗恩病诱导缓解'})[d];
+  el('benchmark-title').textContent=({ad:'特应性皮炎疗效参照图',pso:'银屑病疗效参照图',uc:'溃疡性结肠炎诱导缓解',crohns:'克罗恩病诱导缓解'})[d];
   el('benchmark-note').textContent=d==='ad'?'对照内应答率百分点差保留随机化。SOLO 参照曲线来自说明书中的实际访视，部分读数为数字化。':
     d==='uc'?'显示随机诱导期临床缓解。不同 Mayo 定义和诱导时长在试验详情中标注。':
     '同一试验的访视用线连接。绝对值可以展示主动药对照组，安慰剂调整模式仅使用同试验安慰剂组。';

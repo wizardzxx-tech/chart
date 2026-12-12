@@ -5,7 +5,7 @@ import {connectEndpointGuide} from '../endpoint-guide.js';
 import {pathway,relations} from '../immunology/pathway.js';
 import {download,downloadControl,plotControl} from '../../assets/research-export.js';
 
-const stages={early:'有症状早期 · MCI／轻度 AD 痴呆',preclinical:'临床前 · 病理阳性无症状',later:'轻至中度或中度阶段',inherited:'遗传型研究队列'};
+const stages={early:'有症状早期 · MCI／轻度阿尔茨海默病痴呆',preclinical:'临床前 · 病理阳性无症状',later:'轻至中度或中度阶段',inherited:'遗传型研究队列'};
 const outcomes={met:'达到主要终点',failed:'未达主要终点',mixed:'共同主要终点结果不一致'};
 const actionNames={initial:'首次获批',commercial_launch:'开始商业供应',traditional_approval:'完全批准',approval_announced:'公告获批',sc_initiation_approval:'皮下起始治疗获批',commercial_discontinuation:'停止商业化',application_withdrawn:'撤回上市申请',accelerated_approval:'加速批准'};
 const markers={ 'aria-e':'ARIA-E（MRI）','aria-h':'ARIA-H（MRI）','symptomatic-aria-e':'症状性 ARIA-E',

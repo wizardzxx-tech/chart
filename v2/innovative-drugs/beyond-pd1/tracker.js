@@ -495,7 +495,7 @@ function byTumor(raw,tumor){
 readAsset('beyond-pd1/research.json').then(raw=>{
   const tumor=Object.hasOwn(raw.tumors,query.get('tumor'))?query.get('tumor'):'nsclc';
   connectEndpointGuide(el('onc-endpoint-guide'),el('key-readouts'),tumor==='nsclc'?'oncology':tumor);
-  const abbreviations={tnbc:'TNBC',urothelial:'UC',sclc:'SCLC'};
+  const abbreviations={tnbc:'TNBC',sclc:'SCLC'};
   el('tumor-nav').innerHTML=Object.entries(raw.tumors).map(([key,name])=>
     `<a href="?tumor=${key}"${key===tumor?' aria-current="page"':''}>${escape(abbreviations[key]||name)}${abbreviations[key]?` <span>${escape(name)}</span>`:''}</a>`).join('');
   const data=makeIndex(byTumor(raw,tumor));

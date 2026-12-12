@@ -1,3 +1,10 @@
+import {exportCsv} from './research-export.js';
+const freshness={source_failed:'来源访问失败',extraction_failed:'提取或校验失败',partial:'部分覆盖',
+  pending_review:'等待审核',manual:'人工维护',not_released:'官方未发布',monitor_only:'仅监测',
+  unbound:'尚未绑定',binding_unverified:'待核图表应用',overdue_check:'超过复核日',within_window:'复核期内',
+  unchecked:'还未检查',unknown_release:'发布日期待确认'};
+const bindings={unbound:'未绑定',chart_applied:'有图表应用记录',configured_only:'已配置，未确认应用',
+  topic_resource:'已登记专题资源',review_only:'仅供审核',reference:'参考资料'};
 const localized = {
   'Updated':'已更新', 'Partial success':'部分成功', 'No new data':'暂无新数据', 'Pending review':'待审核',
   'Source unavailable':'来源暂不可用', 'Validation failed':'校验失败',
@@ -34,10 +41,10 @@ function renderCenter(root, datasets) {
   root.replaceChildren();
   const total = datasets.length;
   const counts = [
-    ['Source monitoring coverage', datasets.filter(row => row.monitoring_enabled).length],
-    ['Extraction coverage', datasets.filter(row => row.last_extracted && row.dataset_id !== 'cms.catalog').length],
-    ['Review coverage', datasets.filter(row => row.review_required).length],
-    ['Cloud updates linked to charts', datasets.filter(row => row.chart_binding && row.chart_applied_at && row.eligible_cloud_check && !row.review_required).length]
+    ['开启来源监测', datasets.filter(row => row.monitoring_enabled).length],
+    ['有提取记录', datasets.filter(row => row.last_extracted && row.dataset_id !== 'cms.catalog').length],
+    ['需人工审核', datasets.filter(row => row.review_required).length],
+    ['自动更新已应用至图表', datasets.filter(row => row.chart_binding && row.chart_applied_at && row.eligible_cloud_check && !row.review_required).length]
   ];
   const coverage = node('dl','','update-coverage');
   for (const [label,value] of counts) coverage.append(node('dt',label),node('dd',`${value} / ${total} · ${Math.round(1000*value/total)/10}%`));
@@ -47,19 +54,25 @@ function renderCenter(root, datasets) {
     'https://github.com/wizardzxx-tech/chart/actions/workflows/pages.yml'));
   root.append(verification);
   const bar = node('div', '', 'update-controls');
+  const health=node('select');
+  const download=node('button','导出筛选 CSV','control-button');
+  download.type='button';
   const topic = node('select'); const status = node('select'); const query = node('input');
   query.type = 'search'; query.placeholder = '数据集、来源或主题';
   const topics = new Map(datasets.map(row => [row.topic, row.topic_label]));
   const option = (parent, label, value) => { const item = node('option', label); item.value=value; parent.append(item); };
+  option(health,'全部进度','');
+  for(const [key,title] of Object.entries(freshness)) if(datasets.some(r=>r.freshness_status===key)) option(health,title,key);
   option(topic, '全部专题', '');
   for (const [value, label] of topics) option(topic, label, value);
   option(status, '全部状态', '');
   for (const [value, label] of Object.entries(localized)) option(status, label, value);
   option(status, '待首次检查', 'initial');
-  for (const [label, input] of [['专题', topic],['状态', status],['搜索', query]]) {
+  for (const [label, input] of [['专题', topic],['状态', status],['数据进度',health],['搜索', query]]) {
     input.setAttribute('aria-label', label);
     const wrapper = node('label', label); wrapper.append(input); bar.append(wrapper);
   }
+  bar.append(download);
   const count = node('p', '', 'update-count'); count.setAttribute('aria-live','polite');
   const scroll = node('div', '', 'update-scroll'); const table = node('table');
   table.append(node('caption', '数据集更新状态'));
@@ -70,10 +83,20 @@ function renderCenter(root, datasets) {
   const tbody = table.createTBody();
   const render = () => {
     const items = datasets.filter(row => (!topic.value || topic.value === row.topic)
+      && (!health.value || row.freshness_status===health.value)
       && (!status.value || status.value === (row.status || 'initial'))
       && (!query.value || [row.label,row.source_name,row.topic_label,row.dataset_id]
         .join(' ').toLowerCase().includes(query.value.trim().toLowerCase())));
     count.textContent = `显示 ${items.length} / ${datasets.length} 项 · 时间为北京时间`;
+    download.disabled=!items.length;
+    download.onclick=()=>exportCsv('update-center.csv',items.map(r=>({
+      数据集:r.dataset_id,名称:r.label,最新统计期:r.latest_data_period,发布频率:r.data_frequency,
+      检查频率:r.check_frequency,自动化:r.automation_level,最近检查:r.last_checked,
+      最近成功入库:r.last_successful_update,内部预计复核日:r.expected_release_date,
+      进度:freshness[r.freshness_status],原因:r.blocker_reason,展示:bindings[r.frontend_binding],
+      待审:r.pending_review_tasks,原始入口:r.source_url
+    })));
+    if(!items.length) count.textContent='没有符合条件的数据集，请清空关键词或放宽筛选条件。';
     tbody.replaceChildren();
     for (const item of items) {
       const tr = tbody.insertRow();
@@ -81,10 +104,35 @@ function renderCenter(root, datasets) {
       header.append(link(item.label, `../${item.topic}/#${item.section || ''}`),
         node('span', item.topic_label, 'update-sub'), link(item.source_name,item.source || item.source_url));
       if (item.data_url && item.last_success) header.append(link('查看校验后的记录 JSON', item.data_url));
+      header.append(node('span',item.dataset_id,'update-sub'));
+      if(item.fallback_sources?.length){
+        const refs=node('details');refs.append(node('summary','备用核对入口'));
+        for(const [label,url] of item.fallback_sources)refs.append(link(label,url));
+        header.append(refs);
+      }
       tr.append(header);
       for (const value of [item.latest_data_period, formatted(item.last_checked), formatted(item.last_success),
         `${frequencies[item.data_frequency] || item.data_frequency} / ${frequencies[item.check_frequency]}`,
         methods[item.automation_level]]) tr.insertCell().textContent = value;
+      if(item.freshness_status){
+        const info=tr.cells[1];
+        info.append(node('strong',freshness[item.freshness_status],'update-sub'));
+        if(item.expected_release_date) info.append(node('span','预计复核 '+item.expected_release_date,'update-sub'));
+        if(item.official_unreleased_count) info.append(node('span',item.official_unreleased_count+' 个子项尚未发布','update-sub'));
+        if(item.blocker_reason && item.blocker_reason!==item.detail) info.append(node('span',item.blocker_reason,'update-sub'));
+        tr.cells[5].append(node('span',bindings[item.frontend_binding],'update-sub'));
+        if(item.province_coverage){
+          const list=node('details'),rows=item.province_coverage;
+          const success=rows.filter(r=>['no_new','records'].includes(r.catalog)).length;
+          list.append(node('summary',rows.length+' 省级目录 · 读到 '+success+' 个'));
+          for(const p of rows)list.append(link(p.province+' · '+({records:'检出公告',no_new:'未检出新增',failed:'访问或解析失败'}[p.catalog]||'未检查')+' · '+p.policy,p.urls[1]||p.urls[0]));
+          info.append(list);
+        }
+        if(item.trade_coverage){
+          const c=item.trade_coverage;
+          info.append(node('span',`共 ${c.records} 条 · 金额 ${c.amount??'—'} · 数量 ${c.qty??'—'} · 单价 ${c.asp??'—'}`,'update-sub'));
+        }
+      }
       const cell = tr.insertCell();
       const tag = node('span', localized[item.status] || '待首次检查', 'update-pill');
       tag.dataset.status = item.status || 'initial'; tag.title = item.status || '';
@@ -125,7 +173,7 @@ function renderCenter(root, datasets) {
       } else history.textContent = '—';
     }
   };
-  for (const select of [topic,status,query]) select.addEventListener('input',render);
+  for (const select of [topic,status,health,query]) select.addEventListener('input',render);
   scroll.append(table);
   root.append(bar,count,scroll);
   render();
@@ -170,7 +218,12 @@ if (center || document.body.dataset.updateTopic) {
     if (center) renderCenter(center, datasets);
     showTopic(datasets);
   }).catch(()=>{
-    if (center) center.textContent = '暂时无法读取数据更新记录，请稍后刷新。';
+    const target=center||document.querySelector('.update-topic-status')||document.querySelector('main');
+    if(target){
+      const warning=node('p','暂时无法读取更新记录，请稍后刷新。原始资料可在专题内核对。','update-sub');
+      warning.setAttribute('role','alert');
+      if(center)center.replaceChildren(warning);else target.append(warning);
+    }
   });
 }
 

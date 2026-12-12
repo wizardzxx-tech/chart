@@ -1,6 +1,7 @@
 const base = new URL('../', import.meta.url);
 const pending = new Map();
 export function jsonResource(path) {
+  path=new URL(path,base).href;
   if (!pending.has(path)) {
     pending.set(path, fetch(new URL(path,base)).then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status} · ${path}`);

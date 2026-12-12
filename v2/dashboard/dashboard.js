@@ -444,7 +444,7 @@ function momentum() {
     if (counts.missing) summary.append(tag('span',counts.missing+' 个无可比值'));
     $('#momentum').querySelector('header').after(summary);
     grid($('#momentum-matrix'), ['子行业', ...qs], data.sectors.map((sector) => [
-      link('../' + sector.id + '/', sector.label),
+      link(topicLink(sector.id), sector.label),
       ...qs.map((q) => {
         const row = records.get(sector.id + '/' + q);
         const v = row.values[metric];

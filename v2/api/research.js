@@ -1,3 +1,4 @@
+import {jsonResource} from '../assets/research-series.js';
 import {mountCompanyTrend} from '../pharmacy/company-trend.js';
 
 const root = document.querySelector('#api-research');
@@ -218,9 +219,7 @@ function regulatory(data) {
 }
 
 async function get(path) {
-  const response=await fetch(new URL(path,import.meta.url));
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  return response.json();
+  return structuredClone(await jsonResource(new URL(path,import.meta.url).href));
 }
 async function start() {
   const [data,summary]=await Promise.all([get('./research.json'),get('./customs-trade.json')]);

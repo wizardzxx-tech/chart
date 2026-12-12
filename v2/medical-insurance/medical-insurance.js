@@ -1,11 +1,10 @@
+import {jsonResource} from '../assets/research-series.js';
 import { mountCompanyTrend } from '../pharmacy/company-trend.js';
 
 const format = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
 
 async function init() {
-  const response = await fetch('trends.json');
-  if (!response.ok) throw new Error('医保趋势数据无法加载');
-  const data = await response.json();
+  const data = await jsonResource('medical-insurance/trends.json');
   for (const figure of document.querySelectorAll('[data-insurance-chart]')) {
     const { rows, fields } = data[figure.dataset.insuranceChart];
     const visible = figure.dataset.series.split(' ');
