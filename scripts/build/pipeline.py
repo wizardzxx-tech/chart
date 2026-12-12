@@ -1,5 +1,6 @@
 """Map shared disclosure signals to research owners without copying review tasks."""
 from collections import Counter
+from build.reliability import LAG
 from hashlib import sha256
 from datetime import datetime
 import json
@@ -88,6 +89,7 @@ def build(root,dest,state,tasks):
             accepted_update=s.get('last_success'),file=path,sha256=sha256((dest/path).read_bytes()).hexdigest() if stored else None,
             binding=s['frontend_binding'],applied=s.get('chart_applied_at'),period=s['latest_data_period'],
             expected=s.get('expected_release_date'),basis=s.get('release_date_basis'),official_release=None,
+            historical_estimate=None,grace_days=LAG.get(s['data_frequency']) if s.get('expected_release_date') else None,
             reason=s.get('blocker_reason'),next_action='核对来源与定义后手工更新' if not target else
             '共享披露线索，人工核对字段与范围' if not direct else '核对公告和原表' if sp['review_required'] else '字段校验，修订隔离')
         rows.append(trace)

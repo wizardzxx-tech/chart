@@ -64,16 +64,19 @@ def build(destination):
     diagnostics(ROOT, destination)
     ivd_views(destination)
     catalog(destination)
-    pipeline(ROOT,destination,state,tasks)
     from build.feed import build as feed
     feed(ROOT,destination,tasks)
-    (destination / "v2/update-center/status.json").write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n")
     # Pages is hosted below /chart/. Avoid origin-root /favicon.ico requests.
     for page in destination.rglob('*.html'):
         markup=page.read_text()
         if '<head>' in markup and 'rel="icon"' not in markup:
             icon="""<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23086e67'/%3E%3Cpath stroke='white' stroke-width='4' d='M8 24V14m8 10V6m8 18V10'/%3E%3C/svg%3E">"""
             page.write_text(markup.replace('<head>','<head>'+icon,1))
+
+
+    # Fingerprint the actual artifact, including final HTML decoration.
+    pipeline(ROOT,destination,state,tasks)
+    (destination / "v2/update-center/status.json").write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":

@@ -67,6 +67,8 @@ def fda_guard(root, previous, response):
     """Guard both previous IDs and duplicates within or across query batches."""
     known = {action_id(r['id']):r for r in previous}
     pinned = json.loads((root/'config/replay62.json').read_text())
+    file=root/'logs/fda-labels.json'
+    captured=json.loads(file.read_text()) if file.exists() else {}
     seen = {}
     conflicts = {}
     accepted = []
@@ -74,7 +76,7 @@ def fda_guard(root, previous, response):
         k = action_id(r['id'])
         prior = known.get(k)
         labels = response.get('labels',{}).get(k)
-        baseline = pinned.get(k.split('/')[0],{}).get('labels',{}).get(k)
+        baseline = pinned.get(k.split('/')[0],{}).get('labels',{}).get(k,captured.get(k,{}).get('labels'))
         if prior and (prior['id']!=r['id'] or (baseline is not None and labels is not None and labels!=baseline)):
             conflicts[r['id']] = (prior,baseline,labels)
         elif k in seen:

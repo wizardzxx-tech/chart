@@ -35,7 +35,7 @@ function render(){
     for(const k of [axis,axis==='event'?'ingested':'event']){
       const label=node('time',(k==='event'?r.basis:'入库')+' '+r[k]);label.dateTime=r[k];dates.append(label);
     }
-    meta.append(node('span',r.category),topics[r.topic]||r.topic,...Object.values(r.diseases||{}));
+    meta.append(node('span',r.category),[...new Set([topics[r.topic]||r.topic,...Object.values(r.diseases||{})])].join(' · '));
     for(const [label,url] of [['原始来源',r.url],['修订前来源',r.previous],['相关专题','../'+r.topic+'/']]){
       if(!url||!(/^(https?:\/\/|\.\.\/)/.test(url)))continue;
       const a=node('a',label);a.href=url;links.append(a);

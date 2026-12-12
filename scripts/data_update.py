@@ -131,6 +131,8 @@ def check_one(spec, state, http, args, tasks, now):
             if last_ok:
                 task["last_ok"] = last_ok
     state["quality_notes"] = response.get("warnings", [])
+    if name.endswith('fda-actions'):
+        http.action_labels=response.get('labels',{})
     if spec["review_required"]:
         found = response["notices"]
         validate_notices(found)
@@ -384,6 +386,21 @@ def main():
             if keys:
                 event['feed_additions']=keys
             save(*output)
+        if not args.dry_run and getattr(http,'action_labels',None) and status not in ('Validation failed','Source unavailable'):
+            from research.governance import action_id
+            path=ROOT/'logs/fda-labels.json'
+            captured=read_json(path,{})
+            pinned=read_json(ROOT/'config/replay62.json',{})
+            pending={t['row_id'] for t in tasks.values() if t['status']=='open' and t['dataset_id']==name and t.get('row_id')}
+            added=False
+            for record in read_json(ROOT/spec["local_data_path"],{"records":[]})["records"]:
+                key=action_id(record["id"])
+                if (key in http.action_labels and record['id'] not in pending and key not in captured
+                        and key not in pinned.get(key.split('/')[0],{}).get('labels',{})):
+                    captured[key]=dict(first_observed=now,labels=http.action_labels[key],source=record['source'])
+                    added=True
+            if added:
+                save(path,captured)
         state["recent_log"] = [*state["recent_log"], {k: event[k] for k in ("time", "status", "detail", "period")}][-12:]
         report_items.append(event)
         print(f"{name:30} {status:24} {detail}", flush=True)
