@@ -37,7 +37,7 @@ class HTTP:
                         raise SourceUnavailable(f"Redirect in authenticated request · {urlsplit(url).hostname}")
                     if response.status_code == missing:
                         break
-                    if response.status_code in (401, 403, 404, 412):
+                    if response.status_code in (401, 403, 404, 412, 429):
                         raise SourceUnavailable(f"HTTP {response.status_code} · {urlsplit(url).hostname}")
                     response.raise_for_status()
                     if urlsplit(response.url).scheme != "https" or "abuse-detection-apology" in response.url:

@@ -41,7 +41,7 @@ function renderCenter(root, datasets) {
   root.replaceChildren();
   const total = datasets.length;
   const counts = [
-    ['开启来源监测', datasets.filter(row => row.monitoring_enabled).length],
+    ['独立监测', datasets.filter(row => row.monitoring_enabled).length],
     ['有提取记录', datasets.filter(row => row.last_extracted && row.dataset_id !== 'cms.catalog').length],
     ['需人工审核', datasets.filter(row => row.review_required).length],
     ['自动更新已应用至图表', datasets.filter(row => row.chart_binding && row.chart_applied_at && row.eligible_cloud_check && !row.review_required).length]
@@ -49,7 +49,12 @@ function renderCenter(root, datasets) {
   const coverage = node('dl','','update-coverage');
   for (const [label,value] of counts) coverage.append(node('dt',label),node('dd',`${value} / ${total} · ${Math.round(1000*value/total)/10}%`));
   root.append(coverage);
+  const shared=datasets.filter(r=>r.watch?.mode==='shared').length;
+  const full=datasets.filter(r=>r.watch?.status==='full').length;
+  const partial=datasets.filter(r=>r.watch?.status==='partial').length;
+  root.append(node('p',`另有 ${shared} 项共享公告、年报或试验登记监测。最近一次检查中，${full} 项所查来源全部返回，${partial} 项部分返回，共 ${full+partial}/${total} 项读到来源。共享监测只提示复核，不自动写入指标。`));
   const verification=node('p');
+  verification.append(link('逐项核查来源、审核与入库记录 JSON','pipeline.json'),document.createTextNode(' · '));
   verification.append(link('查看线上 JSON 与浏览器验收记录',
     'https://github.com/wizardzxx-tech/chart/actions/workflows/pages.yml'));
   root.append(verification);
@@ -94,7 +99,7 @@ function renderCenter(root, datasets) {
       检查频率:r.check_frequency,自动化:r.automation_level,最近检查:r.last_checked,
       最近成功入库:r.last_successful_update,内部预计复核日:r.expected_release_date,
       进度:freshness[r.freshness_status],原因:r.blocker_reason,展示:bindings[r.frontend_binding],
-      待审:r.pending_review_tasks,原始入口:r.source_url
+      监测:r.watch?.mode,信号来源:r.watch?.source,来源响应:r.watch?.status,源检查时间:r.watch?.checked,待审:r.pending_review_tasks,原始入口:r.source_url
     })));
     if(!items.length) count.textContent='没有符合条件的数据集，请清空关键词或放宽筛选条件。';
     tbody.replaceChildren();
@@ -121,6 +126,11 @@ function renderCenter(root, datasets) {
         if(item.official_unreleased_count) info.append(node('span',item.official_unreleased_count+' 个子项尚未发布','update-sub'));
         if(item.blocker_reason && item.blocker_reason!==item.detail) info.append(node('span',item.blocker_reason,'update-sub'));
         tr.cells[5].append(node('span',bindings[item.frontend_binding],'update-sub'));
+        const w=item.watch;
+        if(w?.mode==='shared'){
+          const result={full:'全部响应',partial:'部分响应',failed:'未获得有效响应',stale:'缺近期检查'}[w.status];
+          info.append(node('span',`共享 · ${w.source} · ${formatted(w.checked)} · ${result} ${w.ok}/${w.total} · ${w.candidates} 条关联待核`,'update-sub'));
+        }
         if(item.province_coverage){
           const list=node('details'),rows=item.province_coverage;
           const success=rows.filter(r=>['no_new','records'].includes(r.catalog)).length;

@@ -244,7 +244,8 @@ def check_one(spec, state, http, args, tasks, now):
     latest = max(combined, key=lambda row: row["period"])
     state["source"] = latest["source"]
     state["latest_data_period"] = latest.get("edition", latest["period"])
-    state["last_extracted"] = now
+    if candidates:
+        state["last_extracted"] = now
     if changed or definition_migrations:
         archive.extend(definition_migrations)
         before = {(x["url"], x["sha256"]) for x in old["source_files"]}
@@ -312,8 +313,13 @@ def main():
     if args.retry_partial and not args.index_only:
         names={r["dataset_id"] for r in selected}
         selected.extend(row for row in specs if row["dataset_id"] not in names
-                        and row.get("adapter") in ("finance","filings","cms_values")
-                        and known.get(row["dataset_id"],{}).get("coverage",{}).get("failed"))
+                        and ((row.get("adapter") in ("finance","filings","cms_values")
+                              and known.get(row["dataset_id"],{}).get("coverage",{}).get("failed"))
+                             or (row.get("updater_script") and
+                                 known.get(row["dataset_id"],{}).get("status")=="Source unavailable"
+                                 and not re.search(r"HTTP (401|403|404|412|429)",known[row["dataset_id"]].get("detail",""))
+                                 and not any(re.search(r"HTTP (401|403|404|412|429)",str(c.get("detail","")))
+                                             for c in known[row["dataset_id"]].get("subtasks",[])))))
     def uses_comtrade(row):
         return row.get("adapter")=="trade_values" or row.get("upstream")=="standard"
 

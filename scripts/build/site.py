@@ -50,6 +50,7 @@ def build(destination):
     apply(destination, ROOT, state)
     from research.evidence import publish
     publish(ROOT,destination,state)
+    from build.pipeline import build as pipeline
     (destination / "v2/update-center/status.json").write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n")
     batches = revision_batches(ROOT, tasks)
     summary = [{**{k: v for k, v in batch.items() if k != "tasks"}, "open_tasks": len(batch["tasks"]),
@@ -63,6 +64,8 @@ def build(destination):
     diagnostics(ROOT, destination)
     ivd_views(destination)
     catalog(destination)
+    pipeline(ROOT,destination,state,tasks)
+    (destination / "v2/update-center/status.json").write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n")
     # Pages is hosted below /chart/. Avoid origin-root /favicon.ico requests.
     for page in destination.rglob('*.html'):
         markup=page.read_text()

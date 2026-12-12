@@ -29,3 +29,12 @@ class Controls(unittest.TestCase):
         k=action_id(r['id'])
         for rec in (r,dict(r,id='BLA761034/SUPPL/13/2019-05-08')):
             self.assertIn(rec['id'],fda_guard(ROOT,[r],dict(records=[rec],labels={k:[['new']]}))[1])
+
+    def test_shared_signal(self):
+        from build.pipeline import inspect
+        now='2026-12-12T00:00:00+00:00'
+        row=dict(last_checked=now,check_frequency='weekly',subtasks=[
+            dict(id='A',status='no_new',attempted=True),dict(id='B',status='failed',attempted=True)])
+        self.assertEqual(inspect(row,{'A','B'},now),('partial',1,2))
+        self.assertEqual(inspect(row,{'B'},now)[0],'failed')
+        self.assertEqual(inspect(row,{'A'},'2027-01-01T00:00:00+00:00')[0],'stale')
