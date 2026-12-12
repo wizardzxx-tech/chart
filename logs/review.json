@@ -15103,11 +15103,15 @@
       "url": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
       "period": "2026-06-30",
       "first_seen": "2026-12-03T06:21:09+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q2/quarter/reported/USD",
       "candidate_sha256": "bab9b6ccf1a6ea3ebbab013c31091f615354c5d3c5bf7f82b5521921bd8a9e05",
-      "unit_id": "2026Q2"
+      "unit_id": "2026Q2",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "9d7d39c56805c397b96f15b785449589f4fc429dba17d94b35017d7f448f5383",
+      "retained_record_sha256": "ba4854d9f00dca8f6c7e840a02934eb9ecbf3fcc73fc70f6d4fda8426f1ee32e"
     },
     "0636f93a3109dfe27ec9adec": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q2/quarter/reported/USD 历史修订",
@@ -15116,11 +15120,15 @@
       "url": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
       "period": "2026-06-30",
       "first_seen": "2026-12-03T06:21:09+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q2/quarter/reported/USD",
       "candidate_sha256": "7157864b874f83109152202fcd2b33a220b60f22df33e1e36bfedf49c1dc668d",
-      "unit_id": "2026Q2"
+      "unit_id": "2026Q2",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "9d7d39c56805c397b96f15b785449589f4fc429dba17d94b35017d7f448f5383",
+      "retained_record_sha256": "bb7555f14941ac61c7a449e9190ecfc711fa6f6d1941e783cfa26d6c571edb44"
     },
     "289976f6ef35be7a30728b69": {
       "title": "innovative.oncology-sales · merck/keytruda/world/2026Q3/quarter/reported/USD 历史修订",
@@ -15129,11 +15137,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-03T06:21:09+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q3/quarter/reported/USD",
       "candidate_sha256": "f2efdf8c062586876236d85b4c26d6f7262cb2f1ae7d9348770621e86f8ed0ce",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "c48d3813aa1ca49109bd39cee900d7117667476943350ef3b942f4495fc78f53",
+      "retained_record_sha256": "83da38d6a1fa1b16ca145644f7f3a5413fb36b34953c916120c9c6e0df48f85d"
     },
     "aa7e0313facc58fb76c7a186": {
       "title": "innovative.oncology-sales · merck/keytruda/world/2026Q3/ytd/reported/USD 历史修订",
@@ -15142,11 +15154,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-03T06:21:09+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q3/ytd/reported/USD",
       "candidate_sha256": "c6f02de124d5848449e1bffae69f02fd471cc92135c134911b732d42e1f2e28d",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "c48d3813aa1ca49109bd39cee900d7117667476943350ef3b942f4495fc78f53",
+      "retained_record_sha256": "764e7c9b0bdfc360a27aedb1e0f13cf1109aeea7c84f101beddffa79b5482511"
     },
     "0081075cd492ad7035b28689": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q3/quarter/reported/USD 历史修订",
@@ -15155,11 +15171,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-03T06:21:09+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q3/quarter/reported/USD",
       "candidate_sha256": "60614c9e33eac5f82a1d61fd32b0d0b12127225834c7ce55c36341ff5015e1d9",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "c48d3813aa1ca49109bd39cee900d7117667476943350ef3b942f4495fc78f53",
+      "retained_record_sha256": "b72eca893f9c55bb824db8eb74d5d77c1dcf0fc200f2aebeeb830ef9e9152c80"
     },
     "dc86451d5f11a1078777115b": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q3/ytd/reported/USD 历史修订",
@@ -15168,11 +15188,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-03T06:21:09+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q3/ytd/reported/USD",
       "candidate_sha256": "93947966c929ce4420472cbf13827dd096f11301bc097d01c1ccc70f1580a5e5",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "c48d3813aa1ca49109bd39cee900d7117667476943350ef3b942f4495fc78f53",
+      "retained_record_sha256": "67b2867497cad4803aa91249ad5d881c4a33d90de0a9d2e4ef1d68239f6b0116"
     },
     "f133bff87946f8e28a7574f9": {
       "title": "A Study of Tiragolumab in Combination With Atezolizumab Compared With Placebo in Combination With Atezolizumab in Patients With Previously Untreated Locally Advanced Unresectable or Metastatic PD-L1-Selected Non-Small Cell Lung Cancer",
@@ -15337,11 +15361,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-first-quarter-2026-financial-results-highlights-significant-regulatory-approvals-and-clinical-milestones/",
       "period": "2026-03-31",
       "first_seen": "2026-12-03T23:26:25+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q1/quarter/reported/USD",
       "candidate_sha256": "6b90926aad395092685dfe72bb9916f638ad6744dfa13d544556867432310c86",
-      "unit_id": "2026Q1"
+      "unit_id": "2026Q1",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "ae66fdbf158768270e21bc07b5b689b259816af46f5da1b17e3ad4bc760db31e",
+      "retained_record_sha256": "69e2ba8a8c7722ea74b2380fa6b42492c8286a7600e88df2c71aa3f6c52b54a7"
     },
     "a5d842b456608e8a5371b1de": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q1/quarter/reported/USD 历史修订",
@@ -15350,11 +15378,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-first-quarter-2026-financial-results-highlights-significant-regulatory-approvals-and-clinical-milestones/",
       "period": "2026-03-31",
       "first_seen": "2026-12-03T23:26:25+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q1/quarter/reported/USD",
       "candidate_sha256": "809d672689c5c8fabf3b95b0e8e0ee96714e0b8ecffa6b4cc9c3b37da94451fd",
-      "unit_id": "2026Q1"
+      "unit_id": "2026Q1",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "ae66fdbf158768270e21bc07b5b689b259816af46f5da1b17e3ad4bc760db31e",
+      "retained_record_sha256": "e24224d4a36ddd78d37a79cce3ff9c940d05392c959aebe5c6322107713f5cd2"
     },
     "e691f2bf23667558536623c7": {
       "title": "innovative.oncology-sales · merck/keytruda/world/2026Q2/quarter/reported/USD 历史修订",
@@ -15363,11 +15395,15 @@
       "url": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
       "period": "2026-06-30",
       "first_seen": "2026-12-03T23:26:25+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q2/quarter/reported/USD",
       "candidate_sha256": "d146e1b8ff0c224ec582568b8ca9933b692dccf4ed620d709d9ce8b6ddb76908",
-      "unit_id": "2026Q2"
+      "unit_id": "2026Q2",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "dc2b6ffd47cd190f08b1dedc9173c2d1983eab6a980ea37872d36fecfc80e786",
+      "retained_record_sha256": "ba4854d9f00dca8f6c7e840a02934eb9ecbf3fcc73fc70f6d4fda8426f1ee32e"
     },
     "8266859a299966c2e445051e": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q2/quarter/reported/USD 历史修订",
@@ -15376,11 +15412,15 @@
       "url": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
       "period": "2026-06-30",
       "first_seen": "2026-12-03T23:26:25+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q2/quarter/reported/USD",
       "candidate_sha256": "c90fe04e97759c9d96fd084cf253d0fc4bbca688020a20211fd34d81488643ea",
-      "unit_id": "2026Q2"
+      "unit_id": "2026Q2",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "dc2b6ffd47cd190f08b1dedc9173c2d1983eab6a980ea37872d36fecfc80e786",
+      "retained_record_sha256": "bb7555f14941ac61c7a449e9190ecfc711fa6f6d1941e783cfa26d6c571edb44"
     },
     "5de3779651b83c01acafb6b8": {
       "title": "innovative.oncology-sales · merck/keytruda/world/2026Q3/quarter/reported/USD 历史修订",
@@ -15389,11 +15429,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-03T23:26:25+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q3/quarter/reported/USD",
       "candidate_sha256": "c83e49163adca8ed598e91a4d272d943c7446a9e401eb6d0e6a244ccac1a0eec",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "fe1ae25531e1d9cc27735fe3afea5bbdef8e0f195e531d8d9af005c19d7ad041",
+      "retained_record_sha256": "83da38d6a1fa1b16ca145644f7f3a5413fb36b34953c916120c9c6e0df48f85d"
     },
     "830d243cd6947b9d0c0b1b4b": {
       "title": "innovative.oncology-sales · merck/keytruda/world/2026Q3/ytd/reported/USD 历史修订",
@@ -15402,11 +15446,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-03T23:26:25+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q3/ytd/reported/USD",
       "candidate_sha256": "dffac2db872b1b4b8cabf80c4ccdd743a00f451875b0db710343f37839220fcb",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "fe1ae25531e1d9cc27735fe3afea5bbdef8e0f195e531d8d9af005c19d7ad041",
+      "retained_record_sha256": "764e7c9b0bdfc360a27aedb1e0f13cf1109aeea7c84f101beddffa79b5482511"
     },
     "65f072df1db4bc9392cbcd72": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q3/quarter/reported/USD 历史修订",
@@ -15415,11 +15463,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-03T23:26:25+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q3/quarter/reported/USD",
       "candidate_sha256": "18dd7541a7127714d496e59b1d620deea10ef84be839dc0c35b5cdb58020df7b",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "fe1ae25531e1d9cc27735fe3afea5bbdef8e0f195e531d8d9af005c19d7ad041",
+      "retained_record_sha256": "b72eca893f9c55bb824db8eb74d5d77c1dcf0fc200f2aebeeb830ef9e9152c80"
     },
     "3e61a56cbfd8e7f52a391051": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q3/ytd/reported/USD 历史修订",
@@ -15428,11 +15480,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-03T23:26:25+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q3/ytd/reported/USD",
       "candidate_sha256": "a49fd255ee3ce7aa208dd65f815400e638856f0740b4b61e661ce9f922560a40",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "fe1ae25531e1d9cc27735fe3afea5bbdef8e0f195e531d8d9af005c19d7ad041",
+      "retained_record_sha256": "67b2867497cad4803aa91249ad5d881c4a33d90de0a9d2e4ef1d68239f6b0116"
     },
     "92c64f362a64e3bb1e9eed78": {
       "title": "Evaluating Length of Treatment With PD-1/PD-L1 Inhibitor in Advanced Solid Tumors",
@@ -17075,11 +17131,15 @@
       "url": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
       "period": "2026-06-30",
       "first_seen": "2026-12-07T04:33:49+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q2/quarter/reported/USD",
       "candidate_sha256": "01466714221962cba5c3f53ee814268af82fe7ec5501bc023ddef59e5af89747",
-      "unit_id": "2026Q2"
+      "unit_id": "2026Q2",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "e96ca4afc78dd6c5ba22780a004c8c377b445342ae9730b1c9156ce4884252be",
+      "retained_record_sha256": "ba4854d9f00dca8f6c7e840a02934eb9ecbf3fcc73fc70f6d4fda8426f1ee32e"
     },
     "1120da43c463b2853ae4b7b4": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q2/quarter/reported/USD 历史修订",
@@ -17088,11 +17148,15 @@
       "url": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
       "period": "2026-06-30",
       "first_seen": "2026-12-07T04:33:49+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q2/quarter/reported/USD",
       "candidate_sha256": "a5563a064970187f993fec2c29ade5d35e3bf9df546b7eb69c37e89e43c9a9b2",
-      "unit_id": "2026Q2"
+      "unit_id": "2026Q2",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "e96ca4afc78dd6c5ba22780a004c8c377b445342ae9730b1c9156ce4884252be",
+      "retained_record_sha256": "bb7555f14941ac61c7a449e9190ecfc711fa6f6d1941e783cfa26d6c571edb44"
     },
     "93c253a50c87c66a80028a91": {
       "title": "innovative.oncology-sales · merck/keytruda/world/2026Q3/quarter/reported/USD 历史修订",
@@ -17101,11 +17165,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-07T04:33:49+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q3/quarter/reported/USD",
       "candidate_sha256": "37d31397993f73bfeb8bdd913c0a850ebd1a95c5448b82763b33f5d49d397630",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "acf426db2b75e5bd356edb62a9fc3fa6f45a2e4b0d0b96d690060e9a2bcc1ef8",
+      "retained_record_sha256": "83da38d6a1fa1b16ca145644f7f3a5413fb36b34953c916120c9c6e0df48f85d"
     },
     "a90beec436b74d7c37ab1683": {
       "title": "innovative.oncology-sales · merck/keytruda/world/2026Q3/ytd/reported/USD 历史修订",
@@ -17114,11 +17182,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-07T04:33:49+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q3/ytd/reported/USD",
       "candidate_sha256": "d10086dace62497d3b56f662b0beac57e46c02ebe9cefadd6f2fe1ecc8072d90",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "acf426db2b75e5bd356edb62a9fc3fa6f45a2e4b0d0b96d690060e9a2bcc1ef8",
+      "retained_record_sha256": "764e7c9b0bdfc360a27aedb1e0f13cf1109aeea7c84f101beddffa79b5482511"
     },
     "105c5450ff2ce2b2733532bf": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q3/quarter/reported/USD 历史修订",
@@ -17127,11 +17199,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-07T04:33:49+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q3/quarter/reported/USD",
       "candidate_sha256": "8de3c1bdd985f3d37e607b733400874e005e2e8cf61b28ea280ae19fc3534ebe",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "acf426db2b75e5bd356edb62a9fc3fa6f45a2e4b0d0b96d690060e9a2bcc1ef8",
+      "retained_record_sha256": "b72eca893f9c55bb824db8eb74d5d77c1dcf0fc200f2aebeeb830ef9e9152c80"
     },
     "3a8da3292734d800589ad967": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q3/ytd/reported/USD 历史修订",
@@ -17140,11 +17216,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-07T04:33:49+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q3/ytd/reported/USD",
       "candidate_sha256": "7f85ace8106013aa886acc8217b6ff3bdc8a5f2409c493c769af4ed9e50dc685",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "acf426db2b75e5bd356edb62a9fc3fa6f45a2e4b0d0b96d690060e9a2bcc1ef8",
+      "retained_record_sha256": "67b2867497cad4803aa91249ad5d881c4a33d90de0a9d2e4ef1d68239f6b0116"
     },
     "c72775c3b555bebbb9402619": {
       "title": "An Interventional Study to Evaluate the Safety and Efficacy of Osimertinib in Combination With Anti-cancer Agents in Participants With Metastatic EGFR-mutated NSCLC Whose Disease Has Progressed on Prior Osimertinib in Combination With Chemotherapy",
@@ -17919,11 +17999,15 @@
       "url": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
       "period": "2026-06-30",
       "first_seen": "2026-12-11T10:08:04+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q2/quarter/reported/USD",
       "candidate_sha256": "03c081d54ea391b4605fcc16b31a80a131d9e050953dd092054648899c7df81e",
-      "unit_id": "2026Q2"
+      "unit_id": "2026Q2",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "b29343401d71e32f6d7f89c1e57754cf319c4b7886e751a67acbd687a5488d0d",
+      "retained_record_sha256": "ba4854d9f00dca8f6c7e840a02934eb9ecbf3fcc73fc70f6d4fda8426f1ee32e"
     },
     "50a14e51233d928f000082b2": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q2/quarter/reported/USD 历史修订",
@@ -17932,11 +18016,15 @@
       "url": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
       "period": "2026-06-30",
       "first_seen": "2026-12-11T10:08:04+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q2/quarter/reported/USD",
       "candidate_sha256": "ceecf101090ea8583e5b9f7efda9bdc70afce71ebf11978fd83dceefb7203cb1",
-      "unit_id": "2026Q2"
+      "unit_id": "2026Q2",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "b29343401d71e32f6d7f89c1e57754cf319c4b7886e751a67acbd687a5488d0d",
+      "retained_record_sha256": "bb7555f14941ac61c7a449e9190ecfc711fa6f6d1941e783cfa26d6c571edb44"
     },
     "19c24b32025f1aa6fb20a5d9": {
       "title": "innovative.oncology-sales · merck/keytruda/world/2026Q3/quarter/reported/USD 历史修订",
@@ -17945,11 +18033,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-11T10:08:04+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q3/quarter/reported/USD",
       "candidate_sha256": "e42141e80f8f9ca59a002dd142670de65d7d7e9d958b85cea6dca7fe6edf6a6f",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "e4482278582fab0734e8cee80aaeb0c3d8e8542928860cd4711c520531d54d25",
+      "retained_record_sha256": "83da38d6a1fa1b16ca145644f7f3a5413fb36b34953c916120c9c6e0df48f85d"
     },
     "5cbf8d5b2e831c62232abaad": {
       "title": "innovative.oncology-sales · merck/keytruda/world/2026Q3/ytd/reported/USD 历史修订",
@@ -17958,11 +18050,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-11T10:08:04+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q3/ytd/reported/USD",
       "candidate_sha256": "a242b29f52accbaef83b728d5046236e434c31a249d7f9035a1a1614687c7463",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "e4482278582fab0734e8cee80aaeb0c3d8e8542928860cd4711c520531d54d25",
+      "retained_record_sha256": "764e7c9b0bdfc360a27aedb1e0f13cf1109aeea7c84f101beddffa79b5482511"
     },
     "6827fb4669dba4a2cd131313": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q3/quarter/reported/USD 历史修订",
@@ -17971,11 +18067,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-11T10:08:04+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q3/quarter/reported/USD",
       "candidate_sha256": "52b334028307160d1503d5d7bc60b88c1ab1d0dcdf12c888c5cfc6207239dabd",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "e4482278582fab0734e8cee80aaeb0c3d8e8542928860cd4711c520531d54d25",
+      "retained_record_sha256": "b72eca893f9c55bb824db8eb74d5d77c1dcf0fc200f2aebeeb830ef9e9152c80"
     },
     "f45082bb263744f602c9ea07": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q3/ytd/reported/USD 历史修订",
@@ -17984,11 +18084,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-11T10:08:04+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q3/ytd/reported/USD",
       "candidate_sha256": "733c112971a2f54b4adf5eabe8c812bb90439a9627882abc2def2457212f4619",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "e4482278582fab0734e8cee80aaeb0c3d8e8542928860cd4711c520531d54d25",
+      "retained_record_sha256": "67b2867497cad4803aa91249ad5d881c4a33d90de0a9d2e4ef1d68239f6b0116"
     },
     "55a120b925d13c755cb4795c": {
       "title": "A Phase III, Open-Label Study of Maintenance Lurbinectedin in Combination With Atezolizumab Compared With Atezolizumab in Participants With Extensive-Stage Small-Cell Lung Cancer",
@@ -19147,11 +19251,15 @@
       "url": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
       "period": "2026-06-30",
       "first_seen": "2026-12-12T01:47:16+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q2/quarter/reported/USD",
       "candidate_sha256": "1b6a97d79d4f29d9d85adf1eda172d322d3878596a513a31c077da4d9d588a42",
-      "unit_id": "2026Q2"
+      "unit_id": "2026Q2",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "d984a2e4179251d8b77ab36adda9621d77a25ca727ddab4c365636bbbb8e37a5",
+      "retained_record_sha256": "ba4854d9f00dca8f6c7e840a02934eb9ecbf3fcc73fc70f6d4fda8426f1ee32e"
     },
     "0e519b7d0249b52f6a0f0ab6": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q2/quarter/reported/USD 历史修订",
@@ -19160,11 +19268,15 @@
       "url": "https://www.merck.com/news/merck-highlights-key-regulatory-and-clinical-milestones-across-broad-diverse-pipeline/",
       "period": "2026-06-30",
       "first_seen": "2026-12-12T01:47:16+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q2/quarter/reported/USD",
       "candidate_sha256": "5a0e4dfbbbbd74aa646ea92572ba2d5dd148848b49f5a714e56751e8f9775530",
-      "unit_id": "2026Q2"
+      "unit_id": "2026Q2",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "d984a2e4179251d8b77ab36adda9621d77a25ca727ddab4c365636bbbb8e37a5",
+      "retained_record_sha256": "bb7555f14941ac61c7a449e9190ecfc711fa6f6d1941e783cfa26d6c571edb44"
     },
     "3027c7a5f94cf3f4cb0a6a9e": {
       "title": "innovative.oncology-sales · merck/keytruda/world/2026Q3/quarter/reported/USD 历史修订",
@@ -19173,11 +19285,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-12T01:47:16+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q3/quarter/reported/USD",
       "candidate_sha256": "b7fa1cdcbcc14422fb4a3066c3293180e41dc5e873957a437ad789f024d55770",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "bc13375bdd1ffa966780766cf03fea164e84576431e71d80d102fee247586698",
+      "retained_record_sha256": "83da38d6a1fa1b16ca145644f7f3a5413fb36b34953c916120c9c6e0df48f85d"
     },
     "2eb367e6cda688e105a96cd5": {
       "title": "innovative.oncology-sales · merck/keytruda/world/2026Q3/ytd/reported/USD 历史修订",
@@ -19186,11 +19302,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-12T01:47:16+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda/world/2026Q3/ytd/reported/USD",
       "candidate_sha256": "659b59054082c55de4a8f76cc6d1bd16ec8e6c7cb4b065f94ffcb84ac052a5be",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "bc13375bdd1ffa966780766cf03fea164e84576431e71d80d102fee247586698",
+      "retained_record_sha256": "764e7c9b0bdfc360a27aedb1e0f13cf1109aeea7c84f101beddffa79b5482511"
     },
     "17fdbf06bd7c4b84ab7b36d5": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q3/quarter/reported/USD 历史修订",
@@ -19199,11 +19319,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-12T01:47:16+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q3/quarter/reported/USD",
       "candidate_sha256": "d6b66f19dd518e26ebd821d962d0cdfa0a4aa7c5b9564b84a90776822ca15bcf",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "bc13375bdd1ffa966780766cf03fea164e84576431e71d80d102fee247586698",
+      "retained_record_sha256": "b72eca893f9c55bb824db8eb74d5d77c1dcf0fc200f2aebeeb830ef9e9152c80"
     },
     "13a81dc82996f8a709f77761": {
       "title": "innovative.oncology-sales · merck/keytruda-qlex/world/2026Q3/ytd/reported/USD 历史修订",
@@ -19212,11 +19336,15 @@
       "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
       "period": "2026-09-30",
       "first_seen": "2026-12-12T01:47:16+00:00",
-      "status": "open",
+      "status": "resolved",
       "revision": true,
       "row_id": "merck/keytruda-qlex/world/2026Q3/ytd/reported/USD",
       "candidate_sha256": "0012bd43809c2c017c586549d47e115e0dd46b99b7aa949495c9d7eb21359c2b",
-      "unit_id": "2026Q3"
+      "unit_id": "2026Q3",
+      "reviewed_at": "2026-12-12T10:09:31+00:00",
+      "resolution": "identical_disclosure",
+      "evidence_sha256": "bc13375bdd1ffa966780766cf03fea164e84576431e71d80d102fee247586698",
+      "retained_record_sha256": "67b2867497cad4803aa91249ad5d881c4a33d90de0a9d2e4ef1d68239f6b0116"
     },
     "781f676759675449ad9371ec": {
       "title": "A Phase III Study of Ceralasertib Plus Durvalumab Versus Docetaxel in Patients With Non Small Cell Lung Cancer (NSCLC) Whose Disease Progressed On or After Prior Anti PD (L)1 Therapy And Platinum Based Chemotherapy",
