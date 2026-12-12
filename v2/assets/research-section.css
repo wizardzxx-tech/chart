@@ -24,3 +24,32 @@
 .research-pager{display:flex;gap:8px;align-items:center;font-size:.76rem}.research-dim{color:var(--research-dim)}
 .research-legacy-actions{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0}.research-legacy-actions .control-button:disabled{opacity:.55}
 @media (max-width:520px){.research-chart{height:205px}.research-controls label:first-child,.research-controls label:nth-child(2){width:100%}.research-layer{padding:9px}}
+
+/* Read the selected observation before tracing its history. */
+.research-standard .research-controls label,.research-standard .research-note,
+.research-standard .research-tile small,.research-standard .research-actions button,
+.research-standard .research-links,.research-standard .research-observations{font-size:.85rem}
+.research-standard .research-controls select{height:36px}
+.research-standard .research-chart:not([data-empty]){height:clamp(250px,29vw,314px)}
+.research-standard [data-research-message]{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;border-top:1px solid var(--research-line);margin:15px 0 0;padding:14px 0 6px;font-variant-numeric:tabular-nums;font-size:.93rem}
+.research-standard .reading-title{width:100%;font-size:1.06rem;color:#142e3a}
+.research-standard .reading-value{font-size:1.55rem;line-height:1.25;color:#143947;overflow-wrap:anywhere}
+.research-standard .reading-notes{margin-left:auto;font-size:.82rem}
+.research-standard [data-sign="1"]{color:#087052;font-weight:650}
+.research-standard [data-sign="-1"]{color:#aa3836;font-weight:650}
+.research-standard .research-tile{display:flex;flex-direction:column;padding:13px}
+.research-standard .research-tile h3{font-size:.95rem}
+.research-standard .research-tile strong{font-size:1.36rem;color:#142e3a}
+.research-standard .research-tile .research-links{margin-top:auto;padding-top:8px}
+.research-standard .research-table{font-size:.85rem}
+.research-standard .research-table td:nth-child(2),.research-standard .research-table td:nth-child(3),
+.research-standard .research-table th:nth-child(2),.research-standard .research-table th:nth-child(3){text-align:right;font-variant-numeric:tabular-nums;padding-right:15px}
+@media(max-width:650px){
+  .research-standard .reading-notes{width:100%;margin:0}
+  .research-standard .research-controls{display:grid;grid-template-columns:1.35fr 1fr 1fr}
+  .research-standard .research-controls label:nth-child(-n+2){grid-column:1/-1}
+  .research-standard .research-controls select{width:100%}
+  .research-standard .research-snapshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .research-standard .research-tile{padding:9px}
+  .research-standard .research-tile strong{font-size:1.1rem}
+}

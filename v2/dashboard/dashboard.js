@@ -1,6 +1,6 @@
+import {palette as colors, plotFont, dateAxis, valueAxis, stroke, endpoint, endMargin} from '../assets/chart-reading.js';
 const $ = (selector) => document.querySelector(selector);
 const nf = new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 2});
-const colors = ['#176d65', '#427099', '#b37933', '#71558e', '#a04c58', '#2f8a9a'];
 const directions = {up: '#117457', down: '#a33f42', flat: '#526a73'};
 const valid = Number.isFinite;
 const print = (value) => valid(value) ? nf.format(value) : '—';
@@ -137,6 +137,17 @@ function grid(parent, headings, rows, cls) {
     }
   }
   parent.replaceChildren(table);
+  if (cls==='matrix') {
+    parent.scrollLeft=parent.scrollWidth;
+    const key=parent.id+'-key';
+    const guide=document.getElementById(key)||tag('div',null,'matrix-key');
+    guide.id=key;
+    const ccc=parent.id==='momentum-matrix' && $('#momentum-controls select').value==='ccc';
+    const terms=ccc ? ['缩短','延长'] : ['上升','下降'];
+    guide.replaceChildren(...[...terms,'无可比值'].map(t=>tag('span',t)),
+      tag('small','颜色越深，变化越大'+(parent.id==='momentum-matrix'?' · 分数为可比公司数 / 样本数':'')));
+    parent.before(guide);
+  }
 }
 
 const [calendarYear, calendarMonth] = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit'})
@@ -188,26 +199,67 @@ function line(node, traces, unit, label, empty = 'N/A · 该口径暂无可比�
     node.classList.add('is-empty');
     return;
   }
-  const yAxis = {gridcolor: '#e5eeeb', zeroline: growth, zerolinecolor: '#637c83', zerolinewidth: 1.5,
-    rangemode: growth ? 'tozero' : 'normal', automargin: true, tickformat: ',~s'};
+  if (!node.data) node.replaceChildren();
+  node.classList.toggle('split-plot',Boolean(secondUnit));
   const calendarWindow = commonCalendarWindow();
+  const width = node.clientWidth;
+  const dates = traces.flatMap(t => t.x.filter((p,i) => valid(t.y[i])).map(axisPeriod));
+  const only = traces.length === 1 ? traces[0] : null;
+  const last = only && latest(only.y);
+  const text = valid(last) ? (growth && last>0 ? '+' : '') + print(last) + (unit==='%'?'%':'') : '';
+  const labelEnd = text && text.length<=12 && !calendarWindow;
+  const ends=traces.map(t=>latest(t.y));
+  const values=traces.flatMap(t=>t.y).filter(valid);
+  const spread=Math.max(...values,growth?0:-Infinity)-Math.min(...values,growth?0:Infinity);
+  const pair=traces.length===2 && !calendarWindow && !secondUnit && ends.every(valid)
+    && latest(traces[0].x)===latest(traces[1].x) && Math.abs(ends[0]-ends[1])>spread*.20;
+  const dual=pair ? ends.map((v,i)=>{
+    const name=traces[i].name;
+    const prefix=width>=470 && /^统筹基金(收入|支出)$/.test(name) ? name.slice(-2)+' ' : '';
+    return prefix+(growth && v>0?'+':'')+print(v)+(unit==='%'?'%':'');
+  }) : [];
+  if (dual.some(t=>t.length>12)) dual.length=0;
+  const axis = (u) => ({...valueAxis(u,growth),
+    ...(u==='%' ? {} : {title:{text:u,standoff:5,font:{size:12}}})});
+  // Two panels share the same dates. Amounts and rates have independent scales.
+  const panels = secondUnit ? {
+    yaxis:{...axis(unit),domain:[.56,1]},
+    yaxis2:{...axis(secondUnit),domain:[0,.36],anchor:'x',nticks:3},
+    annotations:[{xref:'paper',yref:'paper',x:0,y:.45,xanchor:'left',showarrow:false,
+      text:'收支差额同比变动（'+secondUnit+'）',font:{size:12,color:colors[2]}}],
+  } : {yaxis:axis(unit),annotations:labelEnd?[endpoint(axisPeriod(latest(only.x)),last,text)]:
+      dual.map((v,i)=>endpoint(axisPeriod(latest(traces[i].x)),ends[i],v,colors[i]))};
   plotting.react(node, traces.map(({unit: ownUnit, ...t}, i) => ({
-    ...t, x: t.x.map(axisPeriod), type: 'scatter', mode: 'lines+markers', connectgaps: false,
-    line: {color: colors[i % colors.length], width: 2},
-    marker: {size: 6, color: growth ? t.y.map((v) => directions[colorDirection(v)]) : colors[i % colors.length]},
-    hovertemplate: '%{customdata}<br>%{y:,.2f} ' + (ownUnit || unit) + '<extra>%{fullData.name}</extra>',
+    ...t, x: t.x.map(axisPeriod), type:'scatter',visible:true,
+    ...stroke(t.y,colors[i%colors.length],width,i>=colors.length?'dash':'solid'),
+    hovertemplate:'%{customdata}<br>%{y:,.2f} '+(ownUnit||unit)+'<extra>%{fullData.name}</extra>',
   })), {
-    margin: {l: 58, r: secondUnit ? 60 : 17, t: 11, b: traces.length > 1 ? 58 : 34},
-    paper_bgcolor: '#fff', plot_bgcolor: '#fff',
-    height: node.clientHeight,
-    font: {family: '-apple-system, BlinkMacSystemFont, Segoe UI, Microsoft YaHei, sans-serif', size: 11, color: '#36505b'},
-    xaxis: {type: 'date', showgrid: false, automargin: true, ...(calendarWindow ? {range: calendarWindow} : {})},
-    yaxis: {...yAxis, title: {text: unit, standoff: 5, font: {size: 11}}},
-    ...(secondUnit ? {yaxis2: {...yAxis, title: {text: secondUnit, standoff: 5, font: {size: 11}},
-      overlaying: 'y', side: 'right', showgrid: false}} : {}),
-    legend: {orientation: 'h', x: 0, y: -.24, font: {size: 11}},
-    hovermode: 'closest', showlegend: traces.length > 1,
-  }, {responsive: true, displayModeBar: false, scrollZoom: false});
+    margin:{l:unit==='%'?43:54,r:labelEnd?endMargin(text):Math.max(19,...dual.map(endMargin)),t:12,b:38},
+    paper_bgcolor:'#fff',plot_bgcolor:'#fff',height:node.clientHeight,font:plotFont,
+    xaxis:{...dateAxis(node,calendarWindow?[]:dates),...(calendarWindow?{range:calendarWindow}:{}),anchor:secondUnit?'y2':'y'},
+    ...panels, hovermode:'x',showlegend:false,
+  }, {responsive:true,displayModeBar:false,scrollZoom:false});
+}
+
+function legend(host, plot, items) {
+  host.replaceChildren(...items);
+  if (items.length<2 || plot.classList.contains('is-empty')) return;
+  items.forEach((item,i) => {
+    const name=item.querySelector('.series-name');
+    const button=tag('button',name.textContent,'series-toggle');
+    button.type='button';
+    button.setAttribute('aria-pressed','true');
+    button.title='点击隐藏或显示这条线';
+    button.style.setProperty('--series-color',colors[i%colors.length]);
+    if (i>=colors.length) button.classList.add('dashed');
+    button.onclick=() => {
+      const on=button.getAttribute('aria-pressed')==='true';
+      button.setAttribute('aria-pressed',String(!on));
+      const update=plot.layout.annotations?.length===2 ? {['annotations['+i+'].visible']:!on} : {};
+      (globalThis.Plotly || globalThis.exports.Plotly).update(plot,{visible:on?'legendonly':true},update,[i]);
+    };
+    name.replaceChildren(button);
+  });
 }
 
 function trace(points, field, name) {
@@ -217,8 +269,11 @@ function trace(points, field, name) {
 function summaryValue(title, value, secondary, period, direction) {
   const item = tag('div', null, 'series-value');
   const primary = tag('strong', value, 'series-primary');
+  if (String(value).startsWith('N/A')) primary.classList.add('unavailable');
+  const note=tag('small',period);
+  if (secondary) note.append(tag('span',secondary));
   if (valid(direction)) primary.dataset.direction = colorDirection(direction);
-  item.append(tag('span', title, 'series-name'), primary, tag('small', [period, secondary].filter(Boolean).join(' · ')));
+  item.append(tag('span', title, 'series-name'), primary, note);
   return item;
 }
 
@@ -243,8 +298,9 @@ function macroCard(title, list, defaultMode, notice) {
   const axis = tag('p', null, 'chart-note chart-axis');
   const caption = tag('div');
   section.append(top, stat);
+  section.append(axis, plot);
   if (notice) section.append(rule);
-  section.append(axis, plot, caption);
+  section.append(caption);
   $('#macro-grid').append(section);
   const modes = [...new Set(list.map((r) => r.period_type))];
   const choices = list.map((r) => [r.id, r.title + ' · ' + r.period_type + (r.id.startsWith('retail/') ? ' · ' + r.scope.split(' · ')[0] : '')]);
@@ -264,21 +320,22 @@ function macroCard(title, list, defaultMode, notice) {
     const unitFor = (s) => growing ? changeUnit(s.change_type, s.unit) : s.unit;
     const [unit, secondUnit] = [...new Set(chosen.map(unitFor))];
     axis.textContent = published ? '官方公布同比（%）' : growing ?
-      `${changeLabel(chosen[0].change_type)}（${unit}${secondUnit ? '；右轴收支差额同比变化 ' + secondUnit : ''}）` : `绝对值（${unit}）`;
+      `${changeLabel(chosen[0].change_type)}（${unit}${secondUnit ? '，上图' : ''}）` : `绝对值（${unit}）`;
     line(plot, chosen.map((s) => {
       const col = growing && s.change_type !== 'published' ? 'yoy' : 'v';
       const seriesUnit = unitFor(s);
       const selected = range(s.points);
       const points = timeGaps(selected, s.period_type === '年度' ? 12 : 1);
-      return {...trace(points, col, s.title + (secondUnit && seriesUnit !== unit ? '（右轴）' : '')),
+      return {...trace(points, col, s.title),
         yaxis: seriesUnit === unit ? 'y' : 'y2', unit: seriesUnit};
     }), unit, axis.textContent, undefined, {growth: growing, secondUnit});
-    stat.replaceChildren(...chosen.map((s) => {
+    legend(stat, plot, chosen.map((s) => {
       const p = latest(s.points);
       const change = published ? p?.v : p?.yoy;
-      const secondary = growing && !published && p ? '绝对值 ' + absolute(p.v, s.unit) : null;
-      return summaryValue(s.title, growing ? comparison(change, unitFor(s), p?.yoy_status || s.latest_status) : absolute(p?.v, s.unit),
-        secondary, p ? `${p.p} · Tier ${p.tier}${freshness(p.p, s.period_type === '年度' ? 24 : 6)}` : '', growing ? change : null);
+      const secondary = !published && p ? (growing ? '当期 '+absolute(p.v,s.unit) :
+        '同比 '+comparison(change,changeUnit(s.change_type,s.unit),p.yoy_status)) : null;
+      return summaryValue(s.title + (growing && !published ? ' · 同比' : ''), growing ? comparison(change, unitFor(s), p?.yoy_status || s.latest_status) : absolute(p?.v, s.unit),
+        secondary, p ? `${p.p}${freshness(p.p, s.period_type === '年度' ? 24 : 6)}` : '', growing ? change : null);
     }));
     details(caption, chosen.map((s) => {
       const p = latest(s.points);
@@ -297,7 +354,8 @@ function moneyPair(r, metric, period) {
 }
 
 function heat(value, reverse = false) {
-  if (!valid(value)) return '#edf2f1';
+  if (!valid(value)) return '#f2f5f5';
+  if (value===0) return '#fff';
   const polarity = reverse ? -value : value;
   const scale = Math.min(1, Math.abs(value) / 24);
   return polarity >= 0 ? `rgba(31, 137, 106, ${.10 + scale * .35})` : `rgba(186, 95, 82, ${.10 + scale * .34})`;
@@ -307,6 +365,9 @@ function matrixButton(value, unit, coverage, state, handler, context, reverse) {
   const button = tag('button', valid(value) ? signed(value, unit) : state);
   button.type = 'button';
   button.setAttribute('aria-label', context);
+  if (!valid(value)) button.classList.add('no-comparison');
+  button.setAttribute('aria-description',button.textContent+(coverage?'，样本覆盖 '+coverage:''));
+  button.title=context+' · '+button.textContent+(coverage?' · 样本覆盖 '+coverage:'');
   button.style.setProperty('--cell', heat(value, reverse));
   if (coverage) button.append(tag('small', coverage));
   button.addEventListener('click', handler);
@@ -367,6 +428,21 @@ function momentum() {
     const qs = range([...new Set(data.momentum.map((r) => r.quarter))].sort(), (q) => q);
     const metric = pick.value;
     const unit = data.metrics[metric][1];
+    const recent=qs.at(-1);
+    const counts={up:0,down:0,flat:0,missing:0};
+    for (const sector of data.sectors) {
+      const value=records.get(sector.id+'/'+recent)?.values[metric].value;
+      counts[valid(value)?colorDirection(value):'missing']++;
+    }
+    const summary=document.getElementById('momentum-reading')||tag('p',null,'matrix-reading');
+    summary.id='momentum-reading';
+    summary.setAttribute('role','status');
+    summary.replaceChildren(tag('strong',recent+' · '+data.metrics[metric][0]),
+      tag('span',counts.up+' 个子行业'+(metric==='ccc'?'延长':'上升')),
+      tag('span',counts.down+' 个'+(metric==='ccc'?'缩短':'下降')));
+    if (counts.flat) summary.append(tag('span',counts.flat+' 个持平'));
+    if (counts.missing) summary.append(tag('span',counts.missing+' 个无可比值'));
+    $('#momentum').querySelector('header').after(summary);
     grid($('#momentum-matrix'), ['子行业', ...qs], data.sectors.map((sector) => [
       link('../' + sector.id + '/', sector.label),
       ...qs.map((q) => {
@@ -605,7 +681,7 @@ function exportsPanel() {
     const label = metrics[m] + (growing ? '同比' : '');
     const reason = growing ? unavailable + '或完整计算窗口' : '数据未披露或计算窗口未覆盖';
     const primary = growing ? comparison(newest?.[field], unit, reason) : valid(newest?.[field]) ? absolute(newest[field], unit) : `N/A · ${reason}`;
-    summary.replaceChildren(summaryValue(`${g.label} · ${label}`, primary, growing && newest ? '同期绝对值 ' + absolute(newest[m], rawUnit) : null,
+    summary.replaceChildren(summaryValue(`${g.label} · ${label}`, primary, growing && newest ? '当期值 ' + absolute(newest[m], rawUnit) : null,
       `${newest?.p || p.p} · ${basis(g)}${freshness(newest?.p || p.p, 6)}`, growing ? newest?.[field] : null));
     axis.textContent = `${label}（${unit}）${growing && newest && newest.p !== p.p ? ` · ${p.p} 缺少可比值` : ''}`;
     line(plot, [trace(selected, field, g.label)], unit, label, `N/A · ${reason}。`, {growth: growing});
@@ -783,7 +859,7 @@ function companyPanel() {
       const secondary = growing && valid(p?.current) ? '绝对值 ' + raw(p.current, p.currency) : null;
       return summaryValue(s.name, primary, secondary, p ? `${p.p} · ${p.label || mode.selectedOptions[0].textContent}${freshness(p.p)}` : null, growing ? p?.change : null);
     });
-    info.replaceChildren(...summaries);
+    legend(info,plot,summaries);
     const sources = series.map((s) => {
       const p = latest(s.points);
       return {text: `${s.name} · ${p ? '统计期 ' + p.p + ' · 原币 ' + p.currency : '暂无可比披露'} · 最近入库 ${data.finance_updated?.slice(0, 10) || '未记录'}`, url: p?.source};
@@ -844,7 +920,7 @@ async function start() {
   operating();
   exportsPanel();
   companyPanel();
-  $('#dashboard-status').textContent = `最近已入库公司报表 ${latest(ledger.records)?.period || '暂无'} · 可从各图表查看原始来源`;
+  $('#dashboard-status').textContent = `最近已入库公司报表 ${latest(ledger.records)?.period || '暂无'} · 来源见各图下方`;
   document.body.dataset.ready = 'true';
 }
 

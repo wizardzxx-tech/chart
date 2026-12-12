@@ -47,7 +47,10 @@ async function start() {
         history.append(span);
         if (row.gap_count) {
           const disclosure = entry('details');
-          disclosure.append(entry('summary',`${gaps} 个未收录期间`),entry('span',row.gaps.join('、')));
+          const combined = row.topic==='dashboard' && row.title.startsWith('医药制造业') &&
+            row.gaps.every(p=>p.endsWith('-01') || (row.frequency==='月度' && p.endsWith('-02')));
+          const label=combined ? '1–2 月合并发布' : `${gaps} 个未收录期间`;
+          disclosure.append(entry('summary',label),entry('span',row.gaps.join('、')));
           history.append(disclosure);
         } else if (row.gap_count===0) history.append(entry('small',' · 0 缺口'));
         else history.append(entry('small',' · 披露周期不适用断点计数'));

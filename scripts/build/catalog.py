@@ -304,6 +304,20 @@ def financial_series(catalog, dashboard, ledger, fields):
                                 change_unit=change_unit,coin='' if unit in ('天','%') else coin)
 
 
+def store_mix(row):
+    """Validate an exact, reconciled split within the dashboard's comparable chain cohort."""
+    fields = ('total', 'direct', 'franchise')
+    allowed_notes = {'', '直营数按门店总数减加盟数', '总数按直营及加盟加总', '加盟按同报告的总门店减直营计算'}
+    if not all(k in row for k in fields):
+        return False
+    for k in fields:
+        value, sources, status, note = row[k]
+        if not sources or status not in ('披露', '计算') or note not in allowed_notes or not finite(value) or value < 0:
+            return False
+    return (sum(row[k][2] == '披露' for k in fields) >= 2
+            and row['total'][0] == row['direct'][0] + row['franchise'][0])
+
+
 def sector_history(catalog, read, dashboard):
     """Index the observations in the existing network and plasma charts."""
     listed = {r['ticker'].split('.')[0]:r for r in dashboard['companies']}
@@ -312,6 +326,8 @@ def sector_history(catalog, read, dashboard):
     stores = read('pharmacy/company-stores.json')
     for company in stores['companies']:
         code, name = company['code'],company['name']
+        network = comparables.get('stores/'+code, {})
+        history = dict(company['records'])
         for field, label in [('total','期末门店'),('direct','直营门店'),('franchise','加盟门店')]:
             key = 'stores/'+code if field == 'total' else 'stores/'+code+'/'+field
             validated = comparables.get(key,{})
@@ -322,8 +338,13 @@ def sector_history(catalog, read, dashboard):
                 value, sources, status, note = row[field]
                 evidence = stores['sources'][sources[0]] if sources else [None,None,None,None]
                 previous = validated.get(period,{})
+                prior = str(int(period[:4])-1)+period[4:]
+                if (field != 'total' and finite(network.get(period, {}).get('yoy')) and prior in network
+                        and store_mix(row) and store_mix(history.get(prior, {}))):
+                    change, reason = delta(value, history[prior][field][0], '%')
+                    previous = {'yoy':change, 'yoy_status':reason, 'yoy_kind':'上年同季末同类门店，两期直营与加盟之和均与总数一致'}
                 points.append({'p':period,'v':value,'change':previous.get('yoy'),'source':evidence[1],'updated':evidence[3],
-                               'tier':1,'quality':note,'qualifier':'≥' if status=='披露下限' else '',
+                               'tier':1,'quality':note,'change_basis':previous.get('yoy_kind'),'qualifier':'≥' if status=='披露下限' else '',
                                'change_state':previous.get('yoy_status') or ('披露口径尚未逐期对照' if not previous else None)})
             ticker = listed.get(code,{}).get('ticker','')
             catalog.add('pharmacy',key,name+label,'季度','家',points,'各公司披露范围 · 实际披露及下限 · 与趋势图的插值点分列',

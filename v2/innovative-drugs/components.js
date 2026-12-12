@@ -43,10 +43,26 @@ export async function chart(id,traces,{x='',y='',height=420,...extra}={}){
   // The local Plotly vendor script is shared with the main dashboard.
   const graph=el(id);
   if(!window.Plotly)await new Promise(resolve=>addEventListener('load',resolve,{once:true}));
+  const sales=id==='sales-chart'||id==='ad-sales-chart';
   const axes={automargin:true,zerolinecolor:'#8da7a2',zerolinewidth:1.4,gridcolor:'#e7eeee'};
   const layout={height,margin:{l:72,r:18,t:18,b:70},paper_bgcolor:'#fff',plot_bgcolor:'#fff',showlegend:true,
-    legend:{orientation:'h',y:-.19,font:{size:11}},font:{family:'system-ui, sans-serif',color:'#183542',size:12},
+    legend:{orientation:'h',y:-.19,font:{size:12}},font:{family:'system-ui, sans-serif',color:'#183542',size:13},
     xaxis:{...axes,title:x},yaxis:{...axes,title:y},hovermode:'closest',...extra};
+  if(sales){
+    layout.hovermode='x';
+    layout.xaxis.showgrid=false;
+    layout.xaxis.automargin=true;
+    layout.yaxis.separatethousands=true;
+    if(y.includes('%')) layout.yaxis.ticksuffix='%';
+    if(!layout.title) layout.margin.t=24;
+    else layout.margin.t=Math.max(layout.margin.t,48);
+    traces=traces.map(t=>{
+      if(t.type!=='scatter'||!t.mode?.includes('markers'))return t;
+      const last=t.y.findLastIndex(Number.isFinite);
+      return {...t,line:{...t.line,width:2.4},marker:{...t.marker,opacity:1,
+        size:t.y.map((v,i)=>i===last?10:5),line:{width:1,color:'#fff'}}};
+    });
+  }
   if(!traces.length)layout.annotations=[{text:'当前筛选下暂无已核实数据',xref:'paper',yref:'paper',x:.5,y:.5,showarrow:false}];
   await window.Plotly.react(graph,traces,layout,{responsive:true,displayModeBar:false,displaylogo:false});
   return graph;

@@ -1,3 +1,4 @@
+import {palette, plotFont, dateAxis, valueAxis, stroke, endpoint, endMargin} from './chart-reading.js';
 import {downloadControl, plotControl} from './research-export.js';
 import {element, exportRows, format, jsonResource, loadSeries, periodKey, sourceLink} from './research-series.js';
 
@@ -81,6 +82,26 @@ function chartPoints(rows, entry, mode) {
           customdata:points.map(([,p]) => [p.p,p.qualifier||'',p.change_state||''])};
 }
 
+function reading(state,entry,rows,selected,trace) {
+  const recent=rows.at(-1);
+  if (!recent) {state.textContent='所选年份暂无观测，请调整起止年份。'; return;}
+  const change=selected==='change';
+  const hasChange=Number.isFinite(recent.change);
+  const current=(recent.qualifier||'')+format(recent.v,entry.unit);
+  const delta=hasChange ? format(recent.change,entry.change_unit,true) : recent.change_state||'缺少可比同期';
+  const count=trace.y.filter(Number.isFinite).length;
+  const title=element('strong',metricTitle(entry),'reading-title');
+  const metric=element('strong',change && !hasChange ? '—' : change ? delta : current,'reading-value');
+  if (change && hasChange) metric.dataset.sign=Math.sign(recent.change);
+  const context=element('span',change ? '当期值 '+current : hasChange ? '同比 '+delta : delta);
+  const notes=[entry.frequency, rows.length+' 条实测'];
+  if (count===1) notes.push(change ? '仅 1 期可比，无法判断同比趋势' : '仅 1 期数据，无法判断趋势');
+  else if (count>1 && trace.y.slice(trace.y.findIndex(Number.isFinite),trace.y.findLastIndex(Number.isFinite)).some(v=>!Number.isFinite(v))) notes.push('断点表示缺数或不可比');
+  if (change && !hasChange) notes.push(delta);
+  state.replaceChildren(title,element('span',recent.p+' · '+(change?'同比':'当期值')),metric,context,
+    element('span',notes.join(' · '),'reading-notes'));
+}
+
 async function mountAnalytics(section, topic, suggested) {
   const items = await jsonResource(`catalog/series/${topic}-index.json`);
   if (!items.length) return;
@@ -129,28 +150,45 @@ async function mountAnalytics(section, topic, suggested) {
       const selected = mode.value;
       const unit = selected==='change' ? entry.change_unit : entry.unit;
       const recent = rows.at(-1);
-      const value = recent?.[selected==='change'?'change':'v'];
-      const qualifier = selected==='absolute' ? recent?.qualifier||'' : '';
-      state.textContent = recent ? `${recent.p} · ${qualifier}${format(value,unit,selected==='change')} · ${rows.length} 条实测${Number.isFinite(value) ? '' : ` · ${recent.change_state || '缺少可比同期'}`}` : '当前年份范围暂无观测。';
+      const trace = chartPoints(rows,entry,selected);
+      reading(state,entry,rows,selected,trace);
+      chart.setAttribute('aria-label',Array.from(state.childNodes,n=>n.textContent).join('，')+'，单位 '+unit);
       scope.replaceChildren(element('span',entry.scope),document.createTextNode(` · ${entry.frequency} · ${entry.unit}`));
       if (recent?.source) scope.append(document.createTextNode(' · '),sourceLink(recent.source,'最新所选原始来源'));
-      if (recent?.updated) scope.append(document.createTextNode(` · 来源日期 ${recent.updated}`));
+      if (recent?.updated) scope.append(document.createTextNode(` · 来源日期 ${recent.updated.slice(0,10)}`));
       scope.append(document.createTextNode(' · '),sourceLink(entry.original,'专题原表与方法'));
       downloadControl(tools,`${topic}-${entry.id}.csv`,() => exportRows(entry,rows,selected==='change'?'同比变化':'绝对值'));
       tablePanel(details,entry,[...rows].reverse());
-      const trace = chartPoints(rows,entry,selected);
       const hasValues = trace.y.some(Number.isFinite);
       if (hasValues) {
         try {
           const Plotly = await lib;
           if (draw!==revision) return;
           chart.removeAttribute('data-empty');
-          await Plotly.react(chart,[{...trace,name:metricTitle(entry),type:'scatter',mode:'lines+markers',
-            connectgaps:false,line:{color:'#176d65',width:2},marker:{size:6,color:'#176d65'},
-            hovertemplate:`%{customdata[0]}<br>%{customdata[1]}%{y:,.2f} ${unit}<extra></extra>`}],{
-            height:chart.clientHeight,margin:{l:65,r:14,t:6,b:37},
-            font:{family:'system-ui, sans-serif',size:11,color:'#34545b'},
-            xaxis:{type:'date',automargin:true}, yaxis:{title:unit,automargin:true,zeroline:selected==='change',zerolinecolor:'#657b81'},
+          if (!chart.data) chart.replaceChildren();
+          const change=selected==='change';
+          const i=trace.y.findLastIndex(Number.isFinite);
+          const last=trace.y[i];
+          const single=trace.y.filter(Number.isFinite).length===1;
+          const color=palette[0];
+          const short=(change?'':trace.customdata[i][1])+format(last,unit==='%'?'%':'',change).trim();
+          const label=i===trace.y.length-1 && short.length<=13 && !single;
+          const unitLabel=metricTitle(entry)+' · '+(change?'同比变化':'当期值');
+          const dates=trace.x.filter((d,i)=>Number.isFinite(trace.y[i]));
+          const periods=new Map(trace.x.map((date,index)=>[date,trace.customdata[index][0]]));
+          if (single) dateAxis(chart,[]);
+          const data=single ? {
+            type:'bar',x:[trace.customdata[i][0]],y:[last],customdata:[trace.customdata[i]],
+            text:[short],textposition:'outside',cliponaxis:false,marker:{color},
+          } : {...trace,type:'scatter',...stroke(trace.y,color,chart.clientWidth)};
+          await Plotly.react(chart,[{...data,name:metricTitle(entry),
+            hovertemplate:'%{customdata[0]}<br>'+(change?'同比 ':'%{customdata[1]}')+'%{y:,.2f} '+unit+'<extra></extra>'}],{
+            height:chart.clientHeight,margin:{l:42,r:label?endMargin(short):20,t:38,b:39},
+            title:{text:unitLabel.length>chart.clientWidth/14 ? (change?'同比变化':'当期值') : unitLabel,x:0,xanchor:'left',y:.98,yanchor:'top',font:{size:13}},
+            font:plotFont, bargap:.78,
+            xaxis:single?{type:'category',automargin:true}:dateAxis(chart,dates,periods),
+            yaxis:{...valueAxis(unit,change||single),...(unit==='%'?{}:{title:{text:unit,standoff:6,font:{size:12}}})},
+            annotations:label?[endpoint(trace.x[i],last,short)]:[],
             showlegend:false,paper_bgcolor:'white',plot_bgcolor:'white',
           },{responsive:true,displayModeBar:false});
           if (draw!==revision) return;
@@ -201,13 +239,13 @@ function snapshot(section, data) {
     const tile = element('article',null,'research-tile');
     const title = metricTitle(entry);
     const hasChange = Number.isFinite(point.change);
-    const main = hasChange ? format(point.change,entry.change_unit,true) : (point.qualifier||'')+format(point.v,entry.unit);
-    const detail = hasChange ? `同比 · ${point.p} · ${point.qualifier||''}${format(point.v,entry.unit)}` :
-      `${point.p} · ${point.change_state || '暂无同口径同比'}`;
+    const main = element('strong',(point.qualifier||'')+format(point.v,entry.unit));
+    const delta = element('small',hasChange ? '同比 '+format(point.change,entry.change_unit,true) : point.change_state||'暂无同口径同比');
+    if (hasChange) delta.dataset.sign=Math.sign(point.change);
     const links = element('div',null,'research-links');
     links.append(sourceLink(entry.target,'历史走势'));
     if (point.source) links.append(sourceLink(point.source,'来源'));
-    tile.append(element('h3',title),element('strong',main),element('small',detail),links);
+    tile.append(element('h3',title),element('small',point.p+' · '+entry.frequency),main,delta,links);
     tile.title = entry.scope;
     return tile;
   }));

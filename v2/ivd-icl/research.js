@@ -1,3 +1,4 @@
+import {palette,plotFont,stroke,valueAxis,dateAxis} from '../assets/chart-reading.js';
 import {basketPrice, combinationPrice, fixedCommon, operatingChange, policyStatus, tariffKey} from './comparability.js';
 import {downloadControl, plotControl} from '../assets/research-export.js';
 
@@ -90,16 +91,14 @@ function figure(node, series, unit, {growth = false, bars = false} = {}) {
   }
   node.classList.remove('is-empty');
   if (!plotly) return;
-  const palette = ['#176d65', '#47739a', '#b57839', '#786094', '#a04a4d'];
-  plotly.react(node, series.map((s, i) => ({...s, type: bars ? 'bar' : 'scatter', mode: bars ? undefined : 'lines+markers',
-    connectgaps: false, marker: {color: palette[i % palette.length]},
+  if (!node.data) node.replaceChildren();
+  plotly.react(node, series.map((s, i) => ({...s, type: bars ? 'bar' : 'scatter', ...(bars ? {marker:{color:palette[i%palette.length]}} : stroke(s.y,palette[i%palette.length],node.clientWidth)),
     hovertemplate: `%{x}<br>%{y:,.2f} ${unit}<extra>%{fullData.name}</extra>`})), {
     barmode: 'stack', height: node.clientHeight, margin: {l: 62, r: 17, t: 12, b: 53},
-    font: {family: 'system-ui, sans-serif', size: 11, color: '#34505b'},
+    font:plotFont,hovermode:bars?'closest':'x',
     showlegend: series.length > 1, legend: {orientation: 'h'},
-    yaxis: {title: unit, gridcolor: '#e3edeb', zeroline: growth, zerolinecolor: '#617981',
-      rangemode: growth ? 'tozero' : 'normal', automargin: true},
-    xaxis: {automargin: true, type: bars ? 'category' : 'date'},
+    yaxis:{...valueAxis(unit,growth||bars),title:unit},
+    xaxis:bars?{automargin:true,type:'category'}:dateAxis(node,series.flatMap(s=>s.x.filter((d,i)=>Number.isFinite(s.y[i])))),
     paper_bgcolor: '#fff', plot_bgcolor: '#fff',
   }, {responsive: true, displayModeBar: false});
 }

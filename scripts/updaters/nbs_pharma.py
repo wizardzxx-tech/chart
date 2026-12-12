@@ -30,6 +30,8 @@ def discover(body, lower, end, base=INDEX):
         issued = date(*map(int, published.groups())).isoformat()
         index_dates.append(issued)
         title = "".join((a.get("title") or a.get_text()).split())
+        # Some June bulletins use 上半年 instead of 6月份.
+        title = re.sub(r"^(20\d{2})年上半年(?=规模以上工业增加值)", r"\1年6月份", title)
         match = RELEASE.match(title)
         if not match or not lower <= issued <= end:
             continue
@@ -63,7 +65,9 @@ def extract(raw, source, kind, period, published, combined):
         if not cells or cells[0] != "医药制造业":
             continue
         headers = " ".join(r.get_text(" ", strip=True) for r in row.find_parent("table").find_all("tr")[:3])
-        if kind == "finance" and len(cells) == 7 and all(k in headers for k in ("营业收入", "营业成本", "利润总额", "亿元", "同比")):
+        comparison = "同比" in headers or (period[5:7] == "12" and "比上年增长" in headers)
+        if (kind == "finance" and len(cells) == 7 and comparison
+                and all(k in headers for k in ("营业收入", "营业成本", "利润总额", "亿元"))):
             revenue, revenue_yoy, _, _, profit, profit_yoy = map(value, cells[1:])
             if revenue is None or revenue <= 0 or profit is None:
                 raise ValueError("收入或利润总额缺失")
