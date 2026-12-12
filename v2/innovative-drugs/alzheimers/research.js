@@ -117,7 +117,7 @@ function clinical(){
       试验:name(trial.get(r.trial_id)),登记号:r.trial_id,药物:mol(r).name,分期:stages[r.stage],筛选标准:r.eligibility,
       人群:o.population||r.population,访视:r.visit,终点:o.key,单位:o.unit,方案:r.dose,实验组:o.values?.[0],对照组:o.values?.[1],
       实验组分母:o.n?.[0],对照组分母:o.n?.[1],分母口径:o.n_basis,末访实验组:o.visit_n?.[0],末访对照组:o.visit_n?.[1],原文相对减缓:o.relative_slowing,组间估计:o.estimate,CI下限:o.ci?.[0],CI上限:o.ci?.[1],P值:o.p,
-      统计状态:status(r),表图:o.locator,来源:url(o.source_id||r.source_id)
+      统计状态:status(r),安全性观察期:o.safety_window,观察期登记:o.safety_window_url,表图:o.locator,来源:url(o.source_id||r.source_id)
     }))));
   }
   if(stages[params.get('stage')])el('ad-stage').value=params.get('stage');
@@ -265,16 +265,17 @@ async function progression(){
 }
 
 function other(){
+  const observedSafety=o=>o?.safety_window?escape(o.safety_window)+' '+sourceLink(o.safety_window_url,'观察期登记'):'原文安全性观察期';
   const safety=db.comparisons.flatMap(r=>r.observations.filter(o=>markers[o.key]).map(o=>[
     escape(name(trial.get(r.trial_id))),escape(markers[o.key]),escape(o.n.map((n,i)=>`${o.events[i]}/${n} (${fmt(o.values[i])}%)`).join(' / ')),
-    escape(r.visit),link(o.source_id||r.source_id,o.locator)]));
+    observedSafety(o),link(o.source_id||r.source_id,o.locator)]));
   const riskComps=db.comparisons.filter(r=>value(r,'aria-e'));
   const riskLabels=['药物与试验','主要终点结论','CDR-SB 组间差（分）','ARIA-E','ARIA-H','症状性 ARIA-E','分析集及来源'];
   el('aria-compare').innerHTML=rowTable(riskLabels,riskComps.map(r=>{
     const cdr=value(r,'cdr-sb');
     return [escape(mol(r).name+' · '+name(trial.get(r.trial_id)))+caption(r.visit),escape(status(r))+caption(endpointNames[r.primary]||r.primary),
       escape(signed(cdr?.estimate))+caption(ci(cdr)),...['aria-e','aria-h','symptomatic-aria-e'].map(key=>escape(eventPair(value(r,key)))),
-      caption(r.safety_population||'至少接受一次试验给药')+link(r.source_id,'统计表')];
+      caption(r.safety_population||'至少接受一次试验给药')+link(r.source_id,'统计表')+(value(r,'aria-e')?.safety_window?'<p>'+observedSafety(value(r,'aria-e'))+'</p>':'')];
   }))+(db.pooled_safety||[]).map(r=>`<p><strong>${escape(r.label)}</strong> · ${escape(r.scope)}<br>${r.metrics.map(o=>escape(markers[o.key]+' '+eventPair(o))).join(' · ')}<br>${escape(r.note)} ${link(r.source_id,'FDA 历史说明书')}</p>`).join('');
   el('aria-compare').querySelectorAll('tbody tr').forEach(row=>{
     row.querySelectorAll('td').forEach((cell,i)=>cell.dataset.title=riskLabels[i]);

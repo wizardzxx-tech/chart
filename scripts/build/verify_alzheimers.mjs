@@ -102,7 +102,7 @@ export async function verifyAlzheimers(page,url,check){
     await page.locator('#pathology-map [data-node="proto"]').click();
     assert.match(await page.locator('#map-detail').innerText(),/CLARITY AD/);
     assert.ok(await page.locator('#pathology-map [data-edge="gamma-ab"]').count());
-    assert.match(await page.locator('#aria-compare').innerText(),/119\/497.*8\/476/s);
+    assert.match(await page.locator('#aria-compare').innerText(),/119\/497.*8\/476.*131 周.*128 周/s);
     assert.match(await page.locator('#aria-compare').innerText(),/205\/853\s*\(24%\)\s*\/\s*18\/874\s*\(2\.1%\)/);
     await page.locator('#diagnostics summary').click();
     assert.match(await page.locator('#ad-diagnostics').innerText(),/91\.8%.*97\.3%.*97\.6%.*90\.8%/s);
