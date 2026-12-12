@@ -28,3 +28,20 @@
 .endpoint-core dd { margin: 2px 0; font-size: .85rem; }
 .endpoint-definition { padding: .65rem 0; border-top: 1px solid #dce6e5; }
 .endpoint-definition p { margin: .5rem 0; }
+
+.endpoint-groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr)); gap:.6rem; margin:.6rem 0; align-items:start }
+.endpoint-groups section { padding:.4rem .5rem; border:1px solid #d8e4e4; border-radius:4px; background:white }
+.endpoint-groups h4 { margin:.1rem 0 .35rem; font-size:.86rem }
+.endpoint-inline { margin:.2rem 0; overflow-wrap:anywhere }
+.endpoint-inline summary { color:#15645d; font-size:.88rem; cursor:pointer }
+.endpoint-inline[open] { border-top:1px solid #e1ebeb; padding:.25rem 0 }
+.endpoint-misread dt { font-weight:650; margin:.5rem 0 .2rem }
+.endpoint-misread dd { margin:0 }
+#endpoint-calculators { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr)); gap:.7rem; margin:.7rem 0 }
+#endpoint-calculators form { border:1px solid #d8e4e4; border-radius:4px; padding:.65rem }
+#endpoint-calculators h3 { margin:0 0 .4rem; font-size:1rem }
+#endpoint-calculators label { display:flex; flex-direction:column; font-size:.86rem; gap:.2rem; min-width:0 }
+#endpoint-calculators input { width:100%; box-sizing:border-box; padding:.35rem }
+#endpoint-calculators .endpoint-inputs { display:grid; grid-template-columns:1fr 1fr; gap:.5rem }
+#endpoint-calculators output { display:block; font-weight:650; margin:.5rem 0 }
+@media(max-width:550px){.endpoint-groups{grid-template-columns:1fr 1fr}}

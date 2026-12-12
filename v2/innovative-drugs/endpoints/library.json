@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-11",
+  "reviewed_on": "2026-12-12",
   "sources": {
     "step1": {
       "title": "STEP 1 · NEJM",
@@ -125,6 +125,86 @@
     "imp133": {
       "title": "IMpower133",
       "url": "https://doi.org/10.1056/NEJMoa1809064"
+    },
+    "rainier": {
+      "title": "RAINIER · NEJM",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42912669/"
+    },
+    "graduate": {
+      "title": "GRADUATE I/II · NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa2304430"
+    },
+    "visionary": {
+      "title": "VISIONARY 约两年肾功能结果 · NEJM",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42911185/"
+    },
+    "kn024": {
+      "title": "KEYNOTE-024 五年随访 · JCO",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8280089/"
+    },
+    "kn671": {
+      "title": "KEYNOTE-671 · NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa2302983"
+    },
+    "adaura": {
+      "title": "ADAURA · NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa2027071"
+    },
+    "venture": {
+      "title": "LIBERTY ASTHMA VENTURE · NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa1804093"
+    },
+    "tulip2": {
+      "title": "TULIP-2 · NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa1912196"
+    },
+    "surpass": {
+      "title": "SURPASS-2 · NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa2107519"
+    },
+    "borea-label": {
+      "title": "FDA 说明书 · Dupixent",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761055s064lbl.pdf"
+    },
+    "moca": {
+      "title": "MoCA 原始验证 · JAGS",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15817019/"
+    },
+    "slflare": {
+      "title": "TULIP 复发合并分析",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33977796/"
+    },
+    "copd-hta": {
+      "title": "加拿大 HTA · BOREAS/NOTUS",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK624199/"
+    },
+    "ln-hta": {
+      "title": "加拿大 HTA · BLISS-LN",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK596602/"
+    },
+    "roche-p217": {
+      "title": "FDA 510(k) · Roche Elecsys pTau217",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261686.pdf#page=5"
+    },
+    "clarity-ole": {
+      "title": "CLARITY AD 开放延长研究 · Alzheimer’s & Dementia",
+      "url": "https://doi.org/10.1002/alz.70905"
+    },
+    "solo": {
+      "title": "SOLO 1/2 · NEJM",
+      "url": "https://doi.org/10.1056/NEJMoa1610020"
+    },
+    "copd-cat": {
+      "title": "METREX/METREO CAT · FDA 审评材料",
+      "url": "https://www.fda.gov/media/114464/download#page=40"
+    },
+    "tulip-lldas": {
+      "title": "TULIP 1/2 合并分析 · Annals of the Rheumatic Diseases",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36690388/"
+    },
+    "tulip-doris-correction": {
+      "title": "TULIP 1/2 缓解分析 · 期刊更正",
+      "url": "https://ard.bmj.com/content/early/2024/03/15/ard-2022-222748corr1"
     }
   },
   "disease_endpoint_profiles": {
@@ -144,12 +224,33 @@
         "weight20",
         "hba1c",
         "mace",
-        "regain"
+        "regain",
+        "ae",
+        "sae"
       ],
       "benchmark": "STEP 1 · 第 68 周，司美格鲁肽组与安慰剂组平均体重变化为 −14.9% 与 −2.4%。",
       "safety": "胃肠道不良反应、因不良事件停药、严重不良事件。",
       "pitfall": "应答比例与组均降幅分别读。疗效估计和治疗策略估计处理停药与救援的方式不同。",
-      "source": "step1"
+      "source": "step1",
+      "groups": {
+        "primary": [
+          "weight",
+          "weight5",
+          "hba1c"
+        ],
+        "supportive": [
+          "weight10",
+          "weight15",
+          "weight20",
+          "mace",
+          "regain"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": []
+      }
     },
     "oncology": {
       "name": "肿瘤 · NSCLC / TNBC / UC / SCLC",
@@ -170,12 +271,39 @@
         "dcr",
         "hr",
         "km",
-        "itt"
+        "itt",
+        "pdl1-tps",
+        "ae",
+        "sae"
       ],
       "benchmark": "KEYNOTE-189 五年更新 · 帕博利珠单抗联合化疗与安慰剂联合化疗的 5 年 OS 为 19.4% 与 11.3%。",
       "safety": "≥3 级不良事件、严重不良事件、停药和机制特异风险。",
       "pitfall": "HR 不能换算为中位生存时间差，也不是某个时点的生存率差。PD-L1、治疗线数和对照方案影响读法。",
-      "source": "kn189"
+      "source": "kn189",
+      "groups": {
+        "primary": [
+          "os",
+          "pfs"
+        ],
+        "supportive": [
+          "efs",
+          "dfs",
+          "orr",
+          "cr",
+          "dor",
+          "dcr",
+          "hr",
+          "km",
+          "itt"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": [
+          "pdl1-tps"
+        ]
+      }
     },
     "ad": {
       "name": "AD · 特应性皮炎",
@@ -192,12 +320,32 @@
         "easi100",
         "iga",
         "ppnrs",
-        "dlqi"
+        "dlqi",
+        "ae",
+        "sae"
       ],
       "benchmark": "Heads Up 更正主分析 · 第 16 周，upadacitinib 30 mg 每日组 EASI-75 为 72.4%，dupilumab 300 mg 每两周组为 62.6%。",
       "safety": "严重感染、疱疹、结膜炎及因不良事件停药，按机制和试验窗口比较。",
       "pitfall": "EASI-75 为达到皮损评分改善阈值的人数比例，组均评分另列。Heads Up 为主动对照。",
-      "source": "headsup"
+      "source": "headsup",
+      "groups": {
+        "primary": [
+          "easi75",
+          "iga"
+        ],
+        "supportive": [
+          "easi",
+          "easi90",
+          "easi100",
+          "ppnrs",
+          "dlqi"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": []
+      }
     },
     "pso": {
       "name": "PsO · 银屑病",
@@ -213,12 +361,31 @@
         "pasi90",
         "pasi100",
         "spga",
-        "skin-followup"
+        "skin-followup",
+        "ae",
+        "sae"
       ],
       "benchmark": "ECLIPSE · 第 48 周，guselkumab 与 secukinumab 的 PASI-90 分别为 84.5% 与 70.0%。",
       "safety": "感染、念珠菌感染和因不良事件停药。",
       "pitfall": "初始随机人群与维持期再随机人群的应答率分母不同。",
-      "source": "eclipse"
+      "source": "eclipse",
+      "groups": {
+        "primary": [
+          "pasi90",
+          "pasi100"
+        ],
+        "supportive": [
+          "pasi",
+          "pasi75",
+          "spga",
+          "skin-followup"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": []
+      }
     },
     "uc": {
       "name": "UC · 溃疡性结肠炎",
@@ -232,12 +399,29 @@
         "mayo",
         "uc-remission",
         "endo-uc",
-        "steroid-free"
+        "steroid-free",
+        "ae",
+        "sae"
       ],
       "benchmark": "UNIFI · 第 8 周，静脉 ustekinumab 130 mg 组临床缓解 15.6%，安慰剂 5.3%。",
       "safety": "严重感染、停药及药物机制相关事件。",
       "pitfall": "完整 Mayo、改良 Mayo 和内镜或组织学复合终点需分别比较。",
-      "source": "unifi"
+      "source": "unifi",
+      "groups": {
+        "primary": [
+          "uc-remission"
+        ],
+        "supportive": [
+          "mayo",
+          "endo-uc",
+          "steroid-free"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": []
+      }
     },
     "crohns": {
       "name": "CD · 克罗恩病",
@@ -252,12 +436,30 @@
         "pro2",
         "sescd",
         "endo-cd",
-        "steroid-free"
+        "steroid-free",
+        "ae",
+        "sae"
       ],
       "benchmark": "ADVANCE · 第 12 周，risankizumab 600 mg 组 CDAI 缓解 45%，安慰剂 25%。",
       "safety": "严重感染、停药及肝脏安全性。",
       "pitfall": "症状改善与内镜改善可能不同步，诱导应答者再随机数据单独读。",
-      "source": "advance"
+      "source": "advance",
+      "groups": {
+        "primary": [
+          "cdai",
+          "endo-cd"
+        ],
+        "supportive": [
+          "pro2",
+          "sescd",
+          "steroid-free"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": []
+      }
     },
     "asthma": {
       "name": "Asthma · 哮喘",
@@ -274,12 +476,33 @@
         "ocs",
         "acq",
         "aqlq",
-        "type2"
+        "type2",
+        "ae",
+        "sae"
       ],
       "benchmark": "NAVIGATOR · AAER 为 0.93 vs 2.10 次／人年，率比 0.44，相对下降 56%。",
       "safety": "严重不良事件、超敏反应及停药。",
       "pitfall": "事件率计入重复事件。低嗜酸粒细胞亚组和低 FeNO 亚组可能重叠。",
-      "source": "nav"
+      "source": "nav",
+      "groups": {
+        "primary": [
+          "aaer"
+        ],
+        "supportive": [
+          "rr",
+          "fev1",
+          "ocs",
+          "acq",
+          "aqlq"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": [
+          "type2"
+        ]
+      }
     },
     "copd": {
       "name": "COPD · 慢阻肺",
@@ -296,12 +519,33 @@
         "sgrq",
         "cat",
         "copd-admission",
-        "type2"
+        "type2",
+        "ae",
+        "sae"
       ],
       "benchmark": "BOREAS · Dupilumab 对比安慰剂，中重度加重率 0.78 vs 1.10 次／人年，率比 0.70。",
       "safety": "感染、严重加重、停药和全因不良事件。",
       "pitfall": "吸烟史、慢性支气管炎、嗜酸粒细胞及三联背景治疗是重要可比性条件。",
-      "source": "boreas"
+      "source": "boreas",
+      "groups": {
+        "primary": [
+          "copd-rate"
+        ],
+        "supportive": [
+          "copd-hr",
+          "fev1",
+          "sgrq",
+          "cat",
+          "copd-admission"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": [
+          "type2"
+        ]
+      }
     },
     "gmg": {
       "name": "gMG · 全身型重症肌无力",
@@ -315,12 +559,30 @@
         "mgadl",
         "qmg",
         "mg-response",
-        "igg"
+        "igg",
+        "ae",
+        "sae"
       ],
       "benchmark": "ADAPT · AChR 阳性人群，第一个治疗周期 MG-ADL 应答率为 68% vs 30%。",
       "safety": "感染、输注或注射反应、IgG 恢复及产品特异安全事件。",
       "pitfall": "个体下降 2 分的临床意义、达到持续应答的人数与随机组间均值差是不同统计量。",
-      "source": "adapt"
+      "source": "adapt",
+      "groups": {
+        "primary": [
+          "mgadl",
+          "mg-response"
+        ],
+        "supportive": [
+          "qmg"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": [
+          "igg"
+        ]
+      }
     },
     "igan": {
       "name": "IgAN · IgA 肾病",
@@ -336,12 +598,32 @@
         "total-slope",
         "chronic-slope",
         "kidney-event",
-        "gdi"
+        "gdi",
+        "ae",
+        "sae"
       ],
       "benchmark": "ORIGIN 3 · atacicept 对照安慰剂，主要蛋白尿分析采用第 36 周 UPCR。",
       "safety": "感染、不良事件停药、低免疫球蛋白及治疗机制相关风险。",
       "pitfall": "短期 UPCR 与长期肾功能分开读；基线起算与急性期后斜率分别显示。",
-      "source": "origin"
+      "source": "origin",
+      "groups": {
+        "primary": [
+          "upcr",
+          "total-slope"
+        ],
+        "supportive": [
+          "egfr",
+          "chronic-slope",
+          "kidney-event"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": [
+          "gdi"
+        ]
+      }
     },
     "sle": {
       "name": "SLE · 系统性红斑狼疮",
@@ -356,12 +638,30 @@
         "bicla",
         "lldas",
         "doris",
-        "sle-flare"
+        "sle-flare",
+        "ae",
+        "sae"
       ],
       "benchmark": "BLISS-52 · 52 周 belimumab 10 mg/kg 组 SRI 应答约 58%，安慰剂约 44%。",
       "safety": "机会性感染、严重感染和激素相关毒性。",
       "pitfall": "SRI-4 和 BICLA 采用不同构成，低活动状态和缓解条件也不同。",
-      "source": "bliss52"
+      "source": "bliss52",
+      "groups": {
+        "primary": [
+          "sri4",
+          "bicla"
+        ],
+        "supportive": [
+          "lldas",
+          "doris",
+          "sle-flare"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": []
+      }
     },
     "ln": {
       "name": "LN · 狼疮性肾炎",
@@ -376,12 +676,30 @@
         "crr",
         "prr",
         "upcr",
-        "egfr"
+        "egfr",
+        "ae",
+        "sae"
       ],
       "benchmark": "BLISS-LN · 第 104 周 belimumab 组 PERR 43%，安慰剂组 32%，两组均为加用背景治疗。",
       "safety": "严重感染、肾功能及背景免疫抑制药相关不良事件。",
       "pitfall": "不同试验的完全肾脏应答阈值、激素条件和救援规则须逐条核对。",
-      "source": "blissln"
+      "source": "blissln",
+      "groups": {
+        "primary": [
+          "perr",
+          "crr"
+        ],
+        "supportive": [
+          "prr",
+          "upcr",
+          "egfr"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": []
+      }
     },
     "cidp": {
       "name": "CIDP · 慢性炎性脱髓鞘性多发性神经根神经病",
@@ -394,12 +712,28 @@
       "metrics": [
         "incat",
         "irods",
-        "cidp-relapse"
+        "cidp-relapse",
+        "ae",
+        "sae"
       ],
       "benchmark": "ADHERE · 开放诱导应答者进入随机撤药比较，主要分析为临床恶化时间。",
       "safety": "感染、IgG 降低、注射反应及治疗中断。",
       "pitfall": "随机撤药结果适用于诱导应答者，不能推算为全部初始患者的应答率。",
-      "source": "adhere"
+      "source": "adhere",
+      "groups": {
+        "primary": [
+          "cidp-relapse"
+        ],
+        "supportive": [
+          "incat",
+          "irods"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": []
+      }
     },
     "itp": {
       "name": "ITP · 免疫性血小板减少症",
@@ -410,12 +744,26 @@
       ],
       "metrics": [
         "platelet",
-        "bleeding"
+        "bleeding",
+        "ae",
+        "sae"
       ],
       "benchmark": "ADVANCE IV · 慢性 ITP 人群的主要终点为维持期持续血小板应答。",
       "safety": "出血、感染、停药及救援治疗。",
       "pitfall": "单次达到血小板阈值不能代替有规定持续性的应答。",
-      "source": "itp"
+      "source": "itp",
+      "groups": {
+        "primary": [
+          "platelet"
+        ],
+        "supportive": [],
+        "safety": [
+          "bleeding",
+          "ae",
+          "sae"
+        ],
+        "biomarkers": []
+      }
     },
     "immune-reset": {
       "name": "Immune Reset · 免疫重置",
@@ -429,12 +777,30 @@
         "drug-free",
         "bcell",
         "redose",
-        "crs"
+        "crs",
+        "ae",
+        "sae"
       ],
       "benchmark": "CASTLE · 早期单臂临床证据，按疾病分别读缓解、停药和 B 细胞恢复。该病例样本暂无随机对照。",
       "safety": "CRS、ICANS、感染、血细胞减少和低免疫球蛋白。",
       "pitfall": "停药、无药缓解和长期无复发是三个观察结果。不同论文可能涉及重叠患者。",
-      "source": "castle"
+      "source": "castle",
+      "groups": {
+        "primary": [
+          "drug-free"
+        ],
+        "supportive": [
+          "redose"
+        ],
+        "safety": [
+          "crs",
+          "ae",
+          "sae"
+        ],
+        "biomarkers": [
+          "bcell"
+        ]
+      }
     },
     "alzheimers": {
       "name": "AD · 阿尔茨海默病",
@@ -462,12 +828,44 @@
         "mri",
         "adprogress",
         "care",
-        "aria"
+        "aria",
+        "ae",
+        "sae"
       ],
       "benchmark": "CLARITY AD · 18 个月 CDR-SB 较基线 +1.21 vs +1.66 分，组间差 −0.45 分。两组平均评分均恶化。",
       "safety": "ARIA-E、ARIA-H、症状性 ARIA、脑出血、输液反应及因不良事件停药。",
       "pitfall": "临床恶化相对减缓 ≠ 恢复认知。给药与监测要求读取相应地区的最新版监管说明书。",
-      "source": "clarity"
+      "source": "clarity",
+      "groups": {
+        "primary": [
+          "cdr-sb",
+          "iadrs"
+        ],
+        "supportive": [
+          "adas13",
+          "adas14",
+          "adcsiadl",
+          "adcsmci",
+          "mmse",
+          "moca",
+          "adcoms",
+          "pacc",
+          "adprogress",
+          "care"
+        ],
+        "safety": [
+          "aria",
+          "ae",
+          "sae"
+        ],
+        "biomarkers": [
+          "amyloid",
+          "clearance",
+          "taupet",
+          "fluid",
+          "mri"
+        ]
+      }
     },
     "tnbc": {
       "name": "TNBC · 三阴性乳腺癌",
@@ -488,12 +886,39 @@
         "dcr",
         "hr",
         "km",
-        "itt"
+        "itt",
+        "pdl1-cps",
+        "ae",
+        "sae"
       ],
       "benchmark": "KEYNOTE-355 · CPS ≥10 人群中，帕博利珠单抗联合化疗与安慰剂联合化疗的中位 OS 为 23.0 vs 16.1 月。",
       "safety": "≥3 级不良事件、严重不良事件、停药和机制特异风险。",
       "pitfall": "HR 不能换算为中位生存时间差，也不是某个时点的生存率差。PD-L1、治疗线数和对照方案影响读法。",
-      "source": "kn355"
+      "source": "kn355",
+      "groups": {
+        "primary": [
+          "os",
+          "pfs"
+        ],
+        "supportive": [
+          "efs",
+          "dfs",
+          "orr",
+          "cr",
+          "dor",
+          "dcr",
+          "hr",
+          "km",
+          "itt"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": [
+          "pdl1-cps"
+        ]
+      }
     },
     "urothelial": {
       "name": "UC · 尿路上皮癌",
@@ -514,12 +939,36 @@
         "dcr",
         "hr",
         "km",
-        "itt"
+        "itt",
+        "ae",
+        "sae"
       ],
       "benchmark": "EV-302 · enfortumab vedotin 联合帕博利珠单抗与含铂化疗的中位 OS 为 31.5 vs 16.1 月。",
       "safety": "≥3 级不良事件、严重不良事件、停药和机制特异风险。",
       "pitfall": "HR 不能换算为中位生存时间差，也不是某个时点的生存率差。PD-L1、治疗线数和对照方案影响读法。",
-      "source": "ev302"
+      "source": "ev302",
+      "groups": {
+        "primary": [
+          "os",
+          "pfs"
+        ],
+        "supportive": [
+          "efs",
+          "dfs",
+          "orr",
+          "cr",
+          "dor",
+          "dcr",
+          "hr",
+          "km",
+          "itt"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": []
+      }
     },
     "sclc": {
       "name": "SCLC · 小细胞肺癌",
@@ -540,12 +989,36 @@
         "dcr",
         "hr",
         "km",
-        "itt"
+        "itt",
+        "ae",
+        "sae"
       ],
       "benchmark": "IMpower133 · 广泛期一线阿替利珠单抗联合化疗与联合安慰剂的中位 OS 为 12.3 vs 10.3 月。",
       "safety": "≥3 级不良事件、严重不良事件、停药和机制特异风险。",
       "pitfall": "HR 不能换算为中位生存时间差，也不是某个时点的生存率差。PD-L1、治疗线数和对照方案影响读法。",
-      "source": "imp133"
+      "source": "imp133",
+      "groups": {
+        "primary": [
+          "os",
+          "pfs"
+        ],
+        "supportive": [
+          "efs",
+          "dfs",
+          "orr",
+          "cr",
+          "dor",
+          "dcr",
+          "hr",
+          "km",
+          "itt"
+        ],
+        "safety": [
+          "ae",
+          "sae"
+        ],
+        "biomarkers": []
+      }
     }
   },
   "endpoint_definitions": {
@@ -560,7 +1033,11 @@
       "visit": "按方案指定访视，常见 68–72 周",
       "source": "step1",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "STEP 1 · 第 68 周体重较基线 −14.9% vs −2.4%。",
+        "source": "step1"
+      }
     },
     "weight5": {
       "abbreviation": "≥5% 减重",
@@ -580,6 +1057,10 @@
         "type": "responder",
         "value": 5,
         "unit": "较基线减重百分比"
+      },
+      "case": {
+        "text": "STEP 1 · 第 68 周 ≥5% 减重应答率 86.4% vs 31.5%。",
+        "source": "step1"
       }
     },
     "weight10": {
@@ -600,6 +1081,10 @@
         "type": "responder",
         "value": 10,
         "unit": "较基线减重百分比"
+      },
+      "case": {
+        "text": "STEP 1 · 第 68 周 ≥10% 减重应答率 69.1% vs 12.0%。",
+        "source": "step1"
       }
     },
     "weight15": {
@@ -620,6 +1105,10 @@
         "type": "responder",
         "value": 15,
         "unit": "较基线减重百分比"
+      },
+      "case": {
+        "text": "STEP 1 · 第 68 周 ≥15% 减重应答率 50.5% vs 4.9%。",
+        "source": "step1"
       }
     },
     "weight20": {
@@ -640,6 +1129,10 @@
         "type": "responder",
         "value": 20,
         "unit": "较基线减重百分比"
+      },
+      "case": {
+        "text": "STEP 1 · 第 68 周 ≥20% 减重应答率约 32.0% vs 1.7%。",
+        "source": "step1"
       }
     },
     "hba1c": {
@@ -653,7 +1146,11 @@
       "visit": "按方案指定访视",
       "source": "step1",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "SURPASS-2 · 第 40 周替尔泊肽 5 mg 组 HbA1c 较基线 −2.01 个百分点，司美格鲁肽 1 mg 组 −1.86 个百分点。",
+        "source": "surpass"
+      }
     },
     "mace": {
       "abbreviation": "MACE",
@@ -666,7 +1163,11 @@
       "visit": "事件驱动",
       "source": "select",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "SELECT · 首次心血管死亡、非致死性心肌梗死或卒中的 HR 为 0.80。",
+        "source": "select"
+      }
     },
     "regain": {
       "abbreviation": "停药后体重反弹",
@@ -679,7 +1180,11 @@
       "visit": "停药后实际访视",
       "source": "step-extension",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "STEP 1 延长期 · 至第 120 周，原司美格鲁肽组平均回增约三分之二的既往减重。",
+        "source": "step-extension"
+      }
     },
     "os": {
       "abbreviation": "OS",
@@ -692,7 +1197,11 @@
       "visit": "事件驱动，报告截止日和随访",
       "source": "fda-onc",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "KEYNOTE-189 五年随访 · OS HR 0.60。",
+        "source": "kn189"
+      }
     },
     "pfs": {
       "abbreviation": "PFS",
@@ -705,7 +1214,11 @@
       "visit": "事件驱动，报告截止日和随访",
       "source": "fda-onc",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "KEYNOTE-189 五年随访 · PFS HR 0.50。",
+        "source": "kn189"
+      }
     },
     "efs": {
       "abbreviation": "EFS",
@@ -718,7 +1231,11 @@
       "visit": "事件驱动，报告截止日和随访",
       "source": "fda-onc",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "KEYNOTE-671 · 可切除 NSCLC 围术期试验，EFS 计入阻碍计划手术的进展、复发、进展或死亡。",
+        "source": "kn671"
+      }
     },
     "dfs": {
       "abbreviation": "DFS",
@@ -731,7 +1248,11 @@
       "visit": "事件驱动，报告截止日和随访",
       "source": "fda-onc",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "ADAURA · 完全切除后的 EGFR 突变 NSCLC 以复发或死亡评估 DFS。",
+        "source": "adaura"
+      }
     },
     "dor": {
       "abbreviation": "DoR",
@@ -744,7 +1265,11 @@
       "visit": "事件驱动，报告截止日和随访",
       "source": "fda-onc",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "KEYNOTE-189 五年随访 · DOR 统计范围限于获得应答者。",
+        "source": "kn189"
+      }
     },
     "orr": {
       "abbreviation": "ORR",
@@ -760,7 +1285,11 @@
         0,
         100
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "KEYNOTE-189 五年随访 · ORR 48.3% vs 19.9%。",
+        "source": "kn189"
+      }
     },
     "cr": {
       "abbreviation": "CR",
@@ -776,7 +1305,11 @@
         0,
         100
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "KEYNOTE-189 五年分析 · 完全缓解和部分缓解分别归入 RECIST 最佳总体缓解分类。",
+        "source": "kn189"
+      }
     },
     "dcr": {
       "abbreviation": "DCR",
@@ -792,7 +1325,11 @@
         0,
         100
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "KEYNOTE-189 五年分析 · 同一疗效分析集分开列出完全缓解、部分缓解及疾病稳定，计算疾病控制须核对各类分母及稳定期定义。",
+        "source": "kn189"
+      }
     },
     "hr": {
       "abbreviation": "HR",
@@ -805,7 +1342,11 @@
       "visit": "数据截止日",
       "source": "fda-onc",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "KEYNOTE-189 五年随访 · OS HR 0.60，表示估计瞬时风险比。",
+        "source": "kn189"
+      }
     },
     "km": {
       "abbreviation": "KM",
@@ -818,7 +1359,11 @@
       "visit": "披露的时间坐标与风险集",
       "source": "kn189",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "KEYNOTE-189 五年随访 · 五年 OS 率 19.4% vs 11.3%。",
+        "source": "kn189"
+      }
     },
     "itt": {
       "abbreviation": "ITT",
@@ -831,7 +1376,11 @@
       "visit": "每次正式分析",
       "source": "kn189",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "KEYNOTE-189 · 疗效按随机分配的试验组分析。",
+        "source": "kn189"
+      }
     },
     "easi": {
       "abbreviation": "EASI",
@@ -847,7 +1396,11 @@
         0,
         72
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "Heads Up · 16 周时据 EASI 基线百分比改善计算各应答阈值。",
+        "source": "headsup-eu"
+      }
     },
     "easi75": {
       "abbreviation": "EASI-75",
@@ -867,6 +1420,10 @@
         "type": "responder",
         "value": 75,
         "unit": "基线评分改善百分比"
+      },
+      "case": {
+        "text": "Heads Up 更正主分析 · 第 16 周 EASI-75 为 72.4% vs 62.6%，调整后差 +9.7 个百分点。",
+        "source": "headsup-eu"
       }
     },
     "easi90": {
@@ -887,6 +1444,10 @@
         "type": "responder",
         "value": 90,
         "unit": "基线评分改善百分比"
+      },
+      "case": {
+        "text": "Heads Up · 第 16 周另报告达到 ≥90% 改善的受试者比例。",
+        "source": "headsup-eu"
       }
     },
     "easi100": {
@@ -907,6 +1468,10 @@
         "type": "responder",
         "value": 100,
         "unit": "基线评分改善百分比"
+      },
+      "case": {
+        "text": "Heads Up · EASI-100 指个体 EASI 完全改善。",
+        "source": "headsup-eu"
       }
     },
     "pasi": {
@@ -923,7 +1488,11 @@
         0,
         72
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "ECLIPSE · 对随机受试者用基线 PASI 与随访 PASI 计算应答。",
+        "source": "eclipse"
+      }
     },
     "pasi75": {
       "abbreviation": "PASI-75",
@@ -943,6 +1512,10 @@
         "type": "responder",
         "value": 75,
         "unit": "基线评分改善百分比"
+      },
+      "case": {
+        "text": "ECLIPSE · 第 12 周 PASI-75 为预设的早期应答指标。",
+        "source": "eclipse"
       }
     },
     "pasi90": {
@@ -963,6 +1536,10 @@
         "type": "responder",
         "value": 90,
         "unit": "基线评分改善百分比"
+      },
+      "case": {
+        "text": "ECLIPSE · 第 48 周 PASI-90 约 84% vs 70%。",
+        "source": "eclipse"
       }
     },
     "pasi100": {
@@ -983,6 +1560,10 @@
         "type": "responder",
         "value": 100,
         "unit": "基线评分改善百分比"
+      },
+      "case": {
+        "text": "ECLIPSE · 第 48 周 PASI-100 评估皮损完全清除。",
+        "source": "eclipse"
       }
     },
     "iga": {
@@ -995,8 +1576,15 @@
       "definition": "报告达到 0 或 1 的比例。是否还需较基线改善 ≥2 级依方案。",
       "visit": "第 16 周常用",
       "source": "headsup-eu",
-      "range": null,
-      "threshold": null
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null,
+      "case": {
+        "text": "SOLO 1/2 主终点在第 16 周评估，要求 IGA 为 0 或 1 且较基线下降至少 2 级。",
+        "source": "solo"
+      }
     },
     "ppnrs": {
       "abbreviation": "PP-NRS",
@@ -1012,7 +1600,11 @@
         0,
         10
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "Heads Up · 同时评估最严重瘙痒 NRS 随访变化，和皮损应答分别报告。",
+        "source": "headsup-eu"
+      }
     },
     "dlqi": {
       "abbreviation": "DLQI",
@@ -1028,7 +1620,11 @@
         0,
         30
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "SOLO 1 的患者报告结局包含 DLQI 第 16 周评分变化。平均分变化和达到个人改善阈值的比例需要分别阅读。",
+        "source": "solo"
+      }
     },
     "spga": {
       "abbreviation": "sPGA 0/1",
@@ -1040,8 +1636,15 @@
       "definition": "统计静态总体评估达到 0 或 1 的比例。量表版本和额外改善条件依方案。",
       "visit": "诱导及维持访视",
       "source": "eclipse",
-      "range": null,
-      "threshold": null
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null,
+      "case": {
+        "text": "ECLIPSE 使用 IGA 0/1 反映银屑病皮损清除或最轻状态。其他 sPGA 版本应按各自量表。",
+        "source": "eclipse"
+      }
     },
     "skin-followup": {
       "abbreviation": "维持与复发",
@@ -1054,7 +1657,11 @@
       "visit": "诱导、维持、撤药分别读",
       "source": "eclipse",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "ECLIPSE · 早期快照和第 48 周 PASI-90 分开解读。",
+        "source": "eclipse"
+      }
     },
     "mayo": {
       "abbreviation": "Mayo / mMayo",
@@ -1067,7 +1674,11 @@
       "visit": "诱导或维持访视",
       "source": "unifi",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "UNIFI · Mayo 方案定义用于判定患者有无达到临床缓解。",
+        "source": "unifi"
+      }
     },
     "uc-remission": {
       "abbreviation": "UC 缓解与应答",
@@ -1079,8 +1690,15 @@
       "definition": "缓解要求达到方案的症状与内镜状态；应答要求达到预设的改善幅度。读者须核对使用的 Mayo 版本和出血规则。",
       "visit": "诱导与维持独立",
       "source": "unifi",
-      "range": null,
-      "threshold": null
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null,
+      "case": {
+        "text": "UNIFI · 诱导期与应答者再随机后的维持期临床缓解分开报告。",
+        "source": "unifi"
+      }
     },
     "endo-uc": {
       "abbreviation": "内镜改善／缓解",
@@ -1092,8 +1710,15 @@
       "definition": "按内镜子评分的具体阈值分别记录。合并组织学终点单列。",
       "visit": "内镜评估访视",
       "source": "unifi",
-      "range": null,
-      "threshold": null
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null,
+      "case": {
+        "text": "UNIFI · 内镜评分的改善与症状缓解分别判定。",
+        "source": "unifi"
+      }
     },
     "steroid-free": {
       "abbreviation": "无激素缓解",
@@ -1105,8 +1730,15 @@
       "definition": "疾病缓解且在规定期限内满足试验停用激素要求。",
       "visit": "维持期为主",
       "source": "unifi",
-      "range": null,
-      "threshold": null
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null,
+      "case": {
+        "text": "UNIFI · 维持期分别评估临床缓解与无激素临床缓解。",
+        "source": "unifi"
+      }
     },
     "cdai": {
       "abbreviation": "CDAI",
@@ -1124,6 +1756,10 @@
         "value": 150,
         "operator": "<",
         "population": "ADVANCE CDAI 临床缓解"
+      },
+      "case": {
+        "text": "ADVANCE · 克罗恩病第 12 周按 CDAI<150 评估临床缓解。",
+        "source": "advance"
       }
     },
     "pro2": {
@@ -1137,7 +1773,11 @@
       "visit": "与内镜访视分别核对",
       "source": "advance",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "ADVANCE · 使用排便频率和腹痛评分定义症状缓解。",
+        "source": "advance"
+      }
     },
     "sescd": {
       "abbreviation": "SES-CD",
@@ -1153,7 +1793,11 @@
         0,
         56
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "ADVANCE · 以 SES-CD 的变化确认内镜应答。",
+        "source": "advance"
+      }
     },
     "endo-cd": {
       "abbreviation": "内镜应答／缓解",
@@ -1165,8 +1809,15 @@
       "definition": "内镜应答采用从基线改善规则，缓解采用达到低活动度阈值的规则。保留 SES-CD 定义和原文分母。",
       "visit": "诱导或维持访视",
       "source": "advance",
-      "range": null,
-      "threshold": null
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null,
+      "case": {
+        "text": "ADVANCE · 第 12 周内镜应答与临床缓解分别评价。",
+        "source": "advance"
+      }
     },
     "aaer": {
       "abbreviation": "AAER",
@@ -1179,7 +1830,11 @@
       "visit": "常见约 1 年",
       "source": "nav",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "NAVIGATOR · 年化加重率 0.93 vs 2.10 次／人年。",
+        "source": "nav"
+      }
     },
     "rr": {
       "abbreviation": "Rate Ratio",
@@ -1192,7 +1847,11 @@
       "visit": "原文观察期",
       "source": "nav",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "NAVIGATOR · 模型 RR 0.44，对应模型相对下降 56%。",
+        "source": "nav"
+      }
     },
     "fev1": {
       "abbreviation": "FEV1",
@@ -1205,7 +1864,11 @@
       "visit": "方案指定肺功能访视",
       "source": "nav",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "NAVIGATOR · 第 52 周支气管舒张前 FEV₁ 组间差约 +0.13 L。",
+        "source": "nav"
+      }
     },
     "ocs": {
       "abbreviation": "OCS",
@@ -1218,7 +1881,11 @@
       "visit": "专门减量试验",
       "source": "nav",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "VENTURE · 24 周 OCS 剂量较基线平均减幅为 70.1% vs 41.9%。",
+        "source": "venture"
+      }
     },
     "acq": {
       "abbreviation": "ACQ",
@@ -1234,7 +1901,11 @@
         0,
         6
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "NAVIGATOR · 使用 ACQ-6 评估第 52 周哮喘控制。",
+        "source": "nav"
+      }
     },
     "aqlq": {
       "abbreviation": "AQLQ",
@@ -1250,7 +1921,11 @@
         1,
         7
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "NAVIGATOR · 同时报告生活质量和急性加重两个方面。",
+        "source": "nav"
+      }
     },
     "type2": {
       "abbreviation": "嗜酸粒细胞 / FeNO",
@@ -1263,7 +1938,11 @@
       "visit": "筛选及基线；亦可随访",
       "source": "nav",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "NAVIGATOR · 以筛选时血嗜酸性粒细胞水平分层解读疗效。",
+        "source": "nav"
+      }
     },
     "copd-rate": {
       "abbreviation": "COPD 加重率",
@@ -1276,7 +1955,11 @@
       "visit": "通常约一年",
       "source": "boreas",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "BOREAS · 中重度 COPD 急性加重年化率 0.78 vs 1.10 次／人年。",
+        "source": "boreas"
+      }
     },
     "copd-hr": {
       "abbreviation": "首次加重 HR",
@@ -1289,7 +1972,11 @@
       "visit": "时间事件分析截止日",
       "source": "boreas",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "BOREAS · 首次中重度加重的时间分析和复发事件年化率分别报告。",
+        "source": "boreas"
+      }
     },
     "sgrq": {
       "abbreviation": "SGRQ",
@@ -1305,7 +1992,11 @@
         0,
         100
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "BOREAS · 第 52 周 SGRQ 变化 −9.7 vs −6.4 分。",
+        "source": "boreas"
+      }
     },
     "cat": {
       "abbreviation": "CAT",
@@ -1321,7 +2012,11 @@
         0,
         40
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "METREX/METREO 的 FDA 审评图分别按第 12、24、36、52 周展示达到 CAT 应答标准的患者比例。",
+        "source": "copd-cat"
+      }
     },
     "copd-admission": {
       "abbreviation": "严重加重／住院",
@@ -1334,7 +2029,11 @@
       "visit": "背景随访",
       "source": "boreas",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "BOREAS 52 周 · 至少一次严重加重的患者比例为 4.3% vs 5.9%。",
+        "source": "copd-hta"
+      }
     },
     "mgadl": {
       "abbreviation": "MG-ADL",
@@ -1355,6 +2054,10 @@
         "value": 2,
         "unit": "分",
         "population": "gMG 个体层面的常用改善参考；具体试验应答可更严格"
+      },
+      "case": {
+        "text": "ADAPT · AChR 抗体阳性人群首周期 MG-ADL 应答率 68% vs 30%。",
+        "source": "adapt"
       }
     },
     "qmg": {
@@ -1371,7 +2074,11 @@
         0,
         39
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "ADAPT · QMG 作为独立的医师评估量表纳入。",
+        "source": "adapt"
+      }
     },
     "mg-response": {
       "abbreviation": "MG-ADL 应答／MSE",
@@ -1383,8 +2090,15 @@
       "definition": "改善阈值和持续时间按各试验方案；MSE 一般以很低的绝对评分定义，分子与分母随原文。",
       "visit": "固定访视或周期",
       "source": "adapt",
-      "range": null,
-      "threshold": null
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null,
+      "case": {
+        "text": "ADAPT · MG-ADL 应答要求至少改善 2 分并持续至少 4 周。",
+        "source": "adapt"
+      }
     },
     "igg": {
       "abbreviation": "IgG / 自身抗体",
@@ -1397,7 +2111,11 @@
       "visit": "给药或恢复访视",
       "source": "adapt",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "ADAPT · 总 IgG 降低用于药效学解释，并行观察临床 MG-ADL。",
+        "source": "adapt"
+      }
     },
     "upcr": {
       "abbreviation": "UPCR",
@@ -1410,7 +2128,11 @@
       "visit": "常见为数月",
       "source": "origin",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "RAINIER 第 36 周 · 两组 24 小时 UPCR 变化 −52.0% vs −4.3%，原文模型报告 −49.8 个百分点。",
+        "source": "rainier"
+      }
     },
     "egfr": {
       "abbreviation": "eGFR",
@@ -1423,7 +2145,11 @@
       "visit": "随访访视",
       "source": "origin",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "VISIONARY · 约两年时点 eGFR 变化和年化斜率采用各自估计。",
+        "source": "visionary"
+      }
     },
     "total-slope": {
       "abbreviation": "Total eGFR slope",
@@ -1436,7 +2162,11 @@
       "visit": "保存起止周数",
       "source": "origin",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "VISIONARY · 从基线起算的事后斜率差 +4.7 mL/min/1.73 m²/年。",
+        "source": "visionary"
+      }
     },
     "chronic-slope": {
       "abbreviation": "Chronic eGFR slope",
@@ -1449,7 +2179,11 @@
       "visit": "保存起止周数",
       "source": "origin",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "VISIONARY · 第 4 至第 104 周预设斜率差 +4.5 mL/min/1.73 m²/年。",
+        "source": "visionary"
+      }
     },
     "kidney-event": {
       "abbreviation": "肾病进展",
@@ -1462,7 +2196,11 @@
       "visit": "时间事件分析",
       "source": "origin",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "ORIGIN 3 · 复合肾病进展 HR 0.24，采用该试验的复合定义。",
+        "source": "origin"
+      }
     },
     "gdi": {
       "abbreviation": "Gd-IgA1",
@@ -1475,7 +2213,11 @@
       "visit": "机制及临床访视",
       "source": "origin",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "RAINIER · Gd-IgA1 第 36 周评估是主要蛋白尿指标以外的生物标志物结果。",
+        "source": "rainier"
+      }
     },
     "sri4": {
       "abbreviation": "SRI-4",
@@ -1488,7 +2230,11 @@
       "visit": "研究预设访视或随访窗口",
       "source": "bliss52",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "BLISS-52 · 52 周 SRI 应答采用疾病活动下降与器官恶化限制组成的复合定义。",
+        "source": "bliss52"
+      }
     },
     "bicla": {
       "abbreviation": "BICLA",
@@ -1501,33 +2247,51 @@
       "visit": "研究预设访视或随访窗口",
       "source": "doris",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "TULIP-2 · 52 周 BICLA 应答率 47.8% vs 31.5%。",
+        "source": "tulip2"
+      }
     },
     "lldas": {
       "abbreviation": "LLDAS",
       "english": "Lupus Low Disease Activity State",
       "chinese": "狼疮低疾病活动状态",
-      "unit": "%、HR、剂量或时间依原文",
+      "unit": "%",
       "direction": "越高越好",
       "kind": "临床结局",
       "definition": "结合低疾病活动、无重要新发活动、医师评分和治疗上限。",
       "visit": "研究预设访视或随访窗口",
-      "source": "doris",
-      "range": null,
-      "threshold": null
+      "source": "tulip-lldas",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null,
+      "case": {
+        "text": "TULIP 1/2 合并事后分析 · 第 52 周达到 LLDAS 的比例为 30.0% vs 19.6%。",
+        "source": "tulip-lldas"
+      }
     },
     "doris": {
       "abbreviation": "DORIS",
       "english": "Definition of Remission in SLE",
       "chinese": "SLE 缓解定义",
-      "unit": "%、HR、剂量或时间依原文",
+      "unit": "%",
       "direction": "越高越好",
       "kind": "临床结局",
       "definition": "2021 DORIS 依据临床 SLEDAI、医师评估和限定激素量，可允许稳定维持用药。",
       "visit": "研究预设访视或随访窗口",
       "source": "doris",
-      "range": null,
-      "threshold": null
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null,
+      "case": {
+        "text": "TULIP 1/2 合并事后分析更正版 · 第 52 周 DORIS 缓解 15.3% vs 6.6%。",
+        "source": "tulip-doris-correction"
+      }
     },
     "sle-flare": {
       "abbreviation": "复发／激素减量",
@@ -1540,7 +2304,11 @@
       "visit": "研究预设访视或随访窗口",
       "source": "doris",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "TULIP-1/2 合并分析 · 年化复发率比为 0.75（95% CI 0.60–0.95）。",
+        "source": "slflare"
+      }
     },
     "perr": {
       "abbreviation": "PERR",
@@ -1553,7 +2321,11 @@
       "visit": "研究预设访视或随访窗口",
       "source": "blissln",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "BLISS-LN · 第 104 周 PERR 为 43% vs 32%。",
+        "source": "blissln"
+      }
     },
     "crr": {
       "abbreviation": "CRR",
@@ -1566,7 +2338,11 @@
       "visit": "研究预设访视或随访窗口",
       "source": "blissln",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "BLISS-LN · 第 104 周完全肾脏应答率为 30% vs 20%。",
+        "source": "blissln"
+      }
     },
     "prr": {
       "abbreviation": "PRR",
@@ -1579,7 +2355,11 @@
       "visit": "研究预设访视或随访窗口",
       "source": "blissln",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "BLISS-LN · 第 104 周肾脏应答分完全、部分与无应答三个等级。",
+        "source": "ln-hta"
+      }
     },
     "cidp-relapse": {
       "abbreviation": "CIDP 复发",
@@ -1592,7 +2372,11 @@
       "visit": "研究预设访视或随访窗口",
       "source": "adhere",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "ADHERE · 随机撤药仅纳入先达到改善的患者。",
+        "source": "adhere"
+      }
     },
     "platelet": {
       "abbreviation": "持续血小板应答",
@@ -1605,7 +2389,11 @@
       "visit": "研究预设访视或随访窗口",
       "source": "itp",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "ADVANCE IV · 慢性 ITP 的持续应答要求在最后六次访视中至少四次达到血小板阈值。",
+        "source": "itp"
+      }
     },
     "bleeding": {
       "abbreviation": "出血／救援",
@@ -1618,7 +2406,11 @@
       "visit": "研究预设访视或随访窗口",
       "source": "itp",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "ADVANCE IV · 出血随访作为独立安全结局，和持续血小板应答分开。",
+        "source": "itp"
+      }
     },
     "drug-free": {
       "abbreviation": "无药缓解",
@@ -1631,7 +2423,11 @@
       "visit": "研究预设访视或随访窗口",
       "source": "castle",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "CASTLE · 治疗后随访记录免疫抑制药停用，并按疾病衡量缓解。",
+        "source": "castle"
+      }
     },
     "redose": {
       "abbreviation": "复发／再次治疗",
@@ -1644,7 +2440,11 @@
       "visit": "研究预设访视或随访窗口",
       "source": "castle",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "CASTLE 随访期未报告疾病进展或复发；不同患者的再次治疗日期需要个别记录。",
+        "source": "castle"
+      }
     },
     "crs": {
       "abbreviation": "CRS / ICANS",
@@ -1652,12 +2452,16 @@
       "chinese": "细胞因子释放综合征／免疫效应细胞相关神经毒性",
       "unit": "%、HR、剂量或时间依原文",
       "direction": "越低越好",
-      "kind": "临床结局",
+      "kind": "安全性",
       "definition": "分别按明确的分级体系与观察窗口分析。严重感染、血细胞减少和低免疫球蛋白另记。",
       "visit": "研究预设访视或随访窗口",
       "source": "astct",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "CASTLE · 按级别记录 CAR-T 后细胞因子释放综合征。",
+        "source": "castle"
+      }
     },
     "incat": {
       "abbreviation": "adjusted INCAT",
@@ -1673,7 +2477,11 @@
         0,
         10
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "ADHERE · 随机撤药期以调整后 INCAT 恶化评价复发。",
+        "source": "adhere"
+      }
     },
     "irods": {
       "abbreviation": "I-RODS",
@@ -1686,7 +2494,11 @@
       "visit": "方案指定访视",
       "source": "adhere",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "ADHERE · 开放治疗期的临床改善可依据 I-RODS、调整后 INCAT 或握力。",
+        "source": "adhere"
+      }
     },
     "bcell": {
       "abbreviation": "B 细胞耗竭／重建",
@@ -1699,7 +2511,11 @@
       "visit": "实际随访日期",
       "source": "castle",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "CASTLE · B 细胞恢复与维持缓解分开记录。",
+        "source": "castle"
+      }
     },
     "cdr-sb": {
       "abbreviation": "CDR-SB",
@@ -1715,7 +2531,11 @@
         0,
         18
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "CLARITY AD · 18 月 CDR-SB +1.21 vs +1.66 分，调整后差 −0.45 分。",
+        "source": "clarity"
+      }
     },
     "iadrs": {
       "abbreviation": "iADRS",
@@ -1731,7 +2551,11 @@
         0,
         144
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "TRAILBLAZER-ALZ 2 · 合并 Tau 人群 76 周变化 −10.19 vs −13.11，组间 +2.92 分。",
+        "source": "tb2"
+      }
     },
     "adas13": {
       "abbreviation": "ADAS-Cog13",
@@ -1747,7 +2571,11 @@
         0,
         85
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "TRAILBLAZER-ALZ 2 · 13 项认知量表与功能量表共同构成 iADRS。",
+        "source": "tb2"
+      }
     },
     "adas14": {
       "abbreviation": "ADAS-Cog14",
@@ -1763,7 +2591,11 @@
         0,
         90
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "CLARITY AD · 18 月较基线 +4.14 vs +5.58 分。",
+        "source": "clarity"
+      }
     },
     "adcsiadl": {
       "abbreviation": "ADCS-iADL",
@@ -1779,7 +2611,11 @@
         0,
         59
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "TRAILBLAZER-ALZ 2 · ADCS-iADL 用于衡量工具性日常活动。",
+        "source": "tb2"
+      }
     },
     "adcsmci": {
       "abbreviation": "ADCS-MCI-ADL",
@@ -1795,7 +2631,11 @@
         0,
         53
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "CLARITY AD · 18 月 ADCS-MCI-ADL 评估轻度障碍人群日常功能。",
+        "source": "clarity"
+      }
     },
     "mmse": {
       "abbreviation": "MMSE",
@@ -1811,7 +2651,11 @@
         0,
         30
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "TRAILBLAZER-ALZ 2 · 基线入组 MMSE 20–28 分。",
+        "source": "tb2"
+      }
     },
     "moca": {
       "abbreviation": "MoCA",
@@ -1827,7 +2671,11 @@
         0,
         30
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "原始量表验证 · 以 26 为切点，检出该样本 90% 的 MCI 受试者。切点随人群与版本变化。",
+        "source": "moca"
+      }
     },
     "adcoms": {
       "abbreviation": "ADCOMS",
@@ -1843,7 +2691,11 @@
         0,
         1.97
       ],
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "CLARITY AD · ADCOMS 是预设的次要临床结局。",
+        "source": "clarity"
+      }
     },
     "pacc": {
       "abbreviation": "PACC",
@@ -1856,7 +2708,11 @@
       "visit": "按试验指定访视",
       "source": "a4",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "A4 · PACC 主要终点未达标，采用认知正常且 Aβ 阳性的人群。",
+        "source": "a4"
+      }
     },
     "amyloid": {
       "abbreviation": "Amyloid PET / CL",
@@ -1869,7 +2725,11 @@
       "visit": "PET 亚组预设访视",
       "source": "centiloid",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "CLARITY AD · PET 子研究 −55.48 vs +3.64 CL，调整后差 −59.12 CL。",
+        "source": "clarity"
+      }
     },
     "clearance": {
       "abbreviation": "Amyloid clearance",
@@ -1882,7 +2742,11 @@
       "visit": "各 PET 实际访视",
       "source": "tb2",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "TRAILBLAZER-ALZ 2 · 合并 Tau 人群 76 周清除率 76.4% vs 0.3%。",
+        "source": "tb2"
+      }
     },
     "taupet": {
       "abbreviation": "Tau PET",
@@ -1895,7 +2759,11 @@
       "visit": "筛选或预设随访",
       "source": "tb2",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "TRAILBLAZER-ALZ 2 · 按基线 Tau PET 负荷预设分层。",
+        "source": "tb2"
+      }
     },
     "fluid": {
       "abbreviation": "CSF Aβ42/40 / p-tau217 / NfL / GFAP",
@@ -1908,7 +2776,11 @@
       "visit": "样本采集访视",
       "source": "fda-ad",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "FDA K261686 · Elecsys 血浆 pTau217 用于有认知下降症状成人的 Aβ 病理评估，属于检验结果。",
+        "source": "roche-p217"
+      }
     },
     "mri": {
       "abbreviation": "MRI 脑容量",
@@ -1921,7 +2793,11 @@
       "visit": "基线及方案规定访视",
       "source": "fda-ad",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "TRAILBLAZER-ALZ 2 · 脑容量 MRI 为非门控的次要指标，ARIA 另有 MRI 监测。",
+        "source": "tb2"
+      }
     },
     "adprogress": {
       "abbreviation": "临床分期进展",
@@ -1934,7 +2810,11 @@
       "visit": "随访截止",
       "source": "tb2",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "TRAILBLAZER-ALZ 2 · 合并 Tau 人群 CDR-G 临床分期进展 HR 0.63。",
+        "source": "tb2"
+      }
     },
     "care": {
       "abbreviation": "照护负担／生活质量",
@@ -1947,7 +2827,11 @@
       "visit": "预设随访",
       "source": "fda-ad",
       "range": null,
-      "threshold": null
+      "threshold": null,
+      "case": {
+        "text": "CLARITY AD 开放延长期 · 生活质量按 EQ-5D-5L 等指标随访，和双盲期 CDR-SB 主分析分别解释。",
+        "source": "clarity-ole"
+      }
     },
     "aria": {
       "abbreviation": "ARIA-E / ARIA-H",
@@ -1959,8 +2843,95 @@
       "definition": "E 为水肿或渗出，H 为含铁血黄素沉积（微出血或表面铁沉积等）。分开报告发生率、症状、严重程度和分母。",
       "visit": "基线 MRI 后按方案监测",
       "source": "dailymed-leq",
-      "range": null,
-      "threshold": null
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null,
+      "case": {
+        "text": "CLARITY AD · 按原文安全性集，ARIA-E 113/898 vs 15/897。",
+        "source": "clarity"
+      }
+    },
+    "ae": {
+      "abbreviation": "AE",
+      "english": "Adverse Event",
+      "chinese": "不良事件",
+      "unit": "%",
+      "direction": "同口径下发生率越低越好",
+      "kind": "安全性",
+      "definition": "研究期间发生的不利医学事件。按研究定义为治疗期间出现、与治疗相关或其他口径时，要分别读取。",
+      "visit": "按方案规定的安全性观察期",
+      "source": "clarity",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null,
+      "case": {
+        "text": "CLARITY AD · 分项报告输液相关反应及其他不良事件。",
+        "source": "clarity"
+      }
+    },
+    "sae": {
+      "abbreviation": "SAE",
+      "english": "Serious Adverse Event",
+      "chinese": "严重不良事件",
+      "unit": "%",
+      "direction": "同口径下发生率越低越好",
+      "kind": "安全性",
+      "definition": "通常对应死亡、危及生命、住院或延长住院等判定标准。严重性和症状强烈程度是两个概念。",
+      "visit": "按方案规定的安全性观察期",
+      "source": "clarity",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null,
+      "case": {
+        "text": "CLARITY AD · SAE 发生率独立列于论文安全性表。",
+        "source": "clarity"
+      }
+    },
+    "pdl1-cps": {
+      "abbreviation": "PD-L1 CPS",
+      "english": "Programmed Death-Ligand 1 Combined Positive Score",
+      "chinese": "PD-L1 联合阳性评分",
+      "unit": "分",
+      "direction": "按预设入组或分层阈值解释",
+      "kind": "生物标志物",
+      "definition": "将阳性肿瘤细胞、淋巴细胞和巨噬细胞合计，除以存活肿瘤细胞数再乘 100。",
+      "visit": "治疗前的基线标本",
+      "source": "kn355",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null,
+      "case": {
+        "text": "KEYNOTE-355 · CPS≥10 是评估帕博利珠单抗联合化疗的重要预设人群。",
+        "source": "kn355"
+      }
+    },
+    "pdl1-tps": {
+      "abbreviation": "PD-L1 TPS",
+      "english": "Programmed Death-Ligand 1 Tumor Proportion Score",
+      "chinese": "PD-L1 肿瘤比例评分",
+      "unit": "%",
+      "direction": "按预设入组或分层阈值解释",
+      "kind": "生物标志物",
+      "definition": "按方案定义计算存活肿瘤细胞中 PD-L1 膜染色阳性的比例。",
+      "visit": "治疗前的基线标本",
+      "source": "kn024",
+      "range": [
+        0,
+        100
+      ],
+      "threshold": null,
+      "case": {
+        "text": "KEYNOTE-024 · 入组要求肿瘤 PD-L1 TPS≥50%。",
+        "source": "kn024"
+      }
     }
   },
   "threshold_types": {

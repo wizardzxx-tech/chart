@@ -690,6 +690,55 @@
       "published": "2026-11-13",
       "kind": "issuer_press_release",
       "locator": "2026-09-16 approved; 2026-11-13 NHI listing and launch"
+    },
+    {
+      "id": "ace865412ad5d76c9692",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761178s011lbl.pdf#page=7",
+      "title": "FDA ADUHELM 历史说明书",
+      "kind": "regulator_label",
+      "locator": "§5.1 · Studies 1 and 2 汇总安全性"
+    },
+    {
+      "id": "ba3680887dc9ad791f46",
+      "url": "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2024-08-29/688105_20240829_WMB8.pdf#page=32",
+      "title": "诺唯赞 2024 半年报",
+      "kind": "issuer_filing",
+      "locator": "第32页 · 医疗器械注册证第79–84项"
+    },
+    {
+      "id": "ade9a3dd4d6abb808751",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1116/2026111600011.pdf#page=167",
+      "title": "港交所发行人披露 · AD 放射诊断药物",
+      "kind": "issuer_filing",
+      "locator": "Business · XTR005/XTR006"
+    },
+    {
+      "id": "8132491a9cce71d0c08b",
+      "url": "https://investors.biogen.com/news-releases/news-release-details/two-year-real-world-study-leqembir-united-states-presented",
+      "title": "渤健 · AAIC 2025 美国真实世界中期研究",
+      "kind": "issuer_press_release",
+      "locator": "178 participants from nine medical centers"
+    },
+    {
+      "id": "13e33a35d8554d2f6198",
+      "url": "https://investors.biogen.com/static-files/ec88ee41-6f36-4438-a456-8542c5a7ee7a#page=7",
+      "title": "渤健 2023Q4 财报演示",
+      "kind": "issuer_filing",
+      "locator": "第7页 · 美国患者，2024年1月"
+    },
+    {
+      "id": "ecbf87f0f6c75c54766c",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261686.pdf#page=5",
+      "title": "Roche Elecsys pTau217 · 血浆",
+      "kind": "regulatory",
+      "locator": "FDA 510(k) summary"
+    },
+    {
+      "id": "62e6fe85986285acc700",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/reviews/DEN200072.pdf",
+      "title": "Lumipulse G Aβ42/40 · 脑脊液",
+      "kind": "regulatory",
+      "locator": "FDA De Novo decision summary"
     }
   ],
   "companies": [
@@ -2761,7 +2810,12 @@
             859,
             875
           ],
-          "method": "MMRM · 修正 ITT"
+          "method": "MMRM · 修正 ITT",
+          "n_basis": "修正 ITT 分析集",
+          "visit_n": [
+            714,
+            757
+          ]
         },
         {
           "key": "amyloid",
@@ -2921,8 +2975,22 @@
           ],
           "p": "<.001",
           "unit": "分",
-          "locator": "Table 2 · NCS2",
-          "method": "NCS2 · 合并 Tau 人群"
+          "locator": "Table 2 · MMRM",
+          "method": "预设次要终点 · 重复测量混合模型（MMRM）",
+          "n": [
+            794,
+            838
+          ],
+          "visit_n": [
+            598,
+            672
+          ],
+          "relative_slowing": 28.9,
+          "relative_ci": [
+            18.41,
+            39.44
+          ],
+          "n_basis": "Table 2 基线列；另存第 76 周观察人数"
         },
         {
           "key": "iadrs",
@@ -2942,7 +3010,12 @@
             775,
             824
           ],
-          "method": "NCS2 · 合并 Tau 人群"
+          "method": "主要终点 · 自然三次样条（NCS2）",
+          "visit_n": [
+            583,
+            653
+          ],
+          "n_basis": "Table 2 基线列；另存第 76 周观察人数"
         },
         {
           "key": "amyloid",
@@ -3102,7 +3175,8 @@
           ],
           "population": "至少接受一剂的安全性人群"
         }
-      ]
+      ],
+      "protocol_stop": "原试验于第 24 或 52 周按预设 PET 规则盲态切换安慰剂：一次 <11 CL，或连续两次为 11 至 <25 CL。"
     },
     {
       "id": "NCT04437511/low-tau",
@@ -3119,8 +3193,14 @@
       "primary": "iadrs",
       "status": "met",
       "population": "低／中 Tau 亚组",
-      "randomized": null,
-      "baseline_cdr": null,
+      "randomized": [
+        588,
+        594
+      ],
+      "baseline_cdr": [
+        3.72,
+        3.64
+      ],
       "dose": "同主试验",
       "eligibility": null,
       "observations": [
@@ -3137,7 +3217,22 @@
           ],
           "p": "<.001",
           "unit": "分",
-          "locator": "Table 2 · NCS2"
+          "locator": "Table 2 · MMRM",
+          "method": "预设次要终点 · 重复测量混合模型（MMRM）",
+          "n": [
+            546,
+            569
+          ],
+          "visit_n": [
+            424,
+            459
+          ],
+          "relative_slowing": 36.0,
+          "relative_ci": [
+            20.76,
+            51.15
+          ],
+          "n_basis": "Table 2 基线列；另存第 76 周观察人数"
         },
         {
           "key": "iadrs",
@@ -3152,7 +3247,17 @@
           ],
           "p": "<.001",
           "unit": "分",
-          "locator": "Table 2 · NCS2"
+          "locator": "Table 2 · NCS2",
+          "method": "主要终点 · 自然三次样条（NCS2）",
+          "n": [
+            533,
+            560
+          ],
+          "visit_n": [
+            418,
+            444
+          ],
+          "n_basis": "Table 2 基线列；另存第 76 周观察人数"
         },
         {
           "key": "adprogress",
@@ -3193,7 +3298,8 @@
           "source_id": "4ddc771f95917f665bf6"
         }
       ],
-      "featured": false
+      "featured": false,
+      "protocol_stop": "原试验于第 24 或 52 周按预设 PET 规则盲态切换安慰剂：一次 <11 CL，或连续两次为 11 至 <25 CL。"
     },
     {
       "id": "NCT03444870/main",
@@ -3236,19 +3342,76 @@
         {
           "key": "amyloid",
           "estimate": -66.44,
-          "ci": null,
+          "ci": [
+            -74.71,
+            -58.16
+          ],
           "p": null,
           "unit": "Centiloid",
-          "locator": "淀粉样 PET 亚研究",
+          "locator": "Figure 3A · 第116周 PET；模型组间差",
           "n": [
             65,
             58
           ],
           "population": "PET 影像分析集",
-          "match_population": false
+          "match_population": false,
+          "n_basis": "末次 PET 访视可评估人数"
+        },
+        {
+          "key": "aria-e",
+          "unit": "%",
+          "events": [
+            119,
+            8
+          ],
+          "n": [
+            497,
+            476
+          ],
+          "values": [
+            23.9,
+            1.7
+          ],
+          "locator": "Table 3 · MRI 安全性分析"
+        },
+        {
+          "key": "aria-h",
+          "unit": "%",
+          "events": [
+            118,
+            59
+          ],
+          "n": [
+            497,
+            476
+          ],
+          "values": [
+            23.7,
+            12.4
+          ],
+          "locator": "Table 3 · MRI 安全性分析"
+        },
+        {
+          "key": "symptomatic-aria-e",
+          "unit": "%",
+          "events": [
+            26,
+            0
+          ],
+          "n": [
+            497,
+            476
+          ],
+          "values": [
+            5.2,
+            0.0
+          ],
+          "locator": "Table 3 · MRI 安全性分析"
         }
       ],
-      "published_enrollment": 985
+      "published_enrollment": 985,
+      "safety_population": "双盲期至少给药一次且有可评估 MRI",
+      "protocol_stop": "研究按第 12、24、36 周 MRI 安全性标准决定剂量递增，随后按协议监测。"
     },
     {
       "id": "NCT03443973/main",
@@ -3291,19 +3454,76 @@
         {
           "key": "amyloid",
           "estimate": -56.46,
-          "ci": null,
+          "ci": [
+            -64.36,
+            -48.56
+          ],
           "p": null,
           "unit": "Centiloid",
-          "locator": "淀粉样 PET 亚研究",
+          "locator": "Figure 3A · 第116周 PET；模型组间差",
           "n": [
             58,
             56
           ],
           "population": "PET 影像分析集",
-          "match_population": false
+          "match_population": false,
+          "n_basis": "末次 PET 访视可评估人数"
+        },
+        {
+          "key": "aria-e",
+          "unit": "%",
+          "events": [
+            128,
+            18
+          ],
+          "n": [
+            496,
+            470
+          ],
+          "values": [
+            25.8,
+            3.8
+          ],
+          "locator": "Table 3 · MRI 安全性分析"
+        },
+        {
+          "key": "aria-h",
+          "unit": "%",
+          "events": [
+            109,
+            57
+          ],
+          "n": [
+            496,
+            470
+          ],
+          "values": [
+            22.0,
+            12.1
+          ],
+          "locator": "Table 3 · MRI 安全性分析"
+        },
+        {
+          "key": "symptomatic-aria-e",
+          "unit": "%",
+          "events": [
+            24,
+            2
+          ],
+          "n": [
+            496,
+            470
+          ],
+          "values": [
+            4.8,
+            0.4
+          ],
+          "locator": "Table 3 · MRI 安全性分析"
         }
       ],
-      "published_enrollment": 980
+      "published_enrollment": 980,
+      "safety_population": "双盲期至少给药一次且有可评估 MRI",
+      "protocol_stop": "研究按第 12、24、36 周 MRI 安全性标准决定剂量递增，随后按协议监测。"
     },
     {
       "id": "NCT02484547/high-dose",
@@ -3341,7 +3561,8 @@
           "locator": "主论文 Table 2；两组均值核对 NCT 登记"
         }
       ],
-      "published_enrollment": 1638
+      "published_enrollment": 1638,
+      "protocol_stop": "试验按预设 MRI 与症状分级暂停或终止给药。合并安全性见风险表。"
     },
     {
       "id": "NCT02477800/high-dose",
@@ -3379,7 +3600,8 @@
           "locator": "主论文 Table 2；两组均值核对 NCT 登记"
         }
       ],
-      "published_enrollment": 1647
+      "published_enrollment": 1647,
+      "protocol_stop": "试验按预设 MRI 与症状分级暂停或终止给药。合并安全性见风险表。"
     },
     {
       "id": "NCT02008357/main",
@@ -5286,7 +5508,7 @@
         "product_id": "leqembi",
         "region": "US",
         "scope": "2026-07 说明书：IV 10 mg/kg 每两周或 SC 起始 500 mg 每周；18 个月后可按标签切换 IV 每四周或 SC 360 mg 每周。给药途径的支持证据见 §12/14。",
-        "mri": "基线 MRI；治疗后第 1、2、3、6 月。首个 MRI 时间因 IV / SC 剂型而异。",
+        "mri": "起始前基线 MRI；治疗后第 1、2、3、6 月。第 1 月约在第 3 次 IV／第 5 次 SC 给药前。按症状与影像严重度决定暂停。",
         "source_id": "4fb1a32bed30730ba1f8"
       },
       {
@@ -8408,6 +8630,106 @@
         "type": "一次性发货",
         "basis": "该季全球收入包含约 3,500 万美元的一次性中国发货。同期全部中国收入、终端使用量未单列。",
         "source_id": "2db0f214971d091b0505"
+      }
+    ],
+    "pooled_safety": [
+      {
+        "label": "Aducanumab · EMERGE / ENGAGE 合并安全性",
+        "scope": "10 mg/kg 目标剂量。MRI 与症状按 FDA 历史标签定义；合并分母不得拆配单个试验的疗效。",
+        "source_id": "ace865412ad5d76c9692",
+        "metrics": [
+          {
+            "key": "aria-e",
+            "unit": "%",
+            "events": [
+              387,
+              29
+            ],
+            "n": [
+              1105,
+              1087
+            ],
+            "values": [
+              35.0,
+              2.7
+            ],
+            "locator": "§5.1"
+          },
+          {
+            "key": "aria-h",
+            "unit": "%",
+            "events": [
+              312,
+              94
+            ],
+            "n": [
+              1105,
+              1087
+            ],
+            "values": [
+              28.2,
+              8.6
+            ],
+            "locator": "§5.1"
+          }
+        ],
+        "note": "症状性 ARIA（E 或 H）在治疗组为 110/1,105（标签四舍五入为 10%）；此处仅列原文实报。"
+      }
+    ],
+    "patient_path": [
+      {
+        "step": "分诊",
+        "place": "中国",
+        "asset": "诺唯赞医疗 · p‑Tau217 化学发光试剂盒",
+        "stage": "省级注册",
+        "period": "2024-04-12",
+        "data": "湘械注准20242400296。半年报同列 p‑Tau181、Aβ1‑42、Aβ1‑40、NfL 及 GFAP 注册证。",
+        "source_id": "ba3680887dc9ad791f46"
+      },
+      {
+        "step": "分诊",
+        "place": "美国",
+        "asset": "Roche Elecsys pTau217 · 血浆",
+        "stage": "FDA 510(k)",
+        "period": "2026-08-19",
+        "data": "FDA 编号 K261686。血浆单标志物；对认知下降成人用于辅助评估 Aβ 病理。",
+        "source_id": "ecbf87f0f6c75c54766c"
+      },
+      {
+        "step": "病理确认",
+        "place": "中国",
+        "asset": "XTR005 · ¹⁸F-Florbetaben 注射液",
+        "stage": "获批并已上市",
+        "period": "2023-09 获批；2025 上市",
+        "data": "靶向 Aβ 的 PET 示踪剂，见企业港交所披露。XTR006 是另外一个 Tau PET Ⅲ期项目。",
+        "source_id": "ade9a3dd4d6abb808751"
+      },
+      {
+        "step": "病理确认",
+        "place": "美国",
+        "asset": "Lumipulse G Aβ42/40 · 脑脊液",
+        "stage": "FDA De Novo",
+        "period": "2022-05-04",
+        "data": "FDA 编号 DEN200072。脑脊液比值与血浆 pTau217/Aβ42 分属不同样本与产品。",
+        "source_id": "62e6fe85986285acc700"
+      },
+      {
+        "step": "治疗与随访",
+        "place": "美国",
+        "asset": "Leqembi IV · AAIC 真实世界期中观察",
+        "stage": "多中心回顾队列",
+        "period": "2025-07",
+        "data": "9 家美国中心、178 位患者。计划研究覆盖 15 家中心；期中人数无全国代表性。",
+        "source_id": "8132491a9cce71d0c08b"
+      },
+      {
+        "step": "治疗与随访",
+        "place": "美国",
+        "asset": "Leqembi · 正在治疗患者",
+        "stage": "公司商业披露",
+        "period": "2024-01",
+        "data": "约 2,000 人正在接受治疗。是有时间戳的上市初期观察。",
+        "source_id": "13e33a35d8554d2f6198"
       }
     ]
   },

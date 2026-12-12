@@ -99,7 +99,7 @@ def view(ids, research, now):
     catalysts = [r for r in ids["catalysts"].values() if r["trial_id"] in trial_ids]
     sources = {r["source_id"] for r in (*trials, *comparisons, *events, *sales, *deals, *catalysts,
                *research["curves"], *research.get("progression_curves", ()), *research["pathway"]["edges"], *research["diagnostics"], *research["labels"])}
-    sources |= {r["source_id"] for r in (*research.get("apoe_safety", ()), *research.get("next_mechanisms", ()), *research.get("commercial_access", ()))}
+    sources |= {r["source_id"] for r in (*research.get("apoe_safety", ()), *research.get("next_mechanisms", ()), *research.get("commercial_access", ()), *research.get("pooled_safety", ()), *research.get("patient_path", ()))}
     sources |= {r["source_id"] for c in comparisons for r in c["observations"] if r.get("source_id")}
     sources |= {t["result_source_id"] for t in trials if t.get("result_source_id")}
     sources |= {r["followup_source_id"] for r in research["diagnostics"] if r.get("followup_source_id")}

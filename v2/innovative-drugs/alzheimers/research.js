@@ -15,6 +15,9 @@ const axes={zeroline:true,zerolinecolor:'#859b9c',gridcolor:'#e7eeee',automargin
 const caption=(str)=>`<small>${escape(str)}</small>`;
 const value=(r,key)=>r.observations.find(x=>x.key===key);
 const pair=r=>r?.values?.map(fmt).join(' / ')||'—';
+const endpointNames={'cdr-sb':'CDR-SB',iadrs:'iADRS',pacc:'PACC',adas11:'ADAS-Cog11',adas12:'ADAS-Cog12',adas14:'ADAS-Cog14','adcs-adl':'ADCS-ADL'};
+const eventPair=(r)=>r?.events?.map((e,i)=>`${e}/${r.n[i]} (${fmt(r.values[i])}%)`).join(' / ')||'—';
+const relativeAtEndpoint=r=>r?.relative_slowing??(r?.values?slowing(difference(r),...r.values):null);
 const signed=x=>x==null?'—':(x>0?'+':'')+fmt(x);
 const ci=r=>r?.ci?`95% CI ${r.ci.map(fmt).join(' 至 ')}`:'';
 const asMonths=(x,unit)=>unit==='周'?x*7/30.4375:x;
@@ -81,32 +84,39 @@ function clinical(){
     const region=field('ad-stage'),mode=field('ad-mode');
     selected=db.comparisons.filter(r=>(region==='all'||r.stage===region)&&(mode==='all'||r.featured!==false)&&
       (mode!=='failed'||r.status==='failed')).sort((a,b)=>(ordered.includes(a.trial_id)?ordered.indexOf(a.trial_id):ordered.length)-(ordered.includes(b.trial_id)?ordered.indexOf(b.trial_id):ordered.length));
+    selected=[...Map.groupBy(selected,r=>mol(r).mechanism).values()].flatMap(group=>[...Map.groupBy(group,r=>mol(r).name).values()].flat());
     const results=selected.map(r=>{
       const cdr=value(r,'cdr-sb'),pet=value(r,'amyloid');
-      const other=r.observations.filter(o=>['iadrs','pacc','adas11','adas12','adcs-adl'].includes(o.key));
-      const theta=slowing(difference(cdr),...cdr?.values||[]);
+      const other=r.observations.filter(o=>endpointNames[o.key]&&o.key!=='cdr-sb');
+      const theta=relativeAtEndpoint(cdr);
       const arias=['aria-e','aria-h'].map(k=>value(r,k)).filter(Boolean);
       const t=trial.get(r.trial_id);
       return [`<strong>${escape(mol(r).name)}</strong>`+caption(issuer(r)+' · '+mol(r).mechanism),
         sourceLink('https://clinicaltrials.gov/study/'+r.trial_id,name(t))+caption(t.phases.map(i=>i.replace('PHASE','Ph ')).join(' / ')),
         escape(stages[r.stage])+caption(r.population)+(r.eligibility?`<details><summary>入组</summary>${escape(r.eligibility)}</details>`:''),escape(fmt(trialN(r)))+caption(r.visit),
-        escape(r.baseline_cdr?.map(fmt).join(' / ')||'—'),escape(pair(cdr)),escape(signed(cdr?.estimate))+caption(ci(cdr)),
-        escape(theta==null?'—':signed(theta)+'%'),other.length?other.map(o=>`${escape(({iadrs:'iADRS',pacc:'PACC',adas11:'ADAS-Cog11',adas12:'ADAS-Cog12','adcs-adl':'ADCS-ADL'})[o.key])} ${escape(pair(o))}${caption(signed(o.estimate)+(o.ci?' · '+ci(o):''))}`).join(''):'—',
+        escape(r.baseline_cdr?.map(fmt).join(' / ')||'—'),escape(pair(cdr))+ (cdr?.visit_n?caption('末次访视 n='+cdr.visit_n.join(' / ')):''),escape(signed(cdr?.estimate))+caption(ci(cdr)),
+        escape(theta==null?'—':signed(theta)+'%')+(theta==null?'':caption(cdr?.relative_slowing!=null?'原文模型':'描述性复算')),other.length?other.map(o=>`${escape(endpointNames[o.key])} ${escape(pair(o))}${caption(signed(o.estimate)+(o.ci?' · '+ci(o):''))}${o.visit_n?caption('末次访视 n='+o.visit_n.join(' / ')):''}`).join(''):'—',
         pet?escape(signed(pet.estimate)+' CL')+caption(pet.population):'—',
         arias.length?arias.map((o,i)=>escape((i?'H ':'E ')+pair(o)+'%')).join('<br>'):'—',
-        `<strong>${escape(status(r))}</strong>${caption(r.dose)}${r.interpretation?caption(r.interpretation):''}${link(r.source_id,'原文')}`];
+        `<strong>${escape(status(r))}</strong>${caption('主要终点：'+(endpointNames[r.primary]||r.primary)+(value(r,r.primary)?.p?' · p '+value(r,r.primary).p:''))}${caption(r.dose)}${r.protocol_stop?`<details><summary>给药与停药规则</summary>${escape(r.protocol_stop)}</details>`:''}${r.interpretation?caption(r.interpretation):''}${link(r.source_id,'原文')}`];
     });
     el('ad-readouts').innerHTML=rowTable(labels,results);
     el('ad-readouts').querySelectorAll('tbody tr').forEach((row,i)=>{
       row.classList.add('ad-readout',`ad-${selected[i].status}`);
       row.dataset.trial=selected[i].trial_id;
+      const mechanism=mol(selected[i]).mechanism;
+      if(i===0||mol(selected[i-1]).mechanism!==mechanism){
+        const header=document.createElement('tr');header.className='ad-mechanism';
+        const cell=document.createElement('th');cell.colSpan=labels.length;cell.textContent=mechanism;
+        header.append(cell);row.before(header);
+      }
       row.querySelectorAll('td').forEach((td,j)=>td.dataset.title=labels[j]);
     });
     el('ad-count').textContent=`${selected.length} 个分析人群 · ${new Set(selected.map(r=>r.trial_id)).size} 项随机试验`;
     downloadControl(el('ad-export'),'alzheimers-readouts.csv',()=>selected.flatMap(r=>r.observations.map(o=>({
       试验:name(trial.get(r.trial_id)),登记号:r.trial_id,药物:mol(r).name,分期:stages[r.stage],筛选标准:r.eligibility,
       人群:o.population||r.population,访视:r.visit,终点:o.key,单位:o.unit,方案:r.dose,实验组:o.values?.[0],对照组:o.values?.[1],
-      实验组分母:o.n?.[0],对照组分母:o.n?.[1],组间估计:o.estimate,CI下限:o.ci?.[0],CI上限:o.ci?.[1],P值:o.p,
+      实验组分母:o.n?.[0],对照组分母:o.n?.[1],分母口径:o.n_basis,末访实验组:o.visit_n?.[0],末访对照组:o.visit_n?.[1],原文相对减缓:o.relative_slowing,组间估计:o.estimate,CI下限:o.ci?.[0],CI上限:o.ci?.[1],P值:o.p,
       统计状态:status(r),表图:o.locator,来源:url(o.source_id||r.source_id)
     }))));
   }
@@ -126,7 +136,7 @@ async function curves(){
   controls.innerHTML=option('cdr-trial','试验',[all(),...[...series.keys()].map(k=>[k,name(trial.get(comparison.get(k).trial_id))])],'all')+
     option('cdr-mode','显示',[['arms','双组绝对变化'],['delta','同访视组间差'],['slowing','同访视相对减缓']],'arms');
   async function render(){
-    const filter=field('cdr-trial'),mode=field('cdr-mode'),traces=[],exports=[];
+    const filter=field('cdr-trial'),mode=field('cdr-mode'),traces=[],exports=[],endLabels=[];
     let k=0;
     for(const [id,group] of series){
       const color=palette[k++];
@@ -135,11 +145,14 @@ async function curves(){
       const contrast=value(comp,'cdr-sb');
       const changes=a.points.map((p,i)=>{
         const ctl=b.points[i], delta=i===a.points.length-1?contrast.estimate:p.value-ctl.value;
-        return {...p,value:mode==='delta'?delta:slowing(delta,p.value,ctl.value),n:null,
+        return {...p,value:mode==='delta'?delta:i===a.points.length-1?relativeAtEndpoint(contrast):slowing(delta,p.value,ctl.value),n:null,
           error_points:p.error_points==null?null:p.error_points+ctl.error_points};
       });
       for(const [j,points] of (mode==='arms'?[a.points,b.points]:[changes]).entries()){
         const label=title+(mode==='arms'?(j===0?' · '+mol(comp).name:' · 安慰剂'):'');
+        const last=points.at(-1);
+        if(Number.isFinite(last.value))endLabels.push({id:label,week:asMonths(last.time,a.time_unit),value:last.value,
+          lines:[`${mode==='arms'?(j===0?mol(comp).name:'安慰剂'):mol(comp).name} · ${signed(last.value)}${mode==='slowing'?'%':' 分'}`,`${title} · ${status(comp)}`]});
         for(const p of points)exports.push({试验:title,系列:label,原始访视:p.time,访视单位:a.time_unit,绘图月:asMonths(p.time,a.time_unit),
           人群:comp.population,值:p.value,单位:mode==='slowing'?'%':'分',样本数:p.n,观测:p.origin,读图误差分:p.error_points,来源:url(a.source_id)});
         traces.push({type:'scatter',mode:'lines+markers',name:label,x:points.map(p=>asMonths(p.time,a.time_unit)),
@@ -152,6 +165,10 @@ async function curves(){
     const y=mode==='arms'?'CDR-SB 较基线变化（分）':mode==='delta'?'CDR-SB 组间差（分）':'相对恶化减缓（%）';
     const graph=await chart('cdr-chart',traces,{x:'治疗月数',y,height:small.matches?430:450,margin:{t:35,b:95,l:66,r:20},
       title:{text:'原图实际访视 · 空心为数字化读数',font:{size:13}}});
+    const applyLabels=()=>window.Plotly.relayout(graph,{annotations:annotateReport(graph,endLabels,{}).placements});
+    graph.removeAllListeners?.('plotly_relayout');
+    await applyLabels();
+    graph.on('plotly_relayout',event=>{if(!Object.keys(event).every(k=>k.startsWith('annotations')))requestAnimationFrame(applyLabels);});
     exportChart('cdr-export',graph,'cdr-sb-progression',exports);
   }
   controls.addEventListener('change',()=>void render());
@@ -166,16 +183,17 @@ async function clearance(){
     const points=db.comparisons.flatMap(r=>{
       const p=value(r,'amyloid'),c=value(r,'cdr-sb');
       if(r.featured===false||!p||!c||(field('pet-cohort')==='matched'&&!p.match_population))return [];
-      const y=relative?slowing(c.estimate,...c.values):c.estimate;
+      const y=relative?relativeAtEndpoint(c):c.estimate;
       return y==null?[]:[{r,p,c,x:-p.estimate,y}];
     });
     el('clearance-scope').textContent=points.length?
-      '横轴为同试验内较安慰剂的 Aβ 下降，CDR-SB 较安慰剂负差表示恶化较慢。空心点表示 PET 和临床人群不完全相同。':
+      '横轴为同试验内较安慰剂的 Aβ 下降，CDR-SB 较安慰剂负差表示恶化较慢。空心点用于试验层面关联，药物间差异未经随机头对头检验。':
       '当前没有同分析集、同访视的已核实样本。可切回试验级关联，查看 PET 亚组与临床结果。';
     const labels=points.map(({r,p,x,y})=>{
       const t=name(trial.get(r.trial_id));
-      const lines=small.matches?[t,`${r.visit} · ${status(r)}`]:
-        [mol(r).name+' · '+t,`${r.visit} · ${status(r)}`,r.dose,r.population+'／PET 子样本'];
+      const effect=`${fmt(x)} CL · ${signed(y)}${relative?'%':' 分'}`;
+      const lines=small.matches?[t,effect,status(r)]:
+        [mol(r).name+' · '+t,effect,`${r.visit} · ${status(r)}`,r.population+'／PET 子样本'];
       return {id:r.id,week:x,value:y,lines};
     });
     const traces=points.length?[{type:'scatter',mode:'markers',x:points.map(p=>p.x),y:points.map(p=>p.y),
@@ -249,7 +267,18 @@ async function progression(){
 function other(){
   const safety=db.comparisons.flatMap(r=>r.observations.filter(o=>markers[o.key]).map(o=>[
     escape(name(trial.get(r.trial_id))),escape(markers[o.key]),escape(o.n.map((n,i)=>`${o.events[i]}/${n} (${fmt(o.values[i])}%)`).join(' / ')),
-    escape(r.visit),link(r.source_id,o.locator)]));
+    escape(r.visit),link(o.source_id||r.source_id,o.locator)]));
+  const riskComps=db.comparisons.filter(r=>value(r,'aria-e'));
+  const riskLabels=['药物与试验','主要终点结论','CDR-SB 组间差（分）','ARIA-E','ARIA-H','症状性 ARIA-E','分析集及来源'];
+  el('aria-compare').innerHTML=rowTable(riskLabels,riskComps.map(r=>{
+    const cdr=value(r,'cdr-sb');
+    return [escape(mol(r).name+' · '+name(trial.get(r.trial_id)))+caption(r.visit),escape(status(r))+caption(endpointNames[r.primary]||r.primary),
+      escape(signed(cdr?.estimate))+caption(ci(cdr)),...['aria-e','aria-h','symptomatic-aria-e'].map(key=>escape(eventPair(value(r,key)))),
+      caption(r.safety_population||'至少接受一次试验给药')+link(r.source_id,'统计表')];
+  }))+(db.pooled_safety||[]).map(r=>`<p><strong>${escape(r.label)}</strong> · ${escape(r.scope)}<br>${r.metrics.map(o=>escape(markers[o.key]+' '+eventPair(o))).join(' · ')}<br>${escape(r.note)} ${link(r.source_id,'FDA 历史说明书')}</p>`).join('');
+  el('aria-compare').querySelectorAll('tbody tr').forEach(row=>{
+    row.querySelectorAll('td').forEach((cell,i)=>cell.dataset.title=riskLabels[i]);
+  });
   el('aria-table').innerHTML=rowTable(['试验','安全性指标','实验组／安慰剂','观察期','原文'],safety)+
     '<details><summary>按 APOE ε4 分层的 ARIA-E</summary>'+rowTable(['试验及亚组','实验组／安慰剂','原件'],
       db.apoe_safety.map(r=>[escape(name(trial.get(comparison.get(r.comparison_id).trial_id))+' · '+r.label),
@@ -272,7 +301,9 @@ function other(){
     rowTable(['产品和适用人群','参考标准','样本','PPV','NPV','仅明确结果敏感度／特异度','不确定结果','来源'],db.diagnostics.map(r=>[
       escape(r.product)+caption(r.scope),escape(r.comparator),fmt(r.n),fmt(r.ppv)+'%',fmt(r.npv)+'%',fmt(r.sensitivity_definite)+'% / '+fmt(r.specificity_definite)+'%',escape(r.indeterminate),
       link(r.source_id)+(r.followup_source_id?' · '+link(r.followup_source_id,'批次召回记录'):'')]))+
-    '<p class="muted">PPV 和 NPV 取自原验证人群，受先验患病率和不确定结果处理影响。敏感度及特异度排除 98 例不确定结果后计算，适用范围限于明确判定者。该路径未假设患者转化率。</p><p class="ad-figure-sources"><a href="../../ivd-icl/">检验与 IVD</a><a href="../../medical-devices/">医疗器械</a><a href="../../medical-services/">医疗服务</a></p>';
+    '<h3>已核实的检测与治疗观察</h3>'+rowTable(['环节','市场／产品','状态','时点','披露口径','来源'],(db.patient_path||[]).map(r=>[
+      escape(r.step),escape(r.place+' · '+r.asset),escape(r.stage),escape(r.period),escape(r.data),link(r.source_id)]))+
+    '<p class="muted">PPV 和 NPV 取自原验证人群，受先验患病率和不确定结果处理影响。敏感度及特异度排除 98 例不确定结果后计算，适用范围限于明确判定者。该路径未假设患者转化率。</p><p class="ad-figure-sources"><a href="../../ivd-icl/#pricing">检验收费与 IVD 监测</a><a href="../../medical-devices/#imaging-exports">CT／MRI 设备贸易</a><a href="../../medical-services/#trend">医疗服务量</a></p>';
   el('ad-commercial').innerHTML=rowTable(['产品','地区','期间','频次','金额（百万原币）','公司口径','来源'],[...db.sales].sort((a,b)=>b.period.localeCompare(a.period)).map(r=>[
     escape(db.products[r.product_id].name),escape(r.region),escape(r.period),escape(r.window==='annual'?'全年':'单季'),escape(fmt(r.million)+' '+r.currency),
     escape(r.geo_scope||r.income_type||'产品收入'),link(r.source_id)+(r.input_ids?' · '+r.input_ids.map(id=>db.sales.find(s=>s.id===id)).map(s=>link(s.source_id,s.period)).join(' '):'')]))+

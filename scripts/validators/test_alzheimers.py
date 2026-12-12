@@ -26,8 +26,11 @@ class AlzheimerContracts(unittest.TestCase):
         for profile in guide["disease_endpoint_profiles"].values():
             self.assertTrue(set(profile["core"]) <= set(profile["metrics"]) <= definitions.keys())
             self.assertTrue(guide["sources"][profile["source"]]["url"].startswith("https://"))
+            self.assertEqual(set(profile["groups"]), {"primary", "supportive", "safety", "biomarkers"})
+            self.assertCountEqual([key for group in profile["groups"].values() for key in group], profile["metrics"])
         for definition in definitions.values():
             self.assertTrue(guide["sources"][definition["source"]]["url"].startswith("https://"))
+            self.assertTrue(guide["sources"][definition["case"]["source"]]["url"].startswith("https://"))
 
     def test_slowness_and_failed_pet_pairs_are_distinct(self):
         readouts = self.ids["alzheimer_comparisons"]
@@ -59,6 +62,28 @@ class AlzheimerContracts(unittest.TestCase):
         self.assertEqual([arm["number_at_risk"][-1] for arm in low["arms"]], [335, 345])
         self.assertEqual([arm["points"][-1] for arm in main["arms"]], [[540, 25.6], [540, 36.4]])
         self.assertIn("/figure/", self.report["sources"][main["source_id"]]["url"])
+
+    def test_donanemab_primary_models_and_visit_denominators(self):
+        for key, cdr, baseline, visit in (("main", 28.9, [794, 838], [598, 672]),
+                                           ("low-tau", 36.0, [546, 569], [424, 459])):
+            row = self.ids["alzheimer_comparisons"][f"NCT04437511/{key}"]
+            by_key = {item["key"]: item for item in row["observations"]}
+            self.assertEqual(row["primary"], "iadrs")
+            self.assertEqual(by_key["cdr-sb"]["relative_slowing"], cdr)
+            self.assertEqual((by_key["cdr-sb"]["n"], by_key["cdr-sb"]["visit_n"]), (baseline, visit))
+            self.assertIn("MMRM", by_key["cdr-sb"]["locator"])
+            self.assertIn("NCS2", by_key["iadrs"]["locator"])
+
+    def test_graduate_mri_safety_uses_trial_specific_denominators(self):
+        for trial, n, e, h, symptomatic in (
+            ("NCT03444870", [497, 476], [119, 8], [118, 59], [26, 0]),
+            ("NCT03443973", [496, 470], [128, 18], [109, 57], [24, 2]),
+        ):
+            by_key = {item["key"]: item for item in self.ids["alzheimer_comparisons"][trial+"/main"]["observations"]}
+            for key, events in (("aria-e", e), ("aria-h", h), ("symptomatic-aria-e", symptomatic)):
+                row = by_key[key]
+                self.assertEqual((row["events"], row["n"]), (events, n))
+                self.assertEqual(row["values"], [round(100*count/total, 1) for count, total in zip(events,n)])
 
     def test_actual_visits_and_original_checksum(self):
         for curve in self.report["curves"]:

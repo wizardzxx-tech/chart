@@ -5,15 +5,22 @@
 <title>临床指标知识库 · 创新药研究平台</title>
 <link rel="stylesheet" href="../platform.css">
 <script type="module" src="library.js"></script>
+<script type="module" src="examples.js"></script>
 </head>
 <body id="top">
 <header class="site-head"><nav class="wrap" aria-label="站点导航"><a href="../../">医药行业公开数据库</a><a href="../">创新药研究平台</a><a href="../../catalog/">数据目录</a></nav></header>
 <main class="wrap">
 <div class="title"><h1>临床指标知识库</h1><p>按疾病检索核心终点、量表、应答定义和原始临床案例。</p></div>
 <section class="panel">
-<div class="controls" id="library-controls"><label>疾病<select id="library-disease"></select></label><label>指标名称或缩写<input id="library-search" type="search" placeholder="例如 CDR-SB、PASI-90"></label></div>
+<div class="controls" id="library-controls"><label>疾病<select id="library-disease"></select></label><label>指标名称或缩写<input id="library-search" type="search" placeholder="例如 CDR-SB、PASI-90"></label><label>指标分类<select id="library-group"><option value="all">全部类别</option></select></label></div>
 <div id="library-guide" class="endpoint-guide"></div>
-<p class="muted">应答定义、个体最小临床重要差异、组间效应、非劣效界值和预设统计检验应分别解读。</p>
+<details class="endpoint-definition"><summary><strong>五种常见误读</strong></summary>
+<dl class="endpoint-misread"><dt>应答率和平均改善幅度</dt><dd>EASI-75 统计个体改善至少 75% 的人数比例。平均 EASI 变化描述整个分析集的平均变化。</dd>
+<dt>相对效应和绝对效应</dt><dd>两组应答率相减得到百分点差。年化事件率相减得到每人年少发生多少次，率比用来描述相对差异。</dd>
+<dt>个体 MCID 和组间治疗效应</dt><dd>个体阈值用于解释个人变化。组间效应是两组估计值的对比，须结合人群、时间、区间和其他结局解读。</dd>
+<dt>临床结局和替代终点</dt><dd>认知、日常功能等描述患者状况。替代终点用于预测临床结局，其证据取决于疾病和监管用途。</dd>
+<dt>生物标志物和患者获益</dt><dd>PET 可记录脑内 Aβ 变化。患者的认知及功能获益由相应临床结局单独验证。</dd></dl></details>
+<details id="endpoint-examples" class="endpoint-definition"><summary><strong>数值解读练习</strong></summary><div id="endpoint-calculators"></div></details>
 <p id="library-count" role="status"></p>
 <div id="library-results"></div>
 </section>
