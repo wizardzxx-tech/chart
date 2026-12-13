@@ -1,0 +1,9 @@
+{
+ "aliases":{"cadonilimab":["卡度尼利单抗"],"dupilumab":["度普利尤单抗","度普利尤单抗注射液"],"lecanemab":["仑卡奈单抗","仑卡奈单抗注射液"],"donanemab":["多奈单抗","多奈单抗注射液"],"pembrolizumab":["帕博利珠单抗"]},
+ "evidence":{"summit26":{"url":"https://www.sec.gov/Archives/edgar/data/1599298/000159929826000090/smmt-20260930.htm","title":"Summit Form 10-Q · 2026-09-30","locator":"Akeso Collaboration and License Agreement · Notes and MD&A pp. 23–24","checked":"2026-12-13"}},
+ "rights":[
+ {"id":"ak112/base","molecule_id":"ivonescimab","company_id":"summit","territory":"美国、加拿大、欧洲、日本","scope":"开发与商业化","agreement_date":"2022-12-05","effective_from":"2023-01","note":"交割月份","source_id":"summit26"},
+ {"id":"ak112/expanded","molecule_id":"ivonescimab","company_id":"summit","territory":"拉丁美洲、中东及非洲","scope":"开发与商业化 · 第二次修订扩区","effective_from":"2024-06-03","source_id":"summit26"},
+ {"id":"ak112/retained","molecule_id":"ivonescimab","company_id":"akeso","territory":"中国及上述授权区以外地区","scope":"保留开发及商业化权益","note":"按 2026Q3 披露范围","source_id":"summit26"}],
+ "deals":[{"id":"ak112/akeso-summit","molecule_id":"ivonescimab","licensor_id":"akeso","licensee_id":"summit","period":"2022-12-05","territory":"美加欧日，2024-06-03 增拉美、中东及非洲","upfront_million":500,"expansion_upfront_million":15,"combined_milestones_million":4555,"currency":"USD","note":"首付含现金 474.9 及股票抵付 25.1，不重复加总。另付扩区款 15。潜在监管 1050 与商业 3505 已包含扩区里程碑。净销售额低双位数提成。","source_id":"summit26"}]
+}
