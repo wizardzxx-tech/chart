@@ -1,0 +1,67 @@
+import {$,el,link,btn,box,details,raw,go,q,F,D,field,bind,norm,h,note,msg,unique,table,section,records,tables,sources,json,download} from './core.js';
+const priority=['ivonescimab','cadonilimab','semaglutide','tirzepatide','dupilumab','lecanemab','donanemab'];
+export default async function(A){
+ const m=q.get('m'),molecule=A.moleculesBy[m],idx=A.drugs[m],search=field('q','分子、品牌、研发代号、公司或靶点',null);
+ const card=id=>{
+  const a=A.moleculesBy[id],x=A.drugs[id],c=el('article');
+  c.append(el('span',A.company(a.company_id)+'　·　'+a.topic,'tag'),el('h3'),el('p',[...x.aliases,...a.aliases,...x.brands.map(k=>A.productsBy[k].name)].filter(Boolean).slice(0,7).join(' · ')),el('strong',x.targets.map(t=>A.targetsBy[t].name).join(' × ')||a.mechanism),el('p',x.trials.length+' 个关联试验　'+x.brands.length+' 个产品'));
+  c.querySelector('h3').append(A.drug(id));return c
+ };
+ const list=unique([...priority,...Object.keys(A.drugs)]);
+ function render(){
+  const ids=list.filter(id=>A.matches(id,search.value));D.replaceChildren();msg(ids.length?ids.length+' 个分子 · 关联试验含对照组，不能据此判定自研管线。':'没有匹配分子，请调整关键词。');
+  const grid=el('div','','grid65');D.append(grid);
+  let n=0;const more=btn('继续显示',append);function append(){grid.append(...ids.slice(n,n+24).map(card));n+=24;if(n>=ids.length)more.remove()}
+  D.append(more);append()
+ }
+ if(!molecule){bind(render)();return}
+ search.onchange=()=>location.href='?view=drug&q='+encodeURIComponent(search.value);
+ F.append(go('全部分子','drug'));$('title').textContent=molecule.name+'　'+(idx.aliases[0]||molecule.aliases.find(a=>/[一-龥]/.test(a))||'');
+ const topic={oncology:'beyond-pd1',glp1:'glp1',immunology:'immunology',alzheimers:'alzheimers'}[molecule.topic];
+ D.append(note([molecule.mechanism,...unique([...idx.aliases,...molecule.aliases]),...(molecule.routes||[molecule.route])].join(' · ')),box(...idx.targets.map(A.target),link('原始专题 ↗','../innovative-drugs/'+topic+'/'),link('全站关联','../search/?entity=药物:'+m),...idx.companies.filter(k=>A.tickers[k]).map(k=>link(A.company(k),'../companies/?ticker='+A.tickers[k]))));
+ const [trials,T]=await Promise.all([records('trials',idx.trials),tables('commercial_rights licensing_deals regulatory_events patent_exclusivity utilization_pricing catalysts adc_properties trial_comparisons treatment_settings clinical_china_evidence')]);
+ const mine=x=>x.molecule_id===m||x.asset_ids?.includes(m)||x.molecule_ids?.includes(m)||idx.brands.includes(x.product_id);
+ const rights=T.commercial_rights.concat(A.L.rights).filter(mine),deals=T.licensing_deals.concat(A.L.deals).filter(mine),reg=T.regulatory_events.filter(mine),pat=T.patent_exclusivity.filter(mine),cms=T.utilization_pricing.filter(mine),cat=T.catalysts.filter(mine),china=T.clinical_china_evidence.filter(mine),adc=T.adc_properties.filter(mine);
+ const all={molecule,idx,rights,deals,reg,pat,cms,cat,china,adc,trials};
+ const rows=Object.values(all).flat(),ref=await sources(rows,A.L);
+ F.append(btn('证据 JSON',async()=>download(m+'-evidence.json',JSON.stringify({...all,sources:[...await records('sources',unique(rows.map(x=>x.source_id))),...Object.values(A.L.evidence)]},null,2),'application/json')));
+ msg('名录关联公司 · '+A.company(molecule.company_id)+'　｜　'+trials.length+' 个关联试验　｜　'+reg.length+' 条监管动作');
+ D.append(box(...idx.diseases.map(A.disease)));
+ section('品牌及制剂','产品ID 商品名 剂型',idx.brands.map(id=>{let p=A.productsBy[id];return[id,p.name,p.form]}));
+ if(adc.length)section('ADC','抗体 连接子 载荷 DAR 来源',adc.map(x=>[x.antibody,x.linker,x.payload,x.dar,ref(x)]));
+ section('地区权益与报告角色','公司 区域 权利或报告口径 生效或交割 依据',rights.map(x=>[A.company(x.company_id),x.territory||x.region,x.scope||x.role,x.effective_from,ref(x)]));
+ section('合作与交易','时间 双方 地域 内容 原文',deals.map(x=>[x.period,[x.licensor_id,x.licensee_id].map(A.company).join(' → '),x.territory,raw(x),ref(x)]));
+ const lazy=btn('展开临床结果、安全性与产品销售',async()=>{
+  lazy.disabled=true;
+  try{
+   const [allArms,comp,compounds]=await Promise.all(['trial_arms','trial_comparisons','regimen_components'].map(k=>records(k)));
+   const arms=allArms.filter(a=>a.molecule_id===m||compounds.some(c=>c.regimen_id===a.regimen_id&&c.molecule_id===m));
+   const armIds=arms.map(a=>a.id),cx=comp.filter(c=>armIds.includes(c.experimental_arm_id)||armIds.includes(c.control_arm_id));
+   const [results,hr,sales]=await Promise.all(['trial_results','survival_analyses','product_sales'].map(k=>records(k)));
+   const data=results.filter(r=>armIds.includes(r.arm_id)),an=hr.filter(r=>cx.some(c=>c.id===r.comparison_id)),sal=sales.filter(r=>idx.brands.includes(r.product_id)).sort((a,b)=>b.period.localeCompare(a.period));
+   const evidence=await sources([...data,...an,...sal],A.L);
+   const list=(header,rows)=>rows.length?table(header.split(' '),rows):el('p','暂无同口径记录');
+   lazy.replaceWith(note('按试验组逐条列出。HR 方向为试验原文实验组相对对照组，分子可能为对照或组合成分。销售分地区、报告方及期间，不合计。'),
+    list('试验组 终点 人群 周数 结果 版本 证据',data.map(x=>[x.arm_id,x.metric,x.group,x.week,x.value+' '+x.unit,raw(x),evidence(x)])),
+    list('生存分析 HR 阶段 口径 证据',an.map(x=>[x.id,x.hr,x.analysis_stage,raw(x),evidence(x)])),
+    list('期间 品牌 区域 报告方 百万 口径 依据',sal.map(x=>[x.period,x.product_id,x.region,A.company(x.company_id),x.million+' '+x.currency,raw(x),evidence(x)])))
+  }catch(e){lazy.disabled=false;lazy.textContent='加载失败，重试'}
+ });
+ D.append(h('研究明细'),lazy);
+ const scenes=new Map(T.treatment_settings.map(x=>[x.id,x]));
+ section('临床试验与人群','登记与名称 阶段 状态 人群及场景 版本 来源',trials.map(t=>{
+  const x=tx=>[tx.name,tx.line,tx.histology,tx.biomarker,tx.prior_therapy].filter(Boolean).join(' · ');
+  return [box(el('b',t.oncology_name||t.short_name||t.id),el('small',t.registry_ids.join(' / '))),t.phases.join(' '),t.status,T.trial_comparisons.filter(c=>c.trial_id===t.id).map(c=>x(scenes.get(c.setting_id))).join(' / ')||t.conditions?.join(' · ')||t.title,raw(t),ref(t)]
+ }));
+ section('监管动作与标签','日期 地区 动作 范围 原始字段 证据',reg.map(x=>[x.period,x.region,x.action_kind,x.scope,raw(x),ref(x)]));
+ if(china.length)section('中国开发证据','状态 定位 来源',china.map(x=>[x.status,x.locator,ref(x)]));
+ section('专利及独占期','地区 类型 年份 限定 证据',pat.map(x=>[x.region,x.type,x.expiry_year,x.note,ref(x)]));
+ section('支付与利用','品牌 期间 范围 详情 证据',cms.map(x=>[x.brand,x.period,x.scope,raw(x),ref(x)]));
+ section('登记预计主要完成 · 非读出日期','试验 预计期间 证据',cat.map(x=>[x.trial_id,x.period,ref(x)]));
+ for(const [key,label] of [['targets','同靶点关联'],['diseases','同适应症登记关联']]){
+  const ids=list.filter(k=>k!==m&&A.drugs[k][key].some(t=>idx[key].includes(t)));
+  D.append(details(label+' · '+ids.length,box(...ids.map(A.drug))))
+ }
+ if(idx.bio){const item=(await json('../biosimilars/data/market-research.json')).indexes[m];D.append(h('生物类似药参照'),note(item.scope),link('查看原研与类似药价格指数','../biosimilars/'))}
+ D.append(el('p','登记包含联合与对照药物。仅凭登记不能判定疗效、适应症获批或权益范围。名录公司未必为原研。'));
+}
