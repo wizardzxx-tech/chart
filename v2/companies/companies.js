@@ -43,6 +43,8 @@ async function start(){
  $('note').textContent=c.topics.map(x=>topics[x]||x).join(' / ')+'　'+(last?'合并报表截至 '+last.period+' · '+last.currency+' · '+data.history.length+' 期':'暂无标准财务序列，保留专题和公告入口。');
  const paths=[...new Set(c.topics.map(x=>['ivd','icl'].includes(x)?'ivd-icl':x))];
  for(const t of paths)$('links').append(link((topics[t]||'IVD / ICL')+'专题','../'+t+'/'));
+ const model=c.topics.find(t=>['ivd','icl','blood-products','ophthalmology','pharmacy','medical-devices'].includes(t));
+ if(model)$('links').append(link('行业驱动模型','../models/?model='+model));
  $('links').append(link('经营指标矩阵','../metrics/?ticker='+ticker),link('披露入口 ↗',c.disclosure_url),link('行业总览','../dashboard/'),link('数据目录','../catalog/?q='+encodeURIComponent(c.name)));
  if(last){
   $('financial').hidden=false;
