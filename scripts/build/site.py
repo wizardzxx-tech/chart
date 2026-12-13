@@ -66,6 +66,8 @@ def build(destination):
     catalog(destination)
     from build.feed import build as feed
     feed(ROOT,destination,tasks)
+    from build.entities import build as search
+    search(ROOT,destination,tasks)
     # Pages is hosted below /chart/. Avoid origin-root /favicon.ico requests.
     for page in destination.rglob('*.html'):
         markup=page.read_text()

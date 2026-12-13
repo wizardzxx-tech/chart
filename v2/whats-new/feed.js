@@ -52,6 +52,16 @@ async function init(){
  const reply=await fetch('feed.json');
  if(!reply.ok)throw Error();
  rows=await reply.json();
+ const record=new URLSearchParams(location.search).get('record');
+ if(record){
+   const selected=rows.find(r=>r.id===record);
+   if(selected){
+     rows=[selected];tab=selected.kind;
+     const exit=node('a','返回全部动态');exit.href='./';get('filters').replaceWith(exit);
+     days=0;get('start').value=selected.ingested;get('end').value=selected.ingested;render();return;
+   }
+   get('notice').textContent='未找到此动态，请返回全部动态。';return;
+ }
  const sets=Object.fromEntries(facets.map(id=>[id,new Map()]));
  for(const r of rows){
    sets.category.set(r.category,r.category);sets.topic.set(r.topic,topics[r.topic]||r.topic);
