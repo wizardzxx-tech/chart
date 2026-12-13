@@ -920,6 +920,22 @@ datasets:
   - https://stats.customs.gov.cn/
   review_since: '2026-09-30'
   upstream_frequency: M
+- dataset_id: devices.procurement
+  topic: medical-devices
+  label: 影像设备公开采购标包样本
+  source_name: 地方政府、公共资源交易与采购公告（逐项列示）
+  source_url: https://jsggzy.jszwfw.gov.cn/
+  source_format: HTML/PDF
+  data_frequency: irregular
+  check_frequency: manual
+  latest_data_period: '2026-12-10'
+  local_data_path: v2/medical-devices/purchases.json
+  updater_script: null
+  automation_level: manual_or_ai_review
+  validation_rules:
+  - 项目标包去重，独立阶段与预算，核对数量乘单价及原件
+  review_required: true
+  section: procurement
 - dataset_id: devices.attribution
   topic: medical-devices
   label: 制造商归属、生产基地与省级数据
