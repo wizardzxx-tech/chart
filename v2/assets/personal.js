@@ -15,14 +15,14 @@ function toggle(k,name,host){
 }
 if(!home){
  const host=el('nav','','research-nav');host.setAttribute('aria-label','研究工作台');
- for(const [text,url]of [['工作台',''],['跨专题搜索','search/'],['研究公司','companies/'],['动态中心','whats-new/']])host.append(link(text,new URL(url,base)));
+ for(const [text,url]of [['工作台',''],['跨专题搜索','search/'],['研究公司','companies/'],['图表工作台','explorer/'],['动态中心','whats-new/']])host.append(link(text,new URL(url,base)));
  toggle('star','收藏视图',host);
  if(section==='companies')toggle('follow','关注公司',host);
  const share=btn('分享链接',async()=>{try{await navigator.clipboard.writeText(location.href);share.textContent='已复制'}catch{prompt('复制公开视图链接',location.href)}});
  host.append(share);
  const nav=document.querySelector('nav.site-nav');
  if(nav)nav.after(host);else document.body.prepend(host);
- setTimeout(()=>record('recent'),1200);
+ window.addEventListener('pagehide',()=>record('recent'));
 }else{
  function render(){
   home.replaceChildren(el('small','仅保存在当前浏览器，不会同步。'));

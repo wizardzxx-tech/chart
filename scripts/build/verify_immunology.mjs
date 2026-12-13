@@ -4,8 +4,21 @@ const assert=(condition,description)=>{if(!condition)throw Error(description);};
 const path='innovative-drugs/immunology/';
 
 export async function verifyImmunology(page,url,check){
-  const data=await page.request.get(url(path+'research.json').href);
-  const db=await data.json();
+  let db;
+  for(let attempt=0;attempt<3;attempt++){
+    const dest=url(path+'research.json');
+    if(attempt)dest.searchParams.set('check',String(Date.now()));
+    try{
+      const data=await page.request.get(dest.href);
+      assert(data.ok(),'Immunology research HTTP '+data.status());
+      db=await data.json();
+      break;
+    }catch(e){
+      if(attempt===2)throw e;
+      console.warn('Retrying immunology JSON',e.message.slice(0,120));
+      await page.waitForTimeout(1500);
+    }
+  }
   await check('Immunology canonical evidence and provenance',async()=>{
     const target=await page.request.get(url('innovative-drugs/data/pathway_edges.json').href);
     const {records}=await target.json();

@@ -1,3 +1,4 @@
+import {basket} from '../assets/basket.js';
 import {$,el,btn,link,norm,table,json,fail} from '../assets/workspace.js';
 import {loadSeries,periodKey} from '../assets/research-series.js';
 import {theme,line,plot} from '../assets/chart.js';
@@ -62,11 +63,21 @@ async function start(){
    $('peer').disabled=ids.length>=6||$('peer').options.length===1;
    $('peers').replaceChildren(...ids.slice(1).map(id=>btn(by.get(id).name+' ×',()=>{ids.splice(ids.indexOf(id),1);refresh()})));
    const url=new URL(location);url.search=new URLSearchParams({ticker,metric:k,basis,peers:ids.slice(1).join(',')});history.replaceState(null,'',url);
+   if(dates.length&&dates.every(d=>/^\d{4}-(03-31|06-30|09-30|12-31)$/.test(d))){
+    const end=dates.at(-1);
+    for(let y=+dates[0].slice(0,4);y<=+end.slice(0,4);y++)for(const day of ['03-31','06-30','09-30','12-31']){
+     const t=y+'-'+day;if(t>dates[0]&&t<end&&!dates.includes(t))dates.push(t)
+    }
+    dates.sort()
+   }
    const traces=series.map((rs,i)=>line(by.get(ids[i]).name,dates,dates.map(d=>Number.isFinite(rs[d]?.[k])?rs[d][k]/(cash?1e6:1):null),i));
    const empty=!traces.some(t=>t.y.some(Number.isFinite));$('trend').hidden=mixed||empty;
    $('notice').textContent=mixed?'币种不同，暂停金额比较。':empty?'该口径暂无可用值。':'合并口径 · '+u+'。同比仅使用正的上年同期基数。空白表示缺失。';
    if(!mixed&&!empty)await plot($('trend'),traces,theme(u,measures[k]));
    if(tag!==seq)return;
+   const metricLabel={revenue:'营业收入',net_profit:'归母净利润',gross_margin:'毛利率',operating_cash_flow:'经营现金流',ccc:'CCC',dso:'DSO',dio:'DIO',dpo:'DPO'}[k];
+   const picks=all.map(d=>d.series.find(x=>x.kind==='series'&&x.title===metricLabel+' · '+(basis==='quarter'?'单季度':'TTM 方法 C')));
+   if(picks.every(Boolean))$('notice').append(' ',link('在工作台比较这组序列','../explorer/?ids='+picks.map(x=>x.id).join(',')));
    const raw=[];
    dates.slice().reverse().forEach(d=>series.forEach((rs,i)=>{
      const r=rs[d];if(r)raw.push([by.get(ids[i]).name,d,r.currency,fmt(r[k]),fmt(r.revenue),fmt(r.net_profit),fmt(r.growth),fmt(r.accel),fmt(r.profitGrowth),r.accounting,link('原始披露 ↗',r.source)])
@@ -87,7 +98,7 @@ async function start(){
  if(!business.length)host.append(el('p','暂无独立的经营指标序列。'));
  else {
   const latest=await Promise.all(business.map(async r=>[r,(await loadSeries(r)).at(-1)]));
-  host.append(table(['指标及原图','频率','最新期','最新值','来源'],latest.sort((a,b)=>periodKey(b[1].p).localeCompare(periodKey(a[1].p))).map(([r,x])=>[link(r.title,r.target),r.frequency,x.p,(x.qualifier||'')+fmt(x.v)+' '+r.unit,link('核对 ↗',x.source)])))
+  host.append(table(['指标及原图','频率','最新期','最新值','来源','比较'],latest.sort((a,b)=>periodKey(b[1].p).localeCompare(periodKey(a[1].p))).map(([r,x])=>[link(r.title,r.target),r.frequency,x.p,(x.qualifier||'')+fmt(x.v)+' '+r.unit,link('核对 ↗',x.source),basket(r.id)])))
  }
  const other=$('special'),paths2={ivd:['试剂集采','ivd-icl/#vbp'],icl:['检验收费','ivd-icl/#pricing'],vaccines:['产品竞争格局','vaccines/#lot-competition'],insulin:['集采量价','insulin/#vbp-tracker'],pharmacy:['开关店与加盟结构','pharmacy/#pharmacy-network-quality'],ophthalmology:['门诊、手术与效率','ophthalmology/#company-activity']};
  for(const t of c.topics)if(paths2[t])other.append(link(paths2[t][0]+' ↗','../'+paths2[t][1]),'　');
@@ -108,7 +119,7 @@ async function start(){
   if(r.length)disclosure(other,'单店年收入',table(['季度','TTM 零售收入（元）','平均直营店','单店年收入（万元）','来源'],r.reverse().map(x=>[x[1],fmt(x[2]),fmt(x[3]),fmt(x[4]),link('明细','../pharmacy/#pharmacy-store-efficiency')])))
  }
  const catalog=$('catalog');
- if(rows.length)disclosure(catalog,'所有可定位序列 · '+rows.length,table(['指标','期间','口径'],rows.map(x=>[link(x.title,x.target),x.first+' – '+x.latest,x.scope])));
+ if(rows.length)disclosure(catalog,'所有可定位序列 · '+rows.length,table(['指标','期间','口径','比较'],rows.map(x=>[link(x.title,x.target),x.first+' – '+x.latest,x.scope,basket(x.id)])));
  for(const r of data.series.filter(x=>x.kind==='unavailable'))catalog.append(el('p','暂无数据 · '+r.title));
 }
 start().catch(e=>fail(e));

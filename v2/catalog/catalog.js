@@ -1,3 +1,4 @@
+import {basket} from '../assets/basket.js';
 import {exportCsv} from '../assets/research-export.js';
 import {element as entry, exportRows, jsonResource, loadSeries, sourceLink as link} from '../assets/research-series.js';
 
@@ -74,7 +75,7 @@ async function start() {
           catch {action.textContent = '读取失败，重试 CSV';}
           finally {action.disabled = false;}
         };
-        source.append(' ',action);
+        source.append(' ',action,' ',basket(row.id));
       }
       result.append(source);
       return result;

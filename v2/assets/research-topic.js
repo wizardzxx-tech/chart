@@ -1,3 +1,4 @@
+import {basket} from '../assets/basket.js';
 import {palette, plotFont, dateAxis, valueAxis, stroke, endpoint, endMargin} from './chart-reading.js';
 import {downloadControl, plotControl} from './research-export.js';
 import {element, exportRows, format, jsonResource, loadSeries, periodKey, sourceLink} from './research-series.js';
@@ -158,6 +159,7 @@ async function mountAnalytics(section, topic, suggested) {
       if (recent?.updated) scope.append(document.createTextNode(` · 来源日期 ${recent.updated.slice(0,10)}`));
       scope.append(document.createTextNode(' · '),sourceLink(entry.original,'专题原表与方法'));
       downloadControl(tools,`${topic}-${entry.id}.csv`,() => exportRows(entry,rows,selected==='change'?'同比变化':'绝对值'));
+      tools.append(basket(entry.id));
       tablePanel(details,entry,[...rows].reverse());
       const hasValues = trace.y.some(Number.isFinite);
       if (hasValues) {

@@ -35,7 +35,13 @@ async function verifyHash(path,expected){
   }
   throw new Error('Online asset SHA-256 differs from deployed commit');
 }
-await Promise.all(Object.entries(manifest.hashes).map(([path,hash])=>check(path,()=>verifyHash(path,hash))));
+const queue=Object.entries(manifest.hashes);
+await Promise.all(Array.from({length:12},async()=>{
+ while(queue.length){
+  const [path,hash]=queue.shift();
+  await check(path,()=>verifyHash(path,hash));
+ }
+}));
 const {chromium}=await import(process.env.CHART_PLAYWRIGHT||'playwright');
 const browser=await chromium.launch(process.env.CHART_CHROME?{executablePath:process.env.CHART_CHROME}:{});
 const page=await browser.newPage();
@@ -184,6 +190,23 @@ try {
   if (manifest.oncology) await verifyOncology(page,url,check);
   if (manifest.immunology) await verifyImmunology(page,url,check);
   if (manifest.research_standard) await verifyStandardization(page,url,check);
+  if(Object.keys(manifest.hashes).some(p=>p.endsWith('explorer/index.html'))){
+    await check('Search → company → chart explorer',async()=>{
+      await page.setViewportSize({width:1320,height:880});
+      await load('');
+      await page.locator('.finder input').fill('Mindray');
+      await page.locator('.finder button').click();
+      await page.locator('#list h2 a').first().click();
+      await page.locator('#notice a').click();
+      await page.locator('#outputButtons button').first().waitFor();
+      const trace=await page.locator('#canvas').evaluate(e=>e.data[0]);
+      assert(trace.name.includes('迈瑞')&&trace.y.some(Number.isFinite),'Missing Mindray series');
+      await page.selectOption('#mode','index');
+      await page.waitForFunction(()=>document.querySelector('#caption').textContent.includes('= 100'));
+      assert(await page.locator('#canvas').evaluate(e=>e.data[0].y.includes(100)),'No index base');
+      return trace.name;
+    },true);
+  }
   await browser.close();
 }
 const counts=Object.fromEntries(['passed','failed','skipped'].map(s=>[s,checks.filter(x=>x.status===s).length]));

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图表工作台 · 医药公开数据</title><link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/workspace.css"><script defer src="../dashboard/vendor/plotly-basic-2.35.2.min.js"></script><script type="module" src="explorer.js"></script></head>
+<body><div class="wrap"><nav class="site-nav"><a class="brand" href="../">医药公开数据</a><a href="../dashboard/">行业总览</a><a href="../catalog/">数据目录</a><a href="../whats-new/">研究动态</a></nav>
+<main class="ws"><small>RESEARCH  /  CHART EXPLORER</small><h1>图表工作台</h1><div id="storage" class="tools"><label>我的图表<select id="saved"></select></label><button id="restore">恢复</button><button id="forget">删除</button><button id="save">保存当前图表</button><button id="copy">复制分享链接</button></div>
+<p role="status" id="note">读取目录…</p>
+<details class="panel" id="picker" open><summary>选择序列</summary>
+<div class="tools"><label>公司、代码、指标或来源<input id="query" type="search" placeholder="例：迈瑞 营业收入"></label><label>行业<select id="sector"></select></label><label>频率<select id="freq"></select></label><label>有观测的年份<input id="year" type="number" min="1900" max="2100" placeholder="全部"></label></div>
+<p id="count"></p><div id="results"></div><button id="more">更多结果</button></details>
+<div class="panel"><div id="picked" class="row"></div><div class="tools">
+<label>显示方式<select id="mode"><option value="value">绝对值</option><option value="change">同比或同比差额</option><option value="index">共同基期 = 100</option></select></label>
+<label>开始<input id="from" type="month"></label><label>结束<input id="to" type="month"></label>
+<label>缺失处理<select id="missing"><option value="all">保留缺口</option><option value="common">仅共同可比期</option></select></label>
+<label>坐标轴<select id="axes"><option value="one">单轴</option><option value="two">双轴</option></select></label>
+<button id="clear">清空</button></div><div id="risk"></div>
+<div class="plot" id="canvas" hidden></div>
+<p id="caption"></p><div class="row" id="outputButtons"></div><div id="data"></div></div>
+<p>最多比较 8 条。缺失值不补零、不插值。同比沿用各序列原有基期和单位。指数采用范围内最早的共同正值期。图表配置仅保存在当前浏览器。</p></main></div></body></html>
