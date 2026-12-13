@@ -151,11 +151,14 @@ def registry(cat,v,companies,info):
     en={'ar':'Trade receivables','ap':'Trade payables','rd':'R&D expenses','admin':'Administrative expenses','sga':'Selling and administrative expenses','finance':'Finance or interest expense','selling':'Selling expenses','cost':'Cost of sales','net_profit':'Net profit attributable to owners','plasma_volume':'Plasma collected','plasma_revenue':'Revenue per prior year tonne collected','plasma_profit':'Gross profit per prior year tonne collected'}.get(id,en)
    if b=='YTD':kind='cumulative'
    if r['unit'] in ['天','%','万元／店','万元／吨','万元／台']:kind='ratio'
-   lower=[p['p']for p in pts if re.search('≥|超过|以上|下限|^>',str(p.get('qualifier') or ''))]
-   grade='代理指标' if status=='Proxy' else '不可比' if status=='Estimated' or lower else '直接可比' if family=='fin' and id not in ('finance','sga') else '条件可比'
+   lower=[p['p']for p in pts if re.search('≥|超|以上|下限|^>',str(p.get('qualifier') or ''))]
+   approx=[p['p'] for p in pts if re.search('近|约',str(p.get('qualifier') or ''))]
+   estimated=[p['p'] for p in pts if '估算' in str(p.get('qualifier') or '')]
+   if len(estimated)==len(pts):status='Estimated'
+   grade='代理指标' if status=='Proxy' else '不可比' if status=='Estimated' or len(set(lower+approx+estimated))==len(pts) else '直接可比' if family=='fin' and id not in ('finance','sga') else '条件可比'
    metric=dict(metric=id,basis=b,measure=kind,origin=status,compare=grade)
    r.update(metric)
-   dictionary[i]=dict(**metric,en=en,geo=geo,product=prod or (r['title'].replace(r['company'],'').strip(' ·') if family!='fin' else '合并'),formula=form or '按原披露口径，限定及来源见逐期明细',lower=lower)
+   dictionary[i]=dict(**metric,en=en,geo=geo,product=prod or (r['title'].replace(r['company'],'').strip(' ·') if family!='fin' else '合并'),formula=form or '按原披露口径，限定及来源见逐期明细',lower=lower,approx=approx,estimated=estimated)
    matrices[t][i]=[p['p'] for p in pts]
  # Keep scalar values in their original shards.
  write(v/'metrics/map.json',dictionary)

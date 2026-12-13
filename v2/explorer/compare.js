@@ -33,9 +33,11 @@ export async function chartModel(items,{mode,from,to,common,dual,consent,view=lo
  if(dicts.some((m,i)=>m.size!==series[i].length))return stop('同一期有多条记录，请回原表核对。');
  const calendar=periods(dicts.flatMap(m=>[...m.keys()]),freq).filter(p=>(!from||p.slice(0,7)>=from)&&(!to||p.slice(0,7)<=to));
  const field=mode==='change'?'change':'v';
- const base=mode==='index'?calendar.find(p=>dicts.every(m=>m.get(p)?.v>0)):null;
+ const limited=p=>/[≥>]|超|以上|下限|估算|近|约/.test(p?.qualifier||'');
+ const eligible=(m,p)=>!limited(m.get(p))&&!(mode==='change'&&limited(m.get(String(+p.slice(0,4)-1)+p.slice(4))));
+ const base=mode==='index'?calendar.find(p=>dicts.every(m=>eligible(m,p)&&m.get(p)?.v>0)):null;
  if(mode==='index'&&!base)return stop('范围内没有共同正值基期。');
- const dates=calendar.filter(p=>!common||dicts.every(m=>Number.isFinite(m.get(p)?.[field])));
+ const dates=calendar.filter(p=>!common||dicts.every(m=>eligible(m,p)&&Number.isFinite(m.get(p)?.[field])));
  if(!dates.length)return stop('该范围没有可比较的观测。请放宽日期或保留缺口。');
  const range=dates[0]+' 至 '+dates.at(-1),method=base?base+' = 100':mode==='change'?'原表同比或同比差额':'原始值';
  const rows=[],axes=items.map((_,i)=>dual&&(kinds.length===2?units[i]!==kinds[0]:i>0)?'y2':'y');
@@ -43,21 +45,21 @@ export async function chartModel(items,{mode,from,to,common,dual,consent,view=lo
  const traces=items.map((r,i)=>{
   const m=dicts[i],x=[],y=[];
   for(const p of calendar){
-   const pt=m.get(p),show=visible.has(p),raw=pt?.[field];
+   const pt=m.get(p),show=visible.has(p),raw=eligible(m,p)?pt?.[field]:null;
    const v=Number.isFinite(raw)?base?raw/m.get(base).v*100:raw:null;
    rows.push({序列ID:r.id,指标:label(r),公司:r.company,代码:r.ticker,期间:pt?.p||p,频率:freq,范围:range,原值:pt?.v,原单位:r.unit,币种:r.currency,
-    图示值:show?v:null,图示单位:units[i],坐标轴:axes[i]==='y'?'左':'右',口径类型:r.origin,可比性:r.compare,计算:method,状态:!pt?'缺记录':v===null?'缺可比值':!show?'非共同期排除':'有值',
+    图示值:show?v:null,图示单位:units[i],坐标轴:axes[i]==='y'?'左':'右',口径类型:pt?.qualifier?.includes('估算')?'Estimated':r.origin,可比性:r.compare,计算:method,状态:!pt?'缺记录':!eligible(m,p)?'限定值排除':v===null?'缺可比值':!show?'非共同期排除':'有值',
     统计口径:r.scope,基期依据:pt?.change_basis,限定:pt?.qualifier,质量:pt?.quality,修订:pt?.revision,同比状态:pt?.change_state,来源:pt?.source,来源日期:pt?.updated,视图:view});
    if(show||p>dates[0]&&p<dates.at(-1)){x.push(p);y.push(show?v:null)}
   }
   const trace=line((axes[i]==='y2'?'右 · ':'')+label(r),x,y,i);
   trace.yaxis=axes[i];return trace
  });
- if(!traces.some(t=>t.y.some(Number.isFinite)))return stop('所选口径暂无可展示数值。');
+ if(traces.some(t=>!t.y.some(Number.isFinite)))return stop('有序列缺少可显示的精确值。下限、约数与估算不参与精确比较，请核对原表或调整范围。');
  const layout=theme(kinds[0],method+'　·　'+freq);layout.xaxis.categoryorder='array';layout.xaxis.categoryarray=traces[0].x;
  if(axes.includes('y2'))layout.yaxis2={overlaying:'y',side:'right',showgrid:false,automargin:true,title:{text:kinds.at(-1)}};
  const gaps=rows.filter(r=>r.状态!=='有值').length;
- const desc=[range,method,common?'仅共同可比期':'缺口留空',gaps+' 个缺失或排除项'].join(' · ');
+ const desc=[range,method,common?'仅共同可比期':'缺口留空',gaps+' 个缺失或排除项'+(rows.some(r=>r.状态==='限定值排除')?'（含约数、下限或估算）':'')].join(' · ');
 
  return {rows,traces,layout,desc,items}
 }

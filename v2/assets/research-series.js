@@ -1,12 +1,10 @@
+import {readJSON} from './workspace.js';
 const base = new URL('../', import.meta.url);
 const pending = new Map();
 export function jsonResource(path) {
   path=new URL(path,base).href;
   if (!pending.has(path)) {
-    pending.set(path, fetch(new URL(path,base)).then((response) => {
-      if (!response.ok) throw new Error(`HTTP ${response.status} · ${path}`);
-      return response.json();
-    }).catch((error) => {pending.delete(path); throw error;}));
+    pending.set(path, readJSON(path).catch((error) => {pending.delete(path); throw error;}));
   }
   return pending.get(path);
 }

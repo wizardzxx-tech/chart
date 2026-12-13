@@ -22,7 +22,7 @@ const factor=(a,b)=>a.map((v,i)=>v*b[i]),add=(a,b)=>a.map((v,i)=>v+b[i]),scale=(
 function buildHistory(m,y){
  historyRows=[];record=[];snapshot={};const million=1e6;
  function pair(id,lag=0,ticker=templates[m][2]){
-  const find=year=>r=>r.rows.find(p=>periodKey(p.p).startsWith(year+'-12')&&Number.isFinite(p.v)&&!/[≥>]|下限|超过/.test(p.qualifier||''));
+  const find=year=>r=>r.rows.find(p=>periodKey(p.p).startsWith(year+'-12')&&Number.isFinite(p.v)&&!/[≥>]|下限|超|约|近|估算/.test(p.qualifier||''));
   const entries=sim.filter(r=>r.ticker===ticker&&r.metric===id);
   const r=entries.find(x=>find(y-lag)(x)&&find(y-lag-1)(x));if(!r)return null;
   return [y-lag-1,y-lag].map(year=>{const pt=find(year)(r);record.push({公司:r.company,指标:r.title,期间:pt.p,原值:pt.v,单位:r.unit,类型:r.origin,限定:pt.qualifier,来源:pt.source,序列:r.id});return pt.v})

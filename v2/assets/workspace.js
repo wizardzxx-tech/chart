@@ -3,8 +3,21 @@ export function el(tag,text='',cls=''){const e=document.createElement(tag);e.tex
 export function link(name,url){const a=el('a',name);const u=new URL(url,location.href);if(['http:','https:'].includes(u.protocol))a.href=u;return a}
 export function btn(name,fn,cls=''){const b=el('button',name,cls);b.type='button';b.onclick=fn;return b}
 const cache=new Map();
+export async function readJSON(url){
+ for(let attempt=0;attempt<3;attempt++){
+  let r;
+  try{
+   r=await fetch(url,{cache:attempt?'reload':'default'});
+   if(!r.ok)throw Error('HTTP '+r.status+' '+url);
+   return await r.json()
+  }catch(e){
+   if(attempt===2||r&&r.status>=400&&r.status<500)throw e;
+   await new Promise(resolve=>setTimeout(resolve,550*(attempt+1)))
+  }
+ }
+}
 export function json(url){
- if(!cache.has(url))cache.set(url,fetch(url).then(r=>{if(!r.ok)throw Error(url);return r.json()}).catch(e=>{cache.delete(url);throw e}));
+ if(!cache.has(url))cache.set(url,readJSON(url).catch(e=>{cache.delete(url);throw e}));
  return cache.get(url)
 }
 export function fail(e,host=$('note')){console.warn(e);host.replaceChildren('资源暂时无法加载。',btn('重试',()=>location.reload()))}

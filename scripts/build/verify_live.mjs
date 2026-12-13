@@ -207,6 +207,15 @@ try {
       return trace.name;
     },true);
   }
+  if(manifest.hashes['v2/explorer/compare.js']){
+    await check('Qualified plasma values and fixed peers',async()=>{
+      await load('explorer/?ids=b9ac46aba5ee9fa556b5,910d5c1a08703b18db4f&missing=all');
+      await page.locator('#outputButtons a').waitFor();
+      const observation=await page.locator('#canvas').evaluate(host=>host.data.map(t=>t.y[t.x.indexOf('2025-12')]));
+      assert(observation[0]===null&&observation[1]===2801,'Check 2025 collection evidence: bounds cannot enter exact comparisons');
+      return '2025 lower bound excluded, exact peer retained';
+    },true);
+  }
   await browser.close();
 }
 const counts=Object.fromEntries(['passed','failed','skipped'].map(s=>[s,checks.filter(x=>x.status===s).length]));

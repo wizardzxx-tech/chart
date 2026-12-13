@@ -37,7 +37,7 @@ function presets(){
   make('IVD 试剂与仪器',['300832','603658'],[['试剂收入','ivd_reagent_revenue','FY'],['试剂毛利率','ivd_reagent_margin','FY'],['仪器收入','instrument','FY']]),
   make('ICL 回款与收入',['603882','300244'],[sales,['应收周转天数','dso','TTM'],cash]),
   make('连锁药房',['603939','603233'],[['开店','stores_open','TTM'],['关店','stores_close','TTM'],['单店效率','retail_unit','TTM']]),
-  make('血制品',['600161','002252'],[['采浆量','plasma_volume','FY'],['吨浆收入代理','plasma_revenue','FY'],['吨浆毛利代理','plasma_profit','FY']]),
+  make('血制品',['600161','002880'],[['采浆量','plasma_volume','FY'],['吨浆收入代理','plasma_revenue','FY'],['吨浆毛利代理','plasma_profit','FY']]),
   make('器械全球化',['300760','688271'],[['境外收入增长','device_foreign','FY','change'],['境内收入','device_domestic','FY'],sales])
  ]
 }
