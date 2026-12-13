@@ -160,3 +160,19 @@ def registry(cat,v,companies,info):
  # Keep scalar values in their original shards.
  write(v/'metrics/map.json',dictionary)
  write(v/'metrics/periods.json',matrices)
+ # One compact read-only view for the scatterplot. Never refetch each
+ # sector's entire history to resolve 7 issuers' operating margin fields.
+ ticks=defaultdict(dict)
+ for ident,m in dictionary.items():
+  if m['basis']!='Q':continue
+  entry=cat.rows[ident];ticker=entry['ticker'];name=m['metric']
+  if name in ('revenue','operating_cash_flow'):ticks[ticker].setdefault(name,ident)
+  if name=='op_margin':
+   ticks[ticker]['op']=[[p['p'],p['v'],p['source']]for p in cat.series[entry['topic']][ident]]
+ matrix=[]
+ for row in read(v/'pharmacy/public-data/financials.standard.json')['records']:
+  if not row.get('quarter') or row['currency']!='CNY' or row['filing']['accounting']!='中国企业会计准则':continue
+  q=row['quarter'];ticker=row['ticker']
+  if 'src' not in ticks[ticker]:ticks[ticker]['src']=row['source']
+  matrix.append([ticker,row['period'],row.get('inventory'),row.get('ar'),q.get('revenue'),q.get('gross_margin'),q.get('operating_cash_flow'),q.get('capex'),q.get('net_profit'),q.get('dso'),row['filing'].get('document_url') or (row['source'] if row['source']!=ticks[ticker]['src'] else None)])
+ write(v/'recovery/input.json',dict(tickers=ticks,values=matrix))

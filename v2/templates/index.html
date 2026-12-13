@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研究模板与批量导出 · 医药公开数据</title><link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/workspace.css"><script defer src="../dashboard/vendor/plotly-basic-2.35.2.min.js"></script><script type="module" src="templates.js"></script></head>
+<body><div class="wrap"><nav class="site-nav"><a class="brand" href="../">医药公开数据</a><a href="../dashboard/">行业总览</a><a href="../catalog/">数据目录</a><a href="../whats-new/">研究动态</a></nav>
+<main class="ws"><small>CHART EXPLORER  /  RESEARCH TEMPLATES</small><h1>研究模板与批量导出</h1><div class="tools"><label>预设与本机模板<select id="choose"></select></label><label>名称<input id="name" maxlength="60"></label><button id="save">保存</button><button id="clone">复制</button><button id="remove">删除本机模板</button></div>
+<p>模板固定序列 ID。刷新仅更新这些序列，缺少成员不替换。统一期间与各图期间取交集。编辑后点击刷新。</p>
+<div class="panel"><div class="tools"><label>共同开始<input id="from" type="month" placeholder="YYYY-MM"></label><label>共同结束<input id="to" type="month" placeholder="YYYY-MM"></label><button id="refresh" class="active">一键刷新</button><label>已保存图表<select id="single"></select></label><button id="append">添加图表</button><a href="../explorer/">去选序列 ↗</a></div>
+<div class="tools"><button id="json">导出配置 JSON</button><label>导入本地配置<input type="file" id="import" accept=".json"></label><label>批量格式<select id="format"><option value="all">全部 ZIP</option><option value="xlsx">Excel 多表</option><option value="png">高清 PNG 组</option><option value="svg">SVG 组</option><option value="csv">CSV 组</option></select></label><button id="batch" class="active">批量导出</button></div>
+<p id="note" role="status"></p><div id="ready"></div></div><div id="charts"></div><p>文件只在浏览器生成。JSON 仅包含本模板名称、图表顺序和公开筛选配置，不含关注列表或模型假设。最多 12 图，每图最多 8 条序列。</p>
+<style>.ws input[type=file]{max-width:225px}.ws .panel{min-width:0}.ws .tools input[type=text]{max-width:205px}.ws .row a{overflow-wrap:anywhere}.ws .chartHead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ws .chartHead input{flex:1;min-width:140px;font-size:18px;border:0;border-bottom:1px dotted #8bb8b4;padding:8px;color:#153c40;background:transparent}</style></main></div></body></html>

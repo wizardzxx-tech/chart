@@ -2,7 +2,7 @@ import {$,table,link,json,fail,btn,el} from '../assets/workspace.js';
 import {colors,theme,plot} from '../assets/chart.js';
 import {basket} from '../assets/basket.js';
 import {exportCsv} from '../assets/research-export.js';
-import {loadSeries,periodKey} from '../assets/research-series.js';
+import {periodKey} from '../assets/research-series.js';
 const sectors={icl:'ICL',ivd:'IVD',pharmacy:'零售药房','blood-products':'血制品','medical-devices':'医疗器械',ophthalmology:'眼科',insulin:'胰岛素',vaccines:'疫苗',api:'原料药',biosimilars:'生物类似药 · 单列'};
 const f=Number.isFinite,fmt=x=>f(x)?x.toLocaleString('zh-CN',{maximumFractionDigits:2}):'—';
 const diff=(a,b)=>f(a)&&f(b)?a-b:null;
@@ -24,17 +24,18 @@ function calc(c,i){
   revenue:c.rev,cfo:c.cfo}
 }
 async function start(){
- const [{records},names,cat]=await Promise.all(['../pharmacy/public-data/financials.standard.json','../search/companies.json','../catalog/data.json'].map(json));
+ const [{tickers,values},names]=await Promise.all(['input.json','../search/companies.json'].map(json));
  const all=new Map(names.map(c=>[c.ticker,{...c,ledger:new Map(),op:new Map()}]));
- for(const r of records)if(r.quarter&&r.currency==='CNY'&&r.filing.accounting==='中国企业会计准则')all.get(r.ticker).ledger.set(qnum(r.period),r);
+ for(const [ticker,period,inventory,ar,revenue,gross_margin,operating_cash_flow,capex,net_profit,dso,src]of values){
+  all.get(ticker).ledger.set(qnum(period),{inventory,ar,source:src||tickers[ticker].src,filing:{},quarter:{revenue,gross_margin,operating_cash_flow,capex,net_profit,dso}})
+ }
  const list=[...all.values()].filter(c=>c.ledger.size);
- const dates=records.filter(x=>x.quarter).map(x=>qnum(x.period)),end=Math.max(...dates),first=Math.min(...dates)+5;
- await Promise.all(list.map(async c=>{
-  const rows=cat.filter(r=>r.kind==='series'&&r.ticker===c.ticker&&r.basis==='Q');
-  c.rev=rows.find(x=>x.metric==='revenue')?.id;c.cfo=rows.find(x=>x.metric==='operating_cash_flow')?.id;
-  for(const r of rows.filter(x=>x.metric==='op_margin'))for(const p of await loadSeries(r))c.op.set(qnum(periodKey(p.p)),p);
+ const dates=values.map(x=>qnum(x[1])),end=Math.max(...dates),first=Math.min(...dates)+5;
+ for(const c of list){
+  const t=tickers[c.ticker];c.rev=t.revenue;c.cfo=t.operating_cash_flow;
+  for(const [p,v,source] of t.op||[])c.op.set(qnum(periodKey(p)),{v,source});
   c.results=new Map();for(let i=first;i<=end;i++)c.results.set(i,calc(c,i))
- }));
+ }
  const state=new URLSearchParams(location.search);
  for(let i=end;i>=first;i--)$('period').add(new Option(label(i),label(i)));
  for(const [v,name] of Object.entries(sectors))$('sector').add(new Option(name,v));

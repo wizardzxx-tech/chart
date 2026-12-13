@@ -23,11 +23,14 @@ function button(title, onClick) {
   return el;
 }
 
-export function exportCsv(filename, rows) {
+export function csvText(rows) {
   if (!rows.length) return;
   const fields = [...new Set(rows.flatMap(Object.keys))];
   const csv = [fields, ...rows.map((row) => fields.map((field) => row[field]))].map((row) => row.map(csvCell).join(',')).join('\r\n');
-  download(filename, '\ufeff' + csv + '\r\n', 'text/csv;charset=utf-8');
+  return '\ufeff' + csv + '\r\n';
+}
+export function exportCsv(filename,rows){
+  if(rows.length)download(filename,csvText(rows),'text/csv;charset=utf-8');
 }
 
 export function downloadControl(host, filename, currentRows) {
