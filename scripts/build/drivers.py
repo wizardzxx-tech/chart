@@ -23,6 +23,9 @@ def extend(cat,v,dash):
   topic=topic or by[c]['topics'][0]
   k=(topic,c,id,basis,scope)
   meta=(zh,en,u,form,geo,kind,status,product)
+  if id=='op' and basis=='Q':
+   status='Calculated';form='同年累计 − 上期累计，第一季度取原表'
+   meta=(zh,en,u,form,geo,kind,status,product)
   assert k not in spec or spec[k]==meta,k
   spec[k]=meta
   x=points((p,float(value),src,' · '.join(filter(None,[status,form,note]))))
@@ -46,6 +49,25 @@ def extend(cat,v,dash):
   if id.endswith('_sale_units'):
    line=id.split('_')[0];sales=raw.get((c,line+'_sales',b,p))
    if sales and r['v']>0:add(c,line+'_asp',line.upper()+' 单台收入代理','Revenue per unit sold','万元／台','同年销售设备收入与销量，收入确认时点可能不同',b,p,sales['v']/r['v'],sales['source'],'同业务线设备销售收入（万元）÷ 销售量（台）',status='Proxy',note=r['source'],product=line)
+ for c,sources in proof.get('operating_profit_ytd',{}).items():
+  scope='公司合并报表 · 中国准则 · 合并利润表'
+  reports={x['period']:x for x in fin if x['ticker']==by[c]['ticker']}
+  for y in [2025,2026]:
+   prior=0
+   previous=''
+   for i,(doc,page,current,last) in enumerate(sources,1):
+    src=proof['sources'][doc]['url']+('#page='+str(page) if page else '')
+    cumulative=last if y==2025 else current
+    p=str(y)+'Q'+str(i)
+    r=reports.get(period_date(p).isoformat())
+    single=round(cumulative-prior,2)
+    add(c,'op_ytd','营业利润','Operating profit','元',scope,'YTD',p,cumulative,src,note='合并利润表 · 营业利润')
+    add(c,'op','营业利润','Operating profit','元',scope,'Q',p,single,src,'同年累计 − 上期累计' if i>1 else '一季度原表',status='Calculated' if i>1 else 'Reported',note=previous)
+    if r and (r.get('quarter',{}).get('revenue') or 0)>0:
+     rev=r['quarter']['revenue']
+     add(c,'op_margin','营业利润率','Operating margin','%',scope,'Q',p,100*single/rev,src,'单季营业利润 ÷ 单季营业收入 × 100',status='Calculated',note=previous+' '+r['source'])
+    prior=cumulative
+    previous=src
  for topic in ['pharmacy','blood-products','ophthalmology','vaccines']:
   for a in csvrows(v/topic/'working-capital-inputs.csv'):
    c,p=a[1:3]

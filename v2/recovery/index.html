@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行业景气与恢复广度 · 医药公开数据</title><link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/workspace.css"><script defer src="../dashboard/vendor/plotly-basic-2.35.2.min.js"></script><script type="module" src="recovery.js"></script></head>
+<body><div class="wrap"><nav class="site-nav"><a class="brand" href="../">医药公开数据</a><a href="../dashboard/">行业总览</a><a href="../catalog/">数据目录</a><a href="../whats-new/">研究动态</a></nav>
+<main class="ws"><small>HEALTHCARE DASHBOARD  /  MOMENTUM</small><h1>行业景气与恢复广度</h1><div class="tools"><label>回溯至<select id="period"></select></label><label>样本<select id="sample"><option value="fixed">固定四季</option><option value="rolling">动态</option></select></label><label>增长权重<select id="weight"><option value="equal">等权</option><option value="weighted">上年同期收入</option></select></label><label>追踪行业<select id="sector"></select></label><button id="csv">底表 CSV</button></div><p id="note"></p>
+<div class="panel"><div id="graph" class="plot"></div><p>横轴为单季收入同比，纵轴为同比增速较上一季的变化。右上为正增长且加速，左上为负增长但改善。点击行业或下表名称下钻。</p><div id="sectors"></div></div><section class="panel" id="detail"><h2 id="caption"></h2><div id="tracking"></div><p id="handoff"></p><div id="stocks"></div></section>
+<details open><summary>可比规则与财务定义</summary><p>仅使用中国企业会计准则人民币合并单季度数。同一公司可以属于多个专题。预设剔除任一同比基期收入不足 100 万元的公司，避免极低基数。固定样本须连续四个观察季度均能计算增长与加速度，动态样本逐季重选。加权时用上年同期收入加权个体指标；广度始终为同比加速大于零的公司数 ÷ 有效样本数。早期历史不完整的窗口留空。</p>
+<p>毛利率、营业利润率、DSO 变化均对比上年同期，库存及应收差为余额同比减收入同比。现金质量为经营现金流 ÷ 正的归母净利润，自由现金流为经营现金流减资本开支。缺失项单独剔除，比例分母须为正。亏损、临床研发和授权收入波动可能使利润倍数失真。创新药相关的生物类似药名录单列观察，不纳入四象限，缺少许可收入拆分时不推算药品销售增速。</p></details></main></div></body></html>
