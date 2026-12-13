@@ -47,7 +47,8 @@ export default async function(A){
     list('期间 品牌 区域 报告方 百万 口径 依据',sal.map(x=>[x.period,x.product_id,x.region,A.company(x.company_id),x.million+' '+x.currency,raw(x),evidence(x)])))
   }catch(e){lazy.disabled=false;lazy.textContent='加载失败，重试'}
  });
- D.append(h('研究明细'),lazy);
+ D.append(h('研究明细'),box(lazy,go('交易与权益','trade',{kind:'交易与权益'})));
+ if(idx.brands.length)D.append(box(...idx.brands.map(a=>go(a+' 销售','trade',{kind:'销售与同比',a,b:''}))));
  const scenes=new Map(T.treatment_settings.map(x=>[x.id,x]));
  section('临床试验与人群','登记与名称 阶段 状态 人群及场景 版本 来源',trials.map(t=>{
   const x=tx=>[tx.name,tx.line,tx.histology,tx.biomarker,tx.prior_therapy].filter(Boolean).join(' · ');
