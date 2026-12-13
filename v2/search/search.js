@@ -21,6 +21,7 @@ async function start(){
   if(q)rows.sort((a,b)=>score(b)-score(a));
   const list=$('list'),types=$('types');types.replaceChildren();list.replaceChildren();
   if(entity){const card=el('article');card.append(el('small',entity.type+' · '+entity.status),el('h2',entity.name),el('p',[entity.info,...entity.tags].filter(Boolean).join(' · ')));
+   if(['疾病','靶点'].includes(entity.type))card.append(link('查看竞争格局 →','../drugs/?view=land&'+(entity.type==='疾病'?'i':'target')+'='+encodeURIComponent(entity.id)));
    if(entity.type==='药物')card.append(link('分子研究中心 →','../drugs/?view=drug&m='+encodeURIComponent(entity.id)));
    if(/^NCT\d+$/.test(entity.id))card.append(link('ClinicalTrials.gov 原始登记','https://clinicaltrials.gov/study/'+entity.id));
    card.append(' ',link('创新药专题','../innovative-drugs/'));types.append(card)}
