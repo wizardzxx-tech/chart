@@ -68,6 +68,8 @@ def build(destination):
     feed(ROOT,destination,tasks)
     from build.entities import build as search
     search(ROOT,destination,tasks)
+    from build.companies import build as companies
+    companies(destination)
     # Pages is hosted below /chart/. Avoid origin-root /favicon.ico requests.
     for page in destination.rglob('*.html'):
         markup=page.read_text()

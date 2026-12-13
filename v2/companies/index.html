@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公司研究中心 · 医药公开数据</title><link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/workspace.css"><script defer src="../dashboard/vendor/plotly-basic-2.35.2.min.js"></script><script type="module" src="companies.js"></script></head>
+<body><div class="wrap"><nav class="site-nav"><a class="brand" href="../">医药公开数据</a><a href="../dashboard/">行业总览</a><a href="../catalog/">数据目录</a><a href="../whats-new/">研究动态</a></nav>
+<main class="ws"><small>RESEARCH  /  COMPANIES</small><h1>公司研究中心</h1><div class="tools"><label>公司名称或股票代码<input id="lookup" type="search" placeholder="输入代码或简称"></label><label>研究对象<select id="company"></select></label></div>
+<p id="note" role="status">读取公司名录…</p><div class="row" id="links"></div>
+<section id="financial" class="panel" hidden><h2>财务趋势</h2><div class="tools"><label>指标<select id="metric"></select></label><label>口径<select id="basis"><option value="quarter">单季度</option><option value="ttm">滚动十二个月</option></select></label><label>加入同行对比<select id="peer"></select></label></div><div class="row" id="peers"></div><p id="notice"></p><div id="trend" class="plot"></div><div id="raw"></div></section>
+<section class="panel"><h2>行业经营与原始指标</h2><div id="business"></div><div id="special"></div><div id="catalog"></div></section>
+<section id="updates" class="panel"><h2>公司公告与研究动态</h2></section></main></div></body></html>
