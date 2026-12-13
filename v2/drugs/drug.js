@@ -16,7 +16,7 @@ export default async function(A){
  }
  if(!molecule){bind(render)();return}
  search.onchange=()=>location.href='?view=drug&q='+encodeURIComponent(search.value);
- F.append(go('全部分子','drug'));$('title').textContent=molecule.name+'　'+(idx.aliases[0]||molecule.aliases.find(a=>/[一-龥]/.test(a))||'');
+ F.append(go('全部分子','drug'),go('临床证据','clinical',{m,i:A.indicationsBy[idx.diseases[0]]?.disease_id||'nsclc',mode:'matrix'}));$('title').textContent=molecule.name+'　'+(idx.aliases[0]||molecule.aliases.find(a=>/[一-龥]/.test(a))||'');
  const topic={oncology:'beyond-pd1',glp1:'glp1',immunology:'immunology',alzheimers:'alzheimers'}[molecule.topic];
  D.append(note([molecule.mechanism,...unique([...idx.aliases,...molecule.aliases]),...(molecule.routes||[molecule.route])].join(' · ')),box(...idx.targets.map(A.target),link('原始专题 ↗','../innovative-drugs/'+topic+'/'),link('全站关联','../search/?entity=药物:'+m),...idx.companies.filter(k=>A.tickers[k]).map(k=>link(A.company(k),'../companies/?ticker='+A.tickers[k]))));
  const [trials,T]=await Promise.all([records('trials',idx.trials),tables('commercial_rights licensing_deals regulatory_events patent_exclusivity utilization_pricing catalysts adc_properties trial_comparisons treatment_settings clinical_china_evidence')]);

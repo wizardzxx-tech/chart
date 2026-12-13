@@ -1,5 +1,5 @@
 import {$,el,link,btn,go,q,D,F,msg,json,init,section,details,note,table,exportCsv,fail} from './core.js';
-const pages={drug:'分子中心',land:'疾病与靶点',registry:'实体台账'};
+const pages={drug:'分子中心',land:'疾病与靶点',clinical:'临床证据',registry:'实体台账'};
 async function start(){
  const v=Object.hasOwn(pages,q.get('view'))?q.get('view'):Object.keys(pages)[0];
  for(const [k,label]of Object.entries(pages)){const a=go(label,k);if(k===v)a.className='on';$('tabs').append(a)}
