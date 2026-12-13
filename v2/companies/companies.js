@@ -43,7 +43,7 @@ async function start(){
  $('note').textContent=c.topics.map(x=>topics[x]||x).join(' / ')+'　'+(last?'合并报表截至 '+last.period+' · '+last.currency+' · '+data.history.length+' 期':'暂无标准财务序列，保留专题和公告入口。');
  const paths=[...new Set(c.topics.map(x=>['ivd','icl'].includes(x)?'ivd-icl':x))];
  for(const t of paths)$('links').append(link((topics[t]||'IVD / ICL')+'专题','../'+t+'/'));
- $('links').append(link('披露入口 ↗',c.disclosure_url),link('行业总览','../dashboard/'),link('数据目录','../catalog/?q='+encodeURIComponent(c.name)));
+ $('links').append(link('经营指标矩阵','../metrics/?ticker='+ticker),link('披露入口 ↗',c.disclosure_url),link('行业总览','../dashboard/'),link('数据目录','../catalog/?q='+encodeURIComponent(c.name)));
  if(last){
   $('financial').hidden=false;
   const coverage=await json('coverage.json');
@@ -82,7 +82,7 @@ async function start(){
    dates.slice().reverse().forEach(d=>series.forEach((rs,i)=>{
      const r=rs[d];if(r)raw.push([by.get(ids[i]).name,d,r.currency,fmt(r[k]),fmt(r.revenue),fmt(r.net_profit),fmt(r.growth),fmt(r.accel),fmt(r.profitGrowth),r.accounting,link('原始披露 ↗',r.source)])
    }));
-   $('raw').replaceChildren(el('small','底表金额为原币。增速变化按相邻季末收入同比相减。自由现金流为经营现金流减资本开支。营业利润字段未收录，营业利润率暂缺。'));
+   $('raw').replaceChildren(el('small','底表金额为原币。增速变化按相邻季末收入同比相减。自由现金流为经营现金流减资本开支。营业利润及 EBIT 仅在已收录合并利润表的公司指标矩阵中提供。'));
    $('raw').append(table(['公司','期末','币种',measures[k]+'（'+unit(k)+'）','营业收入','净利润','收入同比 %','增速变化 pp','利润同比 %','准则','来源'],raw))
   }
   const refresh=()=>draw().catch(e=>fail(e,$('notice')));
@@ -119,6 +119,8 @@ async function start(){
   if(r.length)disclosure(other,'单店年收入',table(['季度','TTM 零售收入（元）','平均直营店','单店年收入（万元）','来源'],r.reverse().map(x=>[x[1],fmt(x[2]),fmt(x[3]),fmt(x[4]),link('明细','../pharmacy/#pharmacy-store-efficiency')])))
  }
  const catalog=$('catalog');
+ const added=rows.filter(x=>['op','ebit','op_margin','pbt','interest','archive_revenue','archive_cost'].includes(x.metric));
+ if(added.length)disclosure(catalog,'补充报表与专题历史 · '+added.length,table(['科目','覆盖期','原始口径','比较'],added.map(x=>[link(x.title,x.target),x.first+' – '+x.latest,x.scope,basket(x.id)])));
  if(rows.length)disclosure(catalog,'所有可定位序列 · '+rows.length,table(['指标','期间','口径','比较'],rows.map(x=>[link(x.title,x.target),x.first+' – '+x.latest,x.scope,basket(x.id)])));
  for(const r of data.series.filter(x=>x.kind==='unavailable'))catalog.append(el('p','暂无数据 · '+r.title));
 }

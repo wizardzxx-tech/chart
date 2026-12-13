@@ -61,9 +61,10 @@ async function draw(ticket){
  const freq=items[0].frequency;
  const units=items.map(r=>mode==='index'?'指数':mode==='change'?r.change_unit||'%':r.unit);
  const kinds=unique(units),currencies=unique(items.map(x=>x.currency).filter(Boolean));
- const scopes=unique(items.map(x=>x.scope));
+ const scopes=unique(items.map(x=>[x.scope,x.basis,x.origin,x.compare].join('/')));
+ if(items.length>1&&items.some(x=>x.compare==='不可比'))return stop('存在下限或不可比披露，请单独查看。');
  const meta=el('details');meta.append(el('summary','统计范围与来源 · '+items.length+' 条'));
- for(const r of items)meta.append(el('p',label(r)+' · '+r.frequency+' · '+r.unit+' · '+r.scope),link('原图及证据',r.target));
+ for(const r of items)meta.append(el('p',label(r)+' · '+r.frequency+' · '+r.unit+' · '+r.scope+' · '+(r.origin||'')+' '+(r.compare||'')),link('原图及证据',r.target));
  $('data').append(meta);
  if(items.some(x=>x.frequency!==freq))return stop('频率不一致。请选择相同频率，不自动重采样。');
  if(currencies.length>1&&mode==='value')return stop('币种不一致。请改用同比或基期指数，不自动换汇。');
@@ -94,7 +95,7 @@ async function draw(ticket){
    const pt=m.get(p),show=visible.has(p),raw=pt?.[field];
    const v=Number.isFinite(raw)?base?raw/m.get(base).v*100:raw:null;
    rows.push({序列ID:r.id,指标:label(r),公司:r.company,代码:r.ticker,期间:pt?.p||p,频率:freq,范围:range,原值:pt?.v,原单位:r.unit,币种:r.currency,
-    图示值:show?v:null,图示单位:units[i],坐标轴:axes[i]==='y'?'左':'右',计算:method,状态:!pt?'缺记录':v===null?'缺可比值':!show?'非共同期排除':'有值',
+    图示值:show?v:null,图示单位:units[i],坐标轴:axes[i]==='y'?'左':'右',口径类型:r.origin,可比性:r.compare,计算:method,状态:!pt?'缺记录':v===null?'缺可比值':!show?'非共同期排除':'有值',
     统计口径:r.scope,基期依据:pt?.change_basis,限定:pt?.qualifier,质量:pt?.quality,修订:pt?.revision,同比状态:pt?.change_state,来源:pt?.source,来源日期:pt?.updated,视图:location.href});
    if(show||p>dates[0]&&p<dates.at(-1)){x.push(p);y.push(show?v:null)}
   }

@@ -444,6 +444,8 @@ def build(site):
                         '季度',currency+' 百万',points,series[0]['geo_scope'])
     financial_series(catalog,dashboard,read('pharmacy/public-data/financials.standard.json')['records'],
                      read('update-center/financial-coverage.json')['fields'])
+    from build.drivers import extend
+    extend(catalog,v2,dashboard)
     snapshots = {}
     for topic, keys in CAMPAIGN.items():
         tracked = catalog.metrics[topic]
