@@ -70,9 +70,17 @@ def build(destination):
     search(ROOT,destination,tasks)
     from build.companies import build as companies
     companies(destination)
+    from build.events import build as events
+    events(destination/'v2')
     # Pages is hosted below /chart/. Avoid origin-root /favicon.ico requests.
     for page in destination.rglob('*.html'):
         markup=page.read_text()
+        if page.is_relative_to(destination/'v2') and page.name=='index.html':
+            depth=len(page.relative_to(destination/'v2').parts)-1
+            tag=f'<script type="module" src="{"../"*depth}assets/personal.js"></script>'
+            if tag not in markup and '</body>' in markup:
+                markup=markup.replace('</body>',tag+'</body>')
+                page.write_text(markup)
         if '<head>' in markup and 'rel="icon"' not in markup:
             icon="""<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23086e67'/%3E%3Cpath stroke='white' stroke-width='4' d='M8 24V14m8 10V6m8 18V10'/%3E%3C/svg%3E">"""
             page.write_text(markup.replace('<head>','<head>'+icon,1))

@@ -13,20 +13,36 @@ function choices(id,options) {
   select.add(new Option('全部',''));
   for(const [key,label] of [...options].sort((a,b)=>a[1].localeCompare(b[1],'zh-CN')))select.add(new Option(label,key));
 }
+const params=new URLSearchParams(location.search);
+const single=params.get('record');
 function render(){
+  const grouped=!single&&get('grouped').checked;
+  if(!single){
+   const state=new URLSearchParams({days,tab});
+   for(const k of ['axis','start','end',...facets])if(get(k).value)state.set(k,get(k).value);
+   for(const k of ['important','grouped'])state.set(k,+get(k).checked);
+   history.replaceState(null,'','?'+state);
+  }
   const axis=get('axis').value,from=days?lower(days):get('start').value,to=days?iso(today):get('end').value;
   const valid=from&&to&&from<=to;
   const [cat,topic,company,drug,disease]=facets.map(id=>get(id).value);
-  const filter=valid?rows.filter(r=>r[axis]>=from&&r[axis]<=to&&(!cat||r.category===cat)
+  const filter=valid?rows.filter(r=>(single||!get('important').checked||r.important)&&r[axis]>=from&&r[axis]<=to&&(!cat||r.category===cat)
     &&(!topic||r.topic===topic)&&(!company||r.company===company)&&(!drug||r.drugs?.includes(drug))
     &&(!disease||r.diseases?.[disease])):[];
-  const result=filter.filter(r=>r.kind===tab).sort((a,b)=>b[axis].localeCompare(a[axis]));
+  const matches=filter.filter(r=>r.kind===tab).sort((a,b)=>b[axis].localeCompare(a[axis]));
+  const groups=new Map();
+  for(const r of matches){
+    const key=grouped?r.group:r.id;
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(r);
+  }
+  const result=[...groups.values()].map(g=>g[0]);
   for(const [id,label,kind] of [['added','新增记录','新增'],['revised','历史修订','修订']]){
     get(id).textContent=label+' · '+filter.filter(x=>x.kind===kind).length;
     get(id).setAttribute('aria-pressed',kind===tab);
   }
   get('notice').textContent=!valid?'请填写有效起止日期，结束日期不能早于开始日期。':
-    from+' 至 '+to+' · '+(result.length?'显示 '+Math.min(limit,result.length)+' / '+result.length+' 条':'没有匹配记录，请切换分组或放宽筛选条件。');
+    from+' 至 '+to+' · '+(result.length?'显示 '+Math.min(limit,result.length)+' / '+result.length+' 组 · '+matches.length+' 条':'没有匹配记录，请切换分组或放宽筛选条件。');
   const list=get('stream');list.replaceChildren();
   for(const r of result.slice(0,limit)){
     const card=node('article',''),dates=node('div',''),main=node('div',''),meta=node('div',''),links=node('footer','');
@@ -40,7 +56,24 @@ function render(){
       if(!url||!(/^(https?:\/\/|\.\.\/)/.test(url)))continue;
       const a=node('a',label);a.href=url;links.append(a);
     }
-    main.append(meta,node('h2',r.title),node('p',r.detail),links);card.append(dates,main);list.append(card);
+    const cluster=groups.get(grouped?r.group:r.id);
+    const jump=(parent,label,url)=>{const a=node('a',label);a.href=url;parent.append(a)};
+    if(r.ticker)jump(links,'公司研究','../companies/?ticker='+r.ticker);
+    if(r.chart)jump(links,'定位图表',r.chart);
+    meta.append(node('span',r.timing));
+    if(cluster.length===1)main.append(meta,node('h2',r.title),node('p',r.detail),links);
+    else{
+      const box=node('details','');
+      box.append(node('summary','展开 '+cluster.length+' 条原始记录'));
+      for(const item of cluster){
+        const row=node('p',item.title+' · '+item.detail+' ');
+        jump(row,'原文',item.url);
+        if(item.chart)jump(row,' · 对应图表',item.chart);
+        if(item.previous)jump(row,' · 旧版',item.previous);
+        box.append(row);
+      }
+      main.append(meta,node('h2',(r.company||r.category)+' · '+r.report_period+' · '+cluster.length+' 项变化'),node('p',cluster.slice(0,3).map(x=>x.title.split(' · ').at(-1)).join('、')+'…'),links,box);
+    }card.append(dates,main);list.append(card);
   }
   get('more').hidden=result.length<=limit;
 }
@@ -57,7 +90,7 @@ async function init(){
    const selected=rows.find(r=>r.id===record);
    if(selected){
      rows=[selected];tab=selected.kind;
-     const exit=node('a','返回全部动态');exit.href='./';get('filters').replaceWith(exit);
+     const exit=node('a','返回全部动态');exit.href='./';get('filters').hidden=true;get('filters').before(exit);
      days=0;get('start').value=selected.ingested;get('end').value=selected.ingested;render();return;
    }
    get('notice').textContent='未找到此动态，请返回全部动态。';return;
@@ -82,6 +115,9 @@ async function init(){
  };
  get('filters').onreset=()=>setTimeout(()=>{tab='新增';range(30)},0);
  get('more').onclick=()=>{limit+=25;render()};
- render();
+ for(const k of ['axis','start','end',...facets])if(params.has(k))get(k).value=params.get(k);
+ for(const k of ['important','grouped'])if(params.has(k))get(k).checked=params.get(k)==='1';
+ if(params.get('tab')==='修订')tab='修订';
+ range(['0','7','30','90'].includes(params.get('days'))?+params.get('days'):30);
 }
 init().catch(()=>{get('notice').textContent='研究动态加载失败。';const b=node('button','重新加载');b.onclick=()=>location.reload();get('notice').append(b)});
