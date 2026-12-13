@@ -216,6 +216,22 @@ try {
       return '2025 lower bound excluded, exact peer retained';
     },true);
   }
+  if(manifest.hashes['v2/drugs/app.js']){
+    await check('Unified research aliases and disease keys',async()=>{
+      await load('drugs/?view=drug&q=AK112');
+      const first=page.locator('.grid65 h3 a').first();await first.waitFor();
+      for(const name of ['AK112','ivonescimab','依沃西单抗']){
+        await page.fill('#q',name);
+        assert((await first.getAttribute('href')).endsWith('m=ivonescimab'),'Molecule alias '+name);
+      }
+      const unique=await page.evaluate(async()=>{
+        const {init}=await import('./core.js');const a=await init();
+        return new Set(['ad','alzheimers','uc','urothelial'].map(k=>a.indicationsBy[k].disease_id)).size
+      });
+      assert(unique===4,'AD and UC must not collapse');
+      return 'same molecule, four distinct disease IDs';
+    },true);
+  }
   await browser.close();
 }
 const counts=Object.fromEntries(['passed','failed','skipped'].map(s=>[s,checks.filter(x=>x.status===s).length]));

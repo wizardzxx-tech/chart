@@ -21,7 +21,7 @@ function render(){
    const state=new URLSearchParams({days,tab});
    for(const k of ['axis','start','end',...facets])if(get(k).value)state.set(k,get(k).value);
    for(const k of ['important','grouped'])state.set(k,+get(k).checked);
-   history.replaceState(null,'','?'+state);
+   if(params.has('history'))state.set('history','1');history.replaceState(null,'','?'+state);
   }
   const axis=get('axis').value,from=days?lower(days):get('start').value,to=days?iso(today):get('end').value;
   const valid=from&&to&&from<=to;
@@ -49,7 +49,7 @@ function render(){
     if(r.kind==='修订')card.className='revision';
     dates.className='dates';meta.className='meta';
     for(const k of [axis,axis==='event'?'ingested':'event']){
-      const label=node('time',(k==='event'?r.basis:'入库')+' '+r[k]);label.dateTime=r[k];dates.append(label);
+      if(!r[k])continue;const label=node('time',(k==='event'?r.basis:'入库')+' '+r[k]);label.dateTime=r[k];dates.append(label);
     }
     meta.append(node('span',r.category),[...new Set([topics[r.topic]||r.topic,...Object.values(r.diseases||{})])].join(' · '));
     for(const [label,url] of [['原始来源',r.url],['修订前来源',r.previous],['相关专题','../'+r.topic+'/']]){
@@ -58,6 +58,11 @@ function render(){
     }
     const cluster=groups.get(grouped?r.group:r.id);
     const jump=(parent,label,url)=>{const a=node('a',label);a.href=url;parent.append(a)};
+    if(r.topic==='innovative-drugs'){
+     const key=r.archiveKey||r.id.slice(r.id.indexOf('/')+1);
+     jump(links,'催化剂记录','../drugs/?view=events&id='+encodeURIComponent(key));
+     if(r.drugs?.length)jump(links,'分子研究','../drugs/?view=drug&q='+encodeURIComponent(r.drugs[0]));
+    }
     if(r.ticker)jump(links,'公司研究','../companies/?ticker='+r.ticker);
     if(r.chart)jump(links,'定位图表',r.chart);
     meta.append(node('span',r.timing));
@@ -85,13 +90,22 @@ async function init(){
  const reply=await fetch('feed.json');
  if(!reply.ok)throw Error();
  rows=await reply.json();
+ const archive=node('a','创新药已发生事件档案 →');archive.href='?history=1&days=0';get('filters').before(archive);
+ if(params.has('history')){
+   const [{init},{events}]=await Promise.all([import('../drugs/core.js'),import('../drugs/events.js')]);
+   const A=await init(),all=await events(A);
+   const entries=all.filter(x=>x.status==='Completed');
+   rows=entries.map(x=>x.pub||{id:'archive/'+x.key,archiveKey:x.key,event:x.end,ingested:null,category:x.type,topic:'innovative-drugs',kind:'新增',group:'archive/'+x.key,title:x.label,detail:'归档范围 '+x.start+' 至 '+x.end+'。宽区间按期末排序，日期以原文为准。',basis:'期末排序',url:x.source.url,timing:'历史档案',drugs:x.drugs.map(m=>A.moleculesBy[m].name),important:false});
+   get('axis').value='event';get('axis').disabled=true;archive.textContent='返回研究动态 · 当前仅显示已发生的创新药事件';archive.href='./';
+   get('important').checked=false;get('start').value='1900-01-01';get('end').value=iso(today);
+ }
  const record=new URLSearchParams(location.search).get('record');
  if(record){
    const selected=rows.find(r=>r.id===record);
    if(selected){
      rows=[selected];tab=selected.kind;
      const exit=node('a','返回全部动态');exit.href='./';get('filters').hidden=true;get('filters').before(exit);
-     days=0;get('start').value=selected.ingested;get('end').value=selected.ingested;render();return;
+     days=0;get('start').value=selected[get('axis').value];get('end').value=selected[get('axis').value];render();return;
    }
    get('notice').textContent='未找到此动态，请返回全部动态。';return;
  }
@@ -118,6 +132,7 @@ async function init(){
  for(const k of ['axis','start','end',...facets])if(params.has(k))get(k).value=params.get(k);
  for(const k of ['important','grouped'])if(params.has(k))get(k).checked=params.get(k)==='1';
  if(params.get('tab')==='修订')tab='修订';
+ if(params.has('history'))get('axis').value='event';if(params.has('history')&&!params.has('start')){get('axis').value='event';get('start').value='1900-01-01';get('end').value=iso(today)}
  range(['0','7','30','90'].includes(params.get('days'))?+params.get('days'):30);
 }
 init().catch(()=>{get('notice').textContent='研究动态加载失败。';const b=node('button','重新加载');b.onclick=()=>location.reload();get('notice').append(b)});

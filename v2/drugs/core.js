@@ -31,10 +31,10 @@ export async function records(k,ids){
 }
 export async function tables(keys){return Object.fromEntries(await Promise.all(keys.split(' ').map(async k=>[k,await records(k)])))}
 export async function init(){
- const [I,L,t]=await Promise.all([json('index.json'),json('links.json'),tables('companies molecules indications targets products')]);
+ const [I,L,t]=await Promise.all([json('../drugs/index.json'),json('../drugs/links.json'),tables('companies molecules indications targets products')]);
  const A={...I,...t,L};for(const k in t)A[k+'By']=lookup(t[k]);
- A.drug=m=>go(A.moleculesBy[m]?.name||m||'—','drug',{m});
- A.disease=i=>go(A.indicationsBy[i]?.name||i,'land',{i:A.indicationsBy[i]?.disease_id||i});
+ A.drug=m=>A.drugs[m]?go(A.moleculesBy[m].name,'drug',{m}):el('small',m||'未绑定');
+ A.disease=i=>A.indicationsBy[i]?go(A.indicationsBy[i].name,'land',{i:A.indicationsBy[i].disease_id}):el('small',i||'未绑定');
  A.target=t=>go(A.targetsBy[t]?.name||t,'land',{target:t});
  A.company=c=>A.companiesBy[c]?.name||c||'—';
  A.matches=(m,s)=>{let a=A.moleculesBy[m],b=A.drugs[m];return a&&[m,a.name,...a.aliases,...b.aliases,...b.brands.map(k=>A.productsBy[k].name),...b.companies.flatMap(k=>[A.company(k),k,A.tickers[k]]),...b.targets.map(k=>A.targetsBy[k].name)].some(x=>norm(x).includes(norm(s)))};

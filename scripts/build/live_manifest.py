@@ -43,6 +43,7 @@ if (site/"v2/innovative-drugs/alzheimers/research.json").exists():
     for folder in ("alzheimers", "endpoints"):
         files.extend(str(p.relative_to(site/"v2")) for p in sorted((site/"v2/innovative-drugs"/folder).glob("*")) if p.is_file())
     files.extend(["innovative-drugs/endpoint-guide.js", "innovative-drugs/evidence/alzheimers.json"])
+files.extend('drugs/'+x.name for x in sorted((site/'v2/drugs').glob('*')) if x.is_file())
 hashes={f"v2/{x}":sha256((site/"v2"/x).read_bytes()).hexdigest() for x in files if (site/"v2"/x).exists()}
 
 def rows(path):

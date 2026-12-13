@@ -1,4 +1,5 @@
 import {$,el,link,btn,box,details,raw,go,q,F,D,field,bind,norm,h,note,msg,unique,table,section,records,tables,sources,json,download} from './core.js';
+import {star} from './events.js';
 const priority=['ivonescimab','cadonilimab','semaglutide','tirzepatide','dupilumab','lecanemab','donanemab'];
 export default async function(A){
  const m=q.get('m'),molecule=A.moleculesBy[m],idx=A.drugs[m],search=field('q','分子、品牌、研发代号、公司或靶点',null);
@@ -14,9 +15,15 @@ export default async function(A){
   let n=0;const more=btn('继续显示',append);function append(){grid.append(...ids.slice(n,n+24).map(card));n+=24;if(n>=ids.length)more.remove()}
   D.append(more);append()
  }
- if(!molecule){bind(render)();return}
+ if(m&&!molecule){msg('当前分子未在名录中，请按名称重新查找。');D.append(go('返回分子中心','drug'));return}
+ if(!molecule){
+  const show=el('input');show.type='checkbox';const l=el('label','本机关注');l.append(show);F.after(l);
+  bind(()=>{render();if(show.checked){let fav=[];try{fav=JSON.parse(localStorage.getItem('follow65')||'[]')}catch{}
+   const filtered=list.filter(id=>fav.includes(id)&&A.matches(id,search.value));const grid=el('div','','grid65');grid.append(...filtered.map(card));D.replaceChildren(grid);msg('关注分子 · '+filtered.length)
+  }})();show.onchange=()=>F.dispatchEvent(new Event('input'));return
+ }
  search.onchange=()=>location.href='?view=drug&q='+encodeURIComponent(search.value);
- F.append(go('全部分子','drug'),go('临床证据','clinical',{m,i:A.indicationsBy[idx.diseases[0]]?.disease_id||'nsclc',mode:'matrix'}));$('title').textContent=molecule.name+'　'+(idx.aliases[0]||molecule.aliases.find(a=>/[一-龥]/.test(a))||'');
+ F.append(star(m),go('催化剂','events',{m}),go('全部分子','drug'),go('临床证据','clinical',{m,i:A.indicationsBy[({semaglutide:'obesity',tirzepatide:'obesity',dupilumab:'ad'})[m]||idx.diseases[0]]?.disease_id||'nsclc',mode:'matrix'}));$('title').textContent=molecule.name+'　'+(idx.aliases[0]||molecule.aliases.find(a=>/[一-龥]/.test(a))||'');
  const topic={oncology:'beyond-pd1',glp1:'glp1',immunology:'immunology',alzheimers:'alzheimers'}[molecule.topic];
  D.append(note([molecule.mechanism,...unique([...idx.aliases,...molecule.aliases]),...(molecule.routes||[molecule.route])].join(' · ')),box(...idx.targets.map(A.target),link('原始专题 ↗','../innovative-drugs/'+topic+'/'),link('全站关联','../search/?entity=药物:'+m),...idx.companies.filter(k=>A.tickers[k]).map(k=>link(A.company(k),'../companies/?ticker='+A.tickers[k]))));
  const [trials,T]=await Promise.all([records('trials',idx.trials),tables('commercial_rights licensing_deals regulatory_events patent_exclusivity utilization_pricing catalysts adc_properties trial_comparisons treatment_settings clinical_china_evidence')]);
@@ -52,7 +59,7 @@ export default async function(A){
  const scenes=new Map(T.treatment_settings.map(x=>[x.id,x]));
  section('临床试验与人群','登记与名称 阶段 状态 人群及场景 版本 来源',trials.map(t=>{
   const x=tx=>[tx.name,tx.line,tx.histology,tx.biomarker,tx.prior_therapy].filter(Boolean).join(' · ');
-  return [box(el('b',t.oncology_name||t.short_name||t.id),el('small',t.registry_ids.join(' / '))),t.phases.join(' '),t.status,T.trial_comparisons.filter(c=>c.trial_id===t.id).map(c=>x(scenes.get(c.setting_id))).join(' / ')||t.conditions?.join(' · ')||t.title,raw(t),ref(t)]
+  return [box(el('b',t.oncology_name||t.short_name||t.id),el('small',t.registry_ids.join(' / '))),t.phases.join(' '),t.status,T.trial_comparisons.filter(c=>c.trial_id===t.id).map(c=>x(scenes.get(c.setting_id)||{})).join(' / ')||t.conditions?.join(' · ')||t.title,raw(t),ref(t)]
  }));
  section('监管动作与标签','日期 地区 动作 范围 原始字段 证据',reg.map(x=>[x.period,x.region,x.action_kind,x.scope,raw(x),ref(x)]));
  if(china.length)section('中国开发证据','状态 定位 来源',china.map(x=>[x.status,x.locator,ref(x)]));

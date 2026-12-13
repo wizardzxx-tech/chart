@@ -14,7 +14,7 @@ export async function clinical(A){
   const hr=!!x.comparison_id&&!!x.endpoint,c=hr?comparisons[x.comparison_id]:comps.get(x.arm_id),a=arms[hr?c.experimental_arm_id:x.arm_id],t=trials[a.trial_id],s=settings[c?.setting_id],im=imm.get(x.id),ad=K.alzheimer_comparisons.find(r=>r.arm_ids.includes(a.id)&&x.id.startsWith(r.id+'/'));
   const possible=K.trial_arms.filter(b=>b.trial_id===t.id&&b.role==='placebo');
   const ctrl=arms[c?.control_arm_id||x.comparator_arm_id||K.trial_results.find(r=>im&&r.id===im.control_result_id)?.arm_id]||(possible.length===1?possible[0]:null);
-  const h2h=K.head_to_head_comparisons.find(r=>r.comparison_id===im?.id);
+  const h2h=im&&K.head_to_head_comparisons.find(r=>r.comparison_id===im.id);
   const design=c?(!c.control_arm_id?'单臂':(c.randomized?'随机 · ':'')+(c.control_class||'对照')):h2h?'头对头 · '+h2h.test:ctrl?.role==='placebo'?'安慰剂对照':t.design||'对照待核';
   const pop=x.group||x.population,metric=x.metric||x.endpoint,visit=x.week!=null?x.week+' 周':ad?.visit||x.window||'未列访视';
   const ind=unique([s?.indication_id,im?.indication_id,...(!s&&!im?t.indication_ids:[])]);
@@ -29,13 +29,14 @@ export async function clinical(A){
 }
 export function record(r){
  const {x,t,a,s,ad,im,source}=r;
- return {结果ID:r.id,试验:t.id,登记:t.registry_ids.join('|'),分子:r.drugs.join('|'),疾病:r.ind.join('|'),靶点:r.target.join('|'),场景:s?.name,试验组:a.id,方案:r.label,角色:a.role,对照:r.control,设计:r.design,剂量:a.dose,人群:r.pop,分析集:x.analysis||x.population,背景:r.bg,终点:r.metric,效应:r.effect,值:r.value,单位:r.unit,访视:r.visit,估计策略:r.est,样本量:x.analysis_n??x.denominator,组样本:a.n,随访月:x.followup_months,截止:x.cutoff,CI下限:x.ci_low,CI上限:x.ci_high,亚组:x.subgroup_id,阶段:x.analysis_stage,结果状态:x.result_status||ad?.status,正式检验:x.formal_test,P:x.p_value,版本:x.version||x.id,来源类别:x.origin,原始来源:source?.url,页表:x.locator||im?.locator||source?.locator,来源ID:x.source_id,原始字段:JSON.stringify(x)}
+ return {结果ID:r.id,试验:t.id,登记:t.registry_ids.join('|'),分子:r.drugs.join('|'),疾病:r.ind.join('|'),靶点:r.target.join('|'),场景:s?.name,试验组:a.id,方案:r.label,角色:a.role,对照:r.control,设计:r.design,剂量:a.dose,人群:r.pop,分析集:x.analysis||x.population,背景:r.bg,终点:r.metric,效应:r.effect,值:r.value,单位:r.unit,访视:r.visit,估计策略:r.est,样本量:x.analysis_n??x.denominator,组样本:a.n,随访月:x.followup_months,截止:x.cutoff,CI下限:x.ci_low,CI上限:x.ci_high,亚组:x.subgroup_id,阶段:x.analysis_stage,结果状态:x.result_status||ad?.status,正式检验:x.formal_test,P:x.p_value,版本:x.version||x.id,来源类别:x.origin,停药处理:x.discontinuation||'见原文或未列明',缺失值处理:x.imputation||'见原文或未列明',评估:x.assessment,终点窗口:x.window,原始来源:source?.url,页表:x.locator||im?.locator||source?.locator,来源ID:x.source_id,原始字段:JSON.stringify(x)}
 }
 const title={scatter:'疗效散点',forest:'Forest · HR 与区间',km:'KM 曲线',dose:'剂量反应',time:'疗效时间',matrix:'疗效与安全性矩阵',subgroup:'亚组 · HR',table:'数据表'};
 export default async function(A){
  const [{rows,K},lib]=await Promise.all([clinical(A),json('../innovative-drugs/endpoints/library.json')]);
  const mode=field('mode','视图',Object.entries(title).map(([k,v])=>[v,k]),'forest');
  const disease=field('i','疾病',A.indications.map(x=>[x.name,x.disease_id]),'nsclc'),setting=field('setting','肿瘤场景',all('所有场景',K.treatment_settings.map(x=>[x.name,x.id]))),m=field('m','分子 / 实验组分',all('所有分子',A.molecules.map(x=>[x.name,x.id]))),target=field('target','靶点',all('全部靶点',A.targets.map(x=>[x.name,x.id]))),trial=field('trial','试验',all('全部登记',unique(rows.map(r=>r.t.id)).sort())),metric=field('metric','单一终点',unique(rows.map(r=>r.metric)).sort(),'PFS'),group=field('group','人群',all('全部人群',unique(rows.map(r=>r.pop)))),visit=field('visit','疗程',all('全部访视',unique(rows.map(r=>r.visit)))),est=field('est','Estimand',all('所有估计策略',unique(rows.map(r=>r.est)))),background=field('bg','背景治疗',all('全部背景',unique(rows.map(r=>r.bg)))),origin=field('origin','数字化估算',[['排除估算','exact'],['仅数字化','digitized']]);
+ if(!q.has('setting')&&!q.has('trial')&&disease.value==='nsclc'&&mode.value==='forest')setting.value='positive';
  const actions=box(),choices=box(go('NSCLC · PFS','clinical',{setting:'positive'}),go('GLP-1 · 68 周','clinical',{i:'obesity',mode:'scatter',group:'obesity-no-t2d',metric:'weight',visit:'68 周',est:'treatment policy'}),go('特应性皮炎','clinical',{i:'atopic-dermatitis',mode:'scatter',metric:'easi75',visit:'16 周'}),go('AD · 认知与安全性','clinical',{i:'alzheimer-disease',mode:'matrix',metric:'cdr-sb'}));
  F.before(choices);
  const storage='clinical65';
@@ -57,6 +58,7 @@ export default async function(A){
   const graph=el('div','','graph65'),warn=t=>D.append(note(t));
   const mixed=unique(data.map(r=>[r.unit,r.effect,r.pop,r.visit,r.est,r.s?.id,r.bg].join('|'))).length>1;
   const pack=data.map(record);
+  if(new Set(data.map(r=>r.t.id)).size>1)warn('不同试验的比较仅属描述。请分别核对随机分配、对照、估计策略和中断处理，不做合并估计。');
   if(forest){
    if(unique(data.map(r=>r.s?.id)).length>1)warn('请先选定同一治疗场景。');
    else if(km){

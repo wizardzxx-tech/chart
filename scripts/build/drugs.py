@@ -61,6 +61,9 @@ def build(v):
     for kind,group in [('alias',aliases),('registry',registries)]:
         for val,ids in group.items():
             if len(ids)>1:conflicts.append([kind,val,sorted(ids)])
+    for code in sorted(set(co.values())):
+        keys=sorted(k for k in co if co[k]==code)
+        if len(keys)>1:conflicts.append(['shared-listing',code,keys])
     for m in bio:
         if m not in idx:missing.append(['biosimilars',m,'分子表无同 ID'])
     for c in data['companies']:
@@ -69,6 +72,8 @@ def build(v):
         if not x['targets']:missing.append(['target',key,'未关联靶点'])
     assert all(len(set(r['id'] for r in data[k]))==len(data[k]) for k in CORE)
     assert len(set(i['disease_id'] for i in data['indications']))==len(data['indications'])
+    for entry in idx.values():
+        entry['companies']=[c for c in entry['companies'] if c]
     write('index',dict(drugs=idx,tickers=co))
     write('registry',dict(tables={k:len(x) for k,x in data.items()},core=CORE,missing=missing,conflicts=conflicts,
         registry={k:next(iter(ids))for k,ids in registries.items()if len(ids)==1},
