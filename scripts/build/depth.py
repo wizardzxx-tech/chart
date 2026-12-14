@@ -47,6 +47,9 @@ def coverage(home,data,idx,extra,write):
     rows=[]
     for m,x in idx.items():
         ts=set(x['trials']);cards=assets[m]
+        if cards:
+            x['versions']=[r['id'] for r in cards]
+            x['supplement']=[r['id'] for r in cards if r['t'] not in ts]
         reg={t for t in ts if studies[t]['registry_ids']}
         new={c['t']for c in cards}
         online={t for t in ts if any(posted.get(k)for k in studies[t]['registry_ids'])}

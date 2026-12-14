@@ -216,6 +216,17 @@ try {
       return '2025 lower bound excluded, exact peer retained';
     },true);
   }
+  if(manifest.hashes['v2/models/models.js']){
+    await check('Model peers require sector-specific evidence',async()=>{
+      await load('models/?model=ophthalmology&year=2025&peer=603939.SH');
+      await page.waitForSelector('#scenario table');
+      const tickers=await page.locator('#peer option').evaluateAll(xs=>xs.map(x=>x.value));
+      assert(tickers.includes('300015.SZ')&&!tickers.includes('603939.SH'),'Generic revenue crossed sectors');
+      assert(await page.inputValue('#peer')==='300015.SZ','Unrelated peer persisted');
+      assert(await page.locator('#scenario table').count()===2,'Missing sensitivity grid');
+      return 'Outpatient evidence required'
+    },true);
+  }
   if(manifest.hashes['v2/drugs/app.js']){
     await check('Unified research aliases and disease keys',async()=>{
       await load('drugs/?view=drug&q=AK112');
@@ -235,6 +246,12 @@ try {
         return a.length===1&&a[0].members.length===2&&a[0].records.length===2
       });
       assert(dates,'Multi-arm trial date duplicated');
+      const shared=await page.evaluate(async()=>{
+        const {groupLinks}=await import('./clinical.js');
+        const groups=groupLinks([{a:1,c:3},{a:2,c:3},{a:4,c:4}],['a','c']);
+        return groups.get(3).length===2&&groups.get(4).length===1
+      });
+      assert(shared,'Shared control comparisons lost or duplicated');
       assert(unique===4,'AD and UC must not collapse');
       return 'same molecule, four distinct disease IDs';
     },true);

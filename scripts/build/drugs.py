@@ -90,7 +90,6 @@ def build(v):
     assert len(set(i['disease_id'] for i in data['indications']))==len(data['indications'])
     for entry in idx.values():
         entry['companies']=[c for c in entry['companies'] if c]
-    write('index',dict(drugs=idx,tickers=co,combinations={'cagrisema':['cagrilintide','semaglutide']}))
     assert all(k in idx['ivonescimab']['trials'] for k in ['NCT05499390','NCT05840016','NCT05899608'])
     write('registry',dict(tables={k:len(x) for k,x in data.items()},core=CORE,missing=missing,conflicts=conflicts,
         registry={k:next(iter(ids))for k,ids in registries.items()if len(ids)==1},
@@ -102,3 +101,4 @@ def build(v):
             if x.get('source_id') not in origins:raise ValueError((key,x['id']))
     from build.depth import coverage
     coverage(home,data,idx,extra,write)
+    write('index',dict(drugs=idx,tickers=co,combinations={'cagrisema':['cagrilintide','semaglutide']}))

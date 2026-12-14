@@ -127,7 +127,9 @@ async function start(){
  const id=()=>'health64.model.'+$('model').value+'.'+$('year').value+($('peer').value===templates[$('model').value][2]?'':'.'+$('peer').value);
  async function update(values){
   const tag=++version,m=$('model').value,[name,scope,primary,ids]=templates[m],peer=$('peer');
-  const match=catalog.filter(r=>r.metric===ids.split(' ')[0]&&r.basis!=='H1'&&r.ticker);
+  const topic=({ivd:'ivd-icl',icl:'ivd-icl'})[m]||m;
+  const anchor=m==='ophthalmology'?'outpatients':ids.split(' ')[0];
+  const match=catalog.filter(r=>r.topic===topic&&r.metric===anchor&&r.basis!=='H1'&&r.ticker);
   const choices=new Map(match.map(r=>[r.ticker,r.company]));
   if(m==='consolidation'){choices.clear();choices.set(primary,'固定四家')}
   const wanted=peer.dataset.model===m?peer.value:q.get('peer');
@@ -136,7 +138,7 @@ async function start(){
   const t=peer.value||primary;
   peer.disabled=choices.size<=1;
   history.replaceState(null,'','?model='+m+'&year='+$('year').value+'&peer='+encodeURIComponent(t));for(const k of ['history','raw','inputs','scenario'])$(k).replaceChildren();scenarioRows=[];record=[];historyRows=[];$('scope').textContent=scope;$('note').textContent='载入中…';
-  const rows=catalog.filter(r=>m==='consolidation'?r.title==='全国药店数'||multi.includes(r.ticker)&&r.metric==='stores_all':r.ticker===t&&ids.split(' ').includes(r.metric)&&r.basis!=='H1');
+  const rows=catalog.filter(r=>m==='consolidation'?r.title==='全国药店数'||multi.includes(r.ticker)&&r.metric==='stores_all':r.topic===topic&&r.ticker===t&&ids.split(' ').includes(r.metric)&&r.basis!=='H1');
   const ready=await Promise.all(rows.map(async r=>({...r,metric:r.title==='全国药店数'?'national':r.metric,rows:await loadSeries(r)})));
   if(tag!==version)return;sim=ready;buildHistory(m,+$('year').value);setup(values);$('note').textContent=name.split(' · ')[0]+' · '+(choices.get(t)||name)+' · 历史值仅读。情景参数单独保存，不写入目录。';$('state').textContent=''
  }
