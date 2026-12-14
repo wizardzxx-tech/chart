@@ -24804,6 +24804,36 @@
       "priority": "P1",
       "classification": "document",
       "blocker_reason": "待核原件、披露期及提取字段"
+    },
+    "fbbc2af7e4bc5cbe54736271": {
+      "title": "中检院生物制品批签发信息公示表(签发日期:2026年12月7日至2026年12月13日)",
+      "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612141539312325234.html",
+      "published": "2026-12-14",
+      "period": "2026-12-13",
+      "indicators": "血制品批签发",
+      "revision": false,
+      "dataset_id": "blood.lot-release",
+      "topic": "blood-products",
+      "first_seen": "2026-12-14T10:54:07+00:00",
+      "status": "open",
+      "priority": "P1",
+      "classification": "document",
+      "blocker_reason": "待核原件、披露期及提取字段"
+    },
+    "b51354f4700438321c237a7b": {
+      "title": "中检院生物制品批签发信息公示表(签发日期:2026年12月7日至2026年12月13日)",
+      "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612141539312325234.html",
+      "published": "2026-12-14",
+      "period": "2026-12-13",
+      "indicators": "全国疫苗批签发",
+      "revision": false,
+      "dataset_id": "vax.lot-release",
+      "topic": "vaccines",
+      "first_seen": "2026-12-14T10:54:07+00:00",
+      "status": "open",
+      "priority": "P1",
+      "classification": "document",
+      "blocker_reason": "待核原件、披露期及提取字段"
     }
   }
 }
