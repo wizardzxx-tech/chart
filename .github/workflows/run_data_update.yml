@@ -8,6 +8,12 @@ on:
       schedule:
         type: string
         required: true
+      rebuild_only:
+        type: boolean
+        default: false
+      rollback_run:
+        type: string
+        default: ''
       apply:
         type: boolean
         default: false
@@ -33,21 +39,33 @@ permissions: {}
 concurrency:
   group: chart-write-and-pages-${{ inputs.apply && 'production' || github.ref }}
   cancel-in-progress: false
+  queue: max
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
+      actions: read
       contents: write
     outputs:
-      ran: ${{ steps.check.outputs.ran }}
+      ran: ${{ steps.snapshot.outputs.ran }}
+      release: ${{ steps.snapshot.outputs.release }}
+      manifest_digest: ${{ steps.snapshot.outputs.manifest_digest }}
       incidents: ${{ steps.check.outputs.incidents }}
       snapshot: ${{ steps.snapshot.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.apply && 'refs/heads/main' || github.sha }}
-          persist-credentials: ${{ inputs.apply }}
+          fetch-depth: ${{ inputs.rollback_run != '' && '0' || '1' }}
+          persist-credentials: ${{ inputs.apply && !inputs.rebuild_only && inputs.rollback_run == '' }}
+      - name: Reject superseded submissions and protect the production branch
+        if: inputs.apply
+        run: |
+          [[ "$GITHUB_REF" == refs/heads/main ]]
+          if [[ "$GITHUB_EVENT_NAME" == push || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]] || { echo "Superseded submission"; exit 1; }
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -57,7 +75,7 @@ jobs:
       - name: Validate pipeline
         run: python -m unittest discover -s scripts/validators -p 'test_*.py'
       - name: Apply source-verified quarterly calculation repairs
-        if: inputs.apply && contains(github.event.head_commit.message, '[refresh:qa]')
+        if: inputs.apply && !inputs.rebuild_only && inputs.rollback_run == '' && contains(github.event.head_commit.message, '[refresh:qa]')
         run: |
           python scripts/audit/apply_finance_receipt.py logs/reviewed/financial-2024-derived-1d8cb4fda8dc.json --sha256 1d8cb4fda8dcba87ab5af9e270b626fb0a06e3c6dbe1ab5d0c980a8ce9ffccd4
           python scripts/audit/apply_finance_receipt.py logs/reviewed/financial-mindray-2024-fbd73879176f.json --sha256 fbd73879176f8f19d1e01bb4217394d6e864fe45d4da4e037932bd33a02a5324
@@ -78,6 +96,7 @@ jobs:
           python scripts/research/legacy_ccc_audit.py
           python scripts/build/replay_research.py
       - name: Run data checks
+        if: "!inputs.rebuild_only && inputs.rollback_run == ''"
         id: check
         env:
           SCHEDULE: ${{ inputs.schedule }}
@@ -117,7 +136,7 @@ jobs:
           python scripts/data_update.py "${args[@]}"
           python scripts/build/run_summary.py "$RUNNER_TEMP/chart-report.json"
       - name: Prepare the site artifact
-        if: steps.check.outputs.ran == 'true'
+        if: inputs.rollback_run == '' && (inputs.rebuild_only || steps.check.outputs.ran == 'true')
         run: python scripts/build/site.py "$RUNNER_TEMP/chart-site"
       - name: Commit validated updates and audit receipts
         if: inputs.apply && steps.check.outputs.ran == 'true'
@@ -146,29 +165,51 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Refresh and audit healthcare data'
           git push origin HEAD:main
-      - name: Record production snapshot
-        id: snapshot
-        if: inputs.apply && steps.check.outputs.ran == 'true'
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: steps.check.outputs.ran == 'true'
         with:
           name: data-check-report
           path: ${{ runner.temp }}/chart-report.json
           retention-days: 14
-      - name: Record Pages digests and chart anchors
-        if: inputs.apply && steps.check.outputs.ran == 'true'
-        run: python scripts/build/live_manifest.py "$RUNNER_TEMP/chart-site" "$RUNNER_TEMP/chart-manifest.json"
+      - name: Seal the exact build or restore a verified release
+        id: snapshot
+        if: inputs.apply && (steps.check.outputs.ran == 'true' || inputs.rebuild_only || inputs.rollback_run != '')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORE: ${{ inputs.rollback_run }}
+        run: |
+          revision=$(git rev-parse HEAD)
+          manifest="$RUNNER_TEMP/chart-manifest.json"
+          if [[ -n "$RESTORE" ]]; then
+            [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]
+            python scripts/build/pages_release.py restore "$RESTORE" "$RUNNER_TEMP"
+          else
+            python scripts/build/live_manifest.py "$RUNNER_TEMP/chart-site" "$manifest"
+            python scripts/build/pages_release.py seal "$RUNNER_TEMP/chart-site" "$manifest" "$RUNNER_TEMP/artifact.tar" "$revision"
+          fi
+          echo "sha=$revision" >> "$GITHUB_OUTPUT"
+          echo "release=$(jq -er .commit "$manifest")" >> "$GITHUB_OUTPUT"
+          echo "manifest_digest=$(sha256sum "$manifest" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo 'ran=true' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
-        if: inputs.apply && steps.check.outputs.ran == 'true'
+        if: steps.snapshot.outputs.ran == 'true'
         with:
           name: pages-verification-manifest
           path: ${{ runner.temp }}/chart-manifest.json
-      - uses: actions/upload-pages-artifact@v3
-        if: inputs.apply && steps.check.outputs.ran == 'true'
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: steps.snapshot.outputs.ran == 'true'
         with:
-          path: ${{ runner.temp }}/chart-site
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          if-no-files-found: error
+          retention-days: 30
   deploy:
+    env:
+      SNAPSHOT: ${{ needs.update.outputs.snapshot }}
+      RELEASE: ${{ needs.update.outputs.release }}
+      MANIFEST_DIGEST: ${{ needs.update.outputs.manifest_digest }}
     needs: update
     if: inputs.apply && needs.update.outputs.ran == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -181,32 +222,37 @@ jobs:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url || steps.pages_retry.outputs.page_url || 'https://wizardzxx-tech.github.io/chart/' }}
     steps:
-      - name: Confirm staged snapshot is the current production commit
-        id: current
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SNAPSHOT: ${{ needs.update.outputs.snapshot }}
-        run: |
-          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
-          if [[ -z "$SNAPSHOT" || "$current" != "$SNAPSHOT" ]]; then
-            echo "A newer production commit is present. This snapshot was not deployed."
-            exit 1
-          fi
-      - name: Check Pages configuration
-        uses: actions/configure-pages@v5
       - uses: actions/checkout@v4
         with:
           ref: ${{ needs.update.outputs.snapshot }}
           persist-credentials: false
+      - name: Confirm production revision and Actions publishing source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/build/pages_release.py current
       - uses: actions/download-artifact@v4
         with:
           name: pages-verification-manifest
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/staged
+      - name: Verify downloaded artifact before publication
+        run: |
+          [[ "$(git rev-parse HEAD)" == "$SNAPSHOT" ]]
+          echo "$MANIFEST_DIGEST  chart-manifest.json" | sha256sum -c -
+          python3 scripts/build/pages_release.py verify "$RUNNER_TEMP/staged/artifact.tar" chart-manifest.json "$RELEASE"
       - name: Check whether the validated snapshot is already online
         id: delivered
         run: |
           if python3 scripts/build/verify_snapshot.py chart-manifest.json https://wizardzxx-tech.github.io/chart/ 3; then
             echo 'verified=true' >> "$GITHUB_OUTPUT"
           fi
+      - name: Reject a head change during artifact verification
+        if: steps.delivered.outputs.verified != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/build/pages_release.py current
       - name: Publish verified snapshot
         id: pages
         if: steps.delivered.outputs.verified != 'true'
@@ -222,20 +268,28 @@ jobs:
           SNAPSHOT: ${{ needs.update.outputs.snapshot }}
         run: |
           sleep 40
-          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
-          [[ "$current" == "$SNAPSHOT" ]]
+          python3 scripts/build/pages_release.py current
           if python3 scripts/build/verify_snapshot.py chart-manifest.json https://wizardzxx-tech.github.io/chart/ 1; then
             echo 'verified=true' >> "$GITHUB_OUTPUT"
           fi
+      - name: Reject stale retry
+        if: steps.pages.outcome == 'failure' && steps.reconcile.outputs.verified != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/build/pages_release.py current
       - name: Retry Pages delivery
         id: pages_retry
         if: steps.pages.outcome == 'failure' && steps.reconcile.outputs.verified != 'true'
         uses: actions/deploy-pages@v4
         with:
           timeout: 360000
+      - name: Confirm published revision is still current
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/build/pages_release.py current
   verify:
     needs: [update, deploy]
-    if: ${{ !cancelled() && needs.update.result == 'success' && needs.update.outputs.ran == 'true' && inputs.apply && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && needs.deploy.result == 'success' && needs.update.result == 'success' && needs.update.outputs.ran == 'true' && inputs.apply && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -243,10 +297,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ needs.update.outputs.release }}
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: pages-verification-manifest
+      - name: Match verifier code to artifact commit
+        env:
+          RELEASE: ${{ needs.update.outputs.release }}
+          MANIFEST_DIGEST: ${{ needs.update.outputs.manifest_digest }}
+        run: |
+          echo "$MANIFEST_DIGEST  chart-manifest.json" | sha256sum -c -
+          [[ "$(git rev-parse HEAD)" == "$RELEASE" && "$(jq -er .commit chart-manifest.json)" == "$RELEASE" ]]
       - name: Install Chromium
         run: |
           npm install --prefix "$RUNNER_TEMP/chart-browser" playwright@1.56.1
@@ -259,6 +321,8 @@ jobs:
         if: always()
         with:
           name: online-verification
+          retention-days: 30
+          if-no-files-found: error
           path: online-verification.json
   notify:
     needs: update

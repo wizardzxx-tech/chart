@@ -12,6 +12,7 @@ jobs:
       schedule: daily
       apply: true
     permissions:
+      actions: read
       contents: write
       issues: write
       pages: write
