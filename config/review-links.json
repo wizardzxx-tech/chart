@@ -63,7 +63,12 @@
     "sha256": "ba3381952868d6661e2e63dddc1174932c385ec3365251c7636e4c6576b1f6de",
     "ind": "asthma",
     "note": "哮喘。总人群与嗜酸细胞亚组分列，年化率比不是风险比。排除于自免模板。",
-    "links": {}
+    "links": {},
+    "respiratory": {
+      "id": "NCT03347279/asthma/tezepelumab/210-mg-q4w-sc",
+      "source": "6ae4ab1d0da3d8a4cfe6",
+      "hash": "630c362683332d771a55035cd24d0b607b4ff0de7f34bf6802006ae6ba6ea2e6"
+    }
   },
   "NCT03443973": {
     "sha256": "7c45dc5ab2205ccc0e30971313f49df7bbb2a9e9363531aea6e39ff5ce856d67",
@@ -126,7 +131,12 @@
     "sha256": "54f4d27bd4362bd55dc1176c3c6347e9486b2979b0271a397b9ed494d1f0c6b4",
     "ind": "copd",
     "note": "慢阻肺。保留登记的差值类型，不反推率比，不进入自免模板。",
-    "links": {}
+    "links": {},
+    "respiratory": {
+      "id": "NCT03930732/copd/dupilumab/300-mg-q2w-sc",
+      "source": "ab79ecfcc8e047129b92",
+      "hash": "fa74d1a088e6364dbb1ed05989e3edf1baa01ac4fabae0c728875c358b305e86"
+    }
   },
   "NCT04184622": {
     "sha256": "64488b5ab5235a255606950d7d3dbc3d830eb55b216712aad75b00afae37998e",
@@ -159,7 +169,12 @@
     "sha256": "806ba220d3e143cb1466e2256329c64f08f668e1fd90405062f0b187325e407c",
     "ind": "copd",
     "note": "慢阻肺。与另一项同药试验按 NCT 隔离，排除于自免模板。",
-    "links": {}
+    "links": {},
+    "respiratory": {
+      "id": "NCT04456673/copd/dupilumab/300-mg-q2w-sc",
+      "source": "ab79ecfcc8e047129b92",
+      "hash": "fa74d1a088e6364dbb1ed05989e3edf1baa01ac4fabae0c728875c358b305e86"
+    }
   },
   "NCT04881760": {
     "sha256": "35e478c71968ce3a892899fe0f1818e6ca88dfc04356a82ddc6708f6b4abcadf",

@@ -273,7 +273,8 @@ try {
     const linked=page.locator('[data-review="NCT05840016"]');
     await linked.evaluate(x=>{x.parentElement.open=true;x.open=true});
     await linked.locator('tr[data-key$="/os"]').waitFor();
-    assert((await linked.innerText()).includes('2026-02-27'),'OS interim cutoff unavailable from topic');
+    const os=JSON.parse(await linked.locator('tr[data-key$="/os"] pre').textContent());
+    assert(os.截止==='2026-02-27'&&os.治疗组.includes('依沃西')&&os.治疗组.includes('替雷利珠')&&os.区间类型==='95% CI'&&os.随访月===21.4,'OS interim arm, CI or cutoff unavailable from topic');
     for(const key of ['v2/drugs/review-index.json','v2/innovative-drugs/immunology/research.json']){
       await verifyHash(key,manifest.hashes[key]);
     }
