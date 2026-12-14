@@ -63,3 +63,36 @@ class TestPagesRelease(unittest.TestCase):
                     dict(path='dynamic/pages/pages-build-deployment'),dict(head_repository=dict(full_name='fork/chart'))]:
             with self.assertRaises(ValueError):
                 rel.trusted({**run,**bad},repo)
+
+    def test_public_inventory_and_directories(self):
+        with tarfile.open(self.tar) as package:
+            directories={m.name.rstrip('/') for m in package if m.isdir()}
+            self.assertTrue({'.','./v2'} <= directories)
+        data=rel.read(self.manifest)
+        self.assertEqual(set(data['hashes']),rel.REQUIRED | {'release.json'})
+        del data['hashes']['v2/innovative-drugs/immunology/research.json']
+        self.manifest.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError,'Public file set'):
+            rel.verify(self.tar,self.manifest,self.a)
+
+    def test_scheduled_and_manual_publishers_share_the_production_lock(self):
+        import yaml
+        root=Path(__file__).resolve().parents[2]/'.github'/'workflows'
+        def load(stem):
+            return yaml.load((root/(stem+'.yml')).read_text(),Loader=yaml.BaseLoader)
+        shared=load('run_data_update')
+        self.assertEqual(shared['concurrency']['queue'],'max')
+        self.assertEqual(shared['concurrency']['cancel-in-progress'],'false')
+        self.assertIn("inputs.apply && 'production'",shared['concurrency']['group'])
+        for stem in ('daily','weekly','monthly','manual','pages'):
+            config=load(stem if stem=='pages' else stem+'_update')
+            job=next(iter(config['jobs'].values()))
+            self.assertEqual(job['uses'],'./.github/workflows/run_data_update.yml')
+            self.assertEqual(job['with']['schedule'],'all' if stem=='pages' else stem)
+            if stem in ('daily','weekly','monthly'):
+                self.assertTrue(config['on']['schedule'])
+                self.assertEqual(job['with']['apply'],'true')
+            if stem=='manual':
+                self.assertIn('!inputs.dry_run',job['with']['apply'])
+        self.assertEqual(shared['jobs']['verify']['steps'][0]['with']['ref'],
+                         '${{ needs.update.outputs.release }}')
