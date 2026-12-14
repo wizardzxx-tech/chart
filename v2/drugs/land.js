@@ -61,6 +61,6 @@ export default async function(A){
   section('疾病路径与地区治疗选项','场景 地区 有效期 方案 依据 证据',soc.map(x=>[settings[x.setting_id]?.name,x.region,x.effective,reg[x.regimen_id]?.name,x.qualification||x.basis,ref(x)]),'现有路径未覆盖此场景。');
   const evidence=K.target_disease_evidence.filter(x=>(!id||x.indication_id===id)&&(!target.value||x.target_id===target.value));
   if(evidence.length)section('靶点与疾病的独立证据','靶点 疾病 分子 状态 范围 证据',evidence.map(x=>[A.target(x.target_id),A.disease(x.indication_id),x.molecule_id?A.drug(x.molecule_id):'—',x.status,x.note,ref(x)]));
-  if(id)D.append(link('查看原专题深度研究','../innovative-drugs/'+({oncology:'beyond-pd1',glp1:'glp1',immunology:'immunology',alzheimers:'alzheimers'}[A.indicationsBy[id].topic]||'')+'/'))
+  if(id)D.append(link('查看原专题深度研究','../innovative-drugs/'+({oncology:'beyond-pd1',glp1:'glp1',immunology:'immunology',alzheimers:'alzheimers'}[A.indicationsBy[id].topic]||(['tnbc','urothelial'].includes(id)?'beyond-pd1':id==='other'?'':'glp1'))+'/'))
  })()
 }

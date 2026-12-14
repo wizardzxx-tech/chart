@@ -6,6 +6,7 @@ export function interval(p){
 }
 export async function events(A){
  const [K,feed,registry]=await Promise.all([tables('catalysts trials patent_exclusivity regulatory_events licensing_deals sources trial_results trial_arms survival_analyses trial_comparisons'),json('../whats-new/feed.json'),json('../drugs/registry.json')]);
+ const armLinks=await json('../drugs/arm-links.json');
  const src={...lookup(K.sources),...A.L.evidence},tr=lookup(K.trials),arms=lookup(K.trial_arms),cs=lookup(K.trial_comparisons),map=new Map();
  function add(r,type,status,label,mols,period=r.period,ids=r.trial_ids||[r.trial_id],key=r.id){
   const source=src[r.source_id];if(!source||!period)return;
@@ -27,7 +28,7 @@ export async function events(A){
  for(const x of [...K.trial_results,...K.survival_analyses]){
   const s=src[x.source_id],t=tr[arms[x.arm_id||cs[x.comparison_id]?.experimental_arm_id]?.trial_id];
   if(!s?.published||!t||!['conference','journal','publication','primary_journal','peer_reviewed'].includes(s.kind)||!/^\d{4}-\d\d-\d\d$/.test(s.published)||s.published>registry.asof)continue;
-  add(x,s.kind==='conference'?'医学会议':'临床读出','Completed',s.title,t.molecule_ids,s.published,[t.id],'publication/'+t.id+'/'+s.id)
+  add(x,s.kind==='conference'?'医学会议':'临床读出','Completed',s.title,[...t.molecule_ids,...armLinks.filter(a=>a.trial===t.id).map(a=>a.m)],s.published,[t.id],'publication/'+t.id+'/'+s.id)
  }
  return [...map.values()]
 }

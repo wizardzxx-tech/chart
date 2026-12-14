@@ -53,6 +53,22 @@ def build(v):
         for m in x['molecule_ids']:
             edge(m,'trials',x['id'])
             for i in x['indication_ids']:edge(m,'diseases',i)
+    # A registry intervention list can omit combinations. Preserve arm roles and choices.
+    studies={t['id']:t for t in data['trials']}
+    components=defaultdict(list)
+    for c in data['regimen_components']:components[c['regimen_id']].append(c)
+    arm_edges=[]
+    for arm in data['trial_arms']:
+        trial=studies[arm['trial_id']]
+        parts=components[arm.get('regimen_id')] or [arm]
+        for part in parts:
+            m=part.get('molecule_id')
+            if not m:continue
+            edge(m,'trials',trial['id'])
+            for i in trial['indication_ids']:edge(m,'diseases',i)
+            arm_edges.append(dict(m=m,trial=trial['id'],arm=arm['id'],role=arm['role'],regimen=arm.get('regimen_id'),component=part['id'],
+                choice=part.get('choice'),additional=m not in trial['molecule_ids'],source=arm.get('source_id') or trial['source_id']))
+    write('arm-links',arm_edges)
     for x in data['regulatory_events']:
         for m in x.get('molecule_ids',[]) or [x.get('molecule_id')]:edge(m,'diseases',x['indication_id'])
     for x in data['commercial_rights']+extra['rights']+data['licensing_deals']+extra['deals']:
@@ -74,7 +90,8 @@ def build(v):
     assert len(set(i['disease_id'] for i in data['indications']))==len(data['indications'])
     for entry in idx.values():
         entry['companies']=[c for c in entry['companies'] if c]
-    write('index',dict(drugs=idx,tickers=co))
+    write('index',dict(drugs=idx,tickers=co,combinations={'cagrisema':['cagrilintide','semaglutide']}))
+    assert all(k in idx['ivonescimab']['trials'] for k in ['NCT05499390','NCT05840016','NCT05899608'])
     write('registry',dict(tables={k:len(x) for k,x in data.items()},core=CORE,missing=missing,conflicts=conflicts,
         registry={k:next(iter(ids))for k,ids in registries.items()if len(ids)==1},
         multi=sum(len(x['registry_ids'])>1 for x in data['trials']),asof=read(home/'summary.json')['as_of']))

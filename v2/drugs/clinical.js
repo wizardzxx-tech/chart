@@ -13,7 +13,7 @@ export async function clinical(A){
  for(const x of [...K.trial_results,...K.survival_analyses]){
   const hr=!!x.comparison_id&&!!x.endpoint,c=hr?comparisons[x.comparison_id]:comps.get(x.arm_id),a=arms[hr?c.experimental_arm_id:x.arm_id],t=trials[a.trial_id],s=settings[c?.setting_id],im=imm.get(x.id),ad=K.alzheimer_comparisons.find(r=>r.arm_ids.includes(a.id)&&x.id.startsWith(r.id+'/'));
   const possible=K.trial_arms.filter(b=>b.trial_id===t.id&&b.role==='placebo');
-  const ctrl=arms[c?.control_arm_id||x.comparator_arm_id||K.trial_results.find(r=>im&&r.id===im.control_result_id)?.arm_id]||(possible.length===1?possible[0]:null);
+  const ctrl=arms[c?.control_arm_id||x.comparator_arm_id||(im&&K.trial_results.find(r=>r.id===im.control_result_id)?.arm_id)]||(possible.length===1?possible[0]:null);
   const h2h=im&&K.head_to_head_comparisons.find(r=>r.comparison_id===im.id);
   const design=c?(!c.control_arm_id?'单臂':(c.randomized?'随机 · ':'')+(c.control_class||'对照')):h2h?'头对头 · '+h2h.test:ctrl?.role==='placebo'?'安慰剂对照':t.design||'对照待核';
   const pop=x.group||x.population,metric=x.metric||x.endpoint,visit=x.week!=null?x.week+' 周':ad?.visit||x.window||'未列访视';
@@ -79,7 +79,8 @@ export default async function(A){
     if(points.length!==data.length)warn('缺少完整区间的结果仅列于底表。');
     if(points.length){
      traces=[{type:'scatter',mode:'markers',x:points.map(r=>r.value),y:points.map((r,j)=>[j+1,r.t.oncology_name||r.t.id,r.pop,r.x.analysis_stage].join(' · ')),error_x:{type:'data',symmetric:false,array:points.map(r=>r.x.ci_high-r.value),arrayminus:points.map(r=>r.value-r.x.ci_low)},text:points.map(r=>r.id)}];
-     layout.xaxis={title:'HR · 原报告区间',type:'log',automargin:true};layout.yaxis={automargin:true,type:'category'};layout.shapes=[{type:'line',xref:'x',x0:1,x1:1,yref:'paper',y0:0,y1:1,line:{dash:'dot',color:'#72818c'}}]
+     traces[0].mode='markers+text';traces[0].text=points.map(r=>r.value+' ['+r.x.ci_low+', '+r.x.ci_high+']');traces[0].textposition='top center';traces[0].customdata=points.map(r=>r.label+' vs '+r.control);traces[0].hovertemplate='%{customdata}<br>%{text}<extra></extra>';
+     layout.yaxis={};layout.xaxis={title:'HR · 原报告区间',type:'log',automargin:true};layout.yaxis={automargin:true,type:'category',range:[-.6,points.length-.35]};layout.shapes=[{type:'line',xref:'x',x0:1,x1:1,yref:'paper',y0:0,y1:1,line:{dash:'dot',color:'#72818c'}}]
     }
    }
   }else if(!mat&&v!=='table'){
@@ -102,6 +103,8 @@ export default async function(A){
   D.append(tools);
   if(traces.length){
    D.append(graph);layout.height=Math.max(430,Math.min(1400,45*data.length));layout.hovermode='closest';
+   layout.margin.b=120;
+   layout.annotations=[{xref:'paper',yref:'paper',x:0,y:1.04,showarrow:false,xanchor:'left',font:{size:10,color:'#415968'},text:'跨试验仅描述 · 逐项来源与分析口径见底表'}];
    await plot(graph,traces,layout);
    for(const format of ['png','svg'])tools.append(btn(format.toUpperCase(),()=>Plotly.downloadImage(graph,{format,filename:'clinical-'+metric.value,width:1420,height:Math.max(780,layout.height),scale:format==='png'?2:1})))
   }else if(!mat&&v!=='table')warn('当前无满足绘图要求的坐标，保留原始数据。');
