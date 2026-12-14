@@ -17,6 +17,17 @@ export function reconcile(rows){
 }
 async function init(){
  const data=reconcile(await json('../medical-devices/purchases.json')),q=new URLSearchParams(location.search);
+ const months=[],regions='北京 天津 河北 山西 内蒙古 辽宁 吉林 黑龙江 上海 江苏 浙江 安徽 福建 江西 山东 河南 湖北 湖南 广东 广西 海南 重庆 四川 贵州 云南 西藏 陕西 甘肃 青海 宁夏 新疆'.split(' ');
+ const until=data.map(x=>x.date.slice(0,7)).sort().at(-1);
+ for(let i=0;i<1200;i++){
+  const period=(2022+Math.floor(i/12))+'-'+String(i%12+1).padStart(2,'0');if(period>until)break;
+  for(const region of regions){
+   const rows=data.filter(r=>r.region===region&&r.date.startsWith(period)),ok=rows.filter(x=>x.decision==='计入');
+   months.push({省份:region,月份:period,采集:rows.length?'有样本':'未采到',公告:new Set(rows.map(x=>x.url)).size,阶段记录:rows.length,计入标包:ok.length,台套:ok.length?ok.reduce((n,x)=>n+x.qty,0):null})
+  }
+ }
+ $('months').append(table(Object.keys(months[0]),months.filter(x=>x.公告).map(x=>Object.values(x))));
+ $('coverage').onclick=()=>exportCsv('province-month.csv',months);
  const controls={device:'category',region:'region',stage:'stage'};
  for(const [id,k] of Object.entries(controls)){
   $(id).add(new Option('全部',''));for(const s of new Set(data.map(r=>r[k])))$(id).add(new Option(s,s))
@@ -39,7 +50,7 @@ async function init(){
  $('csv').onclick=()=>exportCsv('imaging-sample.csv',selected)
  }
  render();
- const entries=(await json('../catalog/series/medical-devices-index.json')).filter(r=>['device_foreign','device_domestic','imaging','support','emerging','ct_sales','mr_sales','ct_sale_units','mr_sale_units','service','us_clearances'].includes(r.metric));
+ const entries=(await json('../catalog/series/medical-devices-index.json')).filter(r=>['device_foreign','device_domestic','imaging','support','emerging','ct_sales','mr_sales','ct_sale_units','mr_sale_units','service','device_sales','service_cost','us_clearances'].includes(r.metric));
  const rows=await Promise.all(entries.map(async r=>{const a=await loadSeries(r),v=a.at(-1);return [r.company,link(r.title,r.target),r.unit,...['2024FY','2025FY'].map(p=>fmt(a.find(x=>x.p===p)?.v)),fmt(v.change),link('原表',v.source)]}));
  $('overseas').append(table(['公司','指标','单位','2024','2025','同比 %','依据'],rows),link('对比境外收入同比 →','../explorer/?mode=change&ids='+entries.filter(r=>r.metric==='device_foreign').map(x=>x.id).join(',')))
 }
