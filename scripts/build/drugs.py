@@ -100,3 +100,5 @@ def build(v):
     for key in ('trial_results','survival_analyses','alzheimer_comparisons','product_sales','regulatory_events'):
         for x in data[key]:
             if x.get('source_id') not in origins:raise ValueError((key,x['id']))
+    from build.depth import coverage
+    coverage(home,data,idx,extra,write)

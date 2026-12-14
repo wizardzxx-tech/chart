@@ -5,13 +5,18 @@ import {plot,theme,colors} from '../assets/chart.js';
 export async function clinical(A){
  const K=await tables('trials trial_results trial_arms trial_comparisons treatment_settings regimens regimen_components immunology_comparisons alzheimer_comparisons survival_analyses head_to_head_comparisons');
  const arms=lookup(K.trial_arms),trials=lookup(K.trials),settings=lookup(K.treatment_settings),reg=lookup(K.regimens),comparisons=lookup(K.trial_comparisons);
- const imm=new Map(K.immunology_comparisons.flatMap(c=>[c.active_result_id,c.control_result_id].map(id=>[id,c])));
- const comps=new Map(K.trial_comparisons.flatMap(c=>[c.experimental_arm_id,c.control_arm_id].filter(Boolean).map(id=>[id,c])));
+ const imm=groupLinks(K.immunology_comparisons,['active_result_id','control_result_id']);
+ const comps=groupLinks(K.trial_comparisons,['experimental_arm_id','control_arm_id']);
  const ids=a=>unique([a.molecule_id,...K.regimen_components.filter(r=>r.regimen_id===a.regimen_id).map(r=>r.molecule_id)]);
  const name=a=>a?(reg[a.regimen_id]?.name||a.label||[A.moleculesBy[a.molecule_id]?.name,a.dose].filter(Boolean).join(' ')||a.role):'无对照';
  const rows=[];
  for(const x of [...K.trial_results,...K.survival_analyses]){
-  const hr=!!x.comparison_id&&!!x.endpoint,c=hr?comparisons[x.comparison_id]:comps.get(x.arm_id),a=arms[hr?c.experimental_arm_id:x.arm_id],t=trials[a.trial_id],s=settings[c?.setting_id],im=imm.get(x.id),ad=K.alzheimer_comparisons.find(r=>r.arm_ids.includes(a.id)&&x.id.startsWith(r.id+'/'));
+  const hr=!!x.comparison_id&&!!x.endpoint;
+  const a=arms[hr?comparisons[x.comparison_id].experimental_arm_id:x.arm_id],t=trials[a.trial_id];
+  const matches=hr?[comparisons[x.comparison_id]]:(comps.get(x.arm_id)||[]).filter(c=>!x.comparator_arm_id||[c.control_arm_id,c.experimental_arm_id].includes(x.comparator_arm_id));
+  const adLinks=K.alzheimer_comparisons.filter(r=>r.arm_ids.includes(a.id)&&x.id.startsWith(r.id+'/'));
+  for(const c of matches.length?matches:[null])for(const im of imm.get(x.id)||[null])for(const ad of adLinks.length?adLinks:[null]){
+  const s=settings[c?.setting_id];
   const possible=K.trial_arms.filter(b=>b.trial_id===t.id&&b.role==='placebo');
   const ctrl=arms[c?.control_arm_id||x.comparator_arm_id||(im&&K.trial_results.find(r=>r.id===im.control_result_id)?.arm_id)]||(possible.length===1?possible[0]:null);
   const h2h=im&&K.head_to_head_comparisons.find(r=>r.comparison_id===im.id);
@@ -21,7 +26,9 @@ export async function clinical(A){
   const drugs=ids(a),value=hr?x.hr:x.value;
   const effect=hr?'HR':metric.includes('adjusted')?'安慰剂调整差值':metric.endsWith('_hr')?'HR':metric==='weight'?'较基线相对变化':x.unit||'原始值';
   const o={id:x.id,x,t,a,c,ad,im,h2h,ctrl,hr,s,drugs,ind,metric,visit,pop,value,effect,design,label:name(a),control:ctrl?name(ctrl):c&&!c.control_arm_id?'单臂':'未匹配',unit:hr?'HR':x.unit,est:x.estimand||'未列出',bg:im?.background||s?.prior_therapy||'',target:unique(drugs.flatMap(m=>A.drugs[m]?.targets||[]))};
+  o.comparison=[c?.id,im?.id,ad?.id].filter(Boolean).join("|");
   rows.push(o)
+  }
  }
  const src=lookup(await records('sources',unique(rows.map(r=>r.x.source_id))));
  for(const r of rows)r.source=src[r.x.source_id];
@@ -29,7 +36,7 @@ export async function clinical(A){
 }
 export function record(r){
  const {x,t,a,s,ad,im,source}=r;
- return {结果ID:r.id,试验:t.id,登记:t.registry_ids.join('|'),分子:r.drugs.join('|'),疾病:r.ind.join('|'),靶点:r.target.join('|'),场景:s?.name,试验组:a.id,方案:r.label,角色:a.role,对照:r.control,设计:r.design,剂量:a.dose,人群:r.pop,分析集:x.analysis||x.population,背景:r.bg,终点:r.metric,效应:r.effect,值:r.value,单位:r.unit,访视:r.visit,估计策略:r.est,样本量:x.analysis_n??x.denominator,组样本:a.n,随访月:x.followup_months,截止:x.cutoff,CI下限:x.ci_low,CI上限:x.ci_high,亚组:x.subgroup_id,阶段:x.analysis_stage,结果状态:x.result_status||ad?.status,正式检验:x.formal_test,P:x.p_value,版本:x.version||x.id,来源类别:x.origin,停药处理:x.discontinuation||'见原文或未列明',缺失值处理:x.imputation||'见原文或未列明',评估:x.assessment,终点窗口:x.window,原始来源:source?.url,页表:x.locator||im?.locator||source?.locator,来源ID:x.source_id,原始字段:JSON.stringify(x)}
+ return {结果ID:r.id,比较ID:r.comparison,试验:t.id,登记:t.registry_ids.join('|'),分子:r.drugs.join('|'),疾病:r.ind.join('|'),靶点:r.target.join('|'),场景:s?.name,试验组:a.id,方案:r.label,角色:a.role,对照:r.control,设计:r.design,剂量:a.dose,人群:r.pop,分析集:x.analysis||x.population,背景:r.bg,终点:r.metric,效应:r.effect,值:r.value,单位:r.unit,访视:r.visit,估计策略:r.est,样本量:x.analysis_n??x.denominator,组样本:a.n,随访月:x.followup_months,截止:x.cutoff,CI下限:x.ci_low,CI上限:x.ci_high,亚组:x.subgroup_id,阶段:x.analysis_stage,结果状态:x.result_status||ad?.status,正式检验:x.formal_test,P:x.p_value,版本:x.version||x.id,来源类别:x.origin,停药处理:x.discontinuation||'见原文或未列明',缺失值处理:x.imputation||'见原文或未列明',评估:x.assessment,终点窗口:x.window,原始来源:source?.url,页表:x.locator||im?.locator||source?.locator,来源ID:x.source_id,原始字段:JSON.stringify(x)}
 }
 const title={scatter:'疗效散点',forest:'Forest · HR 与区间',km:'KM 曲线',dose:'剂量反应',time:'疗效时间',matrix:'疗效与安全性矩阵',subgroup:'亚组 · HR',table:'数据表'};
 export default async function(A){
@@ -111,4 +118,13 @@ export default async function(A){
   if(seq!==token)return;
   D.append(el('p',foot),table(['试验 / 组','终点','结果 / 单位','人群 · 访视','设计 / 对照','分析策略','来源及版本'],data.map(r=>[box(el('b',label(r)),...r.drugs.map(A.drug)),r.metric,[r.value,r.unit,r.hr&&r.x.ci_low!=null?'['+r.x.ci_low+', '+r.x.ci_high+']':''].join(' '),[r.pop,r.visit,r.bg].join(' · '),[r.design,r.control].join(' / '),[r.est,r.x.analysis_stage,r.x.result_status,r.x.origin].filter(Boolean).join(' · '),box(link('原文',r.source.url),raw({结果:r.x,组:r.a,设计:r.c,分析:r.ad,人群:r.im,检验:r.h2h,来源:r.source}))])))
  })()
+}
+
+export function groupLinks(rows,keys){
+ const groups=new Map();
+ for(const row of rows)for(const id of new Set(keys.map(k=>row[k]).filter(Boolean))){
+  if(!groups.has(id))groups.set(id,[]);
+  groups.get(id).push(row)
+ }
+ return groups
 }
