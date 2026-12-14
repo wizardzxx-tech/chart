@@ -228,6 +228,13 @@ try {
         const {init}=await import('./core.js');const a=await init();
         return new Set(['ad','alzheimers','uc','urothelial'].map(k=>a.indicationsBy[k].disease_id)).size
       });
+      const dates=await page.evaluate(async()=>{
+        const {calendarRows}=await import('./events.js');
+        const r={trial_id:'study',date_basis:'registry estimate',period:'2028-01'};
+        const a=calendarRows([{...r,id:'a',molecule_id:'A'},{...r,id:'b',molecule_id:'B'}],[],[],'2026-12-14');
+        return a.length===1&&a[0].members.length===2&&a[0].records.length===2
+      });
+      assert(dates,'Multi-arm trial date duplicated');
       assert(unique===4,'AD and UC must not collapse');
       return 'same molecule, four distinct disease IDs';
     },true);

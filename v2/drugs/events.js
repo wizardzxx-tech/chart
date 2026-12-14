@@ -4,6 +4,28 @@ export function interval(p){
  if(/^\d{4}-\d{2}$/.test(p))return [p+'-01',new Date(Date.UTC(+p.slice(0,4),+p.slice(5),0)).toISOString().slice(0,10)];
  return [p,p]
 }
+// One estimated completion per canonical study and date, even for multi-arm trials.
+export function calendarRows(rows,trials,links,asof){
+ const byStudy=new Map(),out=[],arms=new Map();
+ for(const a of links){if(!arms.has(a.trial))arms.set(a.trial,[]);arms.get(a.trial).push(a.m)}
+ for(const r of rows){
+  if(!r.date_basis.startsWith('registry')){out.push({...r,members:[r.molecule_id]});continue}
+  const key=r.trial_id+'/primary/'+r.period;
+  if(!byStudy.has(key))byStudy.set(key,{...r,id:key,members:[],records:[]});
+  const x=byStudy.get(key);x.members.push(r.molecule_id);x.records.push(r.id)
+ }
+ const end=new Date(asof+'T00:00:00Z');end.setUTCFullYear(end.getUTCFullYear()+2);
+ const until=end.toISOString().slice(0,10);
+ for(const t of trials){
+  const p=t.primary_completion,ids=arms.get(t.id)||[];
+  if(!ids.length||!p||t.completion_basis!=='ESTIMATED'||!t.phases.includes('PHASE3')||!['RECRUITING','ACTIVE_NOT_RECRUITING','NOT_YET_RECRUITING','ENROLLING_BY_INVITATION'].includes(t.status))continue;
+  const k=t.id+'/primary/'+p;
+  if(!byStudy.has(k)&&p>=asof&&p<=until&&!t.molecule_ids.length)byStudy.set(k,{id:k,trial_id:t.id,period:p,date_basis:'registry estimated primary completion · regimen link',records:[],members:[],source_id:t.source_id});
+  if(byStudy.has(k))byStudy.get(k).members.push(...ids)
+ }
+ for(const r of byStudy.values()){r.members=unique(r.members);out.push(r)}
+ return out
+}
 export async function events(A){
  const [K,feed,registry]=await Promise.all([tables('catalysts trials patent_exclusivity regulatory_events licensing_deals sources trial_results trial_arms survival_analyses trial_comparisons'),json('../whats-new/feed.json'),json('../drugs/registry.json')]);
  const armLinks=await json('../drugs/arm-links.json');
@@ -12,15 +34,15 @@ export async function events(A){
   const source=src[r.source_id];if(!source||!period)return;
   let [start,end]=interval(String(period));
   if(r.date_basis?.includes('1H27'))start='2027-01-01';
-  if(r.date_relation==='no_later_than')start=r.published;
+  if(r.date_relation==='no_later_than')start=r.published||start;
   const drugs=unique(mols).filter(x=>A.drugs[x]),ts=unique(ids).map(x=>tr[x]).filter(Boolean);
   const old=map.get(key);if(old){old.drugs=unique([...old.drugs,...drugs]);return}
   map.set(key,{key,r,type,status,label,drugs,start,end,source,ts,ind:unique([r.indication_id,...ts.flatMap(t=>t.indication_ids)]),pub:feed.find(x=>x.topic==='innovative-drugs'&&x.id.endsWith('/'+key))})
  }
  for(const s of K.sources.filter(x=>x.kind==='official_coverage'&&x.id==='bcb56685b9ee3f76c0a3'))add({id:'cms/ncd2003',source_id:s.id,indication_id:'alzheimers'},'支付','Completed','CMS NCD 200.3 · 抗淀粉样蛋白单抗有条件覆盖，非单品准入',[],s.published);
- for(const r of K.catalysts){
+ for(const r of calendarRows(K.catalysts,K.trials,armLinks,registry.asof)){
   const registry=r.date_basis.startsWith('registry'),action=r.event_type==='fda_target_action';
-  add(r,registry?'登记主要完成':action?'监管':'临床读出',registry?'Estimated':r.prior_target_date?'Delayed':action?'Confirmed':'Company-guided',r.label||'预计主要完成 · 非读出',[r.molecule_id])
+  add(r,registry?'登记主要完成':action?'监管':'临床读出',registry?'Estimated':r.prior_target_date?'Delayed':action?'Confirmed':'Company-guided',r.label||'预计主要完成 · 非读出',r.members)
  }
  for(const r of K.regulatory_events)if(r.period<=registry.asof)add(r,'监管','Completed',[r.region,r.brand||r.product_id,r.action_kind,r.scope].filter(Boolean).join(' · '),[...(r.molecule_ids||[]),r.molecule_id,A.productsBy[r.product_id]?.molecule_id]);
  for(const r of [...K.licensing_deals,...A.L.deals])if(r.period<=registry.asof)add(r,'商业化','Completed',r.program_label||r.title||r.id,r.asset_ids||[r.molecule_id]);
@@ -45,8 +67,8 @@ export default async function(A){
  const render=bind(()=>{
   month.parentNode.hidden=view.value!=='月历';
   const [low,high]=interval(month.value||'2027-02');
-  const rows=list.filter(x=>(!q.get('id')||x.key===q.get('id'))&&(!type.value||x.type===type.value)&&(!status.value||x.status===status.value)&&(!i.value||x.ind.includes(i.value))&&(!m.value||x.drugs.includes(m.value))&&(!target.value||x.drugs.some(k=>A.drugs[k].targets.includes(target.value)))&&(!company.value||x.drugs.some(k=>A.drugs[k].companies.some(c=>c===company.value||A.tickers[c]&&A.tickers[c]===A.tickers[company.value]))||[x.r.licensee_id,x.r.licensor_id].includes(company.value))&&(!only.checked||x.drugs.some(k=>stored().includes(k)))&&(!from.value||x.end>=from.value)&&(!to.value||x.start<=to.value)&&(view.value!=='月历'||x.start<=high&&x.end>=low)).sort((a,b)=>a.end.localeCompare(b.end));
-  D.replaceChildren(note('登记主要完成日期不等于结果公布。Confirmed 指有披露的目标日期，不保证批准。宽区间采用交集筛选，不填造具体日期。专利年份不推断竞品上市。'));
+  const rows=list.filter(x=>(!q.get('id')||x.key===q.get('id')||x.r.records?.includes(q.get('id')))&&(!type.value||x.type===type.value)&&(!status.value||x.status===status.value)&&(!i.value||x.ind.includes(i.value))&&(!m.value||x.drugs.includes(m.value))&&(!target.value||x.drugs.some(k=>A.drugs[k].targets.includes(target.value)))&&(!company.value||x.drugs.some(k=>A.drugs[k].companies.some(c=>c===company.value||A.tickers[c]&&A.tickers[c]===A.tickers[company.value]))||[x.r.licensee_id,x.r.licensor_id].includes(company.value))&&(!only.checked||x.drugs.some(k=>stored().includes(k)))&&(!from.value||x.end>=from.value)&&(!to.value||x.start<=to.value)&&(view.value!=='月历'||x.start<=high&&x.end>=low)).sort((a,b)=>a.end.localeCompare(b.end));
+  D.replaceChildren(note('同一登记试验的同一预计主要完成日只计一次，列出关联组分与对照药。登记主要完成日期不等于结果公布。Confirmed 指有披露的目标日期，不保证批准。宽区间采用交集筛选，不填造具体日期。专利年份不推断竞品上市。'));
   if(from.value&&to.value&&from.value>to.value){msg('结束日早于起始日');return}
   msg(rows.length+' 条事件 · 预计日期经过后不会自动转为已完成');
   if(!rows.length){D.append(el('p','该条件没有已核实的记录。支付年度统计不视作支付政策生效日。'));return}

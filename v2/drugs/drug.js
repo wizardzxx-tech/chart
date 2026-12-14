@@ -1,5 +1,5 @@
 import {$,el,link,btn,box,details,raw,go,q,F,D,field,bind,norm,h,note,msg,unique,table,section,records,tables,sources,json,download} from './core.js';
-import {star} from './events.js';
+import {star,calendarRows} from './events.js';
 const priority=['ivonescimab','cadonilimab','semaglutide','tirzepatide','dupilumab','lecanemab','donanemab'];
 export default async function(A){
  const m=q.get('m'),molecule=A.moleculesBy[m],idx=A.drugs[m],search=field('q','分子、品牌、研发代号、公司或靶点',null);
@@ -29,7 +29,8 @@ export default async function(A){
  const [trials,T,edges]=await Promise.all([records('trials',idx.trials),tables('commercial_rights licensing_deals regulatory_events patent_exclusivity utilization_pricing catalysts adc_properties trial_comparisons treatment_settings clinical_china_evidence'),json('arm-links.json')]);
  const armLinks=edges.filter(x=>x.m===m);
  const mine=x=>x.molecule_id===m||x.asset_ids?.includes(m)||x.molecule_ids?.includes(m)||idx.brands.includes(x.product_id);
- const rights=T.commercial_rights.concat(A.L.rights).filter(mine),deals=T.licensing_deals.concat(A.L.deals).filter(mine),reg=T.regulatory_events.filter(mine),pat=T.patent_exclusivity.filter(mine),cms=T.utilization_pricing.filter(mine),cat=T.catalysts.filter(mine),china=T.clinical_china_evidence.filter(mine),adc=T.adc_properties.filter(mine);
+ const registry=await json('registry.json');
+ const rights=T.commercial_rights.concat(A.L.rights).filter(mine),deals=T.licensing_deals.concat(A.L.deals).filter(mine),reg=T.regulatory_events.filter(mine),pat=T.patent_exclusivity.filter(mine),cms=T.utilization_pricing.filter(mine),cat=calendarRows(T.catalysts,trials,edges,registry.asof).filter(x=>x.members.includes(m)),china=T.clinical_china_evidence.filter(mine),adc=T.adc_properties.filter(mine);
  const all={molecule,idx,armLinks,rights,deals,reg,pat,cms,cat,china,adc,trials};
  const rows=Object.values(all).flat().concat(armLinks.map(x=>({source_id:x.source}))),ref=await sources(rows,A.L);
  F.append(btn('证据 JSON',async()=>download(m+'-evidence.json',JSON.stringify({...all,sources:[...await records('sources',unique(rows.map(x=>x.source_id))),...Object.values(A.L.evidence)]},null,2),'application/json')));
@@ -69,7 +70,7 @@ export default async function(A){
  if(china.length)section('中国开发证据','状态 定位 来源',china.map(x=>[x.status,x.locator,ref(x)]));
  section('专利及独占期','地区 类型 年份 限定 证据',pat.map(x=>[x.region,x.type,x.expiry_year,x.note,ref(x)]));
  section('支付与利用','品牌 期间 范围 详情 证据',cms.map(x=>[x.brand,x.period,x.scope,raw(x),ref(x)]));
- section('登记预计主要完成 · 非读出日期','试验 预计期间 证据',cat.map(x=>[x.trial_id,x.period,ref(x)]));
+ section('催化剂与登记预计日期','试验 时间或区间 事件口径 证据',cat.map(x=>[go(x.trial_id,'events',{id:x.id}),x.date_basis.includes('1H27')?'2027 H1':(x.date_relation==='no_later_than'?'不晚于 ':'')+x.period,x.label||'登记预计主要完成 · 非读出',ref(x)]));
  for(const [key,label] of [['targets','同靶点关联'],['diseases','同适应症登记关联']]){
   const ids=list.filter(k=>k!==m&&A.drugs[k][key].some(t=>idx[key].includes(t)));
   D.append(details(label+' · '+ids.length,box(...ids.map(A.drug))))
