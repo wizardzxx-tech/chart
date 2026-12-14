@@ -5,7 +5,7 @@ async function start(){
  for(const [k,label]of Object.entries(pages)){const a=go(label,k);if(k===v)a.className='on';$('tabs').append(a)}
  $('title').textContent=document.title=pages[v];
  const A=await init();
- if(['clinical','trade'].includes(v))await new Promise((resolve,reject)=>{
+ if(['clinical','trade','packs'].includes(v))await new Promise((resolve,reject)=>{
   const script=el('script');script.src='../dashboard/vendor/plotly-basic-2.35.2.min.js';script.onload=resolve;script.onerror=reject;document.head.append(script)
  });
  if(v!=='registry')return (await import('./'+v+'.js')).default(A);

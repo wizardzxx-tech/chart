@@ -21,7 +21,7 @@ export function split(label,a,b,c,d,x,y,unit,kind){
 const factor=(a,b)=>a.map((v,i)=>v*b[i]),add=(a,b)=>a.map((v,i)=>v+b[i]),scale=(a,x)=>a.map(v=>v*x);
 function buildHistory(m,y){
  historyRows=[];record=[];snapshot={};const million=1e6;
- function pair(id,lag=0,ticker=templates[m][2]){
+ function pair(id,lag=0,ticker=$('peer').value||templates[m][2]){
   const find=year=>r=>r.rows.find(p=>periodKey(p.p).startsWith(year+'-12')&&Number.isFinite(p.v)&&!/[≥>]|下限|超|约|近|估算/.test(p.qualifier||''));
   const entries=sim.filter(r=>r.ticker===ticker&&r.metric===id);
   const r=entries.find(x=>find(y-lag)(x)&&find(y-lag-1)(x));if(!r)return null;
@@ -89,13 +89,13 @@ function draw(){
  const stop=()=>host.append(el('p','参数无效或覆盖率超出 0–100%，请调整假设。'));
  if(Object.values(a).some(x=>!Number.isFinite(x)||Math.abs(x)>1000)||Object.entries(a).some(([k,x])=>k!=='情景利润率'&&x< -100||/(占比|比例|爬坡|初始|新开)/.test(k)&&(x<0||x>100))||a.模拟年数!=null&&(!Number.isInteger(a.模拟年数)||a.模拟年数<1||a.模拟年数>30))return stop();
  const arr=Object.values(a).map(x=>x/100),[x,y,z,w,u]=arr,adjust=arr.slice(-4,-1).reduce((p,r)=>p*(1+r),1);
- const g=(dx=0)=>{
+ const g=(dx=0,dy=0)=>{
   const first=1+x+dx;
-  if(m==='ivd')return w*first*(1+y)+(1-w)*(1+z);
-  if(m==='medical-devices')return (u*first*(1+y)+(1-u)*(1+z))*(1+w);
-  if(m==='pharmacy')return first*(1+y*z-w+u);
-  if(m==='consolidation')return (1+y+dx+z)*(1+w);
-  return first*arr.slice(1,-4).reduce((p,r)=>p*(1+r),1)
+  if(m==='ivd')return w*first*(1+y+dy)+(1-w)*(1+z);
+  if(m==='medical-devices')return (u*first*(1+y+dy)+(1-u)*(1+z))*(1+w);
+  if(m==='pharmacy')return first*(1+(y+dy)*z-w+u);
+  if(m==='consolidation')return (1+y+dx+z)*(1+w+dy);
+  return first*(1+y+dy)*arr.slice(2,-4).reduce((p,r)=>p*(1+r),1)
  };
  const cons=m==='consolidation',n=a.模拟年数||1;
  if(cons&&x<=-1||g()<0)return stop();
@@ -106,21 +106,41 @@ function draw(){
   scenarioRows.push({模拟年:i,收入指数:v,利润折合基期收入点数:v*arr.at(-1),门店覆盖百分比:share,敏感参数减1pp:(cons?y:x)>=-.99&&g(-.01)>=0?100*(g(-.01)*adjust)**i:null,敏感参数加1pp:100*(g(.01)*adjust)**i})
  }
  host.append(el('p','情景假设 · 敏感性仅改变'+(cons?'自建净增率':'首项参数')+' ±1 个百分点，其他保持不变。'),table(['模拟年','收入指数','利润点数','覆盖 %','−1pp 收入','+1pp 收入'],scenarioRows.map(x=>Object.values(x).map(fmt))))
+ const keys=Object.keys(a),xk=keys[cons?1:0],yk=keys[cons?3:1],steps=[-1,0,1];
+ const grid=steps.map(d=>{
+  const values=steps.map(e=>{
+   const amount=g(d/100,e/100);
+   const invalid=amount<0||a[xk]+d< -100||a[yk]+e< -100||m==='pharmacy'&&(a[yk]+e<0||a[yk]+e>100)||cons&&a.初始门店覆盖*((1+y+d/100+z)/(1+x))**n>100;
+   const v=invalid?null:100*(amount*adjust)**n;
+   scenarioRows.push({模拟年:n,敏感性横轴:yk,敏感性纵轴:xk,行变化pp:d,列变化pp:e,敏感性收入指数:v});
+   return fmt(v)
+  });
+  return [fmt(a[xk]+d)+'%',...values]
+ });
+ host.append(el('h3','双变量敏感性 · 第 '+n+' 年收入指数'),el('p','行按'+xk+'，列按'+yk+'，各变动一个百分点。中心为当前假设，越界留空。'),table([xk+' / '+yk,...steps.map(d=>fmt(a[yk]+d)+'%')],grid))
 }
 async function start(){
  catalog=(await json('../catalog/data.json')).filter(x=>x.kind==='series');
- for(const [k,[name]] of Object.entries(templates))$('model').add(new Option(name,k));
+ for(const [k,[name]] of Object.entries(templates))$('model').add(new Option(name.split(' · ')[0],k));
  $('model').value=Object.hasOwn(templates,q.get('model'))?q.get('model'):'ivd';
  const y=new Date().getFullYear();for(let i=y;i>=2010;i--)$('year').add(new Option(i,i));$('year').value=+q.get('year')>=2010&&+q.get('year')<=y?q.get('year'):String(y-1);
- const id=()=>'health64.model.'+$('model').value+'.'+$('year').value;
+ const id=()=>'health64.model.'+$('model').value+'.'+$('year').value+($('peer').value===templates[$('model').value][2]?'':'.'+$('peer').value);
  async function update(values){
-  const tag=++version,m=$('model').value,[name,scope,t,ids]=templates[m];
-  history.replaceState(null,'','?model='+m+'&year='+$('year').value);for(const k of ['history','raw','inputs','scenario'])$(k).replaceChildren();scenarioRows=[];record=[];historyRows=[];$('scope').textContent=scope;$('note').textContent='载入中…';
+  const tag=++version,m=$('model').value,[name,scope,primary,ids]=templates[m],peer=$('peer');
+  const match=catalog.filter(r=>r.metric===ids.split(' ')[0]&&r.basis!=='H1'&&r.ticker);
+  const choices=new Map(match.map(r=>[r.ticker,r.company]));
+  if(m==='consolidation'){choices.clear();choices.set(primary,'固定四家')}
+  const wanted=peer.dataset.model===m?peer.value:q.get('peer');
+  peer.replaceChildren(...[...choices].map(([t,c])=>new Option(c,t)));
+  peer.dataset.model=m;peer.value=choices.has(wanted)?wanted:primary;
+  const t=peer.value||primary;
+  peer.disabled=choices.size<=1;
+  history.replaceState(null,'','?model='+m+'&year='+$('year').value+'&peer='+encodeURIComponent(t));for(const k of ['history','raw','inputs','scenario'])$(k).replaceChildren();scenarioRows=[];record=[];historyRows=[];$('scope').textContent=scope;$('note').textContent='载入中…';
   const rows=catalog.filter(r=>m==='consolidation'?r.title==='全国药店数'||multi.includes(r.ticker)&&r.metric==='stores_all':r.ticker===t&&ids.split(' ').includes(r.metric)&&r.basis!=='H1');
   const ready=await Promise.all(rows.map(async r=>({...r,metric:r.title==='全国药店数'?'national':r.metric,rows:await loadSeries(r)})));
-  if(tag!==version)return;sim=ready;buildHistory(m,+$('year').value);setup(values);$('note').textContent=name+' · 历史值仅读。情景参数单独保存，不写入目录。';$('state').textContent=''
+  if(tag!==version)return;sim=ready;buildHistory(m,+$('year').value);setup(values);$('note').textContent=name.split(' · ')[0]+' · '+(choices.get(t)||name)+' · 历史值仅读。情景参数单独保存，不写入目录。';$('state').textContent=''
  }
- $('model').onchange=$('year').onchange=()=>update().catch(e=>fail(e));
+ $('peer').onchange=$('model').onchange=$('year').onchange=()=>update().catch(e=>fail(e));
  $('reset').onclick=()=>{if($('inputs').childElementCount)setup()};
  for(const k of ['save','load','share','out'])$(k).onclick=async()=>{
   const say=t=>$('state').textContent=t;
@@ -129,7 +149,7 @@ async function start(){
    if(!scenarioRows.length)return say('请先修正参数');
    if(k==='save'){localStorage.setItem(id(),JSON.stringify(params()));return say('已保存至当前浏览器')}
    if(k==='share'){const u=location.href.split('#')[0]+'#scenario='+encodeURIComponent(JSON.stringify(params()));try{await navigator.clipboard.writeText(u);say('已复制包含本页假设的公开链接')}catch{prompt('公开假设链接',u)}return}
-   exportCsv('drivers-'+$('model').value+'.csv',[...record,...historyRows,...Object.entries(params()).map(([参数,假设])=>({参数,假设})),...scenarioRows].map(r=>({模型:$('model').value,年度:$('year').value,方法:$('scope').textContent+' '+$('rule').textContent+' 中点分解，交叉项各半。'+($('model').value==='consolidation'?'敏感参数为自建净增率':'敏感参数为首项'),...r})))
+   exportCsv('drivers-'+$('model').value+'.csv',[...record,...historyRows,...Object.entries(params()).map(([参数,假设])=>({参数,假设})),...scenarioRows].map(r=>({模型:$('model').value,公司代码:$('peer').value,年度:$('year').value,方法:$('scope').textContent+' '+$('rule').textContent+' 中点分解，交叉项各半。'+($('model').value==='consolidation'?'敏感参数为自建净增率':'敏感参数为首项'),...r})))
   }catch{say('本地存储不可用')}
  };
  let shared={};try{shared=JSON.parse(new URLSearchParams(location.hash.slice(1)).get('scenario')||'{}')||{}}catch{}

@@ -26,6 +26,7 @@ export function approved(rows){
 export default async function(A){
  const K=await tables('product_sales licensing_deals commercial_rights patent_exclusivity utilization_pricing'),valid=approved(K.product_sales);
  const ids=unique([...valid.map(x=>x.product_id),...A.products.map(x=>x.id)]).sort(),options=ids.map(i=>[A.productsBy[i]?.name||i,i]);
+ F.append(link('中国授权与首销依据','?view=china'));
  const view=field('kind','分析',['上市爬坡','销售与同比','交易与权益','准入与专利','情景模拟']);
  const a=field('a','产品 A',options,'mounjaro'),b=field('b','产品 B',[['仅看 A',''],...options],'zepbound'),region=field('region','销售区域',unique(valid.map(r=>r.region)),'world'),win=field('period','期间',[['单季度','quarter'],['年度','annual'],['其他年报窗口','year']]),measure=field('measure','展示',['销售额','同比 %','同比增量','两产品结构 %','公司收入贡献 %']);
  const t=await json('../catalog/data.json'),src={...lookup(await records('sources',unique(Object.values(K).flat().map(r=>r.source_id)))),...A.L.evidence};

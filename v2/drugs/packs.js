@@ -7,7 +7,7 @@ export default async function(A){
  const name=field('name','本地模板名',null,'创新药跟踪'),checks=[];
  const blocks=el('div','','row');
  for(const p of presets){const l=el('label',p),x=el('input');x.type='checkbox';x.checked=true;l.append(x);blocks.append(l);checks.push(x)}
- D.append(note('按固定专题选择证据表组，刷新时读取公开数据。导出含分表 CSV、Excel、原始来源、口径与可迁移配置。临床图像请到临床证据页按相同人群单独导出。'),blocks);
+ D.append(note('按固定专题选择证据表组，刷新时读取公开数据。导出含分表 CSV、Excel、原始来源、口径与可迁移配置。附单试验预设临床图 PNG、SVG 和结果索引，原结果版本不一致时暂停出图。'),blocks);
  const config=()=>({version:1,name:name.value.slice(0,60),topics:presets.filter((_,j)=>checks[j].checked)});
  const apply=o=>{if(!o||o.version!==1||!Array.isArray(o.topics)||!o.topics.every(k=>presets.includes(k))||typeof o.name!=='string')throw Error();name.value=o.name.slice(0,60);checks.forEach((x,j)=>x.checked=o.topics.includes(presets[j]));msg('已恢复 · '+o.topics.join(' / '))};
  const input=el('input');input.type='file';input.accept='.json';input.onchange=async()=>{try{const f=input.files[0];if(f.size>50000)throw Error();apply(JSON.parse(await f.text()))}catch{msg('无效的模板文件')}};
@@ -28,6 +28,11 @@ export default async function(A){
     add(topic+'证据',rows.filter(r=>r.ind.some(i=>groups[j].includes(i))).map(record));
     add(topic+'监管',K.regulatory_events.filter(x=>groups[j].includes(x.indication_id)).map(x=>({ID:x.id,动作:x.action_kind,日期:x.period,产品:x.product_id,地区:x.region,范围:x.scope,来源:src[x.source_id].url})));
     if(!j)add('GLP-1销售',approved(K.product_sales).filter(x=>x.region==='world'&&x.window==='quarter'&&['mounjaro','zepbound','wegovy','ozempic'].includes(x.product_id)).map(x=>({品牌:x.product_id,地区:x.region,季度:x.period,原币:x.currency,百万:x.million,来源:src[x.source_id].url})))
+   }
+   if(cfg.topics.some(k=>k!==presets[4])){
+    const {figures}=await import('./figures.js');
+    msg('正在生成临床图与来源索引…');
+    add('图表索引',await figures(cfg.topics,rows,files))
    }
    const meta=tabs.map(t=>({表:t.name,记录:t.rows.length,生成UTC:now,说明:'同一试验可含多记录。跨试验仅描述。digitized 为估算。地区、币种与交易金额分列。'}));
    files['research.xlsx']=new Uint8Array(await sheets([{name:'口径',rows:meta},...tabs]).arrayBuffer());

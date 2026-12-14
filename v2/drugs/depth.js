@@ -17,15 +17,18 @@ export default async function(A){
  if(!m)return;
  const row=chosen[0];if(!row)return;
  D.append(details('原表各字段有值的试验数',raw(row.fields)),note('登记结果按原表保留分组顺序及分析集。不同估计策略、观察窗和论文版本请分开阅读。缺项回查原文。'));
+ if(row.pending.length)D.append(details('平台已发布但本站待提取 · '+row.pending.length,box(...row.pending.map(k=>link(k,'https://clinicaltrials.gov/study/'+k+'?tab=results')))));
  if(!row.cards.length)D.append(note('本次尚未逐字段复核。'));
  }
  if(!m){bind(render);render();return}
  search.parentElement.remove();scope.parentElement.remove();render();
  for(const c of rows.find(r=>r.id===m)?.cards||[]){
   const x=await json(c.id+'.json'),p=x.paper;
-  D.append(h(c.id+' · '+x.protocol),el('p',x.study),box(link('登记原文',x.url),link('结构化记录',c.id+'.json'),el('span',[x.status,'N '+x.N?.count,'首次结果 '+(x.first||'未列'),'登记版本 '+x.version].join(' · '))));
+  D.append(h(c.id+' · '+x.protocol),el('p',x.study),box(link('登记原文',x.url),link('结构化记录',c.id+'.json'),el('span',[x.status,'登记 N '+x.N?.count,'首次结果 '+(x.first||'未列'),'登记版本 '+x.version].join(' · '))));
+  if(x.methods)D.append(box(link('分析依据',x.methods.url),note(x.methods.note),raw(x.methods)));
   if(p){
    D.append(box(link(p.stage,p.url),el('span',p.scope+' · '+p.arms)),raw(p));
+   if(p.effect)D.append(note(p.effect+' '+p.estimate+' · 95% CI '+p.ci95.join(' 至 ')+' · P '+p.P));
    if(p.results.length)section('论文读出','终点 中位月数（试验/对照） HR 95%CI P',p.results.map(r=>[r.endpoint,r.months.join(' / '),r.HR,r.CI95.join(' – '),r.P??'未列']));
   }
   if(x.measures.length)section('终点与分析','终点及时间窗 组别与结果 检验及方法',x.measures.map(r=>{

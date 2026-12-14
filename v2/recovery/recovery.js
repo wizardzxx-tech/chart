@@ -72,13 +72,20 @@ async function start(){
  $('sectors').replaceChildren(table(['行业','样本','恢复广度',...head],latest.filter(x=>x.k!=='biosimilars').map(r=>[btn(sectors[r.k],()=>pick(r.k),r.k===chosen?'active':''),...aggregate(r)])));
  $('caption').textContent=sectors[chosen]+' · '+label(now);
  $('tracking').replaceChildren(chosen==='biosimilars'?el('p','仅列示公司原始数据，授权及里程碑收入无法剥离，暂不汇总。'):table(['季度','样本','恢复广度',...head],line.map(r=>[label(r.i),...aggregate(r)])));
+ const totals=group=>{
+  const valid=k=>group.rows.filter(x=>f(x[k])),sum=k=>valid(k).reduce((s,x)=>s+x[k],0);
+  const money=k=>valid(k).length?fmt(sum(k))+' ('+valid(k).length+')':'—';
+  const breadth=k=>{const n=valid(k).length,v=valid(k).filter(x=>x[k]>0).length;return n?fmt(100*v/n)+'% ('+v+'/'+n+')':'—'};
+  return [label(group.i),money('rev'),fmt(growth(sum('rev'),sum('base')/1e6)),money('cash'),money('fcf'),breadth('gm'),breadth('op')]
+ };
+ if(chosen!=='biosimilars')$('tracking').append(el('h3','可比样本合计与利润率改善广度'),el('p','人民币百万元，括号为有效公司数。同比按同一批公司的合计收入计算。广度为同比提高的公司数除以有效数。缺失剔除，合计不受权重切换影响。'),table(['季度','收入','合计同比 %','经营现金流','自由现金流','毛利率改善','营业利润率改善'],line.map(totals)));
  const h=$('handoff');h.textContent=members.length?'下钻至公司与证据　':'本期没有可比公司。';
  for(const [key,name]of [['revenue','收入'],['cfo','经营现金流']]){
   const ids=members.map(r=>r[key]).filter(Boolean);
   if(ids.length&&ids.length<=8)h.append(link(name+'组加入比较 →','../explorer/?ids='+ids.join(',')),'　')
  }
  $('stocks').replaceChildren(table(['公司','收入','DSO 天','归母利润',...head,'披露','收入比较'],members.map(r=>[link(r.name,'../companies/?ticker='+r.ticker),fmt(r.rev),fmt(r.days),fmt(r.profit),...fields.map(m=>fmt(r[m])),r.opSource?link('利润表',r.opSource):link('披露',r.src),r.revenue?basket(r.revenue):'—'])));
- $('csv').onclick=()=>exportCsv('recovery-'+label(now)+'.csv',line.flatMap(r=>r.rows.map(x=>({季度:label(r.i),行业:sectors[chosen],样本:$('sample').value,金额单位:'百万元 CNY',公司:x.name,代码:x.ticker,收入:x.rev,归母利润:x.profit,DSO:x.days,上年收入元:x.base,...Object.fromEntries(fields.map((f,i)=>[head[i],x[f]])),披露:x.src,营业利润依据:x.opSource}))))
+ $('csv').onclick=()=>exportCsv('recovery-'+label(now)+'.csv',line.flatMap(r=>r.rows.map(x=>({季度:label(r.i),样本合计与广度:chosen==='biosimilars'?'':totals(r).join(' | '),行业:sectors[chosen],样本:$('sample').value,金额单位:'百万元 CNY',公司:x.name,代码:x.ticker,收入:x.rev,归母利润:x.profit,DSO:x.days,上年收入元:x.base,...Object.fromEntries(fields.map((f,i)=>[head[i],x[f]])),披露:x.src,营业利润依据:x.opSource}))))
  }
  for(const id of ['period','sample','sector','weight']){if([...$(id).options].some(o=>o.value===state.get(id)))$(id).value=state.get(id);$(id).onchange=render}
  render()

@@ -53,7 +53,8 @@ def coverage(home,data,idx,extra,write):
         old=ts&values.keys()
         known=online|new|old
         fields={k:sum(any(r.get(k)!=None for r in values[t])for t in old)for k in ['cutoff','followup_months','estimand','imputation','discontinuation','formal_test','p_value','analysis_n','denominator','version']}
-        row=dict(id=m,core=m in core,registeredBefore=len(reg),registered=len(reg|new),posted=len(online),resultBefore=len(old),result=len(known),structured=len(old|new),gap=len(known-(old|new)),cards=cards,fields=fields,
+        pending=sorted(k for t in online-(old|new) for k in studies[t]['registry_ids'] if posted.get(k))
+        row=dict(id=m,pending=pending,core=m in core,registeredBefore=len(reg),registered=len(reg|new),posted=len(online),resultBefore=len(old),result=len(known),structured=len(old|new),gap=len(known-(old|new)),cards=cards,fields=fields,
                  terminated=sum(studies[t].get('status')in ['TERMINATED','WITHDRAWN','SUSPENDED'] for t in ts))
         for k in 'regulatory_events product_sales commercial_rights licensing_deals patent_exclusivity utilization_pricing catalysts'.split():
             row[k]=count(data[k]+extra.get({'commercial_rights':'rights','licensing_deals':'deals'}.get(k,''),[]),m,x['brands'])

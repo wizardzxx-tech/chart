@@ -35,6 +35,7 @@ async function start(){
     const card=el('article'),h=el('h2');h.append(link(r.name,r.url));
     card.append(el('span',r.type,'badge'),el('small',r.status+'　'+r.info),h);
     if(r.tags.length)card.append(el('small',r.tags.slice(0,6).join(' · ')));
+    if(r.type==='药物')card.append(' ',link('分子','../drugs/?view=drug&m='+encodeURIComponent(r.id)),' · ',link('证据与缺口','../drugs/?view=depth&m='+encodeURIComponent(r.id)));
     if(r.source)card.append(' ',link('原始公告',r.source));
     list.append(card)
   }

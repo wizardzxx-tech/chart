@@ -18,7 +18,8 @@ export async function clinical(A){
   for(const c of matches.length?matches:[null])for(const im of imm.get(x.id)||[null])for(const ad of adLinks.length?adLinks:[null]){
   const s=settings[c?.setting_id];
   const possible=K.trial_arms.filter(b=>b.trial_id===t.id&&b.role==='placebo');
-  const ctrl=arms[c?.control_arm_id||x.comparator_arm_id||(im&&K.trial_results.find(r=>r.id===im.control_result_id)?.arm_id)]||(possible.length===1?possible[0]:null);
+  const paired=c?(a.id===c.control_arm_id?c.experimental_arm_id:c.control_arm_id):im?K.trial_results.find(r=>r.id===(x.id===im.control_result_id?im.active_result_id:im.control_result_id))?.arm_id:null;
+  const ctrl=arms[x.comparator_arm_id||paired]||(!c&&possible.length===1&&a.id!==possible[0].id?possible[0]:null);
   const h2h=im&&K.head_to_head_comparisons.find(r=>r.comparison_id===im.id);
   const design=c?(!c.control_arm_id?'单臂':(c.randomized?'随机 · ':'')+(c.control_class||'对照')):h2h?'头对头 · '+h2h.test:ctrl?.role==='placebo'?'安慰剂对照':t.design||'对照待核';
   const pop=x.group||x.population,metric=x.metric||x.endpoint,visit=x.week!=null?x.week+' 周':ad?.visit||x.window||'未列访视';
@@ -36,7 +37,7 @@ export async function clinical(A){
 }
 export function record(r){
  const {x,t,a,s,ad,im,source}=r;
- return {结果ID:r.id,比较ID:r.comparison,试验:t.id,登记:t.registry_ids.join('|'),分子:r.drugs.join('|'),疾病:r.ind.join('|'),靶点:r.target.join('|'),场景:s?.name,试验组:a.id,方案:r.label,角色:a.role,对照:r.control,设计:r.design,剂量:a.dose,人群:r.pop,分析集:x.analysis||x.population,背景:r.bg,终点:r.metric,效应:r.effect,值:r.value,单位:r.unit,访视:r.visit,估计策略:r.est,样本量:x.analysis_n??x.denominator,组样本:a.n,随访月:x.followup_months,截止:x.cutoff,CI下限:x.ci_low,CI上限:x.ci_high,亚组:x.subgroup_id,阶段:x.analysis_stage,结果状态:x.result_status||ad?.status,正式检验:x.formal_test,P:x.p_value,版本:x.version||x.id,来源类别:x.origin,停药处理:x.discontinuation||'见原文或未列明',缺失值处理:x.imputation||'见原文或未列明',评估:x.assessment,终点窗口:x.window,原始来源:source?.url,页表:x.locator||im?.locator||source?.locator,来源ID:x.source_id,原始字段:JSON.stringify(x)}
+ return {结果ID:r.id,比较ID:r.comparison,试验:t.id,登记:t.registry_ids.join('|'),分子:r.drugs.join('|'),疾病:r.ind.join('|'),靶点:r.target.join('|'),场景:s?.name,试验组:a.id,方案:r.label,角色:a.role,对照或配对组:r.control,设计:r.design,剂量:a.dose,人群:r.pop,分析集:x.analysis||x.population,背景:r.bg,终点:r.metric,效应:r.effect,值:r.value,单位:r.unit,访视:r.visit,估计策略:r.est,样本量:x.analysis_n??x.denominator,组样本:a.n,随访月:x.followup_months,截止:x.cutoff,CI下限:x.ci_low,CI上限:x.ci_high,亚组:x.subgroup_id,阶段:x.analysis_stage,结果状态:x.result_status||ad?.status,正式检验:x.formal_test,P:x.p_value,版本:x.version||x.id,来源类别:x.origin,停药处理:x.discontinuation||'见原文或未列明',缺失值处理:x.imputation||'见原文或未列明',评估:x.assessment,终点窗口:x.window,原始来源:source?.url,页表:x.locator||im?.locator||source?.locator,来源ID:x.source_id,原始字段:JSON.stringify(x)}
 }
 const title={scatter:'疗效散点',forest:'Forest · HR 与区间',km:'KM 曲线',dose:'剂量反应',time:'疗效时间',matrix:'疗效与安全性矩阵',subgroup:'亚组 · HR',table:'数据表'};
 export default async function(A){
@@ -116,7 +117,7 @@ export default async function(A){
    for(const format of ['png','svg'])tools.append(btn(format.toUpperCase(),()=>Plotly.downloadImage(graph,{format,filename:'clinical-'+metric.value,width:1420,height:Math.max(780,layout.height),scale:format==='png'?2:1})))
   }else if(!mat&&v!=='table')warn('当前无满足绘图要求的坐标，保留原始数据。');
   if(seq!==token)return;
-  D.append(el('p',foot),table(['试验 / 组','终点','结果 / 单位','人群 · 访视','设计 / 对照','分析策略','来源及版本'],data.map(r=>[box(el('b',label(r)),...r.drugs.map(A.drug)),r.metric,[r.value,r.unit,r.hr&&r.x.ci_low!=null?'['+r.x.ci_low+', '+r.x.ci_high+']':''].join(' '),[r.pop,r.visit,r.bg].join(' · '),[r.design,r.control].join(' / '),[r.est,r.x.analysis_stage,r.x.result_status,r.x.origin].filter(Boolean).join(' · '),box(link('原文',r.source.url),raw({结果:r.x,组:r.a,设计:r.c,分析:r.ad,人群:r.im,检验:r.h2h,来源:r.source}))])))
+  D.append(el('p',foot),table(['试验 / 组','终点','结果 / 单位','人群 · 访视','设计 / 配对组','分析策略','来源及版本'],data.map(r=>[box(el('b',label(r)),...r.drugs.map(A.drug)),r.metric,[r.value,r.unit,r.hr&&r.x.ci_low!=null?'['+r.x.ci_low+', '+r.x.ci_high+']':''].join(' '),[r.pop,r.visit,r.bg].join(' · '),[r.design,r.control].join(' / '),[r.est,r.x.analysis_stage,r.x.result_status,r.x.origin].filter(Boolean).join(' · '),box(link('原文',r.source.url),raw({结果:r.x,组:r.a,设计:r.c,分析:r.ad,人群:r.im,检验:r.h2h,来源:r.source}))])))
  })()
 }
 
