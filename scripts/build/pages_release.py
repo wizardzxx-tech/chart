@@ -72,15 +72,17 @@ def seal(directory, manifest, archive, expected):
     require(m['commit'] == valid_sha(expected), 'Build revision changed')
     (site/'release.json').write_text(json.dumps({'commit':expected})+'\n')
     files = {}
-    with tarfile.open(archive, 'w', format=tarfile.GNU_FORMAT) as tar:
-        for p in sorted(site.rglob('*')):
-            require(not p.is_symlink(), 'Unexpected symlink')
-            if p.is_dir():
-                continue
-            name = p.relative_to(site).as_posix()
-            require(p.is_file() and p.stat().st_nlink == 1, name)
-            files[name] = digest(p.read_bytes())
-            tar.add(p, arcname='./'+name, recursive=False)
+    for p in sorted(site.rglob('*')):
+        require(not p.is_symlink(), 'Unexpected symlink')
+        if p.is_dir():
+            continue
+        name = p.relative_to(site).as_posix()
+        require(p.is_file() and p.stat().st_nlink == 1, name)
+        files[name] = digest(p.read_bytes())
+    # Use the same native tar layout as upload-pages-artifact: root and
+    # directory entries precede their contents, with relative ./ paths.
+    subprocess.run(['tar','-cf',str(Path(archive).resolve()),'-C',str(site),'.'],
+                   env={**os.environ, 'COPYFILE_DISABLE':'1'}, check=True)
     require(m['hashes'].items() <= files.items(), 'Staging changed after manifest creation')
     save(manifest, archive, m, files)
     verify(archive, manifest, expected)
