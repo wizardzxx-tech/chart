@@ -1,6 +1,14 @@
 import {$,el,link,btn,F,D,field,bind,box,details,raw,note,h,msg,unique,lookup,table,records,tables,json,fmt,exportCsv,download,section,sources,q} from './core.js';
 import {plot,theme,colors} from '../assets/chart.js';
-const launches={
+export const launches={
+ ozempic:['2018Q1','2018-02','https://www.sec.gov/Archives/edgar/data/353278/000162828020001021/novo-b20xf12x31x19.htm'],
+ rybelsus:['2019Q4','2019Q4 · 完整性待核','https://www.sec.gov/Archives/edgar/data/353278/000162828020001025/caq42019.htm'],
+ wegovy:['2021Q2','2021-06','https://www.sec.gov/Archives/edgar/data/353278/000162828022001639/nvo-20211231.htm'],
+ saxenda:['2015Q2','2015-04','https://www.sec.gov/Archives/edgar/data/353278/000162828022001639/nvo-20211231.htm'],
+ dupixent:['2017Q2','2017-04','https://www.sec.gov/Archives/edgar/data/1121404/000119312518186212/d603261dex991.htm'],
+ leqembi:['2023Q1','2023-01-18','https://www.eisai.com/news/2023/pdf/enews202343pdf.pdf#page=1'],
+ enhertu:['2020Q1','2020-01','https://www.daiichisankyo.com/files/investors/library/materials/2020/pdf/20210113%E2%80%97JPM%20Conference.pdf#page=17'],
+ vyvgart:['2022Q1','2022-01','https://reports.argenx.com/2022/argenx-group/our-products-and-product-candidates/vyvgart.html'],
  mounjaro:['2022Q2','2022 年 6 月','https://investor.lilly.com/news-releases/news-release-details/lilly-reports-second-quarter-2023-financial-results-highlights'],
  zepbound:['2023Q4','2023 年 11 月','https://investor.lilly.com/news-releases/news-release-details/lilly-reports-strong-fourth-quarter-2023-financial-results-and']
 };
@@ -49,9 +57,9 @@ export default async function(A){
   }
   const mixed=unique(values.map(x=>x.currency)).length>1;
   if(launch&&(win.value!=='quarter'||region.value!=='world'||selected.some(p=>!Object.hasOwn(launches,p)))){
-   D.append(note('仅在全球季度序列且首次商业销售已有依据时启用。目前仅核对 Mounjaro 和 Zepbound。禁止以库中首期替代上市季度。'));return
+   D.append(note('仅在全球季度序列且首次商业销售已有依据时启用。可选品牌见中国授权页的首销依据。禁止以库中首期替代上市季度。'));return
   }
-  if(launch)D.append(note('Q0 为不完整首销季，Q1 为下一完整自然季。按品牌全球披露对齐，两种品牌同属替尔泊肽，支付环境与适应症不同。'),box(...selected.map(k=>link(k+' · '+launches[k][1]+' 上市 ↗',launches[k][2]))));
+  if(launch)D.append(note('Q0 为美国商业上市季，按可能不完整处理。Q1 为下一自然季。纵轴为全球品牌季度销售，非美国单区销售。首期缺报留空。'),box(...selected.map(k=>link(k+' · '+launches[k][1]+' 上市 ↗',launches[k][2]))));
   const ledgers={};
   for(const c of unique(values.map(r=>r.company_id))){
    const ticker=A.tickers[c];if(!ticker)continue;
@@ -63,12 +71,12 @@ export default async function(A){
   }
   if(version!==token)return;
 
-  const pack=values.map(r=>{
+  const pack=values.filter(r=>!launch||ordinal(r.period)>=ordinal(launches[r.product_id][0])).map(r=>{
    const period=String(Number(r.period.slice(0,4))-1)+r.period.slice(4),prev=values.find(x=>x.product_id===r.product_id&&x.company_id===r.company_id&&x.period===period&&x.currency===r.currency);
    const same=values.filter(x=>x.period===r.period&&x.company_id===r.company_id&&x.currency===r.currency);
    const total=same.length===2&&['mounjaro','zepbound'].every(k=>same.some(z=>z.product_id===k))?same[0].million+same[1].million:null;
    const [revenue,proof]=ledgers[r.company_id]?.[r.period]||[];
-   return {品牌:r.product_id,期间:r.period,区域:r.region,披露方:A.company(r.company_id),币种:r.currency,销售额:r.million,'同比 %':prev?.million>0?(r.million/prev.million-1)*100:null,同比增量:prev?r.million-prev.million:null,'两产品结构 %':total>0?r.million/total*100:null,'公司收入贡献 %':revenue>0&&r.company_id==='lilly'&&r.currency==='USD'?r.million/revenue*100:null,公司收入百万:revenue,公司证据:proof,横轴:launch?'Q'+(ordinal(r.period)-ordinal(launches[r.product_id][0])):r.period,范围:r.geo_scope||r.scope,来源:src[r.source_id]?.url,基期来源:prev?src[prev.source_id]?.url:null,定位:r.locator,序列:r.id}
+   return {品牌:r.product_id,期间:r.period,美国上市依据:launches[r.product_id]?.[2],起点:launches[r.product_id]?.[0],区域:r.region,披露方:A.company(r.company_id),币种:r.currency,销售额:r.million,'同比 %':prev?.million>0?(r.million/prev.million-1)*100:null,同比增量:prev?r.million-prev.million:null,'两产品结构 %':total>0?r.million/total*100:null,'公司收入贡献 %':revenue>0&&r.company_id==='lilly'&&r.currency==='USD'?r.million/revenue*100:null,公司收入百万:revenue,公司证据:proof,横轴:launch?'Q'+(ordinal(r.period)-ordinal(launches[r.product_id][0])):r.period,范围:r.geo_scope||r.scope,来源:src[r.source_id]?.url,基期来源:prev?src[prev.source_id]?.url:null,定位:r.locator,序列:r.id}
   });
   msg(pack.length+' 个可用值 · '+(scope.length-pack.length)+' 条调整、衍生、合作或冲突记录另列');
   D.append(el('p','金额为原币百万。仅用同产品、报告方、区域和币种的上年同期。结构仅按礼来两个所选品牌同期销售计算，公司贡献仅覆盖可核对的礼来全球季度收入。','muted'));

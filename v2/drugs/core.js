@@ -36,7 +36,7 @@ export async function init(){
  A.drug=m=>A.drugs[m]?go(A.moleculesBy[m].name,'drug',{m}):el('small',m||'未绑定');
  A.disease=i=>A.indicationsBy[i]?go(A.indicationsBy[i].name,'land',{i:A.indicationsBy[i].disease_id}):el('small',i||'未绑定');
  A.target=t=>go(A.targetsBy[t]?.name||t,'land',{target:t});
- A.company=c=>A.companiesBy[c]?.name||c||'—';
+ A.company=c=>A.companiesBy[c]?.name||({'3sbio':'三生制药',systimmune:'SystImmune · 百利天恒体系'})[c]||c||'—';
  A.matches=(m,s)=>{let a=A.moleculesBy[m],b=A.drugs[m];return a&&[m,a.name,...a.aliases,...b.aliases,...b.brands.map(k=>A.productsBy[k].name),...b.companies.flatMap(k=>[A.company(k),k,A.tickers[k]]),...b.targets.map(k=>A.targetsBy[k].name)].some(x=>norm(x).includes(norm(s)))};
  return A
 }
