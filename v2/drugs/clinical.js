@@ -1,3 +1,4 @@
+import {reviewed,panel} from './review.js';
 import {$,el,link,btn,q,go,F,D,field,bind,all,details,raw,box,note,h,msg,unique,lookup,table,records,tables,json,fmt,exportCsv,download,fail} from './core.js';
 import {endpoints} from './land.js';
 import {sheets} from '../explorer/book.js';
@@ -41,12 +42,24 @@ export function record(r){
 }
 const title={scatter:'疗效散点',forest:'Forest · HR 与区间',km:'KM 曲线',dose:'剂量反应',time:'疗效时间',matrix:'疗效与安全性矩阵',subgroup:'亚组 · HR',table:'数据表'};
 export default async function(A){
+ const lookupVersion=q.get('review');
+ if(lookupVersion){
+  const ref=(await reviewed())[lookupVersion];
+  if(!ref?.nct){msg('未匹配复核版本');D.append(go('返回临床比较','clinical'));return}
+  const versions=panel([ref]);versions.open=true;
+  msg('单试验来源核对 · 仅供对照，不进入比较统计');
+  D.append(box(A.drug(ref.m),go('返回临床比较','clinical',ref.ind?{i:A.indicationsBy[ref.ind].disease_id,mode:'matrix',trial:ref.nct}:{})),versions);
+  versions.querySelector('[data-review]').open=true;return
+ }
  const [{rows,K},lib]=await Promise.all([clinical(A),json('../innovative-drugs/endpoints/library.json')]);
  const mode=field('mode','视图',Object.entries(title).map(([k,v])=>[v,k]),'forest');
  const disease=field('i','疾病',A.indications.map(x=>[x.name,x.disease_id]),'nsclc'),setting=field('setting','肿瘤场景',all('所有场景',K.treatment_settings.map(x=>[x.name,x.id]))),m=field('m','分子 / 实验组分',all('所有分子',A.molecules.map(x=>[x.name,x.id]))),target=field('target','靶点',all('全部靶点',A.targets.map(x=>[x.name,x.id]))),trial=field('trial','试验',all('全部登记',unique(rows.map(r=>r.t.id)).sort())),metric=field('metric','单一终点',unique(rows.map(r=>r.metric)).sort(),'PFS'),group=field('group','人群',all('全部人群',unique(rows.map(r=>r.pop)))),visit=field('visit','疗程',all('全部访视',unique(rows.map(r=>r.visit)))),est=field('est','Estimand',all('所有估计策略',unique(rows.map(r=>r.est)))),background=field('bg','背景治疗',all('全部背景',unique(rows.map(r=>r.bg)))),origin=field('origin','数字化估算',[['排除估算','exact'],['仅数字化','digitized']]);
  if(!q.has('setting')&&!q.has('trial')&&disease.value==='nsclc'&&mode.value==='forest')setting.value='positive';
  const actions=box(),choices=box(go('NSCLC · PFS','clinical',{setting:'positive'}),go('GLP-1 · 68 周','clinical',{i:'obesity',mode:'scatter',group:'obesity-no-t2d',metric:'weight',visit:'68 周',est:'treatment policy'}),go('特应性皮炎','clinical',{i:'atopic-dermatitis',mode:'scatter',metric:'easi75',visit:'16 周'}),go('AD · 认知与安全性','clinical',{i:'alzheimer-disease',mode:'matrix',metric:'cdr-sb'}));
- F.before(choices);
+ const slot=el('div');F.before(choices,slot);
+ const index=await reviewed().catch(()=>null);
+ const byTrial=Object.values(index||{});
+ if(!index)slot.textContent='复核版本暂不可用';
  const storage='clinical65';
  actions.append(btn('保存视图',()=>{try{localStorage.setItem(storage,location.search);msg('已保存在此浏览器')}catch{msg('存储不可用')}}),btn('恢复视图',()=>{const x=localStorage.getItem(storage);if(x?.startsWith('?'))location.search=x;else msg('尚无已保存视图')}),btn('复制公开链接',async()=>{try{await navigator.clipboard.writeText(location.href);msg('已复制')}catch{msg('请复制地址栏链接')}}));
  F.after(actions);
@@ -54,6 +67,14 @@ export default async function(A){
  bind(async()=>{
   const token=++seq,id=A.indications.find(x=>x.disease_id===disease.value)?.id,v=mode.value,mat=v==='matrix',km=v==='km',forest=['forest','subgroup','km'].includes(v);
   const pick=(f,val)=>!f.value||f.value===val;
+  if(index){
+   const list=byTrial.filter(r=>pick(trial,r.nct)&&pick(m,r.m)&&(!target.value||A.drugs[r.m].targets.includes(target.value))&&r.ind===id);
+   slot.replaceChildren(...(list.length?[panel(list)]:[]));
+   if(!trial.value&&!m.value&&!target.value){
+    const more=byTrial.filter(r=>!r.ind);
+    if(more.length){const x=panel(more);x.firstChild.textContent='其他适应症 · 仅核对来源，未纳入当前疾病';slot.append(x)}
+   }
+  }
   metric.disabled=mat;origin.disabled=km;
   const data=rows.filter(r=>r.ind.includes(id)&&pick(trial,r.t.id)&&pick(setting,r.s?.id)&&(!m.value||r.drugs.includes(m.value))&&(!target.value||r.target.includes(target.value))&&pick(group,r.pop)&&pick(visit,r.visit)&&pick(est,r.est)&&pick(background,r.bg)&&(mat||r.metric===metric.value)&&(!forest||r.hr)&&(v==='subgroup'?r.x.subgroup_id:!forest||!r.x.subgroup_id)&&(km||(r.x.origin==='digitized')===(origin.value==='digitized')));
   D.replaceChildren(el('p','跨试验仅描述，未经调整不能证明优效。各臂与 HR、差值、不同人群和访视分列。停药或缺失值处理未披露时保持未知。','warn'));

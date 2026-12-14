@@ -1,3 +1,4 @@
+import {reviewed,panel} from './review.js';
 import {$,el,link,btn,box,details,raw,go,q,F,D,field,bind,norm,h,note,msg,unique,table,section,records,tables,sources,json,download} from './core.js';
 import {star,calendarRows} from './events.js';
 const priority=['ivonescimab','cadonilimab','semaglutide','tirzepatide','dupilumab','lecanemab','donanemab'];
@@ -38,6 +39,10 @@ export default async function(A){
  msg('名录关联公司 · '+A.company(molecule.company_id)+'　｜　'+(trials.length+supplements.length)+' 个关联试验　｜　'+reg.length+' 条监管动作');
  D.append(box(...idx.diseases.map(A.disease)));
  if(idx.versions?.length)D.append(box(go('已核对的试验版本 · '+idx.versions.length,'depth',{m}),...idx.versions.map(k=>link(k,'https://clinicaltrials.gov/study/'+k+'?tab=results'))));
+ if(idx.versions?.length){
+  const slot=el('div');D.append(slot);
+  reviewed().then(index=>slot.append(panel(idx.versions.map(k=>index[k]).filter(Boolean)))).catch(()=>slot.textContent='复核版本暂不可用');
+ }
  if(A.combinations[m])D.append(note('固定组合 · 保留独立产品标识，不能拆成成分单药结果。'),box(...A.combinations[m].map(A.drug)));
  for(const [id,members]of Object.entries(A.combinations))if(members.includes(m))D.append(box(el('small','另见组合'),A.drug(id)));
  section('品牌及制剂','产品ID 商品名 剂型',idx.brands.map(id=>{let p=A.productsBy[id];return[id,p.name,p.form]}));

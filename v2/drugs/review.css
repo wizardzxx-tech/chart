@@ -1,0 +1,10 @@
+.review66{margin:12px 0;max-width:100%;min-width:0;color:#1e524e;overflow-wrap:anywhere}
+.review66 summary{padding:9px 0;cursor:pointer;color:#14685f;font-weight:600;font-size:14px}
+.review66 details{border-top:1px solid #e0ebe8}
+.review66 p{font-size:14px;line-height:1.65}
+.review66 .scroll{overflow:auto;max-height:58vh;max-width:100%;margin:12px 0}
+.review66 table{border-collapse:collapse;width:100%;min-width:830px;font-size:13px}
+.review66 :is(td,th){padding:10px;text-align:left;vertical-align:top;min-width:96px;max-width:290px;white-space:normal;line-height:1.5;border-bottom:1px solid #dfebe7}
+.review66 th{position:sticky;top:0;background:#e8f3ef}
+.review66 pre{width:min(65vw,460px);white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+.review66 button,.review66 a{color:#14685f;font-size:14px}

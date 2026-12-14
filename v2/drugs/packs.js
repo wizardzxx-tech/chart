@@ -1,3 +1,4 @@
+import {reviewed,project} from './review.js';
 import {$,el,link,btn,F,D,field,box,note,h,msg,table,records,tables,json,lookup,download,csvText,fail} from './core.js';
 import {sheets,zip} from '../explorer/book.js';
 import {clinical,record} from './clinical.js';
@@ -7,7 +8,7 @@ export default async function(A){
  const name=field('name','本地模板名',null,'创新药跟踪'),checks=[];
  const blocks=el('div','','row');
  for(const p of presets){const l=el('label',p),x=el('input');x.type='checkbox';x.checked=true;l.append(x);blocks.append(l);checks.push(x)}
- D.append(note('按固定专题选择证据表组，刷新时读取公开数据。导出含分表 CSV、Excel、原始来源、口径与可迁移配置。附单试验预设临床图 PNG、SVG 和结果索引，原结果版本不一致时暂停出图。'),blocks);
+ D.append(note('按固定专题选择证据表组，刷新时读取公开数据。导出含分表 CSV、Excel、原始来源、口径与可迁移配置。另附同适应症复核版本，单列且不合计。附单试验预设临床图 PNG、SVG 和结果索引，原结果版本不一致时暂停出图。'),blocks);
  const config=()=>({version:1,name:name.value.slice(0,60),topics:presets.filter((_,j)=>checks[j].checked)});
  const apply=o=>{if(!o||o.version!==1||!Array.isArray(o.topics)||!o.topics.every(k=>presets.includes(k))||typeof o.name!=='string')throw Error();name.value=o.name.slice(0,60);checks.forEach((x,j)=>x.checked=o.topics.includes(presets[j]));msg('已恢复 · '+o.topics.join(' / '))};
  const input=el('input');input.type='file';input.accept='.json';input.onchange=async()=>{try{const f=input.files[0];if(f.size>50000)throw Error();apply(JSON.parse(await f.text()))}catch{msg('无效的模板文件')}};
@@ -22,10 +23,14 @@ export default async function(A){
    const src={...lookup(K.sources),...A.L.evidence},files={'template.json':JSON.stringify(cfg,null,2)},tabs=[],now=new Date().toISOString();
    const add=(name,rows)=>{if(!rows.length)return;tabs.push({name,rows});files[name+'.csv']=csvText(rows)};
    const groups=[['obesity','t2d'],['nsclc'],['ad','pso','uc','crohns'],['alzheimers']];
+   const refs=cfg.topics.some(k=>k!==presets[4])?Object.values(await reviewed()):[];
    for(const topic of cfg.topics){
     const j=presets.indexOf(topic);
     if(j===4){add(topic,deals(K,A).map(x=>({...x,来源:src[x.来源ID]?.url})));continue}
     add(topic+'证据',rows.filter(r=>r.ind.some(i=>groups[j].includes(i))).map(record));
+    // Exact preset indication allowlist. No supplementary row enters figures().
+    const appendix=refs.filter(r=>groups[j].includes(r.ind));
+    add(topic+'版本核对',(await Promise.all(appendix.map(project))).flat());
     add(topic+'监管',K.regulatory_events.filter(x=>groups[j].includes(x.indication_id)).map(x=>({ID:x.id,动作:x.action_kind,日期:x.period,产品:x.product_id,地区:x.region,范围:x.scope,来源:src[x.source_id].url})));
     if(!j)add('GLP-1销售',approved(K.product_sales).filter(x=>x.region==='world'&&x.window==='quarter'&&['mounjaro','zepbound','wegovy','ozempic'].includes(x.product_id)).map(x=>({品牌:x.product_id,地区:x.region,季度:x.period,原币:x.currency,百万:x.million,来源:src[x.source_id].url})))
    }

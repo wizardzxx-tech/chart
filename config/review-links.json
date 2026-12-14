@@ -1,0 +1,218 @@
+{
+  "NCT02277743": {
+    "sha256": "2abc709c50e2c5c6672636ad933e35be8b5d2e509b4ae5dfc00a1659161a902f",
+    "ind": "ad",
+    "note": "第16周每两周组和安慰剂对照论文或登记值。每周组独立，数字化曲线不参与。",
+    "links": {
+      "m0/0/0/OG000": [
+        "NCT02277743/drug-vs-pbo/iga/16/c"
+      ],
+      "m0/0/0/OG001": [
+        "NCT02277743/drug-vs-pbo/iga/16/a"
+      ],
+      "m1/0/0/OG000": [
+        "NCT02277743/drug-vs-pbo/easi75/16/c"
+      ],
+      "m1/0/0/OG001": [
+        "NCT02277743/drug-vs-pbo/easi75/16/a"
+      ],
+      "m2/0/0/OG000": [
+        "NCT02277743/drug-vs-pbo/itch4/16/c"
+      ],
+      "m2/0/0/OG001": [
+        "NCT02277743/drug-vs-pbo/itch4/16/a"
+      ]
+    }
+  },
+  "NCT02477800": {
+    "sha256": "4c18bec07e0608c22bda1771cd363680c55a8bd5223c104746c11ee08bf82d84",
+    "ind": "alzheimers",
+    "note": "仅第78周高剂量与安慰剂关联原表。低剂量独立，保留原报方向。",
+    "links": {
+      "m0/0/0/OG000": [
+        "NCT02477800/high-dose/cdr-sb/placebo"
+      ],
+      "m0/0/0/OG002": [
+        "NCT02477800/high-dose/cdr-sb/active"
+      ]
+    },
+    "regimen": "低、高剂量分列，约 Q4W"
+  },
+  "NCT02484547": {
+    "sha256": "a8dbbfd425fdb36ba615e170ab24521c7b8eaf6d651fbf286560f11cbcf5fb2c",
+    "ind": "alzheimers",
+    "note": "仅第78周高剂量与安慰剂关联原表。低剂量独立。",
+    "links": {
+      "m0/0/0/OG000": [
+        "NCT02484547/high-dose/cdr-sb/placebo"
+      ],
+      "m0/0/0/OG002": [
+        "NCT02484547/high-dose/cdr-sb/active"
+      ]
+    },
+    "regimen": "低、高剂量分列，约 Q4W"
+  },
+  "NCT02574455": {
+    "sha256": "42c23233be1587c2a59fc21caa1aaa13d13dd3c74533b5d9a59c05d1736083c7",
+    "ind": "tnbc",
+    "note": "三阴乳腺癌。无脑转移与 ITT 分层，登记与论文 PFS 的 HR 和区间不同，不合并，不进入 NSCLC。",
+    "links": {},
+    "regimen": "SG 10 mg/kg D1、8，每21天"
+  },
+  "NCT03347279": {
+    "sha256": "ba3381952868d6661e2e63dddc1174932c385ec3365251c7636e4c6576b1f6de",
+    "ind": "asthma",
+    "note": "哮喘。总人群与嗜酸细胞亚组分列，年化率比不是风险比。排除于自免模板。",
+    "links": {}
+  },
+  "NCT03443973": {
+    "sha256": "7c45dc5ab2205ccc0e30971313f49df7bbb2a9e9363531aea6e39ff5ce856d67",
+    "ind": "alzheimers",
+    "note": "116 周双盲期与开放延长期分列。论文与登记 P 值保留各自精度。",
+    "links": {
+      "m0/0/0/OG000": [
+        "NCT03443973/main/cdr-sb/placebo"
+      ],
+      "m0/0/0/OG001": [
+        "NCT03443973/main/cdr-sb/active"
+      ]
+    },
+    "regimen": "双盲期递增至 510 mg Q2W"
+  },
+  "NCT03444870": {
+    "sha256": "ee42a1f0c85873b274a715400fdce496b566fba9fd9b4cb58418038b1c9d3e43",
+    "ind": "alzheimers",
+    "note": "116 周双盲期，CDR-SB 与 ADAS-Cog13分别核对。论文与登记 P 值保留各自精度。",
+    "links": {
+      "m0/0/0/OG000": [
+        "NCT03444870/main/cdr-sb/placebo"
+      ],
+      "m0/0/0/OG001": [
+        "NCT03444870/main/cdr-sb/active"
+      ]
+    },
+    "regimen": "双盲期递增至 510 mg Q2W"
+  },
+  "NCT03548935": {
+    "sha256": "23f5372aa9ab39c74a9cc30e8b330145badf3c0f753637202350b1359a962939",
+    "ind": "obesity",
+    "note": "68 周访视均值、治疗策略估计、假设策略与图像估读分列。仅关联治疗策略组差，保留精度。",
+    "links": {
+      "m0/a0": [
+        "NCT03548935/sema24/obesity-no-t2d/treatment policy/68/placebo_adjusted_weight/published/v1"
+      ]
+    },
+    "regimen": "目标剂量，QW"
+  },
+  "NCT03734029": {
+    "sha256": "a318dbf9120e8da952b58c2aae17ffde40027eef2241c051fc8d07512fbfd519",
+    "ind": null,
+    "note": "HER2 低表达乳腺癌。HR 阳性与全人群、评估者分列，现有专题及预设无对应场景。",
+    "links": {},
+    "regimen": "T-DXd 起始 5.4 mg/kg"
+  },
+  "NCT03887455": {
+    "sha256": "8ac50751b9c16d495f4a8d958d0beedc2be21a7bcae3ee3b9f0b46f2396dae5e",
+    "ind": "alzheimers",
+    "note": "18 个月论文组差关联两臂，随机、分析与登记人数不同，禁止混用。",
+    "links": {
+      "effect": [
+        "NCT03887455/main/cdr-sb/active",
+        "NCT03887455/main/cdr-sb/placebo"
+      ]
+    }
+  },
+  "NCT03930732": {
+    "sha256": "54f4d27bd4362bd55dc1176c3c6347e9486b2979b0271a397b9ed494d1f0c6b4",
+    "ind": "copd",
+    "note": "慢阻肺。保留登记的差值类型，不反推率比，不进入自免模板。",
+    "links": {}
+  },
+  "NCT04184622": {
+    "sha256": "64488b5ab5235a255606950d7d3dbc3d830eb55b216712aad75b00afae37998e",
+    "ind": "obesity",
+    "note": "72 周与20周分列。合并剂量组不拆分，登记与论文估计口径独立。",
+    "links": {},
+    "regimen": "QW，合并剂量按组名"
+  },
+  "NCT04437511": {
+    "sha256": "0daebafd40543b9c5b12ea2c235da58c09581794e0d6e8b381c58f7c908c6979",
+    "ind": "alzheimers",
+    "note": "76 周合并与低中 Tau 人群分别关联，保留不同量表。",
+    "links": {
+      "m0/0/0/OG000": [
+        "NCT04437511/main/iadrs/active"
+      ],
+      "m0/0/0/OG001": [
+        "NCT04437511/main/iadrs/placebo"
+      ],
+      "m1/0/0/OG000": [
+        "NCT04437511/low-tau/iadrs/active"
+      ],
+      "m1/0/0/OG001": [
+        "NCT04437511/low-tau/iadrs/placebo"
+      ]
+    },
+    "regimen": "700 mg Q4W × 3 后 1400 mg Q4W"
+  },
+  "NCT04456673": {
+    "sha256": "806ba220d3e143cb1466e2256329c64f08f668e1fd90405062f0b187325e407c",
+    "ind": "copd",
+    "note": "慢阻肺。与另一项同药试验按 NCT 隔离，排除于自免模板。",
+    "links": {}
+  },
+  "NCT04881760": {
+    "sha256": "35e478c71968ce3a892899fe0f1818e6ca88dfc04356a82ddc6708f6b4abcadf",
+    "ind": "obesity",
+    "note": "24 与48周分列。相同目标剂量的不同起始方案不合并。",
+    "links": {},
+    "regimen": "QW，按各组起始方案"
+  },
+  "NCT04982237": {
+    "sha256": "b1558c98799d20a0e70f373cd1245fae0e3a9b3e40a0111139a3ca2106e5e79c",
+    "ind": null,
+    "note": "宫颈癌一线 FAS，共同主要终点。NR 不是零，无对应疾病预设。",
+    "links": {}
+  },
+  "NCT05008783": {
+    "sha256": "532681190f2887ffe6c6d00e81e42dc3ac2901f64b0765904cce6aa43b238c57",
+    "ind": null,
+    "note": "胃或胃食管结合部癌。预设中期，CPS 亚组不套用总样本量，无对应疾病预设。",
+    "links": {}
+  },
+  "NCT05089734": {
+    "sha256": "83f983f4cf0a4a71035d94323e6e1750dd4d09b5dbacf3a8f41e0f3346f809ba",
+    "ind": "nsclc",
+    "note": "NSCLC。仅关联 OS 与 PFS，ORR 独立。登记的观察窗不等于截止日。",
+    "links": {
+      "m0/a0": [
+        "NCT05089734/main/OS/primary"
+      ],
+      "m1/a0": [
+        "NCT05089734/main/PFS/primary"
+      ]
+    },
+    "regimen": "SG 10 mg/kg D1、8，对照多西他赛 75 mg/m² D1，每21天"
+  },
+  "NCT05840016": {
+    "sha256": "0a11146e24059ed9a2eab5ec41364fb9530cb7f2e20da00b8325cf9e130d7842",
+    "ind": "nsclc",
+    "note": "OS 中期与同期安全性关联。较早 PFS 截止版本另列，不覆盖既有结果。",
+    "links": {
+      "os": [
+        "NCT05840016/main/OS/ia"
+      ],
+      "s0": [
+        "NCT05840016/main/experimental/grade3plus_trae/2026-02-27",
+        "NCT05840016/main/control/grade3plus_trae/2026-02-27"
+      ]
+    }
+  },
+  "NCT05869903": {
+    "sha256": "a432e6a5740217a691882e080f3b9eaef04269e5d320d4fbcea048bfeb7d7ade",
+    "ind": "obesity",
+    "note": "保留登记精度。治疗方案与疗效 estimand、组内值与组差、合并剂量与单剂量分列。",
+    "links": {},
+    "regimen": "QD，合并剂量按组名"
+  }
+}

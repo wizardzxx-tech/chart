@@ -12,6 +12,9 @@ def coverage(home,data,idx,extra,write):
     write('nct-posted',posted)
     studies={r['id']:r for r in data['trials']}
     byreg={k:t for t,r in studies.items()for k in r['registry_ids']}
+    # Bind only reviewed versions. Never infer a match from a shared NCT or a rounded estimate.
+    review=read(config/'review-links.json')
+    ledger={}
     assets=defaultdict(list)
     for path in sorted((config/'clinical66').glob('*.json')):
         c=read(path);key=c['nct'];t=byreg.get(key,key)
@@ -22,6 +25,15 @@ def coverage(home,data,idx,extra,write):
             for b in measure['classes']:
                 for z in b['categories']:assert all(x['groupId'] in groups for x in z['measurements'])
         assets[c['m']].append(dict(t=t,id=key,version=c['version'],n=len(c['measures'])+len((c['paper']or{}).get('results',[]))))
+        if key in review:
+            meta=review[key]
+            assert meta['sha256']==c['sha256'] and key==t, key
+            ind=meta['ind']
+            if ind:
+                assert ind in studies[t]['indication_ids'], key
+            topic={'ad':'immunology','copd':'immunology','asthma':'immunology',
+                   'nsclc':'beyond-pd1','tnbc':'beyond-pd1','obesity':'glp1','alzheimers':'alzheimers'}.get(ind)
+            ledger[key]=dict(**meta,nct=key,m=c['m'],version=c['version'],topic=topic,protocol=c['protocol'])
         write(key,c)
     arms={a['id']:a['trial_id']for a in data['trial_arms']}
     comp={a['id']:a['trial_id']for a in data['trial_comparisons']}
@@ -30,6 +42,16 @@ def coverage(home,data,idx,extra,write):
         if r['origin']!='digitized' and r.get('value') is not None:values[arms[r['arm_id']]].append(r)
     for r in data['survival_analyses']:
         if r.get('hr') is not None:values[comp[r['comparison_id']]].append(r)
+    assert ledger.keys()==review.keys()
+    for t,item in ledger.items():
+        original={r['id']:r for r in values.get(t,[])}
+        for ids in item['links'].values():
+            assert all(k in original for k in ids), (t,ids)
+        if 'os' in item['links']:
+            os=original[item['links']['os'][0]]
+            paper=read(config/'clinical66'/(t+'.json'))['paper']
+            assert os['id']==paper['existing'] and os['cutoff']==paper['cutoff']
+    write('review-index',ledger)
     lib=read(home/'endpoints/library.json')
     defs=lib['endpoint_definitions'];profiles=lib['disease_endpoint_profiles']
     cross={}

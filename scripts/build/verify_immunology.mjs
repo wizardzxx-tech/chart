@@ -10,7 +10,7 @@ export async function verifyImmunology(page,url,check){
     if(attempt)dest.searchParams.set('check',String(Date.now()));
     try{
       const data=await page.request.get(dest.href);
-      assert(data.ok(),'Immunology research HTTP '+data.status());
+      assert(data.ok(),'Immunology research HTTP '+data.status()+' '+dest.pathname+' request='+ (data.headers()['x-github-request-id']||'unknown')+'; check for concurrent branch Pages deployment');
       db=await data.json();
       break;
     }catch(e){

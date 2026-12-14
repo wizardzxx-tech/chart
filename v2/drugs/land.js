@@ -1,3 +1,4 @@
+import {reviewed,panel} from './review.js';
 import {$,el,link,go,q,F,D,field,bind,box,details,raw,note,h,msg,table,tables,json,lookup,all,section,sources,unique,norm,btn,exportCsv} from './core.js';
 export function endpoints(lib,id,metric){
  const profile=lib.disease_endpoint_profiles[({nsclc:'oncology',obesity:'glp1',t2d:'glp1'})[id]||id],div=el('div');
@@ -40,6 +41,7 @@ export default async function(A){
  const ref=await sources([...K.standard_of_care,...K.target_disease_evidence,...rows.map(x=>x.t)],A.L);
  let output=[];
  F.append(btn('矩阵 CSV',()=>exportCsv('landscape.csv',output)));
+ const refs=Object.values(await reviewed().catch(()=>({})));
  bind(()=>{
   const id=A.indications.find(x=>x.disease_id===i.value)?.id;
   const pass=(x,f)=>!f.value||norm(x).includes(norm(f.value));
@@ -48,6 +50,8 @@ export default async function(A){
   D.replaceChildren();msg(filtered.length+' 条分子与场景关联 · '+unique(filtered.map(x=>x.m)).length+' 个分子 · '+unique(filtered.filter(x=>x.status!=='批准动作').map(x=>x.t.id)).length+' 项试验');
   D.append(note('同靶点不等于同适应症。选定具体场景后仅保留场景有依据的记录。登记完成不代表成功，批准动作仅代表当次披露。组合内的药物可能为备选组分。'));
   const soc=K.standard_of_care.filter(x=>(!id||settings[x.setting_id]?.indication_id===id)&&(!scene.value||x.setting_id===scene.value)&&(!line.value||settings[x.setting_id]?.line===line.value));
+  const matched=refs.filter(x=>x.ind===id&&filtered.some(a=>a.t?.id===x.nct&&a.m===x.m));
+  if(matched.length)D.append(panel(matched));
   if(id)D.append(details('临床目标、终点方向与解读',endpoints(lib,id)));
   else if(target.value)D.append(go('查看本靶点临床记录 →','clinical',{target:target.value,i:A.indicationsBy[filtered[0]?.ind]?.disease_id||'nsclc',mode:'matrix'}));
   if(id)D.append(box(go('比较本场景证据 →','clinical',{i:i.value,setting:scene.value,target:target.value,mode:id==='nsclc'?'forest':'matrix'})));

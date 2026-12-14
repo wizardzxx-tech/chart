@@ -188,7 +188,14 @@ try {
   if (manifest.innovative) await verifyInnovative(page,url,check);
   if(manifest.hashes["v2/innovative-drugs/alzheimers/research.json"])await verifyAlzheimers(page,url,check);
   if (manifest.oncology) await verifyOncology(page,url,check);
-  if (manifest.immunology) await verifyImmunology(page,url,check);
+  if (manifest.immunology) {
+    // A second Pages deployment can replace generated files after the initial hash sweep.
+    // Keep the failed check and report, even when the bootstrap JSON is missing.
+    await check('Immunology snapshot at browser verification',async()=>{
+      await verifyImmunology(page,url,check);
+      return 'Generated research snapshot available';
+    },true);
+  }
   if (manifest.research_standard) await verifyStandardization(page,url,check);
   if(Object.keys(manifest.hashes).some(p=>p.endsWith('explorer/index.html'))){
     await check('Search → company → chart explorer',async()=>{
@@ -256,6 +263,22 @@ try {
       return 'same molecule, four distinct disease IDs';
     },true);
   }
+  if(manifest.hashes['v2/drugs/review-index.json'])await check('Reviewed trial versions and generated snapshot',async()=>{
+    await load('drugs/?view=clinical&review=NCT03548935');
+    const rows=page.locator('[data-review=NCT03548935][data-ready=yes] tr[data-key]');
+    await rows.first().waitFor();
+    assert(await rows.filter({hasText:'Treatment policy estimand'}).count()===2,'STEP 1 estimands missing');
+    assert(await rows.filter({hasText:'Hypothetical estimand'}).count()===2,'Second estimand missing');
+    await load('innovative-drugs/beyond-pd1/');
+    const linked=page.locator('[data-review="NCT05840016"]');
+    await linked.evaluate(x=>{x.parentElement.open=true;x.open=true});
+    await linked.locator('tr[data-key$="/os"]').waitFor();
+    assert((await linked.innerText()).includes('2026-02-27'),'OS interim cutoff unavailable from topic');
+    for(const key of ['v2/drugs/review-index.json','v2/innovative-drugs/immunology/research.json']){
+      await verifyHash(key,manifest.hashes[key]);
+    }
+    return 'STEP 1 strategies separated, final snapshot hashes verified';
+  },true);
   await browser.close();
 }
 const counts=Object.fromEntries(['passed','failed','skipped'].map(s=>[s,checks.filter(x=>x.status===s).length]));
