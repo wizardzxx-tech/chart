@@ -1,84 +1,77 @@
 {
   "dataset_id": "api.trade-monthly",
-  "updated_at": "2026-12-12T01:47:16+00:00",
+  "updated_at": "2026-12-15T17:04:02+00:00",
   "source_files": [
     {
       "url": "https://comtradeapi.un.org/public/v1/getDATariffline/C/M/HS?reporterCode=156&period=202401%2C202402%2C202403%2C202404%2C202405%2C202406%2C202407%2C202408%2C202409%2C202410%2C202411%2C202412",
-      "sha256": "5f529ce8120d4c035cd47a216a75f8944342019cd2e5527116691616824f903b",
-      "bytes": 6044
+      "sha256": "f187c358c55cc4cc4d1bb113ef01ba1dc8ce1fc73506de44adadd4a0e75047d4",
+      "bytes": 6044,
+      "retrieved_at": "2026-12-15T17:05:04.594797+00:00",
+      "extractor": "6.2B",
+      "archived": false
     },
     {
       "url": "https://comtradeapi.un.org/public/v1/getDATariffline/C/M/HS?reporterCode=156&period=202501%2C202502%2C202503%2C202504%2C202505%2C202506%2C202507%2C202508%2C202509%2C202510%2C202511%2C202512",
-      "sha256": "d5b6bec2ca12c01d3de898153073fea5196e40f417bf4617352282e5478ee1bd",
-      "bytes": 58
+      "sha256": "ec89f8e046e5aea741200e5a761c171c0909b2686145e78384162374f2768247",
+      "bytes": 58,
+      "retrieved_at": "2026-12-15T17:05:05.418950+00:00",
+      "extractor": "6.2B",
+      "archived": false
     },
     {
       "url": "https://comtradeapi.un.org/public/v1/getDATariffline/C/M/HS?reporterCode=156&period=202601%2C202602%2C202603%2C202604%2C202605%2C202606%2C202607%2C202608%2C202609%2C202610%2C202611",
-      "sha256": "521c3442c33af89e73ffef06a0e06631bf52944cd98740a2e527c04641939e08",
-      "bytes": 58
+      "sha256": "d5b6bec2ca12c01d3de898153073fea5196e40f417bf4617352282e5478ee1bd",
+      "bytes": 58,
+      "retrieved_at": "2026-12-15T17:05:05.824053+00:00",
+      "extractor": "6.2B",
+      "archived": false
     },
     {
-      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202402&cmdCode=29349970&flowCode=X&maxRecords=500",
-      "sha256": "9f4bcb0c13f2ca30b3d3a5d6860e68606b3da5f4f9a5cf085eab6391fa16c9a9",
-      "bytes": 5607
+      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202401&cmdCode=29349970&flowCode=X&maxRecords=500",
+      "sha256": "6e90efda7ca31ca810b4805a0c5b5aed59c317e0edf8b49d6553d5bebc100538",
+      "bytes": 4989,
+      "retrieved_at": "2026-12-15T17:05:09.337308+00:00",
+      "extractor": "6.2B",
+      "archived": false
     },
     {
       "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202412&cmdCode=29349970&flowCode=M&maxRecords=500",
-      "sha256": "5343484b9b7060df04c0e84296b07bdd210ad24f2a5b2f9965f3cf9d7c34f273",
-      "bytes": 58
-    },
-    {
-      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202409&cmdCode=29349970&flowCode=M&maxRecords=500",
-      "sha256": "2f3bffb1cf57028b0fcb5977cf4e2556de5010cdb3c0cbc885f465854fc23d80",
-      "bytes": 58
-    },
-    {
-      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202408&cmdCode=29349970&flowCode=M&maxRecords=500",
-      "sha256": "c610df2546350d72326ffd575fc7f72f60c3a6f031092d32d001c0a17807c893",
-      "bytes": 58
-    },
-    {
-      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202402&cmdCode=29349970&flowCode=M&maxRecords=500",
-      "sha256": "73d587e4ece84bebfa9b3dc43e8d8fc5aef28278024cc2e6c65a484e4519e315",
-      "bytes": 58
-    },
-    {
-      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202402&cmdCode=29349960&flowCode=X&maxRecords=500",
-      "sha256": "e0d99bca6cddeac72635ee96ed949250cfa5fddc3d3451931b501ca3dbc2130c",
-      "bytes": 2508
-    },
-    {
-      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202402&cmdCode=29349960&flowCode=M&maxRecords=500",
-      "sha256": "46036c5c0f514acef798ef142398a1b8ab6125b903ee588d264bdc43b0354667",
-      "bytes": 1289
-    },
-    {
-      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202402&cmdCode=294110&flowCode=X&maxRecords=500",
-      "sha256": "58b38715872d002a6485544ee5db7cfc5bd8336b8f2a54330dcb7423e1f88ba4",
-      "bytes": 65680
-    },
-    {
-      "url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=156&period=202402&cmdCode=294190&flowCode=M&maxRecords=500",
-      "sha256": "74e02dd0af567d46ebbe28b54b184eab7c69da6f44ca2995639c958e4ec9facd",
-      "bytes": 10817
-    },
-    {
-      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202402&cmdCode=29362200&flowCode=X&maxRecords=500",
-      "sha256": "35fb37a44691c5c6225c09ecbfebf48a118d7aeabbab22d5001c3107bd5b44a0",
-      "bytes": 31677
-    },
-    {
-      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202411&cmdCode=29362300&flowCode=M&maxRecords=500",
-      "sha256": "9a1246dd69466a771392bb5cf490553ff870d3424875faa6181a6361be72f7e0",
-      "bytes": 3636
-    },
-    {
-      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202412&cmdCode=29362700&flowCode=M&maxRecords=500",
-      "sha256": "d635efb2c4583f5abc3f564f3e46b40a3065c7f8217d9ab715ba451dd577485f",
-      "bytes": 10264
+      "sha256": "28fa70f0418d81a4c0f3b47e749a04e7749f92d49626685129aefcc8c38d8b1b",
+      "bytes": 58,
+      "retrieved_at": "2026-12-15T17:05:11.808768+00:00",
+      "extractor": "6.2B",
+      "archived": false
     }
   ],
   "records": [
+    {
+      "id": "29349970/202401/X",
+      "period": "2024-01-01",
+      "year": 2024,
+      "flow": "X",
+      "code": "29349970",
+      "product": "29349970",
+      "url": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202401&cmdCode=29349970&flowCode=X&maxRecords=500",
+      "source": "https://comtradeapi.un.org/public/v1/previewTariffline/C/M/HS?reporterCode=156&period=202401&cmdCode=29349970&flowCode=X&maxRecords=500",
+      "unit": "kg",
+      "basis": "monthly original HS",
+      "method": "UN Comtrade 官方公开预览",
+      "amount": 46027172.0,
+      "qty": 1356040.0,
+      "provenance": {
+        "sha256": "6e90efda7ca31ca810b4805a0c5b5aed59c317e0edf8b49d6553d5bebc100538",
+        "revision": "2025-06-12T01:46:03.38",
+        "checksum": -68311792
+      },
+      "world": [
+        46027172.0,
+        1356040.0,
+        "估算状态未提供",
+        "逐伙伴合计",
+        1.0
+      ],
+      "asp": null
+    },
     {
       "id": "29349960/202402/M",
       "period": "2024-02-01",
