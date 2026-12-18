@@ -75,8 +75,16 @@ export async function verifyDashboard(page, base, check) {
   }, true);
 
   await check('dashboard/nbs-distinct-periods', async () => {
-    const recent = nbs.records.find((r) => r.id === 'finance/2026-10-01');
-    const growth = nbs.records.find((r) => r.id === 'activity/2026-10-01');
+    // Finance and production have different release dates. January–February has no standalone monthly rate.
+    const latest = (kind, field) => {
+      const row = nbs.records.filter((r) => r.kind === kind && Number.isFinite(r[field]))
+        .sort((a, b) => b.period.localeCompare(a.period))[0];
+      assert.ok(row, 'Missing published NBS series ' + field);
+      return row;
+    };
+    const recent = latest('finance', 'revenue_yoy');
+    const growth = latest('activity', 'value_added_yoy');
+    const cumulative = latest('activity', 'value_added_ytd_yoy');
     const janFeb = nbs.records.find((r) => r.id === 'activity/2026-02-01');
     assert.equal(janFeb.value_added_yoy, null);
     assert.ok(Number.isFinite(janFeb.value_added_ytd_yoy));
@@ -84,7 +92,10 @@ export async function verifyDashboard(page, base, check) {
     const production = page.locator('#macro article').filter({has: page.getByRole('heading', {name: '规上医药制造业产出'})});
     near(await shown(finance.locator('.plot')), recent.revenue_yoy);
     await finance.getByRole('combobox', {name: '规上医药制造业财务口径'}).selectOption('nbs/profit_margin');
-    const baseline = nbs.records.find((r) => r.id === 'finance/2025-10-01');
+    const prior = String(Number(recent.period.slice(0, 4)) - 1) + recent.period.slice(4);
+    const baseline = nbs.records.find((r) => r.kind === 'finance' && r.period === prior);
+    assert.ok(baseline && baseline.revenue > 0 && recent.revenue > 0 &&
+      Number.isFinite(baseline.profit) && Number.isFinite(recent.profit), 'Missing NBS profit margin inputs for ' + prior);
     const marginChange = 100 * (recent.profit / recent.revenue - baseline.profit / baseline.revenue);
     near(await shown(finance.locator('.plot')), marginChange);
     assert.ok((await finance.locator('.series-legend').textContent()).includes(signed(marginChange, '百分点')));
@@ -92,7 +103,7 @@ export async function verifyDashboard(page, base, check) {
     assert.match(await production.locator('.chart-notice').textContent(), /1–2 月合并/);
     near(await production.locator('.plot').evaluate((n) => n.data[0].y.at(-1)), growth.value_added_yoy);
     await production.getByRole('combobox', {name: '规上医药制造业产出口径'}).selectOption('nbs/value_added_ytd_yoy');
-    near(await production.locator('.plot').evaluate((n) => n.data[0].y.at(-1)), growth.value_added_ytd_yoy);
+    near(await production.locator('.plot').evaluate((n) => n.data[0].y.at(-1)), cumulative.value_added_ytd_yoy);
     const services = chart(page, '医疗服务需求');
     await services.getByRole('combobox', {name: '医疗服务需求口径'}).selectOption('services/cumulative/beds');
     const beds = nhc.cumulative.find((r) => r.period === '2026-03').data.hospital;
