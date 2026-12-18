@@ -53,6 +53,9 @@ def evidence(data):
     immunology = immunology_evidence(data)
     alzheimers = alzheimer_evidence(data)
     joined = {name: merged(immunology.get(name, ()), alzheimers.get(name, ())) for name in TABLES}
+    sclc = json.loads((ROOT / "config/sclc-taishan.json").read_text())
+    for table, records in sclc.items():
+        joined[table] = merged(joined[table], records)
     return {**immunology, **joined, **({"alzheimer_research": alzheimers["research"]} if alzheimers else {})}
 
 

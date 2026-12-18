@@ -1,0 +1,412 @@
+{
+  "sources": [
+    {
+      "id": "7d5dafbbc7cc9d99a690",
+      "url": "https://www.medilinkthera.com/news-details/62",
+      "title": "宜联生物 · TAISHAN-302 期中结果",
+      "published": "2026-09-13",
+      "kind": "company",
+      "locator": "Key efficacy results · Median OS / Median PFS"
+    },
+    {
+      "id": "e2e4850d3731ee6bf7b1",
+      "url": "https://cn.medilinkthera.com/news-details/61",
+      "title": "宜联生物 · 复发性小细胞肺癌上市申请受理",
+      "published": "2026-09-02",
+      "kind": "company",
+      "locator": "首段 · CXSS2600135"
+    },
+    {
+      "id": "bd6387e018442da63242",
+      "url": "https://www.iaslc.org/iaslc-news/press-release/phase-iii-taishan-302-trial-shows-tam-peli-significantly-improves-survival",
+      "title": "IASLC · WCLC 2026",
+      "kind": "conference",
+      "locator": "TAISHAN-302 · 剂量、截止日期和中位随访"
+    },
+    {
+      "id": "9827e2c55e131d7d450f",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42734213/",
+      "title": "NEJM · 10.1056/NEJMoa2610229",
+      "kind": "publication",
+      "locator": "Methods / Results · 随机分组及终点"
+    },
+    {
+      "id": "d5cab902a4eae6330e3c",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-05-22/1225324645.PDF",
+      "title": "科伦 · SKB500",
+      "published": "2026-05-22",
+      "kind": "company",
+      "locator": "（三）SKB500 · B7-H3 ADC"
+    },
+    {
+      "id": "70cf8668b327935ceed7",
+      "url": "https://clinicaltrials.gov/study/NCT06612151",
+      "title": "ClinicalTrials.gov · NCT06612151",
+      "published": "2026-09-15",
+      "kind": "registry",
+      "locator": "Study Design / Arms and Interventions / Eligibility Criteria"
+    },
+    {
+      "id": "c75e30fdbdf70f3b2519",
+      "url": "https://clinicaltrials.gov/study/NCT07739758",
+      "title": "ClinicalTrials.gov · NCT07739758",
+      "published": "2026-08-24",
+      "kind": "registry",
+      "locator": "Study Design / Arms and Interventions / Eligibility Criteria"
+    },
+    {
+      "id": "458b1c1523c3c760ac53",
+      "url": "https://clinicaltrials.gov/study/NCT07973901",
+      "title": "ClinicalTrials.gov · NCT07973901",
+      "published": "2026-12-03",
+      "kind": "registry",
+      "locator": "Study Design / Arms and Interventions / Eligibility Criteria"
+    }
+  ],
+  "companies": [
+    {
+      "id": "medilink",
+      "name": "宜联生物",
+      "country": "CN"
+    }
+  ],
+  "molecules": [
+    {
+      "id": "yl201",
+      "name": "Tambotatug pelitecan",
+      "aliases": [
+        "YL201",
+        "Tam-Peli",
+        "依康坦博妥塔单抗"
+      ],
+      "company_id": "medilink",
+      "mechanism": "b7h3-adc",
+      "routes": [
+        "injection"
+      ],
+      "topic": "oncology",
+      "source_id": "7d5dafbbc7cc9d99a690"
+    },
+    {
+      "id": "skb500",
+      "name": "SKB500",
+      "aliases": [],
+      "company_id": "kelun-biotech",
+      "mechanism": "b7h3-adc",
+      "routes": [
+        "injection"
+      ],
+      "topic": "oncology",
+      "source_id": "d5cab902a4eae6330e3c"
+    }
+  ],
+  "molecule_targets": [
+    {
+      "id": "yl201/b7h3",
+      "molecule_id": "yl201",
+      "target_id": "b7h3",
+      "source_id": "7d5dafbbc7cc9d99a690"
+    },
+    {
+      "id": "skb500/b7h3",
+      "molecule_id": "skb500",
+      "target_id": "b7h3",
+      "source_id": "d5cab902a4eae6330e3c"
+    }
+  ],
+  "trials": [
+    {
+      "id": "NCT06612151",
+      "registry_ids": [
+        "NCT06612151"
+      ],
+      "protocol": "YL201-CN-302-01",
+      "title": "A Phase III Study of YL201 in Relapsed Small Cell Lung Cancer (TAISHAN-302)",
+      "short_name": "TAISHAN-302",
+      "oncology_name": "TAISHAN-302",
+      "molecule_ids": [
+        "yl201"
+      ],
+      "sponsor": "MediLink Therapeutics (Suzhou) Co., Ltd.",
+      "indication_ids": [
+        "sclc"
+      ],
+      "conditions": [
+        "Small Cell Lung Cancer"
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "countries": [
+        "China"
+      ],
+      "status": "ACTIVE_NOT_RECRUITING",
+      "first_posted": "2024-09-25",
+      "start": "2024-12-17",
+      "updated": "2026-09-15",
+      "source_id": "70cf8668b327935ceed7",
+      "topic": "oncology",
+      "registry_enrollment": 438,
+      "enrollment_type": "ESTIMATED",
+      "allocation": "RANDOMIZED",
+      "registry_arms": [
+        "YL201",
+        "topotecan hydrochloride for injection"
+      ]
+    },
+    {
+      "id": "NCT07739758",
+      "registry_ids": [
+        "NCT07739758"
+      ],
+      "protocol": "TAISHAN-304",
+      "title": "A Study of YL201 in Combination With Serplulimab in Participants With Treatment-naïve Extensive-stage Small Cell Lung Cancer",
+      "short_name": "TAISHAN-304",
+      "oncology_name": "TAISHAN-304 · 一线 YL201 + 斯鲁利单抗（仅登记）",
+      "molecule_ids": [
+        "yl201"
+      ],
+      "sponsor": "MediLink Therapeutics (Suzhou) Co., Ltd.",
+      "indication_ids": [
+        "sclc"
+      ],
+      "conditions": [
+        "SCLC, Extensive Stage"
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "countries": [
+        "China"
+      ],
+      "status": "RECRUITING",
+      "first_posted": "2026-07-31",
+      "start": "2026-08-18",
+      "updated": "2026-08-24",
+      "source_id": "c75e30fdbdf70f3b2519",
+      "topic": "oncology",
+      "registry_enrollment": 442,
+      "enrollment_type": "ESTIMATED",
+      "allocation": "RANDOMIZED",
+      "registry_arms": [
+        "YL201 in combination with serplulimab",
+        "Carboplatin and etoposide in combination with serplulimab"
+      ]
+    },
+    {
+      "id": "NCT07973901",
+      "registry_ids": [
+        "NCT07973901"
+      ],
+      "protocol": "SKB500-II-05",
+      "title": "SKB500 Combined With SKB118 in Extensive-Stage Small Cell Lung Cancer",
+      "short_name": "SKB500-II-05",
+      "oncology_name": "SKB500 + SKB118 · 剂量递增含经治患者，仅扩展队列为一线（仅登记）",
+      "molecule_ids": [
+        "skb500"
+      ],
+      "sponsor": "Sichuan Kelun-Biotech Biopharmaceutical Co., Ltd.",
+      "indication_ids": [
+        "sclc"
+      ],
+      "conditions": [
+        "Extensive-Stage Small-Cell Lung Cancer"
+      ],
+      "phases": [
+        "PHASE2"
+      ],
+      "countries": [
+        "China"
+      ],
+      "status": "NOT_YET_RECRUITING",
+      "first_posted": "2026-12-03",
+      "start": "2026-12-08",
+      "updated": "2026-12-03",
+      "source_id": "458b1c1523c3c760ac53",
+      "topic": "oncology",
+      "registry_enrollment": 84,
+      "enrollment_type": "ESTIMATED",
+      "allocation": "NA",
+      "registry_arms": [
+        "SKB500 in combination with SKB118"
+      ]
+    }
+  ],
+  "treatment_settings": [
+    {
+      "id": "sclc-post-platinum-cn",
+      "name": "中国／铂后复发",
+      "indication_id": "sclc",
+      "family": "sclc-post-platinum-cn",
+      "stage": "局限期或广泛期",
+      "line": "2L",
+      "histology": null,
+      "drivers": null,
+      "biomarker": null,
+      "prior_therapy": "一线含铂方案治疗期间或之后进展，可伴或不伴 PD-(L)1 抑制剂",
+      "source_id": "70cf8668b327935ceed7"
+    }
+  ],
+  "regimens": [
+    {
+      "id": "sclc-yl201",
+      "name": "YL201"
+    },
+    {
+      "id": "sclc-topotecan",
+      "name": "拓扑替康"
+    }
+  ],
+  "regimen_components": [
+    {
+      "id": "sclc-yl201/01",
+      "regimen_id": "sclc-yl201",
+      "molecule_id": "yl201",
+      "material": null,
+      "stage": "treatment",
+      "dose": "2.0 mg/kg，最高 200 mg",
+      "schedule": "D1 Q3W",
+      "choice": null
+    },
+    {
+      "id": "sclc-topotecan/01",
+      "regimen_id": "sclc-topotecan",
+      "molecule_id": null,
+      "material": "拓扑替康",
+      "stage": "treatment",
+      "dose": null,
+      "schedule": "D1–5 Q3W",
+      "choice": null
+    }
+  ],
+  "trial_arms": [
+    {
+      "id": "NCT06612151/main/experimental",
+      "trial_id": "NCT06612151",
+      "regimen_id": "sclc-yl201",
+      "molecule_id": "yl201",
+      "n": 225,
+      "role": "active",
+      "dose": "2.0 mg/kg，最高 200 mg D1 Q3W",
+      "route": "injection",
+      "topic": "oncology",
+      "source_id": "7d5dafbbc7cc9d99a690"
+    },
+    {
+      "id": "NCT06612151/main/control",
+      "trial_id": "NCT06612151",
+      "regimen_id": "sclc-topotecan",
+      "molecule_id": null,
+      "n": 226,
+      "role": "comparator",
+      "dose": "D1–5 Q3W",
+      "route": "injection",
+      "topic": "oncology",
+      "source_id": "7d5dafbbc7cc9d99a690"
+    }
+  ],
+  "trial_comparisons": [
+    {
+      "id": "NCT06612151/main",
+      "trial_id": "NCT06612151",
+      "setting_id": "sclc-post-platinum-cn",
+      "experimental_arm_id": "NCT06612151/main/experimental",
+      "control_arm_id": "NCT06612151/main/control",
+      "randomized": true,
+      "ratio": "1:1",
+      "control_class": "拓扑替康",
+      "mechanism": "b7h3-adc",
+      "region": "中国",
+      "design": "多中心、随机、开放标签 III 期 · 期中分析",
+      "displacement": "replace_chemo",
+      "source_id": "7d5dafbbc7cc9d99a690",
+      "context_source_ids": [
+        "9827e2c55e131d7d450f",
+        "bd6387e018442da63242"
+      ],
+      "interpretation": "本研究的随机对照为拓扑替康，未与 tarlatamab 头对头比较，不能据此判断两者优劣。",
+      "eligibility": "一线含铂治疗至少 2 周期后复发或进展，ECOG 0–1。登记预计 438 人，实际随机 451 人。"
+    }
+  ],
+  "survival_analyses": [
+    {
+      "id": "NCT06612151/main/OS/2026-05-20",
+      "comparison_id": "NCT06612151/main",
+      "subgroup_id": null,
+      "endpoint": "OS",
+      "analysis_stage": "interim",
+      "cutoff": "2026-05-20",
+      "followup_months": 9.4,
+      "analysis_n": 451,
+      "population": "全体随机患者",
+      "median_exp": 13.3,
+      "median_ctl": 9.4,
+      "median_exp_status": "reported",
+      "median_ctl_status": "reported",
+      "hr": 0.46,
+      "ci_level": 95,
+      "ci_low": 0.35,
+      "ci_high": 0.62,
+      "p_value": "<0.0001",
+      "formal_test": true,
+      "hierarchy": "主要终点",
+      "result_status": "met",
+      "event_count": null,
+      "chart_default": true,
+      "origin": "published",
+      "source_id": "7d5dafbbc7cc9d99a690",
+      "locator": "Key efficacy results · Median OS",
+      "version": "WCLC 2026 · 2026-09-13",
+      "note": "期中分析 · 主要终点。本研究的随机对照为拓扑替康，未与 tarlatamab 头对头比较，不能据此判断两者优劣。"
+    },
+    {
+      "id": "NCT06612151/main/PFS/2026-05-20",
+      "comparison_id": "NCT06612151/main",
+      "subgroup_id": null,
+      "endpoint": "PFS",
+      "analysis_stage": "interim",
+      "cutoff": "2026-05-20",
+      "followup_months": 9.4,
+      "analysis_n": 451,
+      "population": "全体随机患者",
+      "median_exp": 7.4,
+      "median_ctl": 2.8,
+      "median_exp_status": "reported",
+      "median_ctl_status": "reported",
+      "hr": 0.29,
+      "ci_level": 95,
+      "ci_low": 0.23,
+      "ci_high": 0.37,
+      "p_value": "<0.0001",
+      "formal_test": true,
+      "hierarchy": "关键次要终点",
+      "result_status": "met",
+      "event_count": null,
+      "chart_default": true,
+      "origin": "published",
+      "source_id": "7d5dafbbc7cc9d99a690",
+      "locator": "Key efficacy results · Median PFS",
+      "version": "WCLC 2026 · 2026-09-13",
+      "note": "期中分析 · 关键次要终点。本研究的随机对照为拓扑替康，未与 tarlatamab 头对头比较，不能据此判断两者优劣。"
+    }
+  ],
+  "regulatory_events": [
+    {
+      "id": "CN/yl201/sclc/CXSS2600135/application_accepted",
+      "period": "2026-09-02",
+      "date_basis": "公司公告日",
+      "region": "CN",
+      "action_kind": "application_accepted",
+      "application": "CXSS2600135",
+      "product_id": null,
+      "molecule_ids": [
+        "yl201"
+      ],
+      "trial_id": "NCT06612151",
+      "indication_id": "sclc",
+      "setting_id": "sclc-post-platinum-cn",
+      "source_id": "e2e4850d3731ee6bf7b1",
+      "scope": "YL201 · 复发性小细胞肺癌上市申请受理，非获批"
+    }
+  ]
+}

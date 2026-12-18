@@ -7,7 +7,7 @@ const headings=[['asset','药物及企业'],['tech','技术路线'],['trial','�
   ['arms','实验组／对照组'],['n','样本量'],['pfs-med','中位 PFS（月）'],['pfs-hr','PFS HR'],['os-med','中位 OS（月）'],
   ['os-hr','OS HR'],['state','OS 状态／成熟度']];
 const endpointNames=['PFS','OS'];
-const lines={'1L':'一线','2L+':'后线',adjuvant:'辅助',perioperative:'围手术期'};
+const lines={'1L':'一线','2L+':'后线','2L':'二线',adjuvant:'辅助',perioperative:'围手术期'};
 export const regulatoryLabels={application_accepted:'已受理',priority_review:'优先审评',initial:'首次获批',indication_expansion:'适应症扩展获批',approval:'获批'};
 const number=v=>Number.isFinite(v)?fmt(v):'未披露';
 const effect=v=>Number.isFinite(v)?v.toFixed(2):'—';
@@ -82,13 +82,14 @@ function mainRow(data,row,ui,i){
   const {comparison:c,pfs,os}=row;
   const trial=data.trial.get(c.trial_id),setting=data.setting.get(c.setting_id);
   const [names,companies]=asset(data,c,ui);
+  const interim=[pfs,os].some(r=>r?.analysis_stage==='interim')?'期中分析':'';
   const phasesLabel=trial.phases.map(p=>phases[p]).filter(Boolean).join(' / ');
   const {n,split}=sample(data,row);
   const {fraction}=maturity(os);
   const detail=`readout-detail-${i}`;
   const values=[emphasis(names)+tag(companies),
     `<span class="readout-route">${escape(ui.labelFor(c))}</span>`,
-    `<button class="readout-toggle" type="button" aria-expanded="false" aria-controls="${detail}">${escape(ui.title(data,c))}</button>`+tag(phasesLabel),
+    `<button class="readout-toggle" type="button" aria-expanded="false" aria-controls="${detail}">${escape(ui.title(data,c))}</button>`+tag([phasesLabel,interim].filter(Boolean).join(' · ')),
     emphasis(setting.name)+tag([c.region,(pfs||os).population].filter(Boolean).join(' · ')),
     `${escape(ui.armName(data,c.experimental_arm_id))}${tag(c.control_arm_id?ui.armName(data,c.control_arm_id):'单臂')}`,
     emphasis(fmt(n))+(split?tag(split):''),emphasis(median(pfs,c.control_arm_id)),estimate(pfs,ui)+badge(pfs,ui,'readout-pfs-state')+updatedBadge(row,pfs,ui),
@@ -157,12 +158,14 @@ function exportGroup(groups,data,ui){
       const update=updatedResult(row,r);
       return [r?.hr,r?.ci_level??(r?.ci_low!=null?95:null),r?.ci_low,r?.ci_high,testLabel(r,ui),r?.cutoff,data.source.get(r?.source_id)?.url,
         update?.hr,update?.cutoff,update?testLabel(update,ui):null,data.source.get(update?.source_id)?.url];
-    })];
+    }),ui.armName(data,c.experimental_arm_id),ui.armName(data,c.control_arm_id),
+      ...[pfs,os].map(r=>ui.stage[r?.analysis_stage]||r?.analysis_stage),c.interpretation];
     return {values,details,hrs:[pfs?.hr,os?.hr]};
   })}));
 }
 const numericHeaders=['归组','试验','登记号','分析人群','样本数', ...['PFS','OS'].flatMap(ep=>
-   ['HR','CI 置信水平（%）','CI 下限','CI 上限','状态','截止日','原始来源','随访 HR','随访截止日','随访状态','随访来源'].map(label=>ep+' '+label))];
+   ['HR','CI 置信水平（%）','CI 下限','CI 上限','状态','截止日','原始来源','随访 HR','随访截止日','随访状态','随访来源'].map(label=>ep+' '+label)),
+   '实验组','对照组','PFS 分析阶段','OS 分析阶段','比较限制'];
 
 export function mountReadouts(data,ui){
   const table=el('readout-content'),button=el('readout-toggle-all');

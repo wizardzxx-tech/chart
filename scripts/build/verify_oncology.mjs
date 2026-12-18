@@ -267,7 +267,7 @@ export async function verifyOncology(page,url,check){
     const viewport=page.viewportSize();
     try {
       await page.setViewportSize({width:390,height:840});
-      for(const [tumor,expected,counts] of [['tnbc','KEYNOTE-355',6],['urothelial','EV-302',4],['sclc','IMpower133',6]]){
+      for(const [tumor,expected,counts] of [['tnbc','KEYNOTE-355',6],['urothelial','EV-302',4],['sclc','IMpower133',7]]){
         await page.goto(url(path+'?tumor='+tumor).href);
         await page.locator('html[data-oncology="ready"]').waitFor();
         const rows=page.locator('#key-readouts .readout-row');
@@ -280,6 +280,36 @@ export async function verifyOncology(page,url,check){
     } finally {
       if(viewport)await page.setViewportSize(viewport);
     }
+  },true);
+  await check('oncology/taishan-302-cn-after-platinum',async()=>{
+    await page.goto(url(path+'?tumor=sclc').href);
+    await page.locator('html[data-oncology="ready"]').waitFor();
+    await page.selectOption('#readout-region','中国');
+    await page.selectOption('#readout-line','2L');
+    const row=page.locator('#readout-content [data-comparison="NCT06612151/main"]');
+    assert.match(await row.innerText(),/TAISHAN-302[\s\S]*期中分析[\s\S]*中国／铂后复发/);
+    await row.locator('button').click();
+    const detail=page.locator('.readout-detail-body').first();
+    assert.match(await detail.innerText(),/拓扑替康[\s\S]*未与 tarlatamab[\s\S]*已受理/);
+    const [book]=await Promise.all([page.waitForEvent('download'),page.click('#readout-xlsx')]);
+    const sheet=(await readFile(await book.path())).toString().split('xl/worksheets/sheet2.xml')
+      .find(part=>part.includes('NCT06612151')&&part.includes('PFS HR'));
+    for(const field of ['拓扑替康','0.29','0.46','期中','https://www.medilinkthera.com/news-details/62'])
+      assert.ok(sheet?.includes(field),field);
+    await showAdvanced();
+    await page.selectOption('#hr-setting','sclc-post-platinum-cn');
+    await waitTrace('#hr-chart',0.29);
+    assert.equal(await page.inputValue('#hr-control'),'拓扑替康');
+    assert.deepEqual((await chartData('#hr-chart')).map(t=>[t.x,t.y]),[[[0.29],[0.46]]]);
+    const data=await page.evaluate(()=>fetch('research.json').then(r=>r.json()));
+    for(const id of ['NCT07739758','NCT07973901']){
+      assert.equal(data.trials.filter(t=>t.id===id).length,1);
+      assert.ok(!data.trial_comparisons.some(c=>c.trial_id===id));
+      assert.ok(!data.trial_arms.some(a=>a.trial_id===id));
+    }
+    const event=data.regulatory_events.find(r=>r.application==='CXSS2600135');
+    assert.equal(event?.action_kind,'application_accepted');
+    assert.equal(event.trial_id,'NCT06612151');
   },true);
   await check('oncology/report-groupings-effect-colors-and-followup',async()=>{
     await page.goto(url(path).href);
