@@ -101,6 +101,7 @@ def view(ids, research, now):
                *research["curves"], *research.get("progression_curves", ()), *research["pathway"]["edges"], *research["diagnostics"], *research["labels"])}
     sources |= {r["source_id"] for r in (*research.get("apoe_safety", ()), *research.get("next_mechanisms", ()), *research.get("commercial_access", ()), *research.get("pooled_safety", ()), *research.get("patient_path", ()))}
     sources |= {r["source_id"] for c in comparisons for r in c["observations"] if r.get("source_id")}
+    sources |= {c["extension_source_id"] for c in comparisons if c.get("extension_source_id")}
     sources |= {t["result_source_id"] for t in trials if t.get("result_source_id")}
     sources |= {r["followup_source_id"] for r in research["diagnostics"] if r.get("followup_source_id")}
     return {**research, "as_of": now.isoformat(), "trials": trials, "comparisons": comparisons,

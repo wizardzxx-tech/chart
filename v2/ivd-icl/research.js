@@ -103,7 +103,7 @@ function figure(node, series, unit, {growth = false, bars = false} = {}) {
   }, {responsive: true, displayModeBar: false});
 }
 const percentage = (updated, before) => Number.isFinite(updated) && Number.isFinite(before) && before > 0 ? (updated / before - 1) * 100 : null;
-const periodLabel = (date, mode) => `${date.slice(0, 4)}${date.endsWith('06-30') && mode !== 'quarter' ? 'H1' : date.endsWith('12-31') && mode !== 'quarter' ? 'FY' : date.slice(4)}`;
+const periodLabel = (date, mode) => mode === '9m' ? date.slice(0,4)+' 9M' : mode === 'quarter_estimate' ? date.slice(0,4)+' Q3（估算）' : `${date.slice(0, 4)}${date.endsWith('06-30') && mode !== 'quarter' ? 'H1' : date.endsWith('12-31') && mode !== 'quarter' ? 'FY' : date.slice(4)}`;
 const selectedGrade = ['三级', '二级', '一级'];
 
 function pricing(prices) {
@@ -423,7 +423,7 @@ function panel(topic, all, names, defaultMetric, preferred = []) {
   const checks = el('fieldset', null, 'company-checks');
   checks.append(el('legend', '比较公司'));
   host.after(checks);
-  const periods = {half: '上半年', annual: '全年', quarter: '季度', point: '期末'};
+  const periods = {half: '上半年', '9m':'前三季度（9M）', quarter_estimate:'第三季度（估算）', annual: '全年', quarter: '季度', point: '期末'};
   function onMetric() {
     const rows = all.filter((r) => r.metric === metric.value);
     options(frequency, Object.keys(periods).filter((k) => rows.some((r) => r.period_kind === k)).map((k) => [k, periods[k]]), 'half');
@@ -453,11 +453,15 @@ function panel(topic, all, names, defaultMetric, preferred = []) {
     const rows = all.filter((r) => r.metric === metric.value && r.period_kind === frequency.value && selected.includes(r.ticker));
     const definition = fields.get(metric.value);
     const alreadyGrowth = metric.value.endsWith('_yoy');
+    const rawOnly = ['9m','quarter_estimate'].includes(frequency.value) && !alreadyGrowth && !rows.some(r=>Number.isFinite(r.period_yoy));
+    if(rawOnly)mode.value='raw';
+    mode.options[0].disabled=rawOnly;
     const growth = alreadyGrowth || mode.value === 'yoy';
     const multiplier = !growth && definition.unit === '元' ? 1e8 : 1;
     const unit = growth ? (definition.unit === '天' ? '天' : definition.unit === '%' && !alreadyGrowth ? '百分点' : '%') : multiplier > 1 ? '亿元' : definition.unit;
     const lookup = new Map(rows.map((r) => [r.ticker + '/' + r.period, r]));
-    const compare = (r) => operatingChange(r, lookup.get(r.ticker + '/' + previousYear(r.period)), alreadyGrowth);
+    const compare = (r) => Number.isFinite(r.period_yoy) ? {value:r.period_yoy,reason:r.origin==='Estimated'?'估算同比':'公司披露同比'} :
+      r.origin==='Estimated' && alreadyGrowth ? {value:r.value,reason:'估算同比'} : operatingChange(r, lookup.get(r.ticker + '/' + previousYear(r.period)), alreadyGrowth);
     const change = (r) => compare(r).value;
     const textValue = (r) => `${r.qualifier || ''}${display(r.value / multiplier)}`;
     const dates = [...new Set(rows.map((r) => r.period))].sort();
@@ -466,7 +470,7 @@ function panel(topic, all, names, defaultMetric, preferred = []) {
     if (first) {
       for (let year = Number(first.slice(0, 4)); year <= Number(last.slice(0, 4)); year++) {
         const pointEndings = [...new Set(['06-30','12-31',...dates.map((date) => date.slice(5))])].sort();
-        for (const ending of {annual: ['12-31'], half: ['06-30'], point: pointEndings, quarter: ['03-31','06-30','09-30','12-31']}[frequency.value]) {
+        for (const ending of {'9m':['09-30'],quarter_estimate:['09-30'],annual: ['12-31'], half: ['06-30'], point: pointEndings, quarter: ['03-31','06-30','09-30','12-31']}[frequency.value]) {
           const p = `${year}-${ending}`;
           if (p >= first && p <= last) stamps.push(p);
         }
@@ -492,13 +496,14 @@ function panel(topic, all, names, defaultMetric, preferred = []) {
       period:r.period,period_kind:r.period_kind,value:r.value,unit:r.unit,currency:r.unit === '元' ? 'CNY' : '',
       change:change(r),change_unit:r.unit === '天' ? '天' : r.unit === '%' && !alreadyGrowth ? '百分点' : '%',
       chart_mode:growth ? 'yoy' : 'absolute',scope:r.scope,comparison:compare(r).reason,published:r.published,source:r.source,source_page:r.page,
-      quality:r.qualifier || (r.tier ? `Tier ${r.tier}` : '公司财报'),revision:r.approval?.receipt_sha256 || r.approved_revision?.receipt_sha256 || r.pdf_sha256 || '',
+      origin:r.origin,formula:r.formula,baseline_source:r.baseline_source,baseline_sha256:r.baseline_sha256,quality:r.origin || r.qualifier || (r.tier ? `Tier ${r.tier}` : '公司财报'),revision:r.approval?.receipt_sha256 || r.approved_revision?.receipt_sha256 || r.pdf_sha256 || '',
     })));
     const chart = $(`${topic}-plot`);
     plotControl(buttons, chart, `${topic}-${metric.value}`, !chart.classList.contains('is-empty'));
-    paginate($(`${topic}-table`), $(`${topic}-pages`), ['公司','统计期','披露值','同比变化','覆盖或口径','证据'], (r) => {
+    paginate($(`${topic}-table`), $(`${topic}-pages`), ['公司','统计期',frequency.value==='quarter_estimate'?'估算值':'披露值','同比变化','覆盖或口径','证据'], (r) => {
       const proof = el('span');
       proof.append(link(r.source + (r.page ? '#page=' + r.page : ''), r.page ? `公告 PDF 第 ${r.page} 页` : '来源'));
+      if (r.baseline_source) proof.append(' · ',link(r.baseline_source+'#page='+r.page,'上半年依据'));
       if (r.excerpt) proof.title = r.excerpt;
       return [names[r.ticker], periodLabel(r.period, r.period_kind), `${r.qualifier || ''}${display(r.value)} ${r.unit}`,
         signed(change(r), definition.unit === '天' ? ' 天' : definition.unit === '%' && !alreadyGrowth ? ' 个百分点' : '%'), compare(r).reason ? `${r.scope} · ${compare(r).reason}` : r.scope, proof];
@@ -643,8 +648,8 @@ function start() {
         const delta = operatingChange(current,prior,reported);
         const unit = current.unit === '%' && !reported ? ' 个百分点' : '%';
         const value = current.unit === '元' ? `${display(current.value/1e8)} 亿元` : `${display(current.value)} ${current.unit}`;
-        card.append(el('h3',label),el('strong',signed(delta.value,unit)),
-          el('p', `${periodLabel(current.period,current.period_kind)}${reported ? '' : ' · '+value}${delta.reason && !reported ? ' · '+delta.reason : ''}`),
+        card.append(el('h3',label),el('strong',current.period_kind==='9m' && !reported ? value : signed(delta.value,unit)),
+          el('p', `${periodLabel(current.period,current.period_kind)}${reported || current.period_kind==='9m' ? '' : ' · '+value}${delta.reason && !reported && current.period_kind!=='9m' ? ' · '+delta.reason : ''}`),
           link(current.source,'原始披露'), ' · ',link('#'+topic,'查看趋势'));
         return card;
       }));

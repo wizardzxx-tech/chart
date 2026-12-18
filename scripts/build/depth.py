@@ -56,7 +56,7 @@ def coverage(home,data,idx,extra,write):
     defs=lib['endpoint_definitions'];profiles=lib['disease_endpoint_profiles']
     cross={}
     for r in data['indications']:
-        k=r['id'];p={'nsclc':'oncology','obesity':'glp1','t2d':'glp1'}.get(k,k)
+        k=r['id'];p={'cervical-cancer':'oncology','gastric-gej':'oncology','nsclc':'oncology','obesity':'glp1','t2d':'glp1'}.get(k,k)
         cross[r['disease_id']]=dict(legacy=k,profile=p if p in profiles else None)
     reverse={k:[]for k in defs}
     for p,r in profiles.items():

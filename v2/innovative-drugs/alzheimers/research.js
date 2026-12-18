@@ -15,7 +15,7 @@ const axes={zeroline:true,zerolinecolor:'#859b9c',gridcolor:'#e7eeee',automargin
 const caption=(str)=>`<small>${escape(str)}</small>`;
 const value=(r,key)=>r.observations.find(x=>x.key===key);
 const pair=r=>r?.values?.map(fmt).join(' / ')||'—';
-const endpointNames={'cdr-sb':'CDR-SB',iadrs:'iADRS',pacc:'PACC',adas11:'ADAS-Cog11',adas12:'ADAS-Cog12',adas14:'ADAS-Cog14','adcs-adl':'ADCS-ADL'};
+const endpointNames={'cdr-dose-response':'CDR-SB 剂量反应（MCP-Mod）','cdr-sb':'CDR-SB',iadrs:'iADRS',pacc:'PACC',adas11:'ADAS-Cog11',adas12:'ADAS-Cog12',adas14:'ADAS-Cog14','adcs-adl':'ADCS-ADL'};
 const eventPair=(r)=>r?.events?.map((e,i)=>`${e}/${r.n[i]} (${fmt(r.values[i])}%)`).join(' / ')||'—';
 const relativeAtEndpoint=r=>r?.relative_slowing??(r?.values?slowing(difference(r),...r.values):null);
 const signed=x=>x==null?'—':(x>0?'+':'')+fmt(x);
@@ -87,7 +87,7 @@ function clinical(){
     selected=[...Map.groupBy(selected,r=>mol(r).mechanism).values()].flatMap(group=>[...Map.groupBy(group,r=>mol(r).name).values()].flat());
     const results=selected.map(r=>{
       const cdr=value(r,'cdr-sb'),pet=value(r,'amyloid');
-      const other=r.observations.filter(o=>endpointNames[o.key]&&o.key!=='cdr-sb');
+      const other=r.observations.filter(o=>endpointNames[o.key]&&o.key!=='cdr-sb'&&o.key!=='cdr-dose-response');
       const theta=relativeAtEndpoint(cdr);
       const arias=['aria-e','aria-h'].map(k=>value(r,k)).filter(Boolean);
       const t=trial.get(r.trial_id);
@@ -98,7 +98,7 @@ function clinical(){
         escape(theta==null?'—':signed(theta)+'%')+(theta==null?'':caption(cdr?.relative_slowing!=null?'原文模型':'描述性复算')),other.length?other.map(o=>`${escape(endpointNames[o.key])} ${escape(pair(o))}${caption(signed(o.estimate)+(o.ci?' · '+ci(o):''))}${o.visit_n?caption('末次访视 n='+o.visit_n.join(' / ')):''}`).join(''):'—',
         pet?escape(signed(pet.estimate)+' CL')+caption(pet.population):'—',
         arias.length?arias.map((o,i)=>escape((i?'H ':'E ')+pair(o)+'%')).join('<br>'):'—',
-        `<strong>${escape(status(r))}</strong>${caption('主要终点：'+(endpointNames[r.primary]||r.primary)+(value(r,r.primary)?.p?' · p '+value(r,r.primary).p:''))}${caption(r.dose)}${r.protocol_stop?`<details><summary>给药与停药规则</summary>${escape(r.protocol_stop)}</details>`:''}${r.interpretation?caption(r.interpretation):''}${link(r.source_id,'原文')}`];
+        `<strong>${escape(status(r))}</strong>${caption('主要终点：'+(endpointNames[r.primary]||r.primary)+(value(r,r.primary)?.p?' · p '+value(r,r.primary).p:''))}${caption(r.dose)}${r.protocol_stop?`<details><summary>给药与停药规则</summary>${escape(r.protocol_stop)}</details>`:''}${r.interpretation?caption(r.interpretation):''}${link(r.source_id,'原文')}${r.extension_source_id?link(cdr.source_id,'差值')+link(r.extension_source_id,'开放延长期'):''}`];
     });
     el('ad-readouts').innerHTML=rowTable(labels,results);
     el('ad-readouts').querySelectorAll('tbody tr').forEach((row,i)=>{

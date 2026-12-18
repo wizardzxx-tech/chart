@@ -185,15 +185,26 @@
   },
   "NCT04982237": {
     "sha256": "b1558c98799d20a0e70f373cd1245fae0e3a9b3e40a0111139a3ca2106e5e79c",
-    "ind": null,
-    "note": "宫颈癌一线 FAS，共同主要终点。NR 不是零，无对应疾病预设。",
-    "links": {}
+    "ind": "cervical-cancer",
+    "note": "一线 FAS · BICR PFS 与 OS 分别使用各自截止日。OS 未达到中位数。",
+    "links": {
+      "hr0": [
+        "NCT04982237/main/PFS/2023-09-04"
+      ],
+      "hr1": [
+        "NCT04982237/main/OS/2024-04-30"
+      ]
+    }
   },
   "NCT05008783": {
     "sha256": "532681190f2887ffe6c6d00e81e42dc3ac2901f64b0765904cce6aa43b238c57",
-    "ind": null,
-    "note": "胃或胃食管结合部癌。预设中期，CPS 亚组不套用总样本量，无对应疾病预设。",
-    "links": {}
+    "ind": "gastric-gej",
+    "note": "HER2 阴性一线 ITT · 预设期中 OS。次要终点和 CPS 亚组保留为论文卡，不混入主分析。",
+    "links": {
+      "hr0": [
+        "NCT05008783/main/OS/2023-08-18"
+      ]
+    }
   },
   "NCT05089734": {
     "sha256": "83f983f4cf0a4a71035d94323e6e1750dd4d09b5dbacf3a8f41e0f3346f809ba",

@@ -1,7 +1,7 @@
 import {reviewed,panel} from './review.js';
 import {$,el,link,go,q,F,D,field,bind,box,details,raw,note,h,msg,table,tables,json,lookup,all,section,sources,unique,norm,btn,exportCsv} from './core.js';
 export function endpoints(lib,id,metric){
- const profile=lib.disease_endpoint_profiles[({nsclc:'oncology',obesity:'glp1',t2d:'glp1'})[id]||id],div=el('div');
+ const profile=lib.disease_endpoint_profiles[({'cervical-cancer':'oncology','gastric-gej':'oncology',nsclc:'oncology',obesity:'glp1',t2d:'glp1'})[id]||id],div=el('div');
  const names=unique([metric?.toLowerCase(),...(profile?.core||[])]);
  if(profile)div.append(note([profile.goal,profile.pitfall,profile.safety].filter(Boolean).join(' ')));
  for(const key of names){

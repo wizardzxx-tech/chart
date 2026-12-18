@@ -14,6 +14,10 @@ def build(site):
         (target / (name + '.json')).write_text(json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n')
 
     all_operating = read('update-center/operating-metrics.json')['records']
+    from build.snibe import snibe_records
+    # Keep estimates in the IVD research view, outside the approved financial ledger.
+    have = {r['id'] for r in all_operating}
+    all_operating.extend(r for r in snibe_records() if r['id'] not in have)
     context = read('ivd-icl/public-data/industry-context.json')
     issuers = read('ivd-icl/companies.json')
     ledger = read('pharmacy/public-data/financials.standard.json')['records']
@@ -33,11 +37,11 @@ def build(site):
         ('603882.SH', 'icl_ar_gross', '金域医学 · 应收账款原值'),
         ('300244.SZ', 'icl_services_revenue', '迪安诊断 · 诊断服务收入'),
     ):
-        candidates = [r for r in all_operating if r['ticker'] == ticker and r['metric'] == metric and r['period_kind'] == 'half']
+        candidates = [r for r in all_operating if r['ticker'] == ticker and r['metric'] == metric and r['period_kind'] in ('half', '9m')]
         if not candidates:
             continue
         latest = max(candidates,key=lambda r:r['period'])
         previous = str(int(latest['period'][:4])-1) + latest['period'][4:]
-        comparable = next((r for r in candidates if r['period'] == previous), None)
+        comparable = next((r for r in candidates if r['period'] == previous and r['period_kind'] == latest['period_kind']), None)
         records.append({'label': label, 'topic': latest['topic'], 'current': latest, 'prior': comparable})
     write('snapshot', records)

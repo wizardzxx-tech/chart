@@ -1,0 +1,28 @@
+{
+  "9m": {
+    "source": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225649112.PDF",
+    "published": "2026-10-30",
+    "pdf_sha256": "7b4d4356de55cf2208ded0332a883f90049d2e80bebb726c66884513f558c23e",
+    "domestic": 20.22,
+    "domestic_growth": 3.4,
+    "domestic_reagent_growth": 8.0,
+    "overseas": 16.76,
+    "overseas_growth": 14.21,
+    "reagent_growth": 23.58,
+    "reagent_share": 68.87,
+    "domestic_installed": 1013,
+    "domestic_large": 85.39,
+    "overseas_sold": 2537,
+    "overseas_large": 75.72
+  },
+  "h1": {
+    "source": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225536808.PDF",
+    "published": "2026-08-31",
+    "pdf_sha256": "928e0744fb6aea0be6bb524b4a1acec60ebfc7ea5055cdd28d3cb0f1fc446da7",
+    "domestic": 13.21,
+    "domestic_growth": 7.52,
+    "overseas": 10.97,
+    "reagent_growth": 32.2,
+    "reagent_share": 68.47
+  }
+}

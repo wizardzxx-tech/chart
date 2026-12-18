@@ -54,6 +54,26 @@ export default async function(A){
  const [{rows,K},lib]=await Promise.all([clinical(A),json('../innovative-drugs/endpoints/library.json')]);
  const mode=field('mode','视图',Object.entries(title).map(([k,v])=>[v,k]),'forest');
  const disease=field('i','疾病',A.indications.map(x=>[x.name,x.disease_id]),'nsclc'),setting=field('setting','肿瘤场景',all('所有场景',K.treatment_settings.map(x=>[x.name,x.id]))),m=field('m','分子 / 实验组分',all('所有分子',A.molecules.map(x=>[x.name,x.id]))),target=field('target','靶点',all('全部靶点',A.targets.map(x=>[x.name,x.id]))),trial=field('trial','试验',all('全部登记',unique(rows.map(r=>r.t.id)).sort())),metric=field('metric','单一终点',unique(rows.map(r=>r.metric)).sort(),'PFS'),group=field('group','人群',all('全部人群',unique(rows.map(r=>r.pop)))),visit=field('visit','疗程',all('全部访视',unique(rows.map(r=>r.visit)))),est=field('est','Estimand',all('所有估计策略',unique(rows.map(r=>r.est)))),background=field('bg','背景治疗',all('全部背景',unique(rows.map(r=>r.bg)))),origin=field('origin','数字化估算',[['排除估算','exact'],['仅数字化','digitized']]);
+ // Do not apply the NSCLC default to molecule-only links for other indications.
+ const syncStudy=(initial=false)=>{
+  if(m.value==='cadonilimab'){
+   const gastric=trial.value==='NCT05008783'||(!trial.value&&disease.value==='gastric-gej');
+   if(!initial||!q.has('i'))disease.value=gastric?'gastric-gej':'cervical-cancer';
+   if(!initial||!q.has('metric'))metric.value=disease.value==='gastric-gej'?'OS':'PFS';
+   if(!initial||!q.has('setting'))setting.value='';
+  }else if(m.value==='diranersen'&&(!initial||!q.has('i'))){
+   disease.value='alzheimer-disease';setting.value='';mode.value='matrix'
+  }
+ };
+ syncStudy(true);
+ m.addEventListener('input',()=>{if(['cadonilimab','diranersen'].includes(m.value)){trial.value='';syncStudy()}});
+ disease.addEventListener('input',()=>{
+  if(m.value==='cadonilimab'){
+   trial.value='';setting.value='';
+   if(disease.value==='gastric-gej')metric.value='OS'
+  }
+ });
+ trial.addEventListener('input',()=>{if(m.value==='cadonilimab'&&trial.value)syncStudy()});
  if(!q.has('setting')&&!q.has('trial')&&disease.value==='nsclc'&&mode.value==='forest')setting.value='positive';
  const actions=box(),choices=box(go('NSCLC · PFS','clinical',{setting:'positive'}),go('GLP-1 · 68 周','clinical',{i:'obesity',mode:'scatter',group:'obesity-no-t2d',metric:'weight',visit:'68 周',est:'treatment policy'}),go('特应性皮炎','clinical',{i:'atopic-dermatitis',mode:'scatter',metric:'easi75',visit:'16 周'}),go('AD · 认知与安全性','clinical',{i:'alzheimer-disease',mode:'matrix',metric:'cdr-sb'}));
  const slot=el('div');F.before(choices,slot);
@@ -78,6 +98,8 @@ export default async function(A){
   metric.disabled=mat;origin.disabled=km;
   const data=rows.filter(r=>r.ind.includes(id)&&pick(trial,r.t.id)&&pick(setting,r.s?.id)&&(!m.value||r.drugs.includes(m.value))&&(!target.value||r.target.includes(target.value))&&pick(group,r.pop)&&pick(visit,r.visit)&&pick(est,r.est)&&pick(background,r.bg)&&(mat||r.metric===metric.value)&&(!forest||r.hr)&&(v==='subgroup'?r.x.subgroup_id:!forest||!r.x.subgroup_id)&&(km||(r.x.origin==='digitized')===(origin.value==='digitized')));
   D.replaceChildren(el('p','跨试验仅描述，未经调整不能证明优效。各臂与 HR、差值、不同人群和访视分列。停药或缺失值处理未披露时保持未知。','warn'));
+  const celia=data.find(r=>r.t.id==='NCT05399888')?.ad;
+  if(celia)D.append(note('CELIA · 76 周剂量反应主要检验未达标（P='+celia.observations.find(x=>x.key===celia.primary).p+'）。'+celia.interpretation));
   const foot=km?'KM 为原图数字化估算或已披露坐标，误差与校准见原始字段。':'效应按原文口径，跨试验仅供描述。';
   const label=r=>(r.t.oncology_name||r.t.short_name||r.t.id)+' · '+r.label;
   msg(data.length+' 条结果 · '+unique(data.map(r=>r.t.id)).length+' 项试验 · '+(mat?'矩阵展示当前人群全部终点':metric.value));
@@ -138,7 +160,7 @@ export default async function(A){
    for(const format of ['png','svg'])tools.append(btn(format.toUpperCase(),()=>Plotly.downloadImage(graph,{format,filename:'clinical-'+metric.value,width:1420,height:Math.max(780,layout.height),scale:format==='png'?2:1})))
   }else if(!mat&&v!=='table')warn('当前无满足绘图要求的坐标，保留原始数据。');
   if(seq!==token)return;
-  D.append(el('p',foot),table(['试验 / 组','终点','结果 / 单位','人群 · 访视','设计 / 配对组','分析策略','来源及版本'],data.map(r=>[box(el('b',label(r)),...r.drugs.map(A.drug)),r.metric,[r.value,r.unit,r.hr&&r.x.ci_low!=null?'['+r.x.ci_low+', '+r.x.ci_high+']':''].join(' '),[r.pop,r.visit,r.bg].join(' · '),[r.design,r.control].join(' / '),[r.est,r.x.analysis_stage,r.x.result_status,r.x.origin].filter(Boolean).join(' · '),box(link('原文',r.source.url),raw({结果:r.x,组:r.a,设计:r.c,分析:r.ad,人群:r.im,检验:r.h2h,来源:r.source}))])))
+  D.append(el('p',foot),table(['试验 / 组','终点','结果 / 单位','人群 · 访视','设计 / 配对组','分析策略','来源及版本'],data.map(r=>[box(el('b',label(r)),...r.drugs.map(A.drug)),r.metric,[r.value,r.unit,r.hr&&r.x.ci_low!=null?'['+r.x.ci_low+', '+r.x.ci_high+']':''].join(' '),[r.pop,r.visit,r.bg].join(' · '),[r.design,r.control].join(' / '),[r.est,r.x.analysis_stage==='interim'?'期中分析':r.x.analysis_stage,r.x.result_status,r.x.origin,r.x.cutoff,r.x.p_value!=null?'P '+r.x.p_value:''].filter(Boolean).join(' · '),box(link('原文',r.source.url),raw({结果:r.x,组:r.a,设计:r.c,分析:r.ad,人群:r.im,检验:r.h2h,来源:r.source}))])))
  })()
 }
 
