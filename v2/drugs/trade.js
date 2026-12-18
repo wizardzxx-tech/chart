@@ -1,42 +1,93 @@
-import {$,el,link,btn,F,D,field,bind,box,details,raw,note,h,msg,unique,lookup,table,records,tables,json,fmt,exportCsv,download,section,sources,q} from './core.js';
+import {el,link,btn,F,D,field,bind,box,details,raw,note,msg,unique,lookup,records,tables,json,fmt,exportCsv,section,q} from './core.js';
 import {plot,theme,colors} from '../assets/chart.js';
-export const launches={
- ozempic:['2018Q1','2018-02','https://www.sec.gov/Archives/edgar/data/353278/000162828020001021/novo-b20xf12x31x19.htm'],
- rybelsus:['2019Q4','2019Q4 · 完整性待核','https://www.sec.gov/Archives/edgar/data/353278/000162828020001025/caq42019.htm'],
- wegovy:['2021Q2','2021-06','https://www.sec.gov/Archives/edgar/data/353278/000162828022001639/nvo-20211231.htm'],
- saxenda:['2015Q2','2015-04','https://www.sec.gov/Archives/edgar/data/353278/000162828022001639/nvo-20211231.htm'],
- dupixent:['2017Q2','2017-04','https://www.sec.gov/Archives/edgar/data/1121404/000119312518186212/d603261dex991.htm'],
- leqembi:['2023Q1','2023-01-18','https://www.eisai.com/news/2023/pdf/enews202343pdf.pdf#page=1'],
- enhertu:['2020Q1','2020-01','https://www.daiichisankyo.com/files/investors/library/materials/2020/pdf/20210113%E2%80%97JPM%20Conference.pdf#page=17'],
- vyvgart:['2022Q1','2022-01','https://reports.argenx.com/2022/argenx-group/our-products-and-product-candidates/vyvgart.html'],
- mounjaro:['2022Q2','2022 年 6 月','https://investor.lilly.com/news-releases/news-release-details/lilly-reports-second-quarter-2023-financial-results-highlights'],
- zepbound:['2023Q4','2023 年 11 月','https://investor.lilly.com/news-releases/news-release-details/lilly-reports-strong-fourth-quarter-2023-financial-results-and']
-};
-const ordinal=p=>Number(p.slice(0,4))*4+Number(p.slice(-1));
+import {buildIndex,compare,ledger,measures,periods,points,regionOf,scope,select,status,tick} from './trade-model.js';
+export {approved} from './trade-model.js';
+export const launches=()=>json('launches.json');
 export const deals=(K,A)=>[...A.L.deals,...K.licensing_deals].map(x=>({交易:x.id,分子:(x.asset_ids||[x.molecule_id]).join('|'),项目:x.program_label||x.title,日期:x.period,授权方:A.company(x.licensor_id),合作方:A.company(x.licensee_id),范围:x.territory,币种:x.currency,首付百万:x.upfront_million,扩区首付:x.expansion_upfront_million,潜在合计:x.combined_milestones_million,潜在开发:x.development_milestones_million,潜在监管:x.regulatory_milestones_million,潜在商业:x.commercial_milestones_million,潜在销售:x.sales_milestones_million,已收款:x.cash_received_million,已实现里程碑:x.realized_milestones_million,股权:x.equity_million??x.equity_announced_million,收购:x.acquisition_million,销售提成:x.royalty,说明:x.note,来源ID:x.source_id}));
-export function approved(rows){
- const map=new Map();
- for(const r of rows){
-  const key=[r.product_id,r.region.toLowerCase(),r.window,r.period].join('|');
-  if(!map.has(key))map.set(key,[]);
-  if(r.basis==='reported'&&(!r.income_type||r.income_type==='product')&&Number.isFinite(r.million))map.get(key).push(r)
+async function revenues(rows,A){
+ const result={},selected=unique(rows.map(r=>r.company_id+'|'+r.currency));
+ if(!selected.length)return result;
+ const catalog=await json('../catalog/data.json');
+ for(const key of selected){
+  const [company,currency]=key.split('|'),ticker=A.tickers[company];
+  if(!ticker)continue;
+  const f=catalog.filter(x=>x.ticker===ticker&&x.metric==='revenue'&&x.basis==='Q'&&x.currency===currency&&x.unit===currency+' 原币');
+  if(f.length!==1)continue;
+  const data=await json('../catalog/series/'+f[0].topic+'.json');
+  result[key]=ledger(data,f[0].id)
  }
- return [...map.values()].filter(x=>x.length===1).flat()
+ return result
 }
 export default async function(A){
- const K=await tables('product_sales licensing_deals commercial_rights patent_exclusivity utilization_pricing'),valid=approved(K.product_sales);
- const ids=unique([...valid.map(x=>x.product_id),...A.products.map(x=>x.id)]).sort(),options=ids.map(i=>[A.productsBy[i]?.name||i,i]);
+ const [K,dates]=await Promise.all([tables('product_sales licensing_deals commercial_rights patent_exclusivity utilization_pricing'),launches()]);
+ const index=buildIndex(K.product_sales),name=id=>A.productsBy[id]?.name||id;
+ const ids=unique([...index.keys(),...A.products.map(x=>x.id)]).sort((a,b)=>Number(index.has(b))-Number(index.has(a))||a.localeCompare(b));
+ const options=ids.map(i=>[name(i),i]);
  F.append(link('中国授权与首销依据','?view=china'));
  const view=field('kind','分析',['上市爬坡','销售与同比','交易与权益','准入与专利','情景模拟']);
- const a=field('a','产品 A',options,'mounjaro'),b=field('b','产品 B',[['仅看 A',''],...options],'zepbound'),region=field('region','销售区域',unique(valid.map(r=>r.region)),'world'),win=field('period','期间',[['单季度','quarter'],['年度','annual'],['其他年报窗口','year']]),measure=field('measure','展示',['销售额','同比 %','同比增量','两产品结构 %','公司收入贡献 %']);
- const t=await json('../catalog/data.json'),src={...lookup(await records('sources',unique(Object.values(K).flat().map(r=>r.source_id)))),...A.L.evidence};
+ const a=field('a','产品 A',options,'mounjaro'),b=field('b','产品 B',[['仅看 A','none'],...options],'zepbound');
+ if(!b.value)b.value='none';
+ const extras=[],add=btn('＋ 产品',()=>{
+  const id=ids.find(id=>!products().includes(id)&&select(index,dates,id,config()).code==='ok')||'none';
+  extra(id);run()
+ });
+ function extra(value){
+  const key='extra'+extras.length,x=field(key,'对比产品',[['移除此项','none'],...options],value);
+  extras.push(x);F.insertBefore(x.parentNode,add);
+  x.addEventListener('input',()=>{
+   if(x.value!=='none')return;
+   q.delete(x.id);x.parentNode.remove();extras.splice(extras.indexOf(x),1);
+   extras.forEach((v,i)=>{q.delete(v.id);v.id='extra'+i})
+  })
+ }
+ F.append(add);
+ for(let i=0;i<ids.length&&q.has('extra'+i);i++)extra(q.get('extra'+i));
+ const regions=unique(K.product_sales.map(regionOf)).sort();
+ const region=field('region','销售区域',regions,'world');
+ region.value=regions.includes(q.get('region')?.toLowerCase())?q.get('region').toLowerCase():'world';
+ const win=field('period','期间',Object.entries(periods).map(([k,v])=>[v,k]));
+ const currency=field('currency','币种',[['原币分图',''],...unique(K.product_sales.map(x=>x.currency)).sort()]);
+ const measure=field('measure','展示',measures);
+ const config=()=>({region:region.value,window:win.value,currency:currency.value,launch:view.value==='上市爬坡'});
+ const products=()=>unique([a.value,b.value,...extras.map(x=>x.value)].filter(x=>x!=='none'));
+ const src={...lookup(await records('sources',unique(Object.values(K).flat().map(r=>r.source_id)))),...A.L.evidence};
  const ref=r=>src[r.source_id]?link('原始证据 ↗',src[r.source_id].url):'待核';
+ F.classList.add('trade-controls');
+ const reset=()=>{view.value='销售与同比';region.value='world';win.value='quarter';currency.value='';measure.value=measures[0];run()};
+ view.addEventListener('input',()=>{
+  if(view.value==='上市爬坡'){win.value='quarter';if(!['us','world'].includes(region.value))region.value='world'}
+ });
+ function annotate(selected,o){
+  for(const x of [a,b,...extras])for(const opt of x.options){
+   const id=opt.value;
+   if(id==='none')continue;
+   const rows=index.get(id)?.sales||[],qs=rows.filter(r=>r.window==='quarter'),range=qs.length?qs:rows;
+   const span=range.length?' · '+range[0].period+'–'+range.at(-1).period:'';
+   const info=dates[id]?.us?'美国 '+dates[id].us:'美国待核';
+   const count=select(index,dates,id,o).rows.length;
+   opt.textContent=name(id)+' · '+info+' · '+rows.length+' 条'+span+' · 当前 '+count;
+   if(x.value===id)x.title=opt.textContent
+  }
+  for(const [input,key] of [[region,'region'],[win,'window'],[currency,'currency']]){
+   for(const option of input.options){
+    const v=option.value,filter={...o,[key]:v};
+    const available=selected.filter(id=>select(index,dates,id,filter).rows.length).length;
+    const label=input===win?periods[v]:v||'原币分图';
+    option.disabled=o.launch&&(input===win&&v!=='quarter'||input===region&&!['world','us'].includes(v));
+    option.textContent=label+' · '+(option.disabled?'限自然期':available+'/'+selected.length)
+   }
+  }
+ }
  let version=0;
- bind(async()=>{
-  const token=++version,kind=view.value,launch=kind==='上市爬坡',selected=unique([a.value,b.value]),match=r=>selected.includes(r.product_id)&&r.region===region.value&&r.window===win.value;
-  const scope=K.product_sales.filter(match),values=valid.filter(match).sort((x,y)=>x.period.localeCompare(y.period));
+ const run=bind(async()=>{
+  const token=++version,kind=view.value,o=config(),launch=o.launch,scenario=kind==='情景模拟',sales=launch||kind==='销售与同比';
+  const selected=scenario?[a.value]:products();
+  const all=selected.flatMap(id=>index.get(id)?.all||[]),rawRows=scope(all,o);
   D.replaceChildren();msg('原币百万 · 单独列示授权与销售 · 无自动换汇');
-  for(const x of [a,b,region,win,measure])x.parentNode.hidden=kind==='交易与权益'||kind==='准入与专利'&&![a,b].includes(x)||kind==='情景模拟'&&[b,measure].includes(x);
+  for(const x of [a,b,...extras,region,win,measure,currency])x.parentNode.hidden=kind==='交易与权益'||kind==='准入与专利'&&![a,b,...extras].includes(x)||scenario&&![a,region,win,currency].includes(x);
+  b.options[0].textContent=extras.length?'不选 B':'仅看 A';
+  add.hidden=!sales;add.disabled=extras.length>=ids.length-2;
+  if(sales||scenario)annotate(selected,o);
   if(kind==='交易与权益'){
    const list=[...A.L.deals,...K.licensing_deals],data=deals(K,A);
    D.append(note('每份协议只计一次。多资产包不拆金额。已收现金可能包含首付款，权益对价、收购及潜在里程碑分别列示，未列出已实现里程碑时留空。'),btn('交易 CSV',()=>exportCsv('deals.csv',data.map(x=>({...x,原文:src[x.来源ID]?.url})))));
@@ -50,54 +101,86 @@ export default async function(A){
   }
   const graph=el('div','','graph65');
   if(kind==='情景模拟'){
-   const last=values.filter(r=>r.product_id===a.value).at(-1);
-   if(!last){msg('产品 A 在当前范围没有可用基期');return}
+   const result=select(index,dates,a.value,o),last=result.rows.at(-1);
+   if(unique(result.rows.map(r=>r.currency)).length>1){msg('请选择单一基期币种');return}
+   if(!last){msg(name(a.value)+' · '+result.reason);return}
    const host=el('div','','row'),g=el('input');g.type='number';g.min=-100;g.max=500;g.value='0';g.setAttribute('aria-label','假设增速');host.append('每期增长假设 %',g);
    D.append(note('情景 · 以 '+last.period+' 的 '+last.million+' 百万 '+last.currency+' 为基期。假设仅在当前页面计算，不进入公开链接或历史库。'),host,graph);
    g.oninput=()=>{if(!g.value||!g.checkValidity()){graph.replaceChildren();msg('请输入 −100 至 500 的数值');return}msg('用户假设 · '+g.value+'%');plot(graph,[{x:['基期','+1','+2','+3','+4'],y:[0,1,2,3,4].map(n=>last.million*(1+Number(g.value)/100)**n),name:'情景',mode:'lines+markers'}],theme(last.currency+' 百万','独立情景 · 非实际销售'))};g.oninput();return
   }
-  const mixed=unique(values.map(x=>x.currency)).length>1;
-  if(launch&&(win.value!=='quarter'||region.value!=='world'||selected.some(p=>!Object.hasOwn(launches,p)))){
-   D.append(note('仅在全球季度序列且首次商业销售已有依据时启用。可选品牌见中国授权页的首销依据。禁止以库中首期替代上市季度。'));return
+  const items=selected.map(id=>select(index,dates,id,o));
+  let ledgers={},unavailable=false;
+  if(o.region==='world'&&o.window==='quarter'){
+   try{ledgers=await revenues(items.flatMap(x=>x.rows),A)}catch{unavailable=true}
   }
-  if(launch)D.append(note('Q0 为美国商业上市季，按可能不完整处理。Q1 为下一自然季。纵轴为全球品牌季度销售，非美国单区销售。首期缺报留空。'),box(...selected.map(k=>link(k+' · '+launches[k][1]+' 上市 ↗',launches[k][2]))));
-  const ledgers={};
-  for(const c of unique(values.map(r=>r.company_id))){
-   const ticker=A.tickers[c];if(!ticker)continue;
-   const f=t.find(x=>x.ticker===ticker&&x.metric==='revenue'&&x.basis==='Q'&&x.currency===values.find(z=>z.company_id===c).currency);
-   if(f&&region.value==='world'&&win.value==='quarter'){
-    const part=await json('../catalog/series/'+f.topic+'.json');
-    ledgers[c]=Object.fromEntries(part.series[f.id].filter(([d])=>/^\d{4}-(03-31|06-30|09-30|12-31)$/.test(d)).map(([d,v,_,i])=>[d.slice(0,4)+'Q'+Number(d.slice(5,7))/3,[v/1e6,part.sources[i]]]))
+  if(token!==version)return;
+  const results=compare(items,o,ledgers),metric=measure.value;
+  const notes=[];
+  for(const opt of measure.options){
+   const n=results.filter(item=>status(item,opt.value)[0]==='ok').length;
+   opt.disabled=!n;opt.textContent=opt.value+(n?' · '+n+'/'+selected.length:' · 不适用');
+   if(!n&&[measures[3],measures[4]].includes(opt.value)){
+    const item=results.find(x=>x.rows.length);
+    if(item)notes.push(opt.value+' · '+status(item,opt.value)[1])
    }
   }
-  if(version!==token)return;
-
-  const pack=values.filter(r=>!launch||ordinal(r.period)>=ordinal(launches[r.product_id][0])).map(r=>{
-   const period=String(Number(r.period.slice(0,4))-1)+r.period.slice(4),prev=values.find(x=>x.product_id===r.product_id&&x.company_id===r.company_id&&x.period===period&&x.currency===r.currency);
-   const same=values.filter(x=>x.period===r.period&&x.company_id===r.company_id&&x.currency===r.currency);
-   const total=same.length===2&&['mounjaro','zepbound'].every(k=>same.some(z=>z.product_id===k))?same[0].million+same[1].million:null;
-   const [revenue,proof]=ledgers[r.company_id]?.[r.period]||[];
-   return {品牌:r.product_id,期间:r.period,美国上市依据:launches[r.product_id]?.[2],起点:launches[r.product_id]?.[0],区域:r.region,披露方:A.company(r.company_id),币种:r.currency,销售额:r.million,'同比 %':prev?.million>0?(r.million/prev.million-1)*100:null,同比增量:prev?r.million-prev.million:null,'两产品结构 %':total>0?r.million/total*100:null,'公司收入贡献 %':revenue>0&&r.company_id==='lilly'&&r.currency==='USD'?r.million/revenue*100:null,公司收入百万:revenue,公司证据:proof,横轴:launch?'Q'+(ordinal(r.period)-ordinal(launches[r.product_id][0])):r.period,范围:r.geo_scope||r.scope,来源:src[r.source_id]?.url,基期来源:prev?src[prev.source_id]?.url:null,定位:r.locator,序列:r.id}
-  });
-  msg(pack.length+' 个可用值 · '+(scope.length-pack.length)+' 条调整、衍生、合作或冲突记录另列');
-  D.append(el('p','金额为原币百万。仅用同产品、报告方、区域和币种的上年同期。结构仅按礼来两个所选品牌同期销售计算，公司贡献仅覆盖可核对的礼来全球季度收入。','muted'));
-  if(mixed)D.append(note('检测到不同币种，暂停叠图。'));
-  else if(pack.some(r=>win.value==='quarter'?!/^\d{4}Q[1-4]$/.test(r.期间):!/^\d{4}$/.test(r.期间)))D.append(note('特殊财年窗口仅按原始期间列示。'));
-  else if(pack.some(r=>Number.isFinite(r[measure.value]))){
-   const traces=selected.map((p,j)=>{
-    const pts=pack.filter(x=>x.品牌===p),key=r=>launch?Number(r.横轴.slice(1)):win.value==='quarter'?ordinal(r.期间):Number(r.期间.slice(0,4));
-    const x=[],y=[];let last;
-    for(const r of pts){const k=key(r);if(last!=null&&k>last+1){x.push(last+1);y.push(null)}x.push(k);y.push(r[measure.value]);last=k}
-    return {x,y,name:p,mode:'lines+markers',connectgaps:false,line:{color:colors[j]}}
-   });
-   D.append(graph);const layout=theme(measure.value.includes('%')?'%':pack[0].币种+' 百万',kind+' · '+measure.value);
-   const ticks=unique(traces.flatMap(t=>t.x.map(String))).map(Number).sort((a,b)=>a-b);
-   layout.xaxis={type:'linear',tickmode:'array',tickvals:ticks,ticktext:ticks.map(n=>launch?'Q'+n:win.value==='quarter'?Math.floor((n-1)/4)+'Q'+((n-1)%4+1):String(n)),tickangle:-40};
-   await plot(graph,traces,layout)
-  }else D.append(note('没有符合当前口径及分母要求的记录。'));
-  if(version!==token)return;
+  const pack=[],charts=new Map(),warnings=[];
+  if(unavailable)warnings.push('公司收入底表加载失败，请重试。产品销售仍可查看。');
+  for(const [j,item] of results.entries()){
+   const id=item.id,date=dates[id],[code,reason]=status(item,metric);
+   if(code!=='ok')warnings.push(name(id)+' · '+reason);
+   for(const r of item.rows){
+    const t=r.r;
+    pack.push({品牌:id,期间:t.period,美国上市依据:date?.source,起点:date?.us,全球首发:date?.global_first,财报首销:date?.first_report,
+     区域:t.region,披露方:A.company(t.company_id),币种:t.currency,...Object.fromEntries(measures.map(k=>[k,r[k]])),
+     公司收入百万:r.revenue,公司证据:r.proof,两产品合计:r.total,另一产品来源:src[r.other?.source_id]?.url,
+     横轴:launch?'Q'+r.x:t.period,范围:t.geo_scope||t.scope,来源:src[t.source_id]?.url,基期来源:src[r.prev?.source_id]?.url,定位:t.locator,序列:t.id})
+   }
+   for(const c of unique(item.rows.map(x=>x.r.currency))){
+    const rows=item.rows.filter(x=>x.r.currency===c);
+    if(!rows.some(x=>Number.isFinite(x[metric])))continue;
+    if(!charts.has(c))charts.set(c,[]);
+    charts.get(c).push({...points(rows,o,metric),name:name(id),mode:'lines+markers',connectgaps:false,
+      line:{color:colors[j%colors.length]},hovertemplate:'%{customdata} · %{y:,.2f}<extra>%{fullData.name}</extra>'})
+   }
+  }
+  const count=pack.filter(x=>Number.isFinite(x[metric])).length;
+  msg(count+' 个有效值 · '+(rawRows.length-pack.length)+' 条未纳入 · 原币百万 · 仅直接披露，空白不插值');
+  if(warnings.length){
+   D.append(note(warnings.join('。 ')));
+   if(launch||!count)D.append(btn('切换至自然季度销售比较（全球 · 原币）',reset))
+  }
+  if(launch&&pack.length){
+   const aligned=results.filter(x=>x.rows.length).map(x=>name(x.id)+' '+x.start+(x.rows[0].x?'（首条在 Q'+x.rows[0].x+'）':''));
+   D.append(el('p','美国上市季 Q0 可能不完整 · '+aligned.join(' / ')+' · '+(o.region==='world'?'全球':'美国')+'销售','muted'))
+  }
+  if(charts.size>1)D.append(note('币种不同，按原币分别绘制，未换汇。'));
+  if(metric===measures[3])D.append(note('按同一自然期两产品销售合计计算，分母需为正。各自上市后的同一季度序号可能对应不同自然期。'));
+  for(const [c,traces] of charts){
+   const host=el('div','','graph65');D.append(host);
+   const layout=theme(metric.includes('%')?'%':c+' 百万',view.value+' · '+metric+' · '+c);
+   layout.legend={orientation:'h',y:1.02,yanchor:'bottom',x:0};
+   layout.title.x=0.5;layout.title.y=.98;layout.margin.t=85;
+   const xs=traces.flatMap(t=>t.x),lo=Math.min(...xs),hi=Math.max(...xs),ticks=[];
+   const step=Math.max(1,Math.ceil((hi-lo)/(innerWidth<600?6:14)));
+   for(let k=lo;k<=hi;k+=step)ticks.push(k);
+   layout.xaxis={...layout.xaxis,type:'linear',range:[lo-.35,hi+.35],tickmode:'array',tickvals:ticks,ticktext:ticks.map(n=>tick(n,o)),tickangle:-40};
+   await plot(host,traces,layout);
+   if(version!==token)return
+  }
   if(pack.length)D.append(btn('销售底表 CSV',()=>exportCsv('sales.csv',pack)));
+  if(launch&&pack.length&&!warnings.length)D.append(btn('查看自然季度（含美国上市前）',()=>{view.value='销售与同比';run()}));
+  if(notes.length)D.append(el('p',notes.join('。 '),'muted'));
+  D.append(el('p','同比使用同一产品、披露方、地区、期间类型和币种的上年同期。公司贡献仅使用有合并收入凭据的全球单季度。','muted'));
+  const evidence=selected.map(id=>{
+   const r=dates[id];
+   if(!r?.us)return [name(id),r?.reason||'待核','待核','待核','—'];
+   return [name(id),link(r.date+' · '+r.us,r.source),r.global_first?link(r.market+' · '+r.global_first,r.global_source):'待核',
+    r.first_report?link(r.first_report,r.report_source):'待核',box(r.scope||'—',raw(r))]
+  });
+  section('上市与报告口径','产品 美国上市 全球首发 财报首销 范围及依据',evidence);
   section('原始披露','品牌 时间 对齐 区域 币种 百万 同比% 增量 结构% 收入占比% 证据',pack.map(x=>[x.品牌,x.期间,x.横轴,x.区域,x.币种,x.销售额,fmt(x['同比 %']),fmt(x.同比增量),fmt(x['两产品结构 %']),fmt(x['公司收入贡献 %']),box(link('财报',x.来源),raw(x))]));
-  D.append(details('核对全部所选记录 · 含未纳入项',...scope.map(x=>raw(x))))
- })()
+  D.append(details('核对全部所选记录 · 含未纳入项',...rawRows.map(x=>raw(x))))
+ });
+ run()
 }

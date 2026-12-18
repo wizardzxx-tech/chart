@@ -10,6 +10,7 @@ const tags={
  'ati-052':['自免','抗体组合','待核','多资产','许可']
 };
 export default async function(A){
+ const dates=await launches();
  const K=await tables('licensing_deals'),u=[...A.L.deals,...K.licensing_deals],e={...A.L.evidence,...lookup(await records('sources',K.licensing_deals.map(x=>x.source_id)))};
  const rows=deals(K,A).flatMap((x,i)=>{
   const t=u[i],m=t.molecule_id||t.asset_ids?.[0];if(!Object.hasOwn(tags,m))return [];
@@ -29,7 +30,7 @@ export default async function(A){
    return [k,r.length,known.length,known.length?known.reduce((a,x)=>a+x.首付百万,0):'—']
   }));
   section('协议与付款','日期 交易方 分子与研发 权益与靶点 首付 已收 股权或权证 潜在上限 证据',list.map(x=>[x.日期,box(x.授权方+' → '+x.合作方,x.性质),box(...x.分子.split('|').map(A.drug),x.阶段),box(x.范围,x.靶点),x.首付百万,x.已收款,x.股权,x.潜在合计,box(link('条款',x.原文),link('核对',x.支付凭证),raw(x))]));
-  section('美国商业上市锚点','品牌 季度 依据 全球季度销售',Object.entries(launches).map(([a,[q,date,url]])=>[a,q,link(date,url),go('查看爬坡','trade',{a,b:''})]));
-  D.append(note('按公司披露的美国商业上市时间对齐。首笔发票日与渠道备货时间未单独披露。只有年度数据或合作方口径冲突时不绘制。'))
+  section('美国商业上市锚点','品牌 季度 依据 全球季度销售',Object.entries(dates).filter(([,r])=>r.us).map(([a,r])=>[a,r.us,link(r.date,r.source),go('查看爬坡','trade',{a,b:'none'})]));
+  D.append(note('按已核实的美国商业上市时间对齐。首笔发票日与渠道备货时间未单独披露。只有年度数据或合作方口径冲突时不绘制。'))
  })()
 }
