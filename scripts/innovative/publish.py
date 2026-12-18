@@ -175,6 +175,11 @@ def build(site,today=None,review_tasks=None):
         row['disease_id']=disease_keys.get(row['id'],row['id'])
     if len({r['disease_id'] for r in db['indications']})!=len(db['indications']):
         raise ValueError('Ambiguous cross-topic disease key')
+    from innovative.sales_checks import validate_sales
+    sales_review = validate_sales(db["product_sales"])
+    if sales_review["alerts"]:
+        print("Sales YoY review (10x or 0.1x, no automatic edits):",
+              ", ".join(a[1] for a in sales_review["alerts"]))
     ids=validate(db)
     for name,records in db.items():
         write_table(data/f"{name}.json",records)

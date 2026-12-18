@@ -91,7 +91,9 @@ async function mountSales(summary){
       const yoy=(r.reported_yoy??(before?.million>0&&(r.million>=0)?(r.million/before.million-1)*100:null));
       const usd=r.usd??(r.currency==='USD'?r.million:r.fx_rate?r.million/r.fx_rate:null);
       const total=mode==='structure'?totals.get(r.company_id+'/'+r.period):
-        lookup.get([r.company_id,r.product_id,'world',r.period,r.geo_scope||''].join('/'))?.million;
+        // IFRS global totals have no area split tag. Keep period, basis and issuer fixed.
+        (lookup.get([r.company_id,r.product_id,'world',r.period,r.geo_scope||''].join('/'))??
+         lookup.get([r.company_id,r.product_id,'world',r.period,''].join('/')))?.million;
       const share=total>0&&r.million>=0?r.million/total*100:null;
       return {...r,yoy,usd,share};
     });

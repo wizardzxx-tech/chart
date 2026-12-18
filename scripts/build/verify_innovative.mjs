@@ -249,6 +249,26 @@ export async function verifyInnovative(page,url,check){
       return '390px initial view stays compact, exports a 3,120px full report without expanding the visible chart';
     }finally{await page.setViewportSize(original);}
   },true);
+  await check('innovative/novo-regional-unit-reconciliation',async()=>{
+    await go('innovative-drugs/glp1/?product=ozempic#sales');
+    await graph('#sales-chart');
+    await page.selectOption('#sales-mode','value');
+    const amount=async(region,value)=>{
+      await page.selectOption('#sales-region',region);
+      await page.waitForFunction(v=>document.querySelector('#sales-chart').data.some(
+        t=>t.y[t.x.indexOf('2026Q3')]===v),value);
+    };
+    await amount('us',19205);
+    await amount('intl',10501);
+    await amount('world',29706);
+    await page.selectOption('#sales-mode','geography');
+    await page.waitForFunction(()=>document.querySelector('#sales-chart').data.some(
+      t=>Math.abs(t.y[t.x.indexOf('2026Q3')]-19205/29706*100)<1e-7));
+    await go('drugs/?view=trade&kind=销售与同比&a=ozempic&b=none&period=quarter&region=us&currency=DKK');
+    await page.waitForFunction(()=>document.querySelector('.graph65')?.data?.some(
+      t=>t.y[t.customdata.indexOf('2026Q3')]===19205));
+    return 'Novo Ozempic 2026Q3, million DKK: US 19205 + International 10501 = 29706';
+  },true);
   await check('innovative/sales-period-and-pipeline',async()=>{
     await go('innovative-drugs/glp1/?product=mounjaro#sales');
     await graph('#sales-chart');

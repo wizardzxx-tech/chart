@@ -9,6 +9,7 @@ from bs4 import BeautifulSoup
 from openpyxl import load_workbook
 
 from innovative.model import key, source
+from innovative.sales_checks import validate_sales
 
 NOVO = "https://www.novonordisk.com/investors/financial-results.html"
 LILLY = "https://investor.lilly.com/financial-information/quarterly-results"
@@ -62,35 +63,53 @@ def novo_links(raw):
     return found
 
 
+def dkk_millions(cell):
+    """Only call for monetary columns under a DKK million header (not growth)."""
+    amount = value(cell.value)
+    if amount is None or amount == 0:
+        return amount
+    # Accounting formats may have different positive, negative and zero sections.
+    # Remove quoted literals, alignment escapes and colors before counting scale
+    # commas after the final digit placeholder. A grouping comma is not a scale.
+    fmt = cell.number_format or 'General'
+    parts = re.sub(r'"[^"]*"|[\\_*].|\[[A-Za-z]+\]', '', fmt).split(';')
+    section = parts[1] if amount < 0 and len(parts) > 1 else parts[0]
+    pattern = section.strip().strip('()-+ ').strip()
+    if pattern.lower() == 'general':
+        return amount
+    match = re.fullmatch(r'[0#]+(?:,[0#]+)*(?:\.[0#]+)?(,{0,2})', pattern)
+    if not match:
+        raise ValueError(f"Unsupported DKK sales format at {cell.coordinate}: {fmt}")
+    return amount / (1000 ** len(match[1]))
+
+
 def novo_report(raw, period, url):
     workbook = load_workbook(BytesIO(raw), data_only=True, read_only=True)
     provenance = source(url, f"Novo Nordisk {period} Financial Workbook", period=period, raw=raw, kind="company_filing")
     records = {}
-    current_year = period[:4]
+    area_totals = {}
     for sheet in workbook:
         if not re.match(r"^(sales (q[1-4]|- q\b|- ytd\b|ifrs reconciliation)|adjusted sales -)", sheet.title, re.I):
             continue
-        grid = list(sheet.values)
-        currencies = [value(row[3]) for row in grid if len(row)>3 and key(row[0] or "") in ("totalsales", "netsales")]
-        scale = 1e6 if any(x is not None and abs(x)>1e8 for x in currencies) else 1
+        cells = list(sheet.rows)
+        grid = [[cell.value for cell in row] for row in cells]
         if "reconciliation" in sheet.title.lower():
-            scale = 1e6 if any(value(row[2]) is not None and abs(value(row[2]))>1e8 for row in grid if len(row)>2) else 1
             window = "ytd" if sheet.title.endswith("YTD") else "quarter"
             for n, row in enumerate(grid, 1):
                 brand = next((p for label in row[:2] if (p:=product(label))), None)
                 if not brand:
                     continue
                 for basis, amount_idx, yoy_idx in (("reported", 2, 6), ("adjusted", 4, 9)):
-                    amount = value(row[amount_idx])
+                    amount = dkk_millions(cells[n-1][amount_idx])
                     if amount is None:
                         continue
                     growth, cer = value(row[yoy_idx]), value(row[yoy_idx+1])
-                    reversal = value(row[3])
-                    result = sales_row("novo", brand, "world", period, window, basis, amount/scale,
+                    reversal = dkk_millions(cells[n-1][3])
+                    result = sales_row("novo", brand, "world", period, window, basis, amount,
                                        provenance, f"{sheet.title}!行{n}",
                                        reported_yoy=growth*100 if growth is not None else None,
                                        cer_yoy=cer*100 if cer is not None else None,
-                                       provision_reversal_million=reversal/scale if reversal is not None else None)
+                                       provision_reversal_million=reversal)
                     records[result["id"]] = result
             continue
         by_region = {}
@@ -110,23 +129,36 @@ def novo_report(raw, period, url):
                 by_region = {}
             if key(title) == "dkkmillion":
                 by_region = {i: AREAS[key(cell)] for i,cell in enumerate(row[3:10], 3) if key(cell) in AREAS}
-            if context is None or not by_region:
+            if context is None:
+                continue
+            if context[0] == period and any(product(label) for label in row[1:3]):
+                if not {'world', 'intl'} <= set(by_region.values()) or not {'north-america', 'us'} & set(by_region.values()):
+                    raise ValueError(f"Novo {period}: unrecognized area headings or units in {sheet.title}")
+            if not by_region:
                 continue
             target_period, window = context
             brand = next((p for label in row[1:3] if (p:=product(label))), None)
             if not brand:
                 continue
             for i, region in by_region.items():
-                amount = value(row[i])
+                amount = dkk_millions(cells[n-1][i])
                 if amount is None:
                     continue
                 basis = "adjusted" if adjusted else "reported"
-                result = sales_row("novo", brand, region, target_period, window, basis, amount/scale, provenance,
+                result = sales_row("novo", brand, region, target_period, window, basis, amount, provenance,
                                    f"{sheet.title}!行{n}/列{i+1}",
                                    geo_scope="North America and International" if "north-america" in by_region.values()
                                    else "US and International")
+                if region == 'world':
+                    area_totals[result['id']] = amount
                 if result["id"] not in records:
                     records[result["id"]] = result
+    workbook.close()
+    if not any('/'+period+'/' in k for k in area_totals):
+        raise ValueError(f"Novo {period}: no matching DKK million area table")
+    for row_id, amount in area_totals.items():
+        if abs(records[row_id]['million'] - amount) > 1:
+            raise ValueError(f"Novo IFRS vs area total mismatch: {row_id}")
     # For windows where the company separately reports a zero adjustment, adjusted values equal reported.
     for record in list(records.values()):
         if record["basis"] != "adjusted":
@@ -137,6 +169,7 @@ def novo_report(raw, period, url):
             records.setdefault(reported["id"], reported)
     if not any(r["period"] == period and r["window"] == "quarter" and r["region"] == "world" for r in records.values()):
         raise ValueError(f"Novo {period}: no recognizable product table for reported quarter")
+    validate_sales([r for r in records.values() if r['period'] == period])
     return provenance, list(records.values())
 
 

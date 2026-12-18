@@ -164,7 +164,9 @@ def novo(spec,http,start,end):
         raise ValueError("Novo workbook links unavailable")
     candidates=[]
     checks=[]
-    cached_fx={r["period"]:r["fx_rate"] for r in read("product_sales") if r.get("fx_rate")}
+    from innovative.sales_checks import validate_sales
+    history={r['id']:r for r in read('product_sales') if r['company_id']=='novo'}
+    cached_fx={r["period"]:r["fx_rate"] for r in history.values() if r.get("fx_rate")}
     try:
         fx=fx_quarters(http.get(FRED,params={"cosd":start,"coed":end}))
         checks.append(unit("dkk-usd","fx",end,"records" if fx else "unchanged",count=len(fx)))
@@ -178,6 +180,12 @@ def novo(spec,http,start,end):
         try:
             raw=http.get(inputs[period])
             provenance,rows=novo_report(raw,period,inputs[period])
+            current={r['id']:r for r in rows if r['period']==period}
+            # Check the new filing against earlier snapshots before emitting any rows.
+            prior={k:r for k,r in history.items() if r['period'] < period}
+            review=validate_sales([*prior.values(),*current.values()])
+            alerts=[a[1] for a in review['alerts'] if a[1] in current]
+            history.update(current)
             for row in rows:
                 if row["period"]!=period:
                     continue
@@ -186,7 +194,8 @@ def novo(spec,http,start,end):
                 candidates.append(packed(row,provenance,"product revenue in issuer currency",
                                          period_end(period)))
                 mapping[row["id"]]=period
-            checks.append(unit(period,"filing",end,"records",latest=period_end(period),count=len(rows)))
+            checks.append(unit(period,"filing",end,"records",latest=period_end(period),count=len(current),
+                               detail=('复核同比倍率 ≥10 或 ≤0.1：'+', '.join(alerts)) if alerts else None))
         except (SourceUnavailable,ValueError,IndexError,TypeError,KeyError) as error:
             checks.append(unit(period,"filing",end,"failed",detail=error))
     if not periods:
