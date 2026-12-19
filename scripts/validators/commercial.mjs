@@ -87,3 +87,5 @@ if(dest){
  writeFileSync(dest+'/coverage.csv','\ufeff'+csv);
  writeFileSync(dest+'/checks.json',JSON.stringify(checks,null,2))
 }
+
+import './novo.mjs';

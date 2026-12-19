@@ -1,0 +1,81 @@
+{
+  "dataset_id": "operating.metrics",
+  "task_id": "b7b39152f39d817ff6d87971",
+  "reviewed_at": "2026-12-19T16:14:19.808821+00:00",
+  "reviewed_by": "repository-research-review",
+  "source": "https://pdf.dfcfw.com/pdf/H2_AN202610281831117802_1.pdf",
+  "source_sha256": [
+    "2d7a43e74c0d17d0085d803b10184aa173e00f10dd7bd2a8862af3aa5a5428b6"
+  ],
+  "matched": [
+    "688575.SH/2026-09-30/ivd_total_global/point"
+  ],
+  "added": [
+    "688575.SH/2026-09-30/ivd_global_menu/point",
+    "688575.SH/2026-09-30/ivd_new_domestic/9m",
+    "688575.SH/2026-09-30/ivd_new_overseas/9m"
+  ],
+  "decision": "亚辉龙三季报第7页为前三季度累计，1197 + 590 = 1787，存量14594已入库；第8页期末在售试剂198项。",
+  "evidence": [
+    {
+      "id": "688575.SH/2026-09-30/ivd_global_menu/point",
+      "period": "2026-09-30",
+      "topic": "ivd",
+      "ticker": "688575.SH",
+      "metric": "ivd_global_menu",
+      "label": "全球在售化学发光试剂项目",
+      "unit": "项",
+      "period_kind": "point",
+      "scope": "公司披露的全球在售项目数",
+      "value": 198.0,
+      "page": 8,
+      "excerpt": "面向全球销售 198 项化学发光免疫诊断试剂",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225635488.PDF",
+      "published": "2026-10-29",
+      "pdf_sha256": "2d7a43e74c0d17d0085d803b10184aa173e00f10dd7bd2a8862af3aa5a5428b6",
+      "extraction": "rule",
+      "tier": 1,
+      "document_title": "2026年第三季度报告"
+    },
+    {
+      "id": "688575.SH/2026-09-30/ivd_new_domestic/9m",
+      "period": "2026-09-30",
+      "topic": "ivd",
+      "ticker": "688575.SH",
+      "metric": "ivd_new_domestic",
+      "label": "境内化学发光新增装机",
+      "unit": "台",
+      "period_kind": "9m",
+      "scope": "前三季度累计 · 自产化学发光仪器 · 当期国内化学发光仪器新增装机",
+      "value": 1197.0,
+      "page": 7,
+      "excerpt": "2026年前三季度，自产化学发光仪器新增装机1,787台，其中国内新增装机1,197台，海外新增装机590台",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225635488.PDF",
+      "published": "2026-10-29",
+      "pdf_sha256": "2d7a43e74c0d17d0085d803b10184aa173e00f10dd7bd2a8862af3aa5a5428b6",
+      "extraction": "rule",
+      "tier": 1,
+      "document_title": "2026年第三季度报告"
+    },
+    {
+      "id": "688575.SH/2026-09-30/ivd_new_overseas/9m",
+      "period": "2026-09-30",
+      "topic": "ivd",
+      "ticker": "688575.SH",
+      "metric": "ivd_new_overseas",
+      "label": "境外化学发光新增装机",
+      "unit": "台",
+      "period_kind": "9m",
+      "scope": "前三季度累计 · 自产化学发光仪器 · 当期境外化学发光仪器新增装机",
+      "value": 590.0,
+      "page": 7,
+      "excerpt": "2026年前三季度，自产化学发光仪器新增装机1,787台，其中国内新增装机1,197台，海外新增装机590台",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225635488.PDF",
+      "published": "2026-10-29",
+      "pdf_sha256": "2d7a43e74c0d17d0085d803b10184aa173e00f10dd7bd2a8862af3aa5a5428b6",
+      "extraction": "rule",
+      "tier": 1,
+      "document_title": "2026年第三季度报告"
+    }
+  ]
+}

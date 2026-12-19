@@ -4,7 +4,7 @@ import {annotateReport,reportFont,reportHeight} from './clinical-report-layout.j
 import {estimandTag,representativeResults} from './clinical-research.js';
 import {mountGap} from './clinical-gap.js';
 
-const groups={'obesity-no-t2d':'肥胖或超重 · 无糖尿病','obesity-t2d':'肥胖或超重 · T2D',
+const groups={'obesity-all':'肥胖 · 含或不含 T2D','obesity-no-t2d':'肥胖或超重 · 无糖尿病','obesity-t2d':'肥胖或超重 · T2D',
   'obesity-rerandomized':'肥胖 · 再随机剂量探索','withdrawal-runin':'随机撤药 · 导入期后','withdrawal-extension':'停药延长期子组',
   'cvd-no-t2d':'心血管病 · 无糖尿病','ckd-t2d':'慢性肾病 · T2D',t2d:'2 型糖尿病',healthy:'健康受试者'};
 const metrics={weight:'治疗组体重变化',placebo_adjusted_weight:'安慰剂调整后体重变化',ae_discontinuation:'因 AE 停药',
@@ -47,6 +47,20 @@ export async function mountClinical(meta,subset){
     const china=territory.get(`${molecule?.id}/${arm.route}/obesity`);
     return {...row,arm,trial,molecule,china,company:companies.get(molecule?.company_id)};
   });
+  const head=rows.filter(r=>r.arm.trial_id==='NCT06662383');
+  if(head.length){
+    const node=document.createElement('details');
+    node.id='triumph5';
+    const pairs=head.filter(r=>r.arm.molecule_id==='retatrutide').map(r=>{
+      const other=head.find(x=>x.arm_id===r.comparator_arm_id&&x.group===r.group&&x.metric===r.metric);
+      return [groups[r.group],metrics[r.metric]||escape(r.metric),r.value+'%',other?other.value+'%':'—',r.formal_test];
+    });
+    node.innerHTML='<summary>TRIUMPH-5 · 80 周活性药头对头 · 疗效及安全性</summary><p>863 人，BMI ≥35，随机双盲，每周给药至最大耐受剂量。体重为各组较基线变化，采用 efficacy estimand。总人群和亚组分列。</p>'+
+      rowTable(['人群','指标','Retatrutide ≤12 mg','Tirzepatide ≤15 mg','检验'],pairs)+sourceLink(meta.sources[head[0].source_id].url,'礼来原件')+
+      ' · <a href="../../drugs/?view=clinical&i=obesity&mode=matrix&trial=NCT06662383">临床比较和导出</a>';
+    node.open=new URLSearchParams(location.search).get('trial')==='NCT06662383';
+    el('clinical-filters').before(node);
+  }
   const fitDoses=arms.filter(a=>a.molecule_id).map(a=>[a.id,`${molecules.get(a.molecule_id)?.name} · ${a.dose}`]);
   const benchmarks=[['both','两条参照曲线'],['semaglutide','STEP 1 · 司美格鲁肽'],['tirzepatide','SURMOUNT-1 · 替尔泊肽'],['none','不叠加']];
   const estimands=Array.from(new Set(rows.map(r=>r.estimand)),v=>[v,estimateLabel(v)]);

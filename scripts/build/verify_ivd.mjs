@@ -35,7 +35,10 @@ export async function verifyIVD(page, url, check) {
     assert.match(await page.locator('#price-summary').textContent(), /征求意见稿.*执行日期未定/);
     assert.equal((await page.locator('#price-table tbody tr td').allTextContents())[3], '—');
     assert.equal(pricing.coverage.length, 31);
-    assert.equal(pricing.regions.length, 9);
+    assert.ok(pricing.regions.length >= 10);
+    const sx=pricing.regions.find(r=>r.id==='sx-202612');
+    assert.equal(sx.records.length,783);
+    assert.equal(sx.records.filter(r=>r.price_text[0]==='未定'&&r.prices.every(v=>v===null)).length,96);
     assert.equal(new Set(pricing.regions.map(r => r.province)).size, pricing.regions.length);
     const region = page.getByRole('combobox', {name: '地区与状态'});
     await page.getByRole('searchbox', {name: '搜索收费项目'}).fill('012206000750000');

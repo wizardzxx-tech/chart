@@ -233,7 +233,7 @@ def new_topic_indicators(root):
                                           qualifier=qualifier, yoy=reported, yoy_kind="公司公布同比" if reported is not None else None))
     names = {r["ticker"]: r["name"] for r in read(root.parent, "config/company_registry.json")["companies"]}
     return [series(f"operating/{topic}/{ticker}/{metric}/{period}/{sha256((label+scope).encode()).hexdigest()[:8]}", f"{names.get(ticker, ticker)} · {label}", unit,
-                   {"half": "上半年", "annual": "年度", "point": "期末", "quarter": "季度"}.get(period, period),
+                   {"half": "上半年", "annual": "年度", "point": "期末", "9m": "前三季度累计", "quarter": "季度"}.get(period, period),
                    scope, topic, points, comparable=True, change_type="percent" if metric.endswith("_yoy") else None,
                    cadence="半年度" if period == "point" else None)
             for (topic, ticker, metric, label, unit, period, scope), points in groups.items()]

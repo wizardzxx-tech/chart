@@ -168,7 +168,7 @@ def finite_in(row):
 def build(evidence, baseline, output):
     data = json.loads(baseline.read_text())
     # Replaying November must not discard approved December schedules and annex pointers.
-    newer = [r for r in data['regions'] if r['id'] in ('xj-202612','js-202612','hn-202612')]
+    newer = [r for r in data['regions'] if r['id'] in ('xj-202612','js-202612','hn-202612','sx-202612')]
     verified = data.get('baseline_date')
     data['regions'] = [r for r in data['regions'] if r['id'] in ('qh-202611', 'xj-202611')]
     manifest = json.loads((ROOT / 'config/ivd_price_history.json').read_text())

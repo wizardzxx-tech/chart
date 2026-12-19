@@ -27,6 +27,11 @@ def add_readouts(db):
         add('sources', key, **s)
         return key
 
+    december = json.loads((CONFIG/'december-readouts.json').read_text())
+    for table, batch in december.items():
+        for record in batch:
+            add(table, record['id'], **{k:v for k,v in record.items() if k!='id'})
+
     for nct, indication, disease, name, regimen, ns, publication, endpoints in (
         ('NCT04982237', 'cervical-cancer', '宫颈癌', 'COMPASSION-16', '含铂化疗 ± 贝伐珠单抗',
          [222, 223], 'https://doi.org/10.1016/S0140-6736(24)02135-4',

@@ -132,7 +132,7 @@ def registry(cat,v,companies,info):
       status='Calculated'
       form={'gross_margin':'(收入 − 成本) ÷ 收入 × 100','ccc':'DSO + DIO − DPO','dso':'平均贸易应收 × 期间天数 ÷ 收入','dpo':'平均贸易应付 × 期间天数 ÷ 成本','dio':'平均存货 × 期间天数 ÷ 成本'}.get(id,'连续四季合计' if b=='TTM' else '同年累计差分，Q1 取本期')
     if family=='operating':
-     id=parts[3];b={'annual':'FY','half':'H1','point':'期末'}[parts[4]]
+     id=parts[3];b={'annual':'FY','half':'H1','9m':'9M','point':'期末'}[parts[4]]
      if b=='期末' or id.startswith('icl_ar_') or 'total_' in id or 'menu' in id:kind='stock'
      if id=='icl_filing_fcf':status='Calculated';form='经营现金流 − 资本支出'
     if family=='stores':id='stores_'+('all' if len(parts)==2 else id);kind='stock';b='期末'

@@ -1,3 +1,4 @@
+import {aligned,geography} from './sales-scope.js';
 // Sales eligibility, time alignment and denominator checks shared with the coverage audit.
 export const measures=['销售额','同比 %','同比增量','两产品结构 %','公司收入贡献 %'];
 export const periods={quarter:'单季度',annual:'年度',year:'财年',half:'半年度',half_fiscal:'财年上半年',ytd:'年内累计'};
@@ -76,17 +77,18 @@ export function compare(items,o,ledgers={}){
   base.set([r.product_id,group(r),r.period].join('|'),r);
   if(structure){
    const other=pairs.get(r.period);
-   pairs.set(r.period,other?[other.million+r.million,other,r]:r)
+   pairs.set(r.period,other?(geography(r)!=null&&geography(other)===geography(r)&&r.fiscal_year_end===other.fiscal_year_end?[other.million+r.million,other,r]:null):r)
   }
  }
  return items.map(item=>{
   const rows=item.rows.map(r=>{
    const yearAgo=String(Number(r.period.slice(0,4))-1)+r.period.slice(4);
-   const prev=base.get([item.id,group(r),yearAgo].join('|'));
+   const prior=base.get([item.id,group(r),yearAgo].join('|'));
+   const prev=aligned(r,prior);
    const pair=pairs.get(r.period),total=pair?.[0];
    const [revenue,proof]=o.region==='world'&&o.window==='quarter'&&!bundle(r)?
     ledgers[r.company_id+'|'+r.currency]?.[r.period]||[]:[];
-   return {r,prev,revenue,proof,total,other:total>0?(pair[1]===r?pair[2]:pair[1]):null,
+   return {r,prev,baseKind:prev?(prev.kind||"reported"):prior?"incomparable":"missing",revenue,proof,total,other:total>0?(pair[1]===r?pair[2]:pair[1]):null,
     x:axis(r.period,r.window)-(o.launch?axis(item.start,'quarter'):0),
     '销售额':r.million,'同比 %':prev?.million>0?(r.million/prev.million-1)*100:null,
     '同比增量':prev?r.million-prev.million:null,'两产品结构 %':total>0?r.million/total*100:null,

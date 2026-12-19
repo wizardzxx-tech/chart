@@ -93,6 +93,19 @@ def national(spec, http, start, end):
                     for row in notices.notices_from_html(raw,index,spec['title_pattern']):
                         if start <= row['published'] <= end:
                             discovered[row['url']] = row
+                    if province=='广东':
+                        for anchor in visible.select('a[href*="/hdjlpt/yjzj/answer/"]'):
+                            title=anchor.get('title') or anchor.get_text(strip=True)
+                            url=urljoin(index,anchor['href'])
+                            if not re.search(spec['title_pattern'],title) or urlsplit(url).netloc!='hsa.gd.gov.cn' or urlsplit(url).scheme!='https':
+                                continue
+                            page=BeautifulSoup(client.get(url),'html.parser')
+                            date=page.select_one('meta[name="PubDate"]')
+                            if date and start<=date['content'][:10]<=end:
+                                discovered[url]=dict(title=title,url=url,published=date['content'][:10])
+                    if not discovered and index!=urls[0] and not notices.notices_from_html(raw,index,'.'):
+                        issues.append('结构待核 · 未识别可定位日期的公告')
+                        continue
                     # A fallback homepage cannot prove there were no new policies.
                     if not discovered and index == urls[0]:
                         issues.append('备用首页未检出带日期的匹配公告')
@@ -106,6 +119,11 @@ def national(spec, http, start, end):
                 warnings.extend(f'{province} · {issue}' for issue in issues)
             if not checks:
                 reason = '；'.join(issues)
+                category=('访问限制' if re.search(r'HTTP (401|403|412|429)|Restricted',reason) else
+                          '地址失效' if 'HTTP 404' in reason else
+                          '连接失败' if re.search('Timeout|Error|HTTP 5',reason) else
+                          '索引解析待核' if '结构' in reason or '可识别' in reason else '仅首页，发布状态未核')
+                reason=category+' · '+reason
                 warnings.append(f'{province} · {reason}')
                 checks.append(unit(province, 'provincial policy catalog', end, 'failed', detail=reason))
             region = accepted.get(province)

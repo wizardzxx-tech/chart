@@ -1,0 +1,22 @@
+{
+  "dataset_id": "operating.metrics",
+  "task_id": "1e7192b1356fce021b60b027",
+  "reviewed_at": "2026-12-19T16:14:19.808821+00:00",
+  "reviewed_by": "repository-research-review",
+  "source": "https://static.cninfo.com.cn/finalpage/2026-08-14/1225471103.PDF",
+  "source_sha256": [
+    "9cd0c4c4ada78df438a214f5b03cd36768ecea086fd451a5ccd735f485262a3c"
+  ],
+  "matched": [
+    "300832.SZ/2026-06-30/ivd_domestic_reagent_yoy/half",
+    "300832.SZ/2026-06-30/ivd_global_menu/point",
+    "300832.SZ/2026-06-30/ivd_new_domestic/half",
+    "300832.SZ/2026-06-30/ivd_overseas_reagent_share/half",
+    "300832.SZ/2026-06-30/ivd_reagent_margin/half",
+    "300832.SZ/2026-06-30/ivd_reagent_revenue/half",
+    "300832.SZ/2026-06-30/ivd_sales_overseas/half"
+  ],
+  "added": [],
+  "decision": "逐项核对 PDF 哈希、页码、数值、单位、期间与范围，已有相同记录。",
+  "evidence": []
+}

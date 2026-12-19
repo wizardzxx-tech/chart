@@ -1,0 +1,189 @@
+{
+  "task_id": "4e7e894424a5b83f148b5c19",
+  "receipt_sha256": "85f4714aa28ba491a4dc63e5a109d42fbcb19c7fc0e6a5c5782451639470a42f",
+  "reviewed_at": "2026-12-19T15:05:57+00:00",
+  "reviewed_by": "local-reviewer",
+  "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611231746182297600.html",
+  "source_sha256": [
+    "a8514e575fdf5a93b991e1deb96ee19bc9a361913ac42e21c68837e261914175",
+    "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7"
+  ],
+  "receipt_version": 2,
+  "dataset_id": "blood.lot-release",
+  "write_targets": [
+    "v2/blood-products/center-updates.json"
+  ],
+  "files": [
+    {
+      "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611231746182297600.html",
+      "sha256": "a8514e575fdf5a93b991e1deb96ee19bc9a361913ac42e21c68837e261914175",
+      "bytes": 331323
+    },
+    {
+      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+      "sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+      "bytes": 67738
+    }
+  ],
+  "old": {
+    "period": "2026-11-22",
+    "start": "2026-11-16",
+    "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611231746182297600.html",
+    "sha256": "53c369870727ead14789a73917f55ded685d3d983f7fcfa9c06a6b6071c026fe",
+    "basis": "center-issued certificates",
+    "unit": "批",
+    "agency": "中国药品检定研究院",
+    "national": {
+      "official_index": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+      "index_sha256": "d7728f9fef0f60832e91e62f7078b96e05f6f14296701869aa29285b3f7cebf1",
+      "agencies_indexed": 20,
+      "agencies_with_overlapping_links": 8,
+      "agencies": {
+        "中国药品检定研究院": 0,
+        "北京市药品检验研究院": 0,
+        "上海市食品药品检验研究院": 2,
+        "广东省药品检验所": 2,
+        "四川省药品检验研究院(四川省医疗器械检测中心)": 1,
+        "湖北省药品监督检验研究院": 0,
+        "吉林省药品检验研究院": 1,
+        "甘肃省药品检验研究院": 0,
+        "重庆市食品药品检验检测研究院": 1,
+        "山东省食品药品检验研究院": 1,
+        "辽宁省药品检验检测院": 0,
+        "云南省食品药品监督检验研究院": 0,
+        "河北省药品医疗器械检验研究院": 1,
+        "浙江省食品药品检验研究院": 0,
+        "江苏省药品监督检验研究院": 0,
+        "江西省药品检验检测研究院": 1,
+        "河南省药品医疗器械检验院(河南省疫苗批签中心)": 0,
+        "福建省食品药品质量检验研究院": 0,
+        "湖南省药品检验检测研究院": 0,
+        "新疆维吾尔自治区药品检验研究院": 0
+      },
+      "national_reconciled": false
+    },
+    "total": 0,
+    "aggregates": [],
+    "audited_batches": 109,
+    "duplicate_rows": 0,
+    "exclusions": {
+      "other_biologics": 12
+    }
+  },
+  "comparison_base": null,
+  "candidate": {
+    "period": "2026-11-22",
+    "start": "2026-11-16",
+    "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611231746182297600.html",
+    "sha256": "a8514e575fdf5a93b991e1deb96ee19bc9a361913ac42e21c68837e261914175",
+    "basis": "center-issued certificates",
+    "unit": "批",
+    "agency": "中国药品检定研究院",
+    "national": {
+      "official_index": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+      "index_sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+      "agencies_indexed": 20,
+      "agencies_with_overlapping_links": 8,
+      "agencies": {
+        "中国药品检定研究院": 1,
+        "北京市药品检验研究院": 2,
+        "上海市食品药品检验研究院": 2,
+        "广东省药品检验所": 0,
+        "四川省药品检验研究院(四川省医疗器械检测中心)": 1,
+        "湖北省药品监督检验研究院": 0,
+        "吉林省药品检验研究院": 1,
+        "甘肃省药品检验研究院": 0,
+        "重庆市食品药品检验检测研究院": 0,
+        "山东省食品药品检验研究院": 1,
+        "辽宁省药品检验检测院": 0,
+        "云南省食品药品监督检验研究院": 0,
+        "河北省药品医疗器械检验研究院": 2,
+        "浙江省食品药品检验研究院": 0,
+        "江苏省药品监督检验研究院": 0,
+        "江西省药品检验检测研究院": 1,
+        "河南省药品医疗器械检验院(河南省疫苗批签中心)": 0,
+        "福建省食品药品质量检验研究院": 0,
+        "湖南省药品检验检测研究院": 0,
+        "新疆维吾尔自治区药品检验研究院": 0
+      },
+      "national_reconciled": false
+    },
+    "total": 0,
+    "aggregates": [],
+    "audited_batches": 109,
+    "duplicate_rows": 0,
+    "exclusions": {
+      "other_biologics": 12
+    }
+  },
+  "diff": {
+    "sha256": {
+      "before": "53c369870727ead14789a73917f55ded685d3d983f7fcfa9c06a6b6071c026fe",
+      "after": "a8514e575fdf5a93b991e1deb96ee19bc9a361913ac42e21c68837e261914175"
+    },
+    "national": {
+      "before": {
+        "official_index": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+        "index_sha256": "d7728f9fef0f60832e91e62f7078b96e05f6f14296701869aa29285b3f7cebf1",
+        "agencies_indexed": 20,
+        "agencies_with_overlapping_links": 8,
+        "agencies": {
+          "中国药品检定研究院": 0,
+          "北京市药品检验研究院": 0,
+          "上海市食品药品检验研究院": 2,
+          "广东省药品检验所": 2,
+          "四川省药品检验研究院(四川省医疗器械检测中心)": 1,
+          "湖北省药品监督检验研究院": 0,
+          "吉林省药品检验研究院": 1,
+          "甘肃省药品检验研究院": 0,
+          "重庆市食品药品检验检测研究院": 1,
+          "山东省食品药品检验研究院": 1,
+          "辽宁省药品检验检测院": 0,
+          "云南省食品药品监督检验研究院": 0,
+          "河北省药品医疗器械检验研究院": 1,
+          "浙江省食品药品检验研究院": 0,
+          "江苏省药品监督检验研究院": 0,
+          "江西省药品检验检测研究院": 1,
+          "河南省药品医疗器械检验院(河南省疫苗批签中心)": 0,
+          "福建省食品药品质量检验研究院": 0,
+          "湖南省药品检验检测研究院": 0,
+          "新疆维吾尔自治区药品检验研究院": 0
+        },
+        "national_reconciled": false
+      },
+      "after": {
+        "official_index": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+        "index_sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+        "agencies_indexed": 20,
+        "agencies_with_overlapping_links": 8,
+        "agencies": {
+          "中国药品检定研究院": 1,
+          "北京市药品检验研究院": 2,
+          "上海市食品药品检验研究院": 2,
+          "广东省药品检验所": 0,
+          "四川省药品检验研究院(四川省医疗器械检测中心)": 1,
+          "湖北省药品监督检验研究院": 0,
+          "吉林省药品检验研究院": 1,
+          "甘肃省药品检验研究院": 0,
+          "重庆市食品药品检验检测研究院": 0,
+          "山东省食品药品检验研究院": 1,
+          "辽宁省药品检验检测院": 0,
+          "云南省食品药品监督检验研究院": 0,
+          "河北省药品医疗器械检验研究院": 2,
+          "浙江省食品药品检验研究院": 0,
+          "江苏省药品监督检验研究院": 0,
+          "江西省药品检验检测研究院": 1,
+          "河南省药品医疗器械检验院(河南省疫苗批签中心)": 0,
+          "福建省食品药品质量检验研究院": 0,
+          "湖南省药品检验检测研究院": 0,
+          "新疆维吾尔自治区药品检验研究院": 0
+        },
+        "national_reconciled": false
+      }
+    }
+  },
+  "validation": {
+    "passed": true,
+    "adapter": "lot"
+  }
+}

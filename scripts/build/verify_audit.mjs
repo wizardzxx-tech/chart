@@ -10,7 +10,11 @@ export async function verifyAuditRepairs(page, url, check) {
     await page.getByRole('combobox', {name:'经营指标专题'}).selectOption('vaccines');
     await page.getByRole('combobox', {name:'经营指标显示'}).selectOption('absolute');
     let row=page.locator('#operating-table tbody tr').filter({hasText:'流感疫苗批签发（中检院）'});
-    assert.match(await row.textContent(),/14\s*批.*2026-11-22/);
+    await row.getByRole('button').click();
+    const history=page.locator('dialog');
+    assert.match(await history.locator('tr').filter({hasText:'2026-11-22'}).textContent(),/2026-11-2214批/);
+    assert.match(await history.locator('tr').filter({hasText:'2026-12-13'}).textContent(),/2026-12-130批/);
+    await page.keyboard.press('Escape');
     row=page.locator('#operating-table tbody tr').filter({hasText:'肺炎球菌疫苗批签发（中检院）'});
     await row.getByRole('button').click();
     const dlg=page.locator('dialog');

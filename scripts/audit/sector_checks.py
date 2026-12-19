@@ -241,7 +241,8 @@ def audit(root):
             market_price = any('市场调节价' in (v or '') or v == '自主定价' for v in record.get('price_text') or ())
             rebate = record.get('kind') == '减收' and '减收' in record['item'] and all(
                 v is not None and v < 0 for v in record['prices'])
-            if record['code'] in ids or not (has_price or market_price or rebate):
+            if record['code'] in ids or not (has_price or market_price or rebate or
+                    (region['id']=='sx-202612' and record['price_text']==['未定']*6 and record['prices']==[None]*6)):
                 errors.append((region['province'],record['code']))
             ids.add(record['code'])
         coverage=next(x for x in prices['coverage'] if x['province']==region['province'])

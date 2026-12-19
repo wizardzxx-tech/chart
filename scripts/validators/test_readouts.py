@@ -27,7 +27,8 @@ class ReadoutTests(unittest.TestCase):
         self.assertEqual(celia['status'], 'failed')
         self.assertEqual([o['p'] for o in celia['observations']], ['0.21','0.12（名义）'])
         self.assertEqual(celia['observations'][1]['estimate'], -0.54)
-        self.assertEqual({r['week'] for r in db['trial_results']}, {76})
+        celia_rows = [r for r in db['trial_results'] if r['arm_id'].startswith('NCT05399888/')]
+        self.assertEqual({r['week'] for r in celia_rows}, {76})
         self.assertEqual(celia['extension_design'], 'open-label')
 
     def test_snibe_quarter(self):

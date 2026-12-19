@@ -1,0 +1,405 @@
+{
+  "task_id": "33415945d2d061ec457d41f4",
+  "receipt_sha256": "c16d1d793ec0af528d11334647da46c985aed53b29c5009e5a59ba8788c5b219",
+  "reviewed_at": "2026-12-19T15:05:58+00:00",
+  "reviewed_by": "local-reviewer",
+  "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612091625432318683.html",
+  "source_sha256": [
+    "be7a2da734af6f7bc0241bff0e3b3b55f27b42ec8072e460a342efc409ffd32c",
+    "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7"
+  ],
+  "receipt_version": 2,
+  "dataset_id": "vax.lot-release",
+  "write_targets": [
+    "v2/vaccines/center-updates.json"
+  ],
+  "files": [
+    {
+      "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612091625432318683.html",
+      "sha256": "be7a2da734af6f7bc0241bff0e3b3b55f27b42ec8072e460a342efc409ffd32c",
+      "bytes": 282299
+    },
+    {
+      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+      "sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+      "bytes": 67738
+    }
+  ],
+  "old": null,
+  "comparison_base": null,
+  "candidate": {
+    "period": "2026-12-06",
+    "start": "2026-11-30",
+    "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612091625432318683.html",
+    "sha256": "be7a2da734af6f7bc0241bff0e3b3b55f27b42ec8072e460a342efc409ffd32c",
+    "basis": "center-issued certificates",
+    "unit": "批",
+    "agency": "中国药品检定研究院",
+    "national": {
+      "official_index": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+      "index_sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+      "agencies_indexed": 20,
+      "agencies_with_overlapping_links": 13,
+      "agencies": {
+        "中国药品检定研究院": 1,
+        "北京市药品检验研究院": 2,
+        "上海市食品药品检验研究院": 1,
+        "广东省药品检验所": 0,
+        "四川省药品检验研究院(四川省医疗器械检测中心)": 1,
+        "湖北省药品监督检验研究院": 1,
+        "吉林省药品检验研究院": 1,
+        "甘肃省药品检验研究院": 1,
+        "重庆市食品药品检验检测研究院": 1,
+        "山东省食品药品检验研究院": 1,
+        "辽宁省药品检验检测院": 0,
+        "云南省食品药品监督检验研究院": 0,
+        "河北省药品医疗器械检验研究院": 1,
+        "浙江省食品药品检验研究院": 0,
+        "江苏省药品监督检验研究院": 0,
+        "江西省药品检验检测研究院": 1,
+        "河南省药品医疗器械检验院(河南省疫苗批签中心)": 0,
+        "福建省食品药品质量检验研究院": 1,
+        "湖南省药品检验检测研究院": 0,
+        "新疆维吾尔自治区药品检验研究院": 1
+      },
+      "national_reconciled": false
+    },
+    "total": 72,
+    "aggregates": [
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "EV71",
+        "company": "中国生物（国药集团）",
+        "product": "肠道病毒71型灭活疫苗(Vero细胞)",
+        "batches": 8
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "HPV",
+        "company": "万泰生物（603392）",
+        "product": "双价人乳头瘤病毒疫苗(大肠埃希菌)",
+        "batches": 4
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "HPV",
+        "company": "沃森生物（300142）",
+        "product": "双价人乳头瘤病毒疫苗(毕赤酵母)",
+        "batches": 3
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "乙脑",
+        "company": "成大生物（688739）",
+        "product": "乙型脑炎灭活疫苗(Vero细胞)",
+        "batches": 6
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "卡介苗",
+        "company": "中国生物（国药集团）",
+        "product": "皮内注射用卡介苗",
+        "batches": 4
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "带状疱疹",
+        "company": "葛兰素史克",
+        "product": "重组带状疱疹疫苗(CHO细胞)",
+        "batches": 6
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "水痘",
+        "company": "科兴控股（SVA）",
+        "product": "水痘减毒活疫苗",
+        "batches": 15
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "流感",
+        "company": "浙江天元生物药业有限公司",
+        "product": "流感病毒裂解疫苗",
+        "batches": 1
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "流脑",
+        "company": "中国生物（国药集团）",
+        "product": "A 群脑膜炎球菌多糖疫苗",
+        "batches": 3
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "狂犬病",
+        "company": "成大生物(本溪)有限公司",
+        "product": "冻干人用狂犬病疫苗(人二倍体细胞)",
+        "batches": 2
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "狂犬病",
+        "company": "成大生物（688739）",
+        "product": "冻干人用狂犬病疫苗(Vero细胞)",
+        "batches": 11
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "百白破",
+        "company": "中国生物（国药集团）",
+        "product": "吸附无细胞百白破联合疫苗",
+        "batches": 1
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "破伤风",
+        "company": "欧林生物（688319）",
+        "product": "吸附破伤风疫苗",
+        "batches": 1
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "肺炎球菌",
+        "company": "沃森生物（300142）",
+        "product": "13 价肺炎球菌多糖结合疫苗",
+        "batches": 1
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "轮状病毒",
+        "company": "默沙东",
+        "product": "口服五价重配轮状病毒减毒活疫苗(Vero细胞)",
+        "batches": 6
+      }
+    ],
+    "audited_batches": 99,
+    "duplicate_rows": 0,
+    "exclusions": {
+      "other_biologics": 20
+    }
+  },
+  "diff": {
+    "period": {
+      "before": null,
+      "after": "2026-12-06"
+    },
+    "start": {
+      "before": null,
+      "after": "2026-11-30"
+    },
+    "source": {
+      "before": null,
+      "after": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612091625432318683.html"
+    },
+    "sha256": {
+      "before": null,
+      "after": "be7a2da734af6f7bc0241bff0e3b3b55f27b42ec8072e460a342efc409ffd32c"
+    },
+    "basis": {
+      "before": null,
+      "after": "center-issued certificates"
+    },
+    "unit": {
+      "before": null,
+      "after": "批"
+    },
+    "agency": {
+      "before": null,
+      "after": "中国药品检定研究院"
+    },
+    "national": {
+      "before": null,
+      "after": {
+        "official_index": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+        "index_sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+        "agencies_indexed": 20,
+        "agencies_with_overlapping_links": 13,
+        "agencies": {
+          "中国药品检定研究院": 1,
+          "北京市药品检验研究院": 2,
+          "上海市食品药品检验研究院": 1,
+          "广东省药品检验所": 0,
+          "四川省药品检验研究院(四川省医疗器械检测中心)": 1,
+          "湖北省药品监督检验研究院": 1,
+          "吉林省药品检验研究院": 1,
+          "甘肃省药品检验研究院": 1,
+          "重庆市食品药品检验检测研究院": 1,
+          "山东省食品药品检验研究院": 1,
+          "辽宁省药品检验检测院": 0,
+          "云南省食品药品监督检验研究院": 0,
+          "河北省药品医疗器械检验研究院": 1,
+          "浙江省食品药品检验研究院": 0,
+          "江苏省药品监督检验研究院": 0,
+          "江西省药品检验检测研究院": 1,
+          "河南省药品医疗器械检验院(河南省疫苗批签中心)": 0,
+          "福建省食品药品质量检验研究院": 1,
+          "湖南省药品检验检测研究院": 0,
+          "新疆维吾尔自治区药品检验研究院": 1
+        },
+        "national_reconciled": false
+      }
+    },
+    "total": {
+      "before": null,
+      "after": 72
+    },
+    "aggregates": {
+      "before": null,
+      "after": [
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "EV71",
+          "company": "中国生物（国药集团）",
+          "product": "肠道病毒71型灭活疫苗(Vero细胞)",
+          "batches": 8
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "HPV",
+          "company": "万泰生物（603392）",
+          "product": "双价人乳头瘤病毒疫苗(大肠埃希菌)",
+          "batches": 4
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "HPV",
+          "company": "沃森生物（300142）",
+          "product": "双价人乳头瘤病毒疫苗(毕赤酵母)",
+          "batches": 3
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "乙脑",
+          "company": "成大生物（688739）",
+          "product": "乙型脑炎灭活疫苗(Vero细胞)",
+          "batches": 6
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "卡介苗",
+          "company": "中国生物（国药集团）",
+          "product": "皮内注射用卡介苗",
+          "batches": 4
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "带状疱疹",
+          "company": "葛兰素史克",
+          "product": "重组带状疱疹疫苗(CHO细胞)",
+          "batches": 6
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "水痘",
+          "company": "科兴控股（SVA）",
+          "product": "水痘减毒活疫苗",
+          "batches": 15
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "流感",
+          "company": "浙江天元生物药业有限公司",
+          "product": "流感病毒裂解疫苗",
+          "batches": 1
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "流脑",
+          "company": "中国生物（国药集团）",
+          "product": "A 群脑膜炎球菌多糖疫苗",
+          "batches": 3
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "狂犬病",
+          "company": "成大生物(本溪)有限公司",
+          "product": "冻干人用狂犬病疫苗(人二倍体细胞)",
+          "batches": 2
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "狂犬病",
+          "company": "成大生物（688739）",
+          "product": "冻干人用狂犬病疫苗(Vero细胞)",
+          "batches": 11
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "百白破",
+          "company": "中国生物（国药集团）",
+          "product": "吸附无细胞百白破联合疫苗",
+          "batches": 1
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "破伤风",
+          "company": "欧林生物（688319）",
+          "product": "吸附破伤风疫苗",
+          "batches": 1
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "肺炎球菌",
+          "company": "沃森生物（300142）",
+          "product": "13 价肺炎球菌多糖结合疫苗",
+          "batches": 1
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "轮状病毒",
+          "company": "默沙东",
+          "product": "口服五价重配轮状病毒减毒活疫苗(Vero细胞)",
+          "batches": 6
+        }
+      ]
+    },
+    "audited_batches": {
+      "before": null,
+      "after": 99
+    },
+    "duplicate_rows": {
+      "before": null,
+      "after": 0
+    },
+    "exclusions": {
+      "before": null,
+      "after": {
+        "other_biologics": 20
+      }
+    }
+  },
+  "validation": {
+    "passed": true,
+    "adapter": "lot"
+  }
+}

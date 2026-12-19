@@ -137,5 +137,16 @@ def build(root,site,tasks):
                 add(r['period'],'监管审批','innovative-drugs',x['brand']+' · '+x['application'],
                     f"FDA 批准 {k.split('/')[1]} {x['submission']} · {x.get('scope') or '未列类别'}。不据此推断适应症扩展。",
                     drugs=[x['brand']],basis='审批')
+    curated=read(root/'config/december-readouts.json')
+    for s in curated['sources'][:2]:
+        glp='TRIUMPH' in s['title']
+        emit('readout/'+s['id'],'2026-12-19T23:11:00+08:00',s['published'],'临床结果',
+             'innovative-drugs/'+('glp1' if glp else 'alzheimers'),s['title'],
+             '80 周头对头，新增总体与有无 T2D 亚组体重变化及安全性。' if glp else '新增开放延长期相对外部自然史队列的 CDR-SB 差值与安全性。',
+             s['url'],proof=s['id'],company='礼来' if glp else '卫材',drugs=['Retatrutide','Tirzepatide'] if glp else ['Lecanemab'])
+    for r in curated['regulatory_events']:
+        s=sources[r['source_id']]
+        emit('regulatory/'+r['id'],'2026-12-19T23:11:00+08:00',r['period'],'监管审批','innovative-drugs/glp1',
+             r['product_id'].title()+' · '+r['region'],r['scope'],s['url'],proof=s['id'],basis='审批',drugs=[r['product_id'].title()])
     events=sorted(items.values(),key=lambda r:(r['ingested'],r['event'],r['id']),reverse=True)
     (site/'v2/whats-new/feed.json').write_text(json.dumps(events,ensure_ascii=False,separators=(',',':'))+'\n')

@@ -74,6 +74,15 @@ function mountPathway(){
 }
 
 function clinical(){
+  const ext=db.followup||[];
+  if(ext.length){
+    const host=document.createElement('section');
+    host.id='clarity-lte';
+    host.innerHTML='<h3>Clarity AD · 五年开放标签随访</h3><p>ADNI 和 BioFINDER 为外部自然史队列。以下结果单列，不参与 18 个月随机对照比较。风险下降采用报告值，不由粗比例反推。</p>'+
+      rowTable(['随访','人群或对照','终点','报告值','治疗 / 外部队列'],ext.map(r=>[r.window,r.external,r.metric,r.value+' '+r.unit,r.external_pct?r.treated_pct+'% / '+r.external_pct+'%':'—']))+
+      link(ext[0].source_id,'CTAD 2026 原件');
+    el('readouts').append(host);
+  }
   el('ad-filters').innerHTML=option('ad-stage','疾病分期',[all(),...Object.entries(stages)],'all')+
     option('ad-mode','证据',[['selected','关键临床结果'],['all','含分析亚组'],['failed','主要终点未达到']],'selected');
   const labels=['药物及企业','试验／阶段','分期与人群','随机人数／访视','CDR-SB 基线','CDR-SB 变化','CDR-SB 差值','相对减缓','iADRS 或其他终点','Aβ PET 差值','ARIA-E / H','统计状态及来源'];

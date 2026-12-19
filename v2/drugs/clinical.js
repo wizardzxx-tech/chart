@@ -20,14 +20,14 @@ export async function clinical(A){
   const s=settings[c?.setting_id];
   const possible=K.trial_arms.filter(b=>b.trial_id===t.id&&b.role==='placebo');
   const paired=c?(a.id===c.control_arm_id?c.experimental_arm_id:c.control_arm_id):im?K.trial_results.find(r=>r.id===(x.id===im.control_result_id?im.active_result_id:im.control_result_id))?.arm_id:null;
-  const ctrl=arms[x.comparator_arm_id||paired]||(!c&&possible.length===1&&a.id!==possible[0].id?possible[0]:null);
+  const ctrl=x.external?null:arms[x.comparator_arm_id||paired]||(!c&&possible.length===1&&a.id!==possible[0].id?possible[0]:null);
   const h2h=im&&K.head_to_head_comparisons.find(r=>r.comparison_id===im.id);
-  const design=c?(!c.control_arm_id?'单臂':(c.randomized?'随机 · ':'')+(c.control_class||'对照')):h2h?'头对头 · '+h2h.test:ctrl?.role==='placebo'?'安慰剂对照':t.design||'对照待核';
+  const design=x.design||(c?(!c.control_arm_id?'单臂':(c.randomized?'随机 · ':'')+(c.control_class||'对照')):h2h?'头对头 · '+h2h.test:ctrl?.role==='placebo'?'安慰剂对照':t.design||'对照待核');
   const pop=x.group||x.population,metric=x.metric||x.endpoint,visit=x.week!=null?x.week+' 周':ad?.visit||x.window||'未列访视';
   const ind=unique([s?.indication_id,im?.indication_id,...(!s&&!im?t.indication_ids:[])]);
   const drugs=ids(a),value=hr?x.hr:x.value;
   const effect=hr?'HR':metric.includes('adjusted')?'安慰剂调整差值':metric.endsWith('_hr')?'HR':metric==='weight'?'较基线相对变化':x.unit||'原始值';
-  const o={id:x.id,x,t,a,c,ad,im,h2h,ctrl,hr,s,drugs,ind,metric,visit,pop,value,effect,design,label:name(a),control:ctrl?name(ctrl):c&&!c.control_arm_id?'单臂':'未匹配',unit:hr?'HR':x.unit,est:x.estimand||'未列出',bg:im?.background||s?.prior_therapy||'',target:unique(drugs.flatMap(m=>A.drugs[m]?.targets||[]))};
+  const o={id:x.id,x,t,a,c,ad,im,h2h,ctrl,hr,s,drugs,ind,metric,visit,pop,value,effect,design,label:name(a),control:x.external|| (ctrl?name(ctrl):c&&!c.control_arm_id?'单臂':'未匹配'),unit:hr?'HR':x.unit,est:x.estimand||'未列出',bg:im?.background||s?.prior_therapy||'',target:unique(drugs.flatMap(m=>A.drugs[m]?.targets||[]))};
   o.comparison=[c?.id,im?.id,ad?.id].filter(Boolean).join("|");
   rows.push(o)
   }
@@ -75,7 +75,7 @@ export default async function(A){
  });
  trial.addEventListener('input',()=>{if(m.value==='cadonilimab'&&trial.value)syncStudy()});
  if(!q.has('setting')&&!q.has('trial')&&disease.value==='nsclc'&&mode.value==='forest')setting.value='positive';
- const actions=box(),choices=box(go('NSCLC · PFS','clinical',{setting:'positive'}),go('GLP-1 · 68 周','clinical',{i:'obesity',mode:'scatter',group:'obesity-no-t2d',metric:'weight',visit:'68 周',est:'treatment policy'}),go('特应性皮炎','clinical',{i:'atopic-dermatitis',mode:'scatter',metric:'easi75',visit:'16 周'}),go('AD · 认知与安全性','clinical',{i:'alzheimer-disease',mode:'matrix',metric:'cdr-sb'}));
+ const actions=box(),choices=box(go('TRIUMPH-5 · 80 周','clinical',{i:'obesity',mode:'matrix',trial:'NCT06662383'}),go('NSCLC · PFS','clinical',{setting:'positive'}),go('GLP-1 · 68 周','clinical',{i:'obesity',mode:'scatter',group:'obesity-no-t2d',metric:'weight',visit:'68 周',est:'treatment policy'}),go('特应性皮炎','clinical',{i:'atopic-dermatitis',mode:'scatter',metric:'easi75',visit:'16 周'}),go('AD · 认知与安全性','clinical',{i:'alzheimer-disease',mode:'matrix',metric:'cdr-sb'}));
  const slot=el('div');F.before(choices,slot);
  const index=await reviewed().catch(()=>null);
  const byTrial=Object.values(index||{});
@@ -98,6 +98,8 @@ export default async function(A){
   metric.disabled=mat;origin.disabled=km;
   const data=rows.filter(r=>r.ind.includes(id)&&pick(trial,r.t.id)&&pick(setting,r.s?.id)&&(!m.value||r.drugs.includes(m.value))&&(!target.value||r.target.includes(target.value))&&pick(group,r.pop)&&pick(visit,r.visit)&&pick(est,r.est)&&pick(background,r.bg)&&(mat||r.metric===metric.value)&&(!forest||r.hr)&&(v==='subgroup'?r.x.subgroup_id:!forest||!r.x.subgroup_id)&&(km||(r.x.origin==='digitized')===(origin.value==='digitized')));
   D.replaceChildren(el('p','跨试验仅描述，未经调整不能证明优效。各臂与 HR、差值、不同人群和访视分列。停药或缺失值处理未披露时保持未知。','warn'));
+  if(data.some(r=>r.t.id==='NCT06662383'))D.append(note('TRIUMPH-5 · 863 人，随机双盲活性药头对头。80 周体重结果为各组较基线变化，按最大耐受剂量比较。总体安全性不分摊至 T2D 亚组。'));
+  if(data.some(r=>r.x.external))D.append(note('Clarity AD 五年随访采用开放标签延长期及外部自然史资料，不与安慰剂随机期合并。'));
   const celia=data.find(r=>r.t.id==='NCT05399888')?.ad;
   if(celia)D.append(note('CELIA · 76 周剂量反应主要检验未达标（P='+celia.observations.find(x=>x.key===celia.primary).p+'）。'+celia.interpretation));
   const foot=km?'KM 为原图数字化估算或已披露坐标，误差与校准见原始字段。':'效应按原文口径，跨试验仅供描述。';

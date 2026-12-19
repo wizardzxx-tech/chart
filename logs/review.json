@@ -9736,10 +9736,14 @@
       "dataset_id": "operating.metrics",
       "topic": "pharmacy",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "resolution": "逐项核对 PDF 哈希、页码、数值、单位、期间与范围，已有相同记录。",
+      "reviewed_at": "2026-12-19T16:14:19.808821+00:00",
+      "receipt_sha256": "cf424223ee45842e13b2f0981cdbf80c69c4f397f56b4aa7cdeb7c9f47049caf",
+      "receipt_path": "logs/reviewed/242d677f38368627d9c106dc.json"
     },
     "8fb62fc5746bae44a6d72c6c": {
       "title": "300244.SZ · 2022年年度报告 · 经营指标",
@@ -9828,10 +9832,14 @@
       "dataset_id": "operating.metrics",
       "topic": "pharmacy",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "resolution": "逐项核对 PDF 哈希、页码、数值、单位、期间与范围，已有相同记录。",
+      "reviewed_at": "2026-12-19T16:14:19.808821+00:00",
+      "receipt_sha256": "cccd761948b125e49b4c4fccefc4f7e454ab513ba56f9004d3ae4a6d52b3354c",
+      "receipt_path": "logs/reviewed/8fb62fc5746bae44a6d72c6c.json"
     },
     "ad6adbeafce8f61c26954394": {
       "title": "300244.SZ · 2026年第三季度报告披露提示性公告 · 经营指标待人工取值",
@@ -9902,10 +9910,14 @@
       "dataset_id": "operating.metrics",
       "topic": "pharmacy",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "resolution": "逐项核对 PDF 哈希、页码、数值、单位、期间与范围，已有相同记录。",
+      "reviewed_at": "2026-12-19T16:14:19.808821+00:00",
+      "receipt_sha256": "23abcb22c36b3096de4ad4769eb405a8cb568b7d37aa3b2d11d09a2b2dca0ec4",
+      "receipt_path": "logs/reviewed/cec78d504001f87c2247ca07.json"
     },
     "a3c8ded3b2e352cb08937d04": {
       "title": "300760.SZ · 2026年三季度报告 · 经营指标待人工取值",
@@ -10066,10 +10078,14 @@
       "dataset_id": "operating.metrics",
       "topic": "pharmacy",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "resolution": "逐项核对 PDF 哈希、页码、数值、单位、期间与范围，已有相同记录。",
+      "reviewed_at": "2026-12-19T16:14:19.808821+00:00",
+      "receipt_sha256": "cad1e5001bd7305c4e078cf01cd2b85b6de5243c0fa2892f16b91f7a274ac125",
+      "receipt_path": "logs/reviewed/1e7192b1356fce021b60b027.json"
     },
     "ff16fbea472e966a978460aa": {
       "title": "300832.SZ · 2026年第三季度报告披露提示性公告 · 经营指标待人工取值",
@@ -10140,10 +10156,14 @@
       "dataset_id": "operating.metrics",
       "topic": "pharmacy",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "resolution": "逐项核对 PDF 哈希、页码、数值、单位、期间与范围，已有相同记录。",
+      "reviewed_at": "2026-12-19T16:14:19.808821+00:00",
+      "receipt_sha256": "927eeff37595f2fcb872b661247531a391f1405df5af99fcf2f89062a6cf8512",
+      "receipt_path": "logs/reviewed/c1a8d1cb27b1bc25464911bc.json"
     },
     "663a3fae6754fc5b715aeffd": {
       "title": "603882.SH · 广州金域医学检验集团股份有限公司2026年第三季度报告 · 经营指标待人工取值",
@@ -10250,10 +10270,14 @@
       "dataset_id": "operating.metrics",
       "topic": "pharmacy",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "resolution": "逐项核对 PDF 哈希、页码、数值、单位、期间与范围，已有相同记录。",
+      "reviewed_at": "2026-12-19T16:14:19.808821+00:00",
+      "receipt_sha256": "e35fb6a4acf024fdf56132abb2e660bc8c89e65353354b45eb44eff95745b713",
+      "receipt_path": "logs/reviewed/0658712bfe043096afd192fe.json"
     },
     "b7b39152f39d817ff6d87971": {
       "title": "688575.SH · 2026年第三季度报告 · 经营指标",
@@ -10342,10 +10366,14 @@
       "dataset_id": "operating.metrics",
       "topic": "pharmacy",
       "first_seen": "2026-11-29T17:39:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "resolution": "亚辉龙三季报第7页为前三季度累计，1197 + 590 = 1787，存量14594已入库；第8页期末在售试剂198项。",
+      "reviewed_at": "2026-12-19T16:14:19.808821+00:00",
+      "receipt_sha256": "fc24c9dd5340762c63449ddbdc0336718ef95bd93a99f14a9a2f0ae247155bcf",
+      "receipt_path": "logs/reviewed/b7b39152f39d817ff6d87971.json"
     },
     "d4912350a5b7fef5b2f706d2": {
       "title": "financials.standard · 000028.SZ/2024-03-31 历史修订",
@@ -17228,10 +17256,38 @@
       "dataset_id": "blood.lot-release",
       "topic": "blood-products",
       "first_seen": "2026-12-02T18:21:30+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "reviewed_at": "2026-12-19T15:05:57+00:00",
+      "receipt_sha256": "e6b37f4d08ff6f4f66eed1cf961ceba79b66151f2d020818333a74a4612a8c35",
+      "source_versions": [
+        {
+          "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612020829272308703.html",
+          "sha256": "b13301c4be77b6222c56afe6ba05e79bee51fdb33474b2dce598bb9da539cd12",
+          "bytes": 189547
+        },
+        {
+          "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+          "sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+          "bytes": 67738
+        }
+      ],
+      "approval": {
+        "task_id": "5f01b733887d7a8ee6a2ac37",
+        "receipt_sha256": "e6b37f4d08ff6f4f66eed1cf961ceba79b66151f2d020818333a74a4612a8c35",
+        "reviewed_at": "2026-12-19T15:05:57+00:00",
+        "reviewed_by": "local-reviewer",
+        "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612020829272308703.html",
+        "source_sha256": [
+          "b13301c4be77b6222c56afe6ba05e79bee51fdb33474b2dce598bb9da539cd12",
+          "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7"
+        ]
+      },
+      "write_targets": [
+        "v2/blood-products/center-updates.json"
+      ]
     },
     "b28baf5e7caa43505b8bd7fb": {
       "title": "中检院生物制品批签发信息公示表(签发日期:2026年11月23日至2026年11月29日)",
@@ -17243,10 +17299,38 @@
       "dataset_id": "vax.lot-release",
       "topic": "vaccines",
       "first_seen": "2026-12-02T18:21:30+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "reviewed_at": "2026-12-19T15:05:58+00:00",
+      "receipt_sha256": "e4aac8497d6ab93db328b4f11a77de237d6928492b23257519b27572f06ffe84",
+      "source_versions": [
+        {
+          "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612020829272308703.html",
+          "sha256": "b13301c4be77b6222c56afe6ba05e79bee51fdb33474b2dce598bb9da539cd12",
+          "bytes": 189547
+        },
+        {
+          "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+          "sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+          "bytes": 67738
+        }
+      ],
+      "approval": {
+        "task_id": "b28baf5e7caa43505b8bd7fb",
+        "receipt_sha256": "e4aac8497d6ab93db328b4f11a77de237d6928492b23257519b27572f06ffe84",
+        "reviewed_at": "2026-12-19T15:05:58+00:00",
+        "reviewed_by": "local-reviewer",
+        "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612020829272308703.html",
+        "source_sha256": [
+          "b13301c4be77b6222c56afe6ba05e79bee51fdb33474b2dce598bb9da539cd12",
+          "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7"
+        ]
+      },
+      "write_targets": [
+        "v2/vaccines/center-updates.json"
+      ]
     },
     "555fb4ddfcd37cb7cdae38fe": {
       "title": "innovative.oncology-trial-versions · NCT06444815/2026-11-17/79300ee3a40712ec 历史修订",
@@ -18035,10 +18119,38 @@
       "dataset_id": "blood.lot-release",
       "topic": "blood-products",
       "first_seen": "2026-12-04T11:35:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "revision",
-      "blocker_reason": "需比对原公告与修订版明细"
+      "blocker_reason": "需比对原公告与修订版明细",
+      "reviewed_at": "2026-12-19T15:05:57+00:00",
+      "receipt_sha256": "85f4714aa28ba491a4dc63e5a109d42fbcb19c7fc0e6a5c5782451639470a42f",
+      "source_versions": [
+        {
+          "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611231746182297600.html",
+          "sha256": "a8514e575fdf5a93b991e1deb96ee19bc9a361913ac42e21c68837e261914175",
+          "bytes": 331323
+        },
+        {
+          "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+          "sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+          "bytes": 67738
+        }
+      ],
+      "approval": {
+        "task_id": "4e7e894424a5b83f148b5c19",
+        "receipt_sha256": "85f4714aa28ba491a4dc63e5a109d42fbcb19c7fc0e6a5c5782451639470a42f",
+        "reviewed_at": "2026-12-19T15:05:57+00:00",
+        "reviewed_by": "local-reviewer",
+        "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611231746182297600.html",
+        "source_sha256": [
+          "a8514e575fdf5a93b991e1deb96ee19bc9a361913ac42e21c68837e261914175",
+          "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7"
+        ]
+      },
+      "write_targets": [
+        "v2/blood-products/center-updates.json"
+      ]
     },
     "7feaed66fecd23189f066894": {
       "title": "中检院生物制品批签发信息公示表(签发日期:2026年11月9日至2026年11月15日)",
@@ -18051,10 +18163,38 @@
       "dataset_id": "blood.lot-release",
       "topic": "blood-products",
       "first_seen": "2026-12-04T11:35:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "revision",
-      "blocker_reason": "需比对原公告与修订版明细"
+      "blocker_reason": "需比对原公告与修订版明细",
+      "reviewed_at": "2026-12-19T15:05:57+00:00",
+      "receipt_sha256": "1ddb121a2a6d7de94e6da27a5fb164a0073c081de66612ee0d93b0e1c3027a19",
+      "source_versions": [
+        {
+          "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611171327242289260.html",
+          "sha256": "527758202fc50dd7d76504a5bced90b9cb1da65c864bbf49216432b54379fef4",
+          "bytes": 172675
+        },
+        {
+          "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+          "sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+          "bytes": 67738
+        }
+      ],
+      "approval": {
+        "task_id": "7feaed66fecd23189f066894",
+        "receipt_sha256": "1ddb121a2a6d7de94e6da27a5fb164a0073c081de66612ee0d93b0e1c3027a19",
+        "reviewed_at": "2026-12-19T15:05:57+00:00",
+        "reviewed_by": "local-reviewer",
+        "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611171327242289260.html",
+        "source_sha256": [
+          "527758202fc50dd7d76504a5bced90b9cb1da65c864bbf49216432b54379fef4",
+          "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7"
+        ]
+      },
+      "write_targets": [
+        "v2/blood-products/center-updates.json"
+      ]
     },
     "ca1304ed577138db2abd785f": {
       "title": "中检院生物制品批签发信息公示表(签发日期:2026年11月16日至2026年11月22日)",
@@ -18067,10 +18207,38 @@
       "dataset_id": "vax.lot-release",
       "topic": "vaccines",
       "first_seen": "2026-12-04T11:35:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "revision",
-      "blocker_reason": "需比对原公告与修订版明细"
+      "blocker_reason": "需比对原公告与修订版明细",
+      "reviewed_at": "2026-12-19T15:05:57+00:00",
+      "receipt_sha256": "2eb3dcd947da69abe7394f417c8efe7e0c032541d6e16e7526d42c3150011c0d",
+      "source_versions": [
+        {
+          "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611231746182297600.html",
+          "sha256": "a8514e575fdf5a93b991e1deb96ee19bc9a361913ac42e21c68837e261914175",
+          "bytes": 331323
+        },
+        {
+          "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+          "sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+          "bytes": 67738
+        }
+      ],
+      "approval": {
+        "task_id": "ca1304ed577138db2abd785f",
+        "receipt_sha256": "2eb3dcd947da69abe7394f417c8efe7e0c032541d6e16e7526d42c3150011c0d",
+        "reviewed_at": "2026-12-19T15:05:57+00:00",
+        "reviewed_by": "local-reviewer",
+        "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611231746182297600.html",
+        "source_sha256": [
+          "a8514e575fdf5a93b991e1deb96ee19bc9a361913ac42e21c68837e261914175",
+          "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7"
+        ]
+      },
+      "write_targets": [
+        "v2/vaccines/center-updates.json"
+      ]
     },
     "cb82dd2efdc2ca1732867994": {
       "title": "中检院生物制品批签发信息公示表(签发日期:2026年11月9日至2026年11月15日)",
@@ -18083,10 +18251,38 @@
       "dataset_id": "vax.lot-release",
       "topic": "vaccines",
       "first_seen": "2026-12-04T11:35:54+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "revision",
-      "blocker_reason": "需比对原公告与修订版明细"
+      "blocker_reason": "需比对原公告与修订版明细",
+      "reviewed_at": "2026-12-19T15:05:57+00:00",
+      "receipt_sha256": "46db747050ffdb6cbae2c49b4110439e98b5fdcf5337305cad5db31d00d97203",
+      "source_versions": [
+        {
+          "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611171327242289260.html",
+          "sha256": "527758202fc50dd7d76504a5bced90b9cb1da65c864bbf49216432b54379fef4",
+          "bytes": 172675
+        },
+        {
+          "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+          "sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+          "bytes": 67738
+        }
+      ],
+      "approval": {
+        "task_id": "cb82dd2efdc2ca1732867994",
+        "receipt_sha256": "46db747050ffdb6cbae2c49b4110439e98b5fdcf5337305cad5db31d00d97203",
+        "reviewed_at": "2026-12-19T15:05:57+00:00",
+        "reviewed_by": "local-reviewer",
+        "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202611171327242289260.html",
+        "source_sha256": [
+          "527758202fc50dd7d76504a5bced90b9cb1da65c864bbf49216432b54379fef4",
+          "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7"
+        ]
+      },
+      "write_targets": [
+        "v2/vaccines/center-updates.json"
+      ]
     },
     "24c173e74b7d5c5b340cbd08": {
       "title": "innovative.immunology-fda-actions · BLA761055/ORIG/1/2017-03-28 历史修订",
@@ -20649,10 +20845,38 @@
       "dataset_id": "blood.lot-release",
       "topic": "blood-products",
       "first_seen": "2026-12-10T11:23:22+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "reviewed_at": "2026-12-19T15:05:58+00:00",
+      "receipt_sha256": "1e71159abae908326928d4888b0ca5cfe6df51cfdf2b87a084dea3f44d72d45c",
+      "source_versions": [
+        {
+          "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612091625432318683.html",
+          "sha256": "be7a2da734af6f7bc0241bff0e3b3b55f27b42ec8072e460a342efc409ffd32c",
+          "bytes": 282299
+        },
+        {
+          "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+          "sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+          "bytes": 67738
+        }
+      ],
+      "approval": {
+        "task_id": "f3e8800951195dfa2e0e0a7c",
+        "receipt_sha256": "1e71159abae908326928d4888b0ca5cfe6df51cfdf2b87a084dea3f44d72d45c",
+        "reviewed_at": "2026-12-19T15:05:58+00:00",
+        "reviewed_by": "local-reviewer",
+        "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612091625432318683.html",
+        "source_sha256": [
+          "be7a2da734af6f7bc0241bff0e3b3b55f27b42ec8072e460a342efc409ffd32c",
+          "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7"
+        ]
+      },
+      "write_targets": [
+        "v2/blood-products/center-updates.json"
+      ]
     },
     "33415945d2d061ec457d41f4": {
       "title": "中检院生物制品批签发信息公示表(签发日期:2026年11月30日至2026年12月6日)",
@@ -20664,10 +20888,38 @@
       "dataset_id": "vax.lot-release",
       "topic": "vaccines",
       "first_seen": "2026-12-10T11:23:22+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "reviewed_at": "2026-12-19T15:05:58+00:00",
+      "receipt_sha256": "c16d1d793ec0af528d11334647da46c985aed53b29c5009e5a59ba8788c5b219",
+      "source_versions": [
+        {
+          "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612091625432318683.html",
+          "sha256": "be7a2da734af6f7bc0241bff0e3b3b55f27b42ec8072e460a342efc409ffd32c",
+          "bytes": 282299
+        },
+        {
+          "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+          "sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+          "bytes": 67738
+        }
+      ],
+      "approval": {
+        "task_id": "33415945d2d061ec457d41f4",
+        "receipt_sha256": "c16d1d793ec0af528d11334647da46c985aed53b29c5009e5a59ba8788c5b219",
+        "reviewed_at": "2026-12-19T15:05:58+00:00",
+        "reviewed_by": "local-reviewer",
+        "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612091625432318683.html",
+        "source_sha256": [
+          "be7a2da734af6f7bc0241bff0e3b3b55f27b42ec8072e460a342efc409ffd32c",
+          "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7"
+        ]
+      },
+      "write_targets": [
+        "v2/vaccines/center-updates.json"
+      ]
     },
     "fcb7bdd423620287a3314299": {
       "title": "innovative.fda-actions · NDA213051/SUPPL/29/2025-10-17 历史修订",
@@ -24775,7 +25027,7 @@
       "dataset_id": "ivd.policy-provinces",
       "topic": "ivd-icl",
       "first_seen": "2026-12-12T16:26:41+00:00",
-      "status": "open",
+      "status": "resolved",
       "title": "湖南 · 关于规范检验类医疗服务价格项目的公示",
       "url": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/t20261210_34123172.html",
       "period": "2026-12-10",
@@ -24803,7 +25055,11 @@
       "indicators": "公示稿，待核价格基准、层级、映射和正式文件",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "resolution": "公示价表、废止表和映射表与湖南三份原附件哈希一致。反馈表不是价表。保留公示稿，未设执行日。",
+      "reviewed_at": "2026-12-19T16:14:19.808821+00:00",
+      "receipt_sha256": "7f6fe37d667071787fb62e9a7d032b8e3e4e60db77aa234fde4b0e3b21926e94",
+      "receipt_path": "logs/reviewed/42a1208485dd2c7b9b486c1d.json"
     },
     "fbbc2af7e4bc5cbe54736271": {
       "title": "中检院生物制品批签发信息公示表(签发日期:2026年12月7日至2026年12月13日)",
@@ -24815,10 +25071,38 @@
       "dataset_id": "blood.lot-release",
       "topic": "blood-products",
       "first_seen": "2026-12-14T10:54:07+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "reviewed_at": "2026-12-19T15:05:58+00:00",
+      "receipt_sha256": "a0a106f153751a3d66e7a19bda5bfa6b654401767021768a39f7d37c8113b7b5",
+      "source_versions": [
+        {
+          "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612141539312325234.html",
+          "sha256": "529c03f0ef331f41a3daf827098ada4772dc2e4d26b72937a631485be3a0fa63",
+          "bytes": 208490
+        },
+        {
+          "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+          "sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+          "bytes": 67738
+        }
+      ],
+      "approval": {
+        "task_id": "fbbc2af7e4bc5cbe54736271",
+        "receipt_sha256": "a0a106f153751a3d66e7a19bda5bfa6b654401767021768a39f7d37c8113b7b5",
+        "reviewed_at": "2026-12-19T15:05:58+00:00",
+        "reviewed_by": "local-reviewer",
+        "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612141539312325234.html",
+        "source_sha256": [
+          "529c03f0ef331f41a3daf827098ada4772dc2e4d26b72937a631485be3a0fa63",
+          "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7"
+        ]
+      },
+      "write_targets": [
+        "v2/blood-products/center-updates.json"
+      ]
     },
     "b51354f4700438321c237a7b": {
       "title": "中检院生物制品批签发信息公示表(签发日期:2026年12月7日至2026年12月13日)",
@@ -24830,10 +25114,38 @@
       "dataset_id": "vax.lot-release",
       "topic": "vaccines",
       "first_seen": "2026-12-14T10:54:07+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "reviewed_at": "2026-12-19T15:05:58+00:00",
+      "receipt_sha256": "b20c3ba5d4a8caa62838989a7086e17dd34893135e50bd6636f322b66944ef31",
+      "source_versions": [
+        {
+          "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612141539312325234.html",
+          "sha256": "529c03f0ef331f41a3daf827098ada4772dc2e4d26b72937a631485be3a0fa63",
+          "bytes": 208490
+        },
+        {
+          "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+          "sha256": "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7",
+          "bytes": 67738
+        }
+      ],
+      "approval": {
+        "task_id": "b51354f4700438321c237a7b",
+        "receipt_sha256": "b20c3ba5d4a8caa62838989a7086e17dd34893135e50bd6636f322b66944ef31",
+        "reviewed_at": "2026-12-19T15:05:58+00:00",
+        "reviewed_by": "local-reviewer",
+        "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612141539312325234.html",
+        "source_sha256": [
+          "529c03f0ef331f41a3daf827098ada4772dc2e4d26b72937a631485be3a0fa63",
+          "3160994147740b3370fbe3b70f852620047289a34a7d0c9ed4fa9407ef8099f7"
+        ]
+      },
+      "write_targets": [
+        "v2/vaccines/center-updates.json"
+      ]
     },
     "cd157723015a0d6ba43d4009": {
       "title": "Lilly reports third-quarter 2026 financial results, raises full-year guidance and highlights regulatory progress across the portfolio",

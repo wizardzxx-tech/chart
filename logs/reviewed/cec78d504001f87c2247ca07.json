@@ -1,0 +1,16 @@
+{
+  "dataset_id": "operating.metrics",
+  "task_id": "cec78d504001f87c2247ca07",
+  "reviewed_at": "2026-12-19T16:14:19.808821+00:00",
+  "reviewed_by": "repository-research-review",
+  "source": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225529856.PDF",
+  "source_sha256": [
+    "d81d42e877ceaef651b020ed75bbf46ac49124c8bc5b57f85292bfb7eef41ad4"
+  ],
+  "matched": [
+    "300760.SZ/2026-06-30/ivd_segment_revenue/half"
+  ],
+  "added": [],
+  "decision": "逐项核对 PDF 哈希、页码、数值、单位、期间与范围，已有相同记录。",
+  "evidence": []
+}

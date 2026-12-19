@@ -44,6 +44,19 @@ def policy_review(root,tasks,now):
 def publish(root,site,state):
     data=json.loads((root/'config/sources62.json').read_text())
     rows=data['policies']
+    prices=json.loads((root/'v2/ivd-icl/public-data/service-prices.json').read_text())
+    latest={r['province']:r for r in prices['regions'] if r['id'].endswith('-202612')}
+    for r in rows:
+        region=latest.get(r['province'])
+        if region and region.get('sha256'):
+            r['prior_snapshot']=r.copy()
+            docs=[region,region.get('mapping'),region.get('retired')]
+            r.update(policy=region['status'],effective=region.get('effective'),attachment='原表哈希一致',
+                rows=len(region['records']),document=dict(url=region['source'],http=200,published=region['published']),
+                files=[dict(url=d['file'],sha256=d['sha256']) for d in docs if d and d.get('sha256')])
+        elif r['province']=='广东' and not r.get('policy'):
+            r.update(policy='征求意见公示',attachment='附件待核',document=dict(
+                url='https://hsa.gd.gov.cn/hdjlpt/yjzj/answer/54681',http=200,published='2026-12-10'))
     assert len({r['province'] for r in rows})==len(rows)==31
     for r in rows:
         if r.get('effective') and r['policy']!='正式公布':

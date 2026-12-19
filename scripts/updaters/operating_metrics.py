@@ -67,14 +67,22 @@ def extract(ticker,title,published,url,raw):
                 value=Decimal(match[1].replace(",",""))*config["unit_scale"].get(metric,1)
                 if value<0:
                     continue
-                found.setdefault(metric,[]).append((value,page,match[0][:100]))
+                basis=mode if declared=="reported" else declared
+                if (ticker=="688575.SH" and metric in ("ivd_new_domestic","ivd_new_overseas")
+                        and stamp.endswith("-09-30") and basis=="quarter"):
+                    context=compact[max(0,match.start()-120):match.start()]
+                    periods=re.findall(r"前三季度|第三季度|本季度|年初至报告期末",re.sub(r"\s+","",context))
+                    if not periods:
+                        continue
+                    if periods[-1] in ("前三季度","年初至报告期末"):
+                        basis="9m"
+                found.setdefault(metric,[]).append((value,page,match[0][:100],basis))
     digest=sha256(raw).hexdigest()
     for metric,observations in found.items():
-        if len({x[0] for x in observations})!=1:
+        if len({(x[0],x[3]) for x in observations})!=1:
             continue
-        value,page,text=observations[0]
+        value,page,text,basis=observations[0]
         topic,label,unit_name,declared,scope=config["metrics"][metric]
-        basis=mode if declared=="reported" else declared
         qualifier = "超过 " if metric in ("ivd_total_domestic_lower", "ivd_total_overseas_sales") else None
         output.append({"id":f"{ticker}/{stamp}/{metric}/{basis}","period":stamp,"topic":topic,
             "ticker":ticker,"metric":metric,"label":label,"unit":unit_name,"period_kind":basis,"scope":scope,

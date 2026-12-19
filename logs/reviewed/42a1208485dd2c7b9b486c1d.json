@@ -1,0 +1,16 @@
+{
+  "dataset_id": "ivd.policy-provinces",
+  "task_id": "42a1208485dd2c7b9b486c1d",
+  "reviewed_at": "2026-12-19T16:14:19.808821+00:00",
+  "reviewed_by": "repository-research-review",
+  "source": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/t20261210_34123172.html",
+  "source_sha256": [
+    "c685d9b1676c8aa1fc8718131bea55a2fc7b6582620b6dc5589fe292e0e47b7b",
+    "def22ec883331b138b82a97e3cd4571bc0d4740faceda9db05d5be3b649f0cd3",
+    "b153f7d77218a2c2fd5dc958bb7c264b9eb1ca4004f4c902d3d8c17532350f52"
+  ],
+  "matched": [],
+  "added": [],
+  "decision": "公示价表、废止表和映射表与湖南三份原附件哈希一致。反馈表不是价表。保留公示稿，未设执行日。",
+  "evidence": []
+}

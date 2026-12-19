@@ -104,7 +104,9 @@ def view(ids, research, now):
     sources |= {c["extension_source_id"] for c in comparisons if c.get("extension_source_id")}
     sources |= {t["result_source_id"] for t in trials if t.get("result_source_id")}
     sources |= {r["followup_source_id"] for r in research["diagnostics"] if r.get("followup_source_id")}
-    return {**research, "as_of": now.isoformat(), "trials": trials, "comparisons": comparisons,
+    followup = [r for r in ids['trial_results'].values() if r['arm_id']=='NCT03887455/lte5']
+    sources.update(r['source_id'] for r in followup)
+    return {**research, "followup":followup, "as_of": now.isoformat(), "trials": trials, "comparisons": comparisons,
             "molecules": {m: ids["molecules"][m] for m in molecules},
             "companies": {ids["molecules"][m]["company_id"]: ids["companies"][ids["molecules"][m]["company_id"]] for m in molecules},
             "products": products, "sales": sales, "events": events, "deals": deals, "catalysts": catalysts,

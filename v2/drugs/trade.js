@@ -134,7 +134,7 @@ export default async function(A){
     pack.push({品牌:id,期间:t.period,美国上市依据:date?.source,起点:date?.us,全球首发:date?.global_first,财报首销:date?.first_report,
      区域:t.region,披露方:A.company(t.company_id),币种:t.currency,...Object.fromEntries(measures.map(k=>[k,r[k]])),
      公司收入百万:r.revenue,公司证据:r.proof,两产品合计:r.total,另一产品来源:src[r.other?.source_id]?.url,
-     横轴:launch?'Q'+r.x:t.period,范围:t.geo_scope||t.scope,来源:src[t.source_id]?.url,基期来源:src[r.prev?.source_id]?.url,定位:t.locator,序列:t.id})
+     横轴:launch?'Q'+r.x:t.period,范围:t.geo_scope||t.scope,来源:src[t.source_id]?.url,同比基期百万:r.prev?.million,原披露基期百万:r.prev?.original,基期类型:r.baseKind,基期定位:r.prev?.locator,基期来源:r.prev?.source||src[r.prev?.source_id]?.url,重列原件哈希:r.prev?.sha256,定位:t.locator,序列:t.id})
    }
    for(const c of unique(item.rows.map(x=>x.r.currency))){
     const rows=item.rows.filter(x=>x.r.currency===c);
@@ -145,7 +145,8 @@ export default async function(A){
    }
   }
   const count=pack.filter(x=>Number.isFinite(x[metric])).length;
-  msg(count+' 个有效值 · '+(rawRows.length-pack.length)+' 条未纳入 · 原币百万 · 仅直接披露，空白不插值');
+  msg(count+' 个有效值 · '+(rawRows.length-pack.length)+' 条未纳入 · 原币百万 · 当期按披露，空白不插值');
+  if(pack.some(x=>['derived','restated'].includes(x.基期类型)))D.append(note('诺和诺德 2025 年起加拿大归入国际业务。同比基期采用官方重列，半年和九个月累计由重列季度加总。历史销售额保留原披露，详见 CSV。'));
   if(warnings.length){
    D.append(note(warnings.join('。 ')));
    if(launch||!count)D.append(btn('切换至自然季度销售比较（全球 · 原币）',reset))

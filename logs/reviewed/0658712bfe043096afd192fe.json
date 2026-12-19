@@ -1,0 +1,19 @@
+{
+  "dataset_id": "operating.metrics",
+  "task_id": "0658712bfe043096afd192fe",
+  "reviewed_at": "2026-12-19T16:14:19.808821+00:00",
+  "reviewed_by": "repository-research-review",
+  "source": "https://static.cninfo.com.cn/finalpage/2026-08-27/1225515269.PDF",
+  "source_sha256": [
+    "bfbfe5a3fae7ed1909fabc168baef902c22b65de4806feeded75d87e2c69aff7"
+  ],
+  "matched": [
+    "688575.SH/2026-06-30/ivd_global_menu/point",
+    "688575.SH/2026-06-30/ivd_new_domestic/half",
+    "688575.SH/2026-06-30/ivd_new_overseas/half",
+    "688575.SH/2026-06-30/ivd_total_global/point"
+  ],
+  "added": [],
+  "decision": "逐项核对 PDF 哈希、页码、数值、单位、期间与范围，已有相同记录。",
+  "evidence": []
+}
