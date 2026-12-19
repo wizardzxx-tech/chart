@@ -1,6 +1,6 @@
 import {palette,plotFont,stroke,valueAxis,dateAxis} from '../assets/chart-reading.js';
 import {basketPrice, combinationPrice, fixedCommon, operatingChange, policyStatus, tariffKey} from './comparability.js';
-import {downloadControl, plotControl} from '../assets/research-export.js';
+import {downloadControl, exportCsv, plotControl} from '../assets/research-export.js';
 
 const $ = (id) => document.getElementById(id);
 const num = Intl.NumberFormat('zh-CN', {maximumFractionDigits: 2});
@@ -106,17 +106,53 @@ const percentage = (updated, before) => Number.isFinite(updated) && Number.isFin
 const periodLabel = (date, mode) => mode === '9m' ? date.slice(0,4)+' 9M' : mode === 'quarter_estimate' ? date.slice(0,4)+' Q3（估算）' : `${date.slice(0, 4)}${date.endsWith('06-30') && mode !== 'quarter' ? 'H1' : date.endsWith('12-31') && mode !== 'quarter' ? 'FY' : date.slice(4)}`;
 const selectedGrade = ['三级', '二级', '一级'];
 
+function attachments(region) {
+  const host = $('tariff-annexes');
+  host.replaceChildren();
+  for (const [key, label] of [['mapping','映射'],['retired','取消清单']]) {
+    const file = region?.[key];
+    if (!file?.asset) continue;
+    const button = el('button', label+' CSV（'+file.rows+' 行）');
+    button.type = 'button';
+    button.className = 'control-button';
+    button.onclick = async () => {
+      button.disabled = true;
+      try {
+        const rows = await json('public-data/'+file.asset);
+        if (rows.length !== file.rows) throw Error('附件行数不符');
+        exportCsv(region.id+'-'+key+'.csv', rows.map(row => ({
+          province:region.province,revision:region.id,quality:stateOf(region)[1],period:region.published,
+          effective:region.effective,...row,source:file.file,sha256:file.sha256
+        })));
+      } catch {
+        button.textContent = label+'读取失败，点击重试';
+      } finally { button.disabled = false; }
+    };
+    host.append(button);
+  }
+}
+
+const schedules = prices => [...prices.regions,...(prices.history || [])];
+const revisionLabel = r => [r.province, r.published, stateOf(r)[1]].join(' · ');
 function pricing(prices) {
   const controls = $('price-controls');
-  const region = select(controls, '地区与状态', prices.regions.map((r) => [r.id, `${r.province} · ${stateOf(r)[1]}`]), prices.regions[0].id, render);
+  const versions = schedules(prices);
+  const region = select(controls, '地区与状态', versions.map(r=>[r.id,revisionLabel(r)]),
+    new URLSearchParams(location.search).get('tariff') || prices.regions[0].id, render);
   const grade = select(controls, '公布价格口径', selectedGrade.map((g, i) => [String(i), g]), '0', render);
   const group = select(controls, '检验类别', [], '', render);
   const needle = search(controls, '搜索收费项目', render);
+  const code = new URLSearchParams(location.search).get('code');
+  if (/^\d{15}$/.test(code)) {
+    needle.value = code;
+    $('price-table').closest('details').open = true;
+  }
   const mode = select(controls, '项目范围', [['all', '全部收费项目'], ['matched', '仅已核对新旧收费']], 'all', render);
   function render() {
     const state = $('policy-status').value;
-    options(region, prices.regions.filter((r) => state === 'all' || stateOf(r)[0] === state).map((r) => [r.id, `${r.province} · ${stateOf(r)[1]}`]));
-    const r = prices.regions.find((row) => row.id === region.value);
+    options(region, versions.filter(r => state==='all' || stateOf(r)[0]===state).map(r => [r.id, revisionLabel(r)]));
+    const r = versions.find(row => row.id===region.value);
+    attachments(r);
     if (!r) {
       $('price-summary').textContent = '该状态暂无已核价表。政策原件见地区覆盖表。';
       $('price-table').replaceChildren();
@@ -130,9 +166,14 @@ function pricing(prices) {
     const all = r.records.filter((row) => (group.value === 'all' || group.value === row.group) &&
       (row.item + row.code).toLowerCase().includes(needle.value.trim().toLowerCase()));
     const matched = all.filter((row) => row.prior && Number.isFinite(percentage(row.prices[tier], row.prior.prices[tier])));
-    const caption = el('p', `${r.province} · ${stateOf(r)[1]} · ${r.published} 公布${r.effective ? ` · ${r.effective} 起执行` : ' · 执行日期未定'} · Tier ${r.tier || 1} · `, 'chart-note');
+    const caption = el('p', `${r.province} · ${stateOf(r)[1]} · ${r.published} 公布 · ${r.id}${r.effective ? ` · ${r.effective} 起执行` : ' · 执行日期未定'} · Tier ${r.tier || 1} · `, 'chart-note');
     caption.append(link(r.source, '政策原文'), ' · ', link(r.file, '收费附件'));
-    if (r.retired) caption.append(' · ', link(r.retired.file, '停用旧项目附件'));
+    if (r.mapping?.file) caption.append(' · ', link(r.mapping.file, '映射原件'));
+    if (r.retired) caption.append(' · ', link(r.retired.file, r.supersedes ? '取消清单原件' : '停用旧项目附件'));
+    if (r.supersedes) caption.append(' · '+r.document+'。参考映射可为多对多，取消清单含分类行，不据此推算旧价。');
+    if (prices.history?.includes(r)) caption.append(' · 历史版本，已发布正式通知。');
+    if (r.province==='江苏') caption.append(' · 拟价不分院级。普通套餐按单项计费，同一份样本、一次操作的联检才可折算。');
+    if (r.province==='湖南') caption.append(' · 在长部省属医疗机构与价格基准分列，减收项按原表符号展示。');
     $('price-summary').replaceChildren(caption);
     const originalRows = (row) => {
       const cell = el('span');
@@ -142,7 +183,7 @@ function pricing(prices) {
       return cell;
     };
     const selection = mode.value === 'matched' ? matched : all;
-    downloadControl($('price-download'), 'ivd-service-prices.csv', () => selection.map((row) => ({province:r.province, period:r.published, effective:r.effective, grade:r.basis[tier], quality:stateOf(r)[1], tier:r.tier || 1, code:row.code, item:row.item, unit:row.unit, currency:'CNY', old:row.prior?.prices[tier], value:row.prices[tier], change_pct:percentage(row.prices[tier],row.prior?.prices[tier]), source:r.file, row:row.row, revision:r.id})));
+    downloadControl($('price-download'), 'ivd-service-prices.csv', () => selection.map((row) => ({province:r.province, period:r.published, effective:r.effective, grade:r.basis[tier], quality:stateOf(r)[1], tier:r.tier || 1, code:row.code, item:row.item, unit:row.unit, currency:'CNY', old:row.prior?.prices[tier], value:row.prices[tier], change_pct:percentage(row.prices[tier],row.prior?.prices[tier]), source:r.file, sheet:r.sheet, row:row.row, page:row.page, revision:r.id, price_text:row.price_text?.[tier], category:row.kind, terms:row.terms, payment:row.payment, policy:r.source, sha256:r.sha256})));
     paginate($('price-table'), $('price-pages'), ['项目编码', '项目／类别', '计价单位', '原指导价（元）', '新指导价（元）', '变化', '加收／扩展与支付', '附件定位'],
       (row) => [row.code, `${row.item} · ${row.group}`, row.prior && row.prior.unit !== row.unit ? row.prior.unit + ' → ' + row.unit : row.unit,
         display(row.prior?.prices[tier]), row.price_text?.[tier] || display(row.prices[tier]),
@@ -151,12 +192,23 @@ function pricing(prices) {
   }
   $('policy-status').addEventListener('change', render);
   render();
+  return region;
 }
 
 const coreGroups = ['甲状腺功能','性激素','传染病','肿瘤标志物','心肌标志物','炎症指标','糖代谢'];
 const money = (v) => Number.isFinite(v) ? display(v) : 'N/A';
 const shanghaiToday = () => new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'});
-const stateOf = (r) => policyStatus(r, shanghaiToday());
+const stateOf = r => policyStatus(r, shanghaiToday());
+// Compare one schedule per province. Only substitute a superseded draft on explicit selection.
+function comparisonRows(prices, state, selected) {
+  const archived = prices.history?.find(r => r.id === selected);
+  return prices.regions.map(r => archived && r.supersedes === archived.id ? archived : r)
+    .filter(r => state==='all' || stateOf(r)[0]===state);
+}
+function defaultBasis(prices, selection) {
+  const r = schedules(prices).find(r=>r.id===selection.value);
+  return r && !r.basis.includes('三级') ? 'first' : '三级';
+}
 const percentCell = (value, suffix = '') => {
   const node = el('span', Number.isFinite(value) ? signed(value) + suffix : 'N/A');
   if (Number.isFinite(value) && value !== 0) node.dataset.direction = value > 0 ? 'up' : 'down';
@@ -164,23 +216,23 @@ const percentCell = (value, suffix = '') => {
 };
 const byCode = (records) => new Map(records.map((r) => [r.code, r]));
 
-function crossProvince(prices) {
+function crossProvince(prices, selection) {
   const host = $('cross-price-controls');
   const category = select(host, '跨省比较检验类别', choices(coreGroups), '甲状腺功能', render);
   const measure = select(host, '跨省比较指标', [['price','新收费（元）'],['change','新旧变化（%）']], 'price', render);
-  const basis = select(host, '跨省价格口径', [['三级','同为三级医院'], ['二级','同为二级医院'], ['一级及以下','同为一级及以下'], ['first','各地公布首列（院级／省直见表头）']], '三级', render);
+  const basis = select(host, '跨省价格口径', [['三级','同为三级医院'], ['二级','同为二级医院'], ['一级','同为一级医院'], ['一级及以下','同为一级及以下'], ['first','各地公布首列（含统一拟价）']], defaultBasis(prices,selection), render);
   const sample = select(host, '跨省项目样本', [['union','各地可比项目'],['common','固定共同项目']], 'union', render);
-  const rowsByRegion = new Map(prices.regions.map((r) => [r.id, new Map(r.records.filter((p) => /^\d{15}$/.test(p.code)).map((p) => [tariffKey(p), p]))]));
+  const rowsByRegion = new Map(schedules(prices).map((r) => [r.id, new Map(r.records.filter((p) => /^\d{15}$/.test(p.code)).map((p) => [tariffKey(p), p]))]));
   const status = $('policy-status');
   function render() {
-    const selected = prices.regions.filter((r) => status.value === 'all' || stateOf(r)[0] === status.value);
+    const selected = comparisonRows(prices,status.value,selection.value);
     const visible = selected.map((r) => ({r, grade: basis.value === 'first' ? 0 : r.basis.indexOf(basis.value)})).filter((x) => x.grade >= 0);
     const subset = (v, group, changes) => new Map([...rowsByRegion.get(v.r.id)].filter(([,p]) => p.group === group &&
       Number.isFinite(changes ? percentage(p.prices[v.grade], p.prior?.prices[v.grade]) : p.prices[v.grade])));
     const priceSets = visible.map((v) => subset(v, category.value, measure.value === 'change'));
     const catalog = new Map(priceSets.flatMap((x) => [...x]));
     const selectedKeys = sample.value === 'common' ? fixedCommon(priceSets) : [...catalog.keys()];
-    const caption = (r, grade) => `${r.province} · ${r.basis[grade]} · ${stateOf(r)[1]}`;
+    const caption = (r, grade) => revisionLabel(r)+' · '+r.basis[grade];
     paginate($('cross-prices'), $('cross-pages'), ['项目／目录单位', ...visible.map(({r,grade}) => caption(r,grade))], (key) => {
       const p = catalog.get(key);
       return [p.item + ' · ' + p.unit, ...visible.map(({r,grade}, i) => {
@@ -221,20 +273,22 @@ function crossProvince(prices) {
         r.old ? '已取得' : '—', r.mapping ? '已取得' : '—', r.pairs ?? '—', r.effective || '—', source];
     }));
   }
-  status.addEventListener('change', render);
+  for (const control of [selection, status]) {
+    control.addEventListener('change', () => { basis.value=defaultBasis(prices,selection); render(); });
+  }
   render();
 }
 
-function baskets(prices, historical) {
+function baskets(prices, historical, selection) {
   const host = $('basket-controls');
   const selected = select(host, '固定检验组合', prices.baskets.map((b, i) => [String(i),b.label]), '0', render);
-  const hospital = select(host, '组合医院等级', [['三级','三级'],['二级','二级'],['一级及以下','一级及以下'],['first','各地公布首列']], '三级', render);
+  const hospital = select(host, '组合医院等级', [['三级','三级'],['二级','二级'],['一级','一级'],['一级及以下','一级及以下'],['first','各地公布首列（含统一拟价）']], defaultBasis(prices,selection), render);
   const status = $('policy-status');
   function render() {
     const basket = prices.baskets[Number(selected.value)];
     const count = basket.lines.reduce((total,[,n]) => total+n,0);
-    $('basket-scope').textContent = `${basket.definition}。分别检测按单项计费。同次联检适用同一样本、一次操作的组合规则。价格不含额外加收、除外耗材或医保报销。`;
-    const rows = prices.regions.filter((r) => status.value === 'all' || stateOf(r)[0] === status.value).flatMap((r) => {
+    $('basket-scope').textContent = `${basket.definition}。分别检测按单项计费。联检仅限利用联检试剂或平台对同一份样本一次操作检测多个指标。普通套餐不自动折价。价格不含额外加收、除外耗材或医保报销。`;
+    const rows = comparisonRows(prices,status.value,selection.value).flatMap((r) => {
       const grade = hospital.value === 'first' ? 0 : r.basis.indexOf(hospital.value);
       if (grade < 0) return [];
       const old = historical[r.id];
@@ -251,16 +305,18 @@ function baskets(prices, historical) {
       evidence.append(' · ',link(r.file,'新价表'));
       if (old) evidence.append(' · ',link(old.file, `旧目录第 ${old.rule_row} 行`), ' · '+old.rule);
       evidence.title = basket.lines.map(([code,n]) => `${current.get(code)?.item || code} × ${n}`).join('\n');
-      return [`${r.province} · ${r.basis[grade]} · ${stateOf(r)[1]}`,money(raw),money(joint),money(rawPrior),
+      return [revisionLabel(r)+' · '+r.basis[grade],money(raw),money(joint),money(rawPrior),
         signed(percentage(raw,rawPrior)),money(jointPrior),signed(percentage(joint,jointPrior)),evidence];
     }));
     downloadControl($('basket-download'), 'ivd-baskets.csv', () => rows.map(({r,grade,old,raw,rawPrior,joint,jointPrior}) => ({
       province:r.province, period:r.published, effective:r.effective, grade:r.basis[grade], basket:basket.label, quality:stateOf(r)[1],
       unit:'元', currency:'CNY', separate_old:rawPrior, separate_new:raw, separate_change_pct:percentage(raw,rawPrior),
-      joint_old:jointPrior, joint_new:joint, joint_change_pct:percentage(joint,jointPrior), source:r.file, prior_source:old?.file, revision:r.id,
+      joint_old:jointPrior, joint_new:joint, joint_change_pct:percentage(joint,jointPrior), source:r.file, prior_source:old?.file, revision:r.id, condition:r.basket_citation, policy:r.source,
     })));
   }
-  status.addEventListener('change', render);
+  for (const control of [selection, status]) {
+    control.addEventListener('change', () => { hospital.value=defaultBasis(prices,selection); render(); });
+  }
   render();
   return (replacement) => {historical = replacement; render();};
 }
@@ -598,9 +654,9 @@ function start() {
   const prices = () => json('public-data/service-prices.json');
   section('pricing','price-summary', async () => {
     const data = await prices();
-    pricing(data);
-    crossProvince(data);
-    const setPrior = baskets(data, {});
+    const selection = pricing(data);
+    crossProvince(data, selection);
+    const setPrior = baskets(data, {}, selection);
     async function oldBaskets() {
       try {
         setPrior(await json('public-data/basket-prior.json'));

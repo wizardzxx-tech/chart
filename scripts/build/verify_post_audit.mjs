@@ -35,7 +35,9 @@ export async function verifyPostAudit(page, url, check) {
     assert.equal(await page.getByRole('combobox',{name:'跨省价格口径'}).inputValue(),'三级');
     const headers = await page.locator('#cross-prices th').allTextContents();
     assert.equal(headers.length,3);
-    assert.ok(headers.some((s) => s.includes('新疆') && s.includes('征求意见稿')));
+    const todayCN = new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'});
+    assert.ok(headers.some((s) => s.includes('新疆 · 2026-12-17') &&
+      s.includes(todayCN < '2027-02-01' ? '已发布、未生效' : '正式执行')));
     await page.getByRole('combobox',{name:'跨省项目样本'}).selectOption('common');
     assert.ok(await page.locator('#cross-prices tbody tr td a').count() > 0);
     await page.getByRole('combobox',{name:'政策状态',exact:true}).selectOption('draft');

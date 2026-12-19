@@ -15,8 +15,10 @@ def originals(province):
     for region in prices['regions']:
         if region['province'] == province:
             yield '检验收费', region
+            if province == '新疆' and region.get('mapping'):
+                yield '项目映射', region['mapping']
             if region['retired']:
-                yield '旧项目价格', region['retired']
+                yield ('取消清单' if region.get('supersedes') else '旧项目价格'), region['retired']
     if province == '青海':
         vbp = json.loads((ROOT / 'reagent-vbp.json').read_text())
         yield '集采中选', vbp['supply_source']
@@ -112,7 +114,7 @@ def national(spec, http, start, end):
                     body = client.get(row['url'])
                     soup = BeautifulSoup(body,'html.parser')
                     attachments = sorted({urljoin(row['url'],a['href']) for a in soup.select('a[href]')
-                        if re.search(r'\.(?:xlsx?|docx?|pdf|zip)$',urlsplit(a['href']).path,re.I) and
+                        if re.search(r'\.(?:xlsx?|docx?|pdf|zip)(?:[?#&]|$)',a['href'],re.I) and
                         urlsplit(urljoin(row['url'],a['href'])).hostname == urlsplit(row['url']).hostname})
                     if not attachments:
                         raise ValueError('未从公告解析出同站附件')
@@ -139,8 +141,9 @@ def national(spec, http, start, end):
                     try:
                         url=item['file']
                         raw=client.get(url,limit=24_000_000)
-                        if not raw.startswith(b'PK'):
-                            raise ValueError('旧附件未返回 XLSX')
+                        signature = b'%PDF-' if url.lower().endswith('.pdf') else b'PK'
+                        if not raw.startswith(signature):
+                            raise ValueError('附件格式与已核文件不符')
                         digest=sha256(raw).hexdigest()
                         changed=digest != item['sha256']
                         checks.append(unit(province+'/'+url,'approved price attachment',end,'records' if changed else 'no_new',count=int(changed)))

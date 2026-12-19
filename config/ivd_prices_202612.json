@@ -1,0 +1,52 @@
+{
+  "xj": {
+    "source": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202612/d27a39238b744d3293a60099e8ab72a7.shtml",
+    "files": {
+      "price": {
+        "path": "xj3.xlsx",
+        "file": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202612/d27a39238b744d3293a60099e8ab72a7/files/附件1.检验类医疗服务价格项目立项指南-20261217160228161.xlsx",
+        "sha256": "a59be6d19aefd17dbc6198105385e840ee29efd236b4b5036d6f4f7274affdf8"
+      },
+      "mapping": {
+        "path": "xj4.xlsx",
+        "file": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202612/d27a39238b744d3293a60099e8ab72a7/files/附件2.检验类医疗服务价格项目立项指南映射关系表-20261217160256675.xlsx",
+        "sha256": "9ced75bf98cd0f1d33e42b6f245026a6dfdab296ea6da32577becc800e9b9866"
+      },
+      "retired": {
+        "path": "xj5.xlsx",
+        "file": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202612/d27a39238b744d3293a60099e8ab72a7/files/附件3.取消部分医疗服务价格项目-20261217160309254.xlsx",
+        "sha256": "e0acb6908343d4a1d56eea67bd90537674b099fcbc9792fcbdea58cf2283c884"
+      }
+    }
+  },
+  "hn": {
+    "source": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/t20261210_34123172.html",
+    "files": {
+      "price": {
+        "path": "hn1.xlsx",
+        "file": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/34123172/files/3bcef5d5c84247b2a572e3f22e22e49a.xlsx",
+        "sha256": "c685d9b1676c8aa1fc8718131bea55a2fc7b6582620b6dc5589fe292e0e47b7b"
+      },
+      "retired": {
+        "path": "hn2.xlsx",
+        "file": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/34123172/files/f32aff269d134735b629601f5fa1b18e.xlsx",
+        "sha256": "def22ec883331b138b82a97e3cd4571bc0d4740faceda9db05d5be3b649f0cd3"
+      },
+      "mapping": {
+        "path": "hn3.xlsx",
+        "file": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/34123172/files/b22b18b171204c1da7d96bc3aaa44756.xlsx",
+        "sha256": "b153f7d77218a2c2fd5dc958bb7c264b9eb1ca4004f4c902d3d8c17532350f52"
+      }
+    }
+  },
+  "js": {
+    "source": "https://ybj.jiangsu.gov.cn/art/2026/12/15/art_86369_11875175.html",
+    "files": {
+      "price": {
+        "path": "js.pdf",
+        "file": "https://ybj.jiangsu.gov.cn/module/download/downfile.jsp?classid=0&filename=01d1cb20e5064c11bde2ede13d228294.pdf",
+        "sha256": "b7c61903414ac4242abf49d4e6d5e6c2d83d31da723409cacd66f1a978c9bc77"
+      }
+    }
+  }
+}

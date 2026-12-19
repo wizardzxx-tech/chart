@@ -167,6 +167,9 @@ def finite_in(row):
 
 def build(evidence, baseline, output):
     data = json.loads(baseline.read_text())
+    # Replaying November must not discard approved December schedules and annex pointers.
+    newer = [r for r in data['regions'] if r['id'] in ('xj-202612','js-202612','hn-202612')]
+    verified = data.get('baseline_date')
     data['regions'] = [r for r in data['regions'] if r['id'] in ('qh-202611', 'xj-202611')]
     manifest = json.loads((ROOT / 'config/ivd_price_history.json').read_text())
     codes = {key(r['item']): r['code'] for r in data['regions'][0]['records']}
@@ -185,11 +188,14 @@ def build(evidence, baseline, output):
             if not finite_in(r):
                 raise ValueError(r['item'])
         data['regions'].append(region)
+    data['regions'][1:1] = newer
     data['coverage'] = []
     for province, portal in json.loads((ROOT / 'config/ivd_provinces.json').read_text()).items():
         region = next((r for r in data['regions'] if r['province'] == province), None)
         status = dict(province=province, portal=portal[0])
         if region:
+            if region in newer:
+                status['id'] = region['id']
             status.update({k: region[k] for k in ('source','published','effective','status','tier','file')},
                           prices=len(region['records']), old=bool(region['retired']),
                           mapping=bool(region.get('mapping') or any('prior' in r for r in region['records'])),
@@ -200,7 +206,7 @@ def build(evidence, baseline, output):
             status.update(manifest['leads'].get(province, {'status':'本轮尚未发现可核实文件'}))
         data['coverage'].append(status)
     data['baskets'] = manifest['baskets']
-    data['baseline_date'] = manifest['verified']
+    data['baseline_date'] = verified if newer else manifest['verified']
     output.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False)+'\n')
     for r in data['coverage']:
         if r.get('prices'): print(r['province'], r['prices'], r['pairs'], r['core_pairs'])

@@ -35,7 +35,24 @@ export async function verifyIVD(page, url, check) {
     assert.match(await page.locator('#price-summary').textContent(), /征求意见稿.*执行日期未定/);
     assert.equal((await page.locator('#price-table tbody tr td').allTextContents())[3], '—');
     assert.equal(pricing.coverage.length, 31);
-    assert.equal(pricing.regions.length, 7);
+    assert.equal(pricing.regions.length, 9);
+    assert.equal(new Set(pricing.regions.map(r => r.province)).size, pricing.regions.length);
+    const region = page.getByRole('combobox', {name: '地区与状态'});
+    await page.getByRole('searchbox', {name: '搜索收费项目'}).fill('012206000750000');
+    const tariff = () => page.locator('#price-table tbody tr td').nth(4).textContent();
+    assert.equal(await tariff(), '34');
+    await region.selectOption('xj-202612');
+    assert.equal(await tariff(), '55');
+    assert.match(await page.locator('#price-summary').textContent(), /2027-02-01 起执行/);
+    assert.equal(await page.locator('#tariff-annexes button').count(), 2);
+    for (const id of ['hn-202612','js-202612']) {
+      await region.selectOption(id);
+      assert.match(await page.locator('#price-summary').textContent(), /公示稿.*执行日期未定/);
+    }
+    assert.deepEqual(await page.locator('[aria-label="公布价格口径"] option').allTextContents(), ['统一拟定价格']);
+    const jsBasket = page.locator('#basket-table tbody tr').filter({hasText: '江苏'});
+    assert.deepEqual((await jsBasket.locator('td').allTextContents()).slice(1,3), ['200','160']);
+    assert.match(await jsBasket.innerText(), /同一份样本、一次操作/);
     assert.equal(pricing.coverage.find((r) => r.province === '河北').prices, 658);
     await page.getByRole('combobox', {name: '跨省价格口径'}).selectOption('first');
     await page.getByRole('combobox', {name: '跨省比较指标'}).selectOption('change');

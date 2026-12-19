@@ -28,9 +28,10 @@ export function operatingChange(current, prior, reported = false) {
 }
 
 export function policyStatus(row, today) {
+  if (row.status === '公示稿') return ['draft', '公示稿'];
   if (row.status?.includes('征求')) return ['draft', '征求意见稿'];
   if (row.effective && row.effective <= today) return ['active', '正式执行'];
-  if (row.effective || row.status?.includes('正式')) return ['announced', '正式公布待执行'];
+  if (row.effective || row.status?.includes('正式')) return ['announced', '已发布、未生效'];
   return ['unknown', row.status || '尚未发现'];
 }
 
