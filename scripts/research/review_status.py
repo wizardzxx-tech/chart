@@ -1,5 +1,6 @@
 """Project the current review queue onto the existing publication status."""
 from collections import defaultdict
+import re
 
 from research.checks import GOOD, PROBLEM, summarize
 
@@ -14,6 +15,9 @@ def reconcile(states, tasks):
         units = {task['unit_id'] for task in active if task.get('unit_id') and task.get('revision')}
         state['pending_review_tasks'] = len(active)
         state['pending_revision_tasks'] = sum(bool(task.get('revision')) for task in active)
+        # Keep the last collection outcome, replace only the live queue count.
+        if re.match(r'^\d+ 份来源文件待审核。',state.get('detail') or ''):
+            state['detail']=re.sub(r'^\d+ 份来源文件待审核。',f'{len(active)} 份来源文件待审核。',state['detail'])
         checks = state.get('subtasks', [])
         previous = {check['id'] for check in checks if check['status'] == 'pending_revision'}
         for check in checks:

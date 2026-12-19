@@ -33,3 +33,10 @@ class December(unittest.TestCase):
 
     def test_sales(self):
         subprocess.run(['node','scripts/validators/novo.mjs'],cwd=ROOT,check=True)
+
+    def test_queue_retains_failures(self):
+        from research.review_status import reconcile
+        row=dict(dataset_id='operating.metrics',status='Partial success',detail='19 份来源文件待审核。 成功 9/14，失败 5。')
+        reconcile([row],{'k':dict(dataset_id='operating.metrics',status='open')})
+        self.assertEqual(row['detail'],'1 份来源文件待审核。 成功 9/14，失败 5。')
+        self.assertEqual(row['status'],'Partial success')

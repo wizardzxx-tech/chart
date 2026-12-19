@@ -81,12 +81,17 @@ def apply(site,root,state):
     if len(rows)!=len(specs) or {r['dataset_id'] for r in rows}!=set(specs):
         raise ValueError('Registry and publication status do not match')
     provinces=json.loads((root/'config/ivd_provinces.json').read_bytes())
-    regions={r['province']:r['status'] for r in json.loads((site/'v2/ivd-icl/public-data/service-prices.json').read_bytes())['regions']}
+    tariffs=json.loads((site/'v2/ivd-icl/public-data/service-prices.json').read_bytes())['regions']
+    regions={r['province']:r['status'] for r in tariffs}
     asof=state['generated_at'][:10]
     for row in rows:
         name=row['dataset_id']
         spec=specs[name]
         checks=row.get('subtasks',[])
+        if name=='ivd.policy-provinces':
+            # Only imported tariffs can advance the coverage date. The monitoring run is independent.
+            row['latest_data_period']=max([row.get('latest_data_period') or '']+
+                [r['published'] for r in tariffs if r.get('published') and r.get('records')])
         expected=release(row)
         row.update(expected_release_date=expected,release_date_basis='internal_review_estimate' if expected else None,
                    last_successful_update=row.get('last_success'),frontend_binding=binding(spec,row,site),

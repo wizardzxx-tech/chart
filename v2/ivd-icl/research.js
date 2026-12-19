@@ -607,7 +607,7 @@ async function readJSON(path) {
   for (let attempt = 0; attempt < 2; attempt++) {
     if (attempt) endpoint.searchParams.set('retry', attempt);
     try {
-      const response = await fetch(endpoint, {signal: AbortSignal.timeout(12000)});
+      const response = await fetch(endpoint, {signal: AbortSignal.timeout(attempt ? 60000 : 30000)});
       if (!response.ok) throw new Error(`${path} HTTP ${response.status}`);
       return await response.json();
     } catch (err) {
