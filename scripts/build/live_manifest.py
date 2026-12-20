@@ -16,7 +16,7 @@ files=["procurement/model.js","drugs/sales-calcs.js","ivd-icl/public-data/method
        "medical-services/activity.json", "medical-services/index.html", "medical-services/service-activity.csv",
        "innovative-drugs/components.js",
        "ivd-icl/index.html", "ivd-icl/research.js", "ivd-icl/research.css", "ivd-icl/comparability.js",
-       "assets/research-export.js", "catalog/index.html", "catalog/data.json", "catalog/catalog.js", "update-center/trade-review.json"]
+       "assets/research-export.js", "catalog/index.html", "catalog/data.json", "catalog/catalog.js", "update-center/trade-review.json","update-center/trade-integrity.json"]
 files.extend(str(x.relative_to(site/"v2")) for x in (site/"v2").glob("*/public-data/*.json"))
 if (site/"v2/catalog/snapshots.json").exists():
     files.extend(["catalog/snapshots.json","assets/research-topic.js","assets/research-series.js","assets/research-section.css"])
@@ -56,6 +56,7 @@ cms=[r["item"]["period"] for r in rows("biosimilars/public-data/cms.partb-values
 monthly={}
 fresh_trade={}
 reference_trade={}
+allowed=set(json.loads((site/'v2/update-center/trade-integrity.json').read_text())['allowed'])
 priority={"api":"30019010","medical-devices":"90221200","vaccines":"30024100"}
 reference={"api":"3001901000","medical-devices":"3822190090","vaccines":"3002410090"}
 for topic,feed in {"api":"api","medical-devices":"devices","vaccines":"vax"}.items():
@@ -78,7 +79,9 @@ for topic,feed in {"api":"api","medical-devices":"devices","vaccines":"vax"}.ite
     if picked:
         fresh_trade[topic]={k:picked[-1][k] for k in ("period","product","flow","amount","qty","unit","asp")}
     series=[r for r in rows(f"{topic}/public-data/{feed}.trade-reference-history.json")
-            if r["product"]==reference[topic] and r["flow"]=="X"]
+            if r['id'] in allowed and r['flow']=='X']
+    series.sort(key=lambda r:(r["product"]==reference[topic],r['period']))
+    reference_trade[topic]={"isolated":True}
     if series:
         reference_trade[topic]={k:series[-1][k] for k in ("period","product","amount")}
 agency=rows("vaccines/public-data/vax.agency-coverage.json")

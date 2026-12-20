@@ -137,6 +137,12 @@ try {
       if(!expected)return {skip:'No HS10 source observation for the required reference code'};
       await load(topic+'/');
       const panel=page.locator('[data-monthly-trade]');
+      await panel.waitFor();
+      if(expected.isolated){
+        assert(await panel.getAttribute('data-history-visible')==='0'&&await panel.locator('option[value="history"]').count()===0&&
+          (await panel.textContent()).includes('跨税号重合'),'Unverified historical series exposed or isolation ledger unavailable');
+        return {isolated:true};
+      }
       await panel.getByRole('combobox',{name:'月度数据来源'}).selectOption('history');
       await panel.getByRole('combobox',{name:'月度商品'}).selectOption(expected.product);
       const cells=await panel.locator('tbody tr').first().locator('td').allTextContents();

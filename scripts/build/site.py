@@ -55,6 +55,9 @@ def build(destination):
     from research.trade_check import summarize
     batches = revision_batches(ROOT, tasks)
     summarize(ROOT,batches)
+    from research.trade_integrity import inspect,protect
+    integrity=inspect(ROOT)
+    (destination/'v2/update-center/trade-integrity.json').write_text(json.dumps(integrity,ensure_ascii=False,sort_keys=True)+'\n')
     summary = [{**{k: v for k, v in batch.items() if k != "tasks"}, "open_tasks": len(batch["tasks"]),
                 "first_period": min(t["period"] for t in batch["tasks"]),
                 "last_period": max(t["period"] for t in batch["tasks"])} for batch in batches]
@@ -91,6 +94,7 @@ def build(destination):
 
 
     # Fingerprint the actual artifact, including final HTML decoration.
+    protect(destination,integrity)
     pipeline(ROOT,destination,state,tasks)
     (destination / "v2/update-center/status.json").write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n")
 

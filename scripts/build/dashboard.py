@@ -263,6 +263,8 @@ def build(repo, destination):
     tasks = read(repo, "logs/review.json", {}).get("tasks", {})
     conflicts = {(t.get("dataset_id"), t.get("row_id")) for t in tasks.values()
                  if t.get("status") == "open" and t.get("revision")}
+    from research.trade_integrity import inspect
+    conflicts.update((x['dataset'],x['id']) for x in inspect(repo)['ledger'])
     trade = trade_exports(root, conflicts, status)
     retail = pharmacy(root)
     fin = read(root, FINANCE)

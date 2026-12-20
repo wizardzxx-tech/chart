@@ -335,7 +335,7 @@ operatingEvidence().catch(console.warn);
 
 const tradeReview = document.querySelector('[data-trade-review]');
 if (tradeReview) {
-  tradeReview.append(node('h2','海关历史修订审核批次'));
+  tradeReview.append(node('h2','海关历史修订审核批次'),link('下载跨税号隔离台账与来源原值（JSON）',new URL('trade-integrity.json',location.href).href));
   const detail = node('details');
   const body = node('div');
   detail.append(node('summary','按来源与原件版本查看待审批次'),body);

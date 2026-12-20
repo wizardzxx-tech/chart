@@ -1,22 +1,21 @@
-# 公开设备采购复核
+# 公开采购回溯与审核
 
-在仓库根目录手动运行，目录须在 Git 之外。无定时器。
+从仓库根目录手动执行。仅使用公开目录、结果页、同站附件。需要 requests、beautifulsoup4。附件解析另需 pypdf 和 openpyxl。
 
 ```sh
-python scripts/procurement/collect.py "$HOME/public-award-cache" --pages 34
-python scripts/procurement/awards.py "$HOME/public-award-cache" > "$HOME/public-award-candidates.jsonl"
+export PYTHONPATH=scripts
+cache=../notice-review/cache
+for site in np tl hf ha hh yy; do
+  python3 -m procurement.backfill "$site" "$cache" --pages 350 --start 2022-01-01
+done
+python3 -m procurement.staging "$cache"
+python3 -m procurement.attachments "$cache" 20
+node scripts/validators/awards.mjs
 ```
 
-每次重查目录，按 URL 复用已存详情。加 --refresh 可复查历史公告内容，保留旧散列及时间。版本变化可能来自页面模板，须人工复核。更正、废标、重新招标先人工核对原项目和包，核准前应冻结关联包。原文、未筛选附件和候选内容仅作本地复核。没有附件不假定型号、等级或纯设备价。错误、验证码和登录限制不得当作空目录。
+默认复读目录首页，其余使用 URL 缓存。增量更新用 --recent N 复读前 N 页直至衔接既有公告，历史复查用 --refresh。每次复查记录时间、SHA-256、前版哈希，失败保留原件。分站串行，遵守 robots 和限速。不绕过挑战、拒绝访问和登录。日期只对含日期路径按月初筛，合肥链接可能含早期招标日期，需按结果页签的时间再次确认。遇到目录跳月、重复页、空页、404、查询历史上限时记录边界。合肥第 225 至 226 页时间跳档，不能据此证明中间时期没有采购。
 
-2026-12-20 的回溯范围如下。各平台不定期发布，结果按公告日归月。目录读通不代表项目完整覆盖。
-
-|入口|翻页与格式|本次结果|
-|---|---|---|
-|[南平交易中心及区县](https://ggzy.np.gov.cn/npztb/zfjzcg/009003/moreinfo.html)|结果、更正等目录按数字分页，每栏最多前六页。正文供应商表与货物表按包号关联|88/93 个目录页，4 个 404、1 个无有效新链接。199 篇候选正文可读|
-|[怀化交易中心](https://ggzy.huaihua.gov.cn/ggzyjyzx/c116113/list.shtml)|list 与 list_N，表格及段落混排|34 页，108/109 篇可读，1 篇结构待核。需逐篇复核|
-|[陕西](https://www.ccgp-shaanxi.gov.cn/)、[铜陵](https://ggzyjyzx.tl.gov.cn/)|本次按公告直链获取，前者按合同包，后者按主要标的解析|部分型号仅在技术附件，保留缺失。附件优先条款须复核|
-|[吉林](https://www.jl.gov.cn/ggzy/)、[本溪](https://ggzyjy.benxi.gov.cn/)|按直链查分项表或分号并列项目|混包仅核数量，设备明示单价单列|
-|[中国政府采购网](https://www.ccgp.gov.cn/)、[全国公共资源交易平台](https://www.ggzy.gov.cn/)|全国索引|分别遇到访问限制和连接失败，不作完整性判断|
-
-候选仅供人工审核，验明采购人、项目编号、包和行、公告日、数量单位及金额后追加至 v2/medical-devices/purchases.json。不同公告的行标识必须按同一原始品目号人工对齐，无法对齐整包待核。跨标段、分项顺序、二次招标、未列包号、附件优先、整机或配件与含服务的范围不得仅依关键词判断。来源哈希按收到的正文文件计。量价不符的旧记录不自动转数量；只有已验明的独立设备行才可标记 quantityReviewed。bundle 仅表示明确多行或混合范围。未明分摊的价差不可归于维保。混合包金额按包重复展示，不可求和。品牌归属为研究分类，不能认定国产采购政策资格、具体制造商、进口情况或产地。缺少原文时上述字段留空。采集失败按入口记账，不能由一个网站的失败推定全省当月不可访问。未全部检索的月份保持未完成。
+- 南平 np 分区县及结果、更正目录。铜陵 tl、淮安 ha 按公开查询表单关键词分页。合肥 hf 按交易中心结果列表关联到中标页签。怀化 hh、岳阳 yy 按静态目录分页。吉林 jl、本溪 bx 仅保留试探适配，未验证可持续访问。
+- 缓存路径须位于仓库外。events.jsonl 记录每次请求。staged.json 是未审核候选，queue.json 存放失败、状态变更等线索，funnel.json 区分入口链接和解析标包，重复刊登按链接计入获取量。附件仅在本地拆读，不自动采用，扫描件需人工对照。
+- 逐包核对原文标题、品目、数量、单位、报价、供应商、最终版及撤销情况。采购平台辖区不代表医院所在地。复用源哈希和品目行生成的 recordId，按相同项目和包号检查已有公告，发现归属不明的行留在本地。审核后追加到 v2/medical-devices/purchases.json，保留历史行。不同轮次须有重招证据才设置 round。更正或废标未核不自动解除。标包冲突、跨平台近似匹配由明细 CSV 的 decision、suspect、duplicateOf、exclusionReason 追溯。
+- amount 保留原阶段金额，数量可用须有可核依据。混包仅经逐行复核才允许 verifiedLine。B 类分项合计必须等于包价。C 类还要有原文 reportedLineAmount。数量核准但无可核金额使用 quantityReviewed，混合配置使用 mixedModels。只累计 amountEligible 行的 lineAmount。缺失配置不推断。技术分组仅使用披露文字。统计月份按结果公告日。

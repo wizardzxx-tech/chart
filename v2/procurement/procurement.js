@@ -40,7 +40,7 @@ async function init(){
  history.replaceState(null,'','?'+new URLSearchParams([...Object.keys(controls),'group'].map(id=>[id,$(id).value]))+location.hash);
  const a=selected.filter(r=>r.qtyEligible),ok=a.filter(r=>r.amountEligible),groups=new Map();
  const one=new Set(a.map(x=>x.category)).size===1&&!$('brand').value;
- $('note').textContent=selected.length+' 条阶段记录 · '+unique(selected)+' 个项目标包 · '+unique(ok)+' 个计入量价 · '+unique(a)+' 个可核数量 · '+(sum(a,'qty')||'—')+' 台／套 · '+(ok.length?fmt(sum(ok,'amount')/1e4):'—')+' 万元';
+ $('note').textContent=selected.length+' 条阶段记录 · '+unique(selected)+' 个项目标包 · '+unique(ok)+' 个计入量价 · '+unique(a)+' 个可核数量 · '+(sum(a,'qty')||'—')+' 台／套 · '+(ok.length?fmt(sum(ok,'lineAmount')/1e4):'—')+' 万元';
  const pct=(n,d)=>d?fmt(n/d*100)+'%':'—';
  const shares=(list,k)=>{
   if(!one||!list.length)return '—';
@@ -48,24 +48,24 @@ async function init(){
   const domestic=known.filter(x=>x.brandOrigin==='境内品牌');
   return pct(sum(domestic,k),sum(known,k))+'（已分类 '+pct(sum(known,k),sum(list,k))+'） / '+[3,5].map(n=>fmt(concentration(list,k,n))).join(' / ');
  };
- $('concentration').textContent=one?'境内品牌占已分类样本 / CR3 / CR5（%） · 数量 '+shares(a,'qty')+' · 金额 '+shares(ok,'amount'):'限定单一设备、全部品牌后计算样本集中度。';
+ $('concentration').textContent=one?'境内品牌占已分类样本 / CR3 / CR5（%） · 数量 '+shares(a,'qty')+' · 金额 '+shares(ok,'lineAmount'):'限定单一设备、全部品牌后计算样本集中度。';
  for(const r of a){
- const x=({季度:r.date.slice(0,4)+'Q'+Math.ceil(+r.date.slice(5,7)/3),月度:r.date.slice(0,7),品牌:r.brandKey,地区:r.region,设备:r.category,等级:r.grade||'未披露',规格:r.category+' · '+r.subtype})[by];
+ const x=({季度:r.date.slice(0,4)+'Q'+Math.ceil(+r.date.slice(5,7)/3),月度:r.date.slice(0,7),品牌:r.brandKey,地区:r.region,设备:r.category,等级:r.grade||'未披露',型号:r.brandKey+" "+r.modelKey+" · "+r.date.slice(0,7),方式:r.mode,规格:r.category+' · '+r.subtype})[by];
  if(!groups.has(x))groups.set(x,[]);groups.get(x).push(r)}
  const g=[...groups].sort(([a],[b])=>a.localeCompare(b));
  const host=$('trend');host.hidden=!ok.length;
  if(ok.length)plot(host,[{type:'bar',x:g.map(x=>x[0]),y:g.map(x=>{const v=stats(x[1]).金额元;return v?v/1e4:null}),marker:{color:colors[0]}}],theme('万元','可核中标金额 · 按'+by));
  const values=g.map(([x,list])=>{
    const v=stats(list),display=t=>t?fmt(t/1e4):'—';
-   return [x,unique(list),v.台套,v.量价齐全台套||'—',display(v.金额元),display(v.均价元),display(v.中位数元),
-   one&&by==='品牌'?pct(v.台套,sum(a,'qty')):'—',one&&by==='品牌'&&v.金额元?pct(v.金额元,sum(ok,'amount')):'—'];
+   return [x,unique(list),v.台套,v.量价齐全台套||'—',display(v.金额元),display(v.均价元),display(v.中位数元),display(v.P25元),display(v.P75元),
+   one&&by==='品牌'?pct(v.台套,sum(a,'qty')):'—',one&&by==='品牌'&&v.金额元?pct(v.金额元,sum(ok,'lineAmount')):'—'];
  });
- $('groups').replaceChildren(g.length?table([by,'可核数量标包','台／套','量价齐全台套','金额（万元）','均价（万元）','中位数（万元）','数量占比','金额占比'],values):el('p','无可核中标量价。可查看下方阶段记录。'));
+ $('groups').replaceChildren(g.length?table([by,'可核数量标包','台／套','量价齐全台套','金额（万元）','均价（万元）','中位数（万元）','P25','P75','数量占比','金额占比'],values):el('p','无可核中标量价。可查看下方阶段记录。'));
  const monthly=monthRows(a);
  $('monthly').disabled=!monthly.length;
  $('monthly').onclick=()=>exportCsv('award-month.csv',monthly);
  $('rates').replaceChildren(...(monthly.length?[table(Object.keys(monthly[0]),monthly.map(x=>Object.values(x).map((v,i)=>i?fmt(v):v)))]:[]));
- $('lots').replaceChildren(table(['阶段及依据','采购单位','类别','品牌与型号','数量','单价（元）','阶段总额（元）','处理','地区','日期','编号 / 包'],selected.map(r=>[link(r.stage+' ↗',r.url),r.buyer,r.category,[r.brand,r.model].join(' ')||'—',fmt(r.qty),fmt(r.unitPrice),fmt(r.amount),r.decision,r.region,r.date,r.project+' / '+r.lot])));
+ $('lots').replaceChildren(table(['阶段及依据','采购单位','类别','品牌与型号','数量','单价（元）','分项计入（元）','原包 / 阶段总额（元）','分级','处理','地区','日期','编号 / 包'],selected.map(r=>[link(r.stage+' ↗',r.url),r.buyer,r.category,[r.brand,r.model].join(' ')||'—',fmt(r.qty),fmt(r.unitPrice),fmt(r.lineAmount),fmt(r.amount),r.evidenceLevel,r.exclusionReason||r.decision,r.region,r.date,r.project+' / '+r.lot])));
  $('csv').disabled=!selected.length;
  $('csv').onclick=()=>exportCsv('imaging-sample.csv',exportRows(selected))
  }

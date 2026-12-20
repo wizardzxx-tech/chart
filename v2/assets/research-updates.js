@@ -164,22 +164,26 @@ if(topic==='biosimilars')regulatory().catch(console.warn);
 async function monthlyTrade(topic,feed) {
   const parent=document.getElementById('customs-trade');
   if(!parent)return;
-  const [data,summary,hs6,history,master]=await Promise.all([
+  const [data,summary,hs6,history,master,screen]=await Promise.all([
     ...['monthly','summary','hs6','reference-history'].map(k=>get(topic+'/public-data/'+feed+'.trade-'+k+'.json')),
-    get(topic+'/customs-trade.json')]);
+    get(topic+'/customs-trade.json'),get('update-center/trade-integrity.json')]);
   if(!master)return;
   const products=master.products||((await Promise.all(master.parts.map(name=>get(topic+'/'+name)))).flat());
   const manual=(master.recent?.monthly||[]).flatMap(series=>series.points.map(([period,amount])=>({
     period:String(period).replace(/(\d{4})(\d{2})/,'$1-$2-01'),product:series.code,code:series.code,
     flow:series.flow,amount,qty:null,unit:null,quality:series.quantityStatus,
     source:master.recent.sources[series.source].url})));
-  const feeds={original:data?.records||[],summary:summary?.records||[],hs6:hs6?.records||[],history:history?.records||[],manual};
+  const allowed=new Set(screen?.allowed||[]);
+  const verified=(history?.records||[]).filter(x=>allowed.has(x.id));
+  const feeds={original:data?.records||[],summary:summary?.records||[],hs6:hs6?.records||[],history:verified,manual};
   for(const [name,rows] of Object.entries(feeds)){
     feeds[name]=rows.map(r=>['901812','90181210','90181291'].includes(String(r.code))?
       {...r,qty:null,asp:null,unit:null,quality:'范围含零件或数量待核，不作为整机台数及单价依据'}:r);
   }
   const section=panel(parent,'月度进出口与来源版本');
   section.dataset.monthlyTrade=topic;
+  section.dataset.historyVisible=String(verified.length);
+  section.append(elem('p',screen?.allowed?'HS10 归类通历史金额仅保留未触发隔离的记录。跨税号重合及修订待核已从计算排除，原值见更新中心。':'HS10 校验台账不可用，暂停显示历史金额。'));
   section.append(elem('p','全国单月美元值。各来源和税号分别展示。同比、年内累计和滚动额要求同来源、同编码及可比月份齐备。'));
   const vintage=elem('select');vintage.setAttribute('aria-label','月度数据来源');
   const names={original:'UN Comtrade 原申报码',summary:'国贸通公开月报 · HS8',

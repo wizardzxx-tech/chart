@@ -185,6 +185,13 @@ def check_one(spec, state, http, args, tasks, now):
     if name.endswith('fda-actions'):
         from research.governance import fda_guard
         candidates, conflicts=fda_guard(ROOT, old['records'], response)
+    held=set()
+    if name.endswith('.trade-reference-history'):
+        from research.trade_integrity import compare,series
+        held.update(json.loads((ROOT/'config/hs-holds.json').read_text())['codes'])
+        combined={r['id']:r for r in old['records']+candidates}
+        for collision in compare(series(combined.values())):
+            if collision['hold']:held.update(collision['codes'])
     reviewed_revisions=[]
     if "checks" in response:
         existing = {row["id"]:row for row in old["records"]}
@@ -220,6 +227,12 @@ def check_one(spec, state, http, args, tasks, now):
                         if tasks[key]["status"] == "open":
                             task.setdefault("pre_review_status", task["status"])
                             task.update(status="pending_revision",detail="来源值有变，保留上次通过校验的数据")
+                elif row.get('code') in held and published is None:
+                    if task:task.update(status='pending_revision',detail='跨税号重合，暂停新增，核对原始层级')
+                    token=sha256((name+'/scope/'+row['id']+'/'+row['version']).encode()).hexdigest()[:24]
+                    tasks.setdefault(token,dict(title='跨税号口径复核 '+row['id'],dataset_id=name,topic=spec['topic'],
+                        url=row['source'],first_seen=now,status='open',period=row['period'],row_id=row['id'],
+                        revision=False,after=row,unit_id=identifier))
                 else:
                     accepted.append(row)
             try:

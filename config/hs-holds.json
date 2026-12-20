@@ -1,0 +1,426 @@
+{
+ "as_of": "2026-12-20",
+ "codes": [
+  "2934996000",
+  "2934997000",
+  "2936210000",
+  "2936220000",
+  "2936240000",
+  "2936280000",
+  "2936290000",
+  "2936901000",
+  "2937210000",
+  "2937221000",
+  "2941500000",
+  "3002410011",
+  "3002410019",
+  "3002410090",
+  "3822190090",
+  "9018129110",
+  "9018129190",
+  "9018390000",
+  "9021901100",
+  "9027899090"
+ ],
+ "checks": [
+  {
+   "dataset": "reference-history",
+   "codes": [
+    "2934996000",
+    "2934997000"
+   ],
+   "months": 12,
+   "start": "2025-10",
+   "end": "2026-09",
+   "overlap": 24,
+   "nonzero": 19,
+   "exact": 19,
+   "both": 12,
+   "relation": "distinct",
+   "kind": "exact",
+   "hold": true
+  },
+  {
+   "dataset": "reference-history",
+   "codes": [
+    "2936290000",
+    "2936901000"
+   ],
+   "months": 12,
+   "start": "2025-10",
+   "end": "2026-09",
+   "overlap": 24,
+   "nonzero": 13,
+   "exact": 13,
+   "both": 12,
+   "relation": "distinct",
+   "kind": "exact",
+   "hold": true
+  },
+  {
+   "dataset": "reference-history",
+   "codes": [
+    "2937210000",
+    "2937221000"
+   ],
+   "months": 12,
+   "start": "2025-10",
+   "end": "2026-09",
+   "overlap": 24,
+   "nonzero": 18,
+   "exact": 18,
+   "both": 12,
+   "relation": "distinct",
+   "kind": "exact",
+   "hold": true
+  },
+  {
+   "dataset": "reference-history",
+   "codes": [
+    "3002410011",
+    "3002410019"
+   ],
+   "months": 12,
+   "start": "2025-10",
+   "end": "2026-09",
+   "overlap": 24,
+   "nonzero": 24,
+   "exact": 24,
+   "both": 12,
+   "relation": "distinct",
+   "kind": "exact",
+   "hold": true
+  },
+  {
+   "dataset": "reference-history",
+   "codes": [
+    "3002410011",
+    "3002410090"
+   ],
+   "months": 12,
+   "start": "2025-10",
+   "end": "2026-09",
+   "overlap": 24,
+   "nonzero": 24,
+   "exact": 24,
+   "both": 12,
+   "relation": "distinct",
+   "kind": "exact",
+   "hold": true
+  },
+  {
+   "dataset": "reference-history",
+   "codes": [
+    "3002410019",
+    "3002410090"
+   ],
+   "months": 12,
+   "start": "2025-10",
+   "end": "2026-09",
+   "overlap": 24,
+   "nonzero": 24,
+   "exact": 24,
+   "both": 12,
+   "relation": "distinct",
+   "kind": "exact",
+   "hold": true
+  },
+  {
+   "dataset": "review-replay",
+   "codes": [
+    "2934996000",
+    "2934997000"
+   ],
+   "months": 12,
+   "start": "2025-10",
+   "end": "2026-09",
+   "overlap": 24,
+   "nonzero": 19,
+   "exact": 19,
+   "both": 12,
+   "relation": "distinct",
+   "kind": "exact",
+   "hold": true
+  },
+  {
+   "dataset": "review-replay",
+   "codes": [
+    "3002410011",
+    "3002410090"
+   ],
+   "months": 12,
+   "start": "2025-10",
+   "end": "2026-09",
+   "overlap": 24,
+   "nonzero": 24,
+   "exact": 24,
+   "both": 12,
+   "relation": "distinct",
+   "kind": "exact",
+   "hold": true
+  },
+  {
+   "dataset": "review-replay",
+   "codes": [
+    "9018129110",
+    "9018129190"
+   ],
+   "months": 12,
+   "start": "2025-10",
+   "end": "2026-09",
+   "overlap": 24,
+   "nonzero": 24,
+   "exact": 24,
+   "both": 12,
+   "relation": "distinct",
+   "kind": "exact",
+   "hold": true
+  },
+  {
+   "dataset": "rechecked",
+   "codes": [
+    "2936280000",
+    "2936290000"
+   ],
+   "months": 12,
+   "start": "2025-10",
+   "end": "2026-09",
+   "overlap": 24,
+   "nonzero": 24,
+   "exact": 24,
+   "both": 12,
+   "relation": "distinct",
+   "kind": "exact",
+   "hold": true
+  },
+  {
+   "dataset": "rechecked",
+   "codes": [
+    "3002410019",
+    "3002410090"
+   ],
+   "months": 12,
+   "start": "2025-10",
+   "end": "2026-09",
+   "overlap": 24,
+   "nonzero": 24,
+   "exact": 24,
+   "both": 12,
+   "relation": "distinct",
+   "kind": "exact",
+   "hold": true
+  },
+  {
+   "dataset": "rechecked",
+   "codes": [
+    "9018129110",
+    "9018129190"
+   ],
+   "months": 12,
+   "start": "2025-10",
+   "end": "2026-09",
+   "overlap": 24,
+   "nonzero": 24,
+   "exact": 24,
+   "both": 12,
+   "relation": "distinct",
+   "kind": "exact",
+   "hold": true
+  }
+ ],
+ "fresh": {
+  "2934996000": {
+   "sha256": "0e97a763745028829e2cafd54fa212c78d0570f6cf8b4d8d918577ea1ea92086",
+   "n": 24,
+   "differs": 23,
+   "same_as_new": [
+    "2934997000"
+   ]
+  },
+  "2934997000": {
+   "sha256": "a9c3d086b6b21cc3f3331b642f5332b0c15ce7b6532a2adcdff0246be1dfadcb",
+   "n": 24,
+   "differs": 0
+  },
+  "2936210000": {
+   "sha256": "2b59b80bbf233cd535f4dc29c960b3a3651f6118b0b1145b06640a44d7675587",
+   "n": 24,
+   "differs": 24,
+   "same_as_new": [
+    "2936220000"
+   ]
+  },
+  "2936220000": {
+   "sha256": "408d4b1bf804ccbcb8b8dc8d9a0c1902e375570783f3e218421df524e7689cfc",
+   "n": 24,
+   "differs": 24
+  },
+  "2936240000": {
+   "sha256": "9b95b0573369a5cd58124d1d6221e7a8450d636c7c35c4d9e8997d2a103d7334",
+   "n": 24,
+   "differs": 24
+  },
+  "2936250000": {
+   "sha256": "d85d687a584bc0c2159def756180170ab12beb5fff31635b8e34e2ecf21121e4",
+   "n": 24,
+   "differs": 0
+  },
+  "2936280000": {
+   "sha256": "42060cfe4bdba99add539ae94b764eb50829e0de17893964df413930921b54fc",
+   "n": 24,
+   "differs": 0,
+   "same_as_new": [
+    "2936290000"
+   ]
+  },
+  "2936290000": {
+   "sha256": "85be4aa669bc360991b4ad41d23eb3501ed9494303516a34700c4a34b1738290",
+   "n": 24,
+   "differs": 24
+  },
+  "2936901000": {
+   "sha256": "d70c40843eb577cdac743c21b4c4b1205240e25db521079562d5e408f48f497b",
+   "n": 24,
+   "differs": 24
+  },
+  "2937210000": {
+   "sha256": "222e77feb1b4191e8502fd5fe949b6226e3e72234d581f2e30f7f9d0845e9bd8",
+   "n": 24,
+   "differs": 0
+  },
+  "2937221000": {
+   "sha256": "3f889b714f0b41033642a66c7dea93a24b2bb13c7c27b261c380891318774e65",
+   "n": 24,
+   "differs": 24,
+   "same_as_new": [
+    "2937210000"
+   ]
+  },
+  "2941500000": {
+   "sha256": "e70e2f6a276be0166f54e3b94889092ccf4ad2f143a4846c392a5ee26651ad1d",
+   "n": 24,
+   "differs": 24
+  },
+  "3001901000": {
+   "sha256": "b08defaf5ba52aeefc154ddc629a2326a61d80c45e46cd1f0af055ba6fa8714d",
+   "n": 24,
+   "differs": 0
+  },
+  "3822130000": {
+   "sha256": "4d85730e711eb6a292d8c2b65263bbfba42c4a65fe04128033c4ad2bddb21a1b",
+   "n": 24,
+   "differs": 0
+  },
+  "3822190090": {
+   "sha256": "2d29c7cefe4eb34ed718d9581aa132d60fd749e5696cf82aab2d21b1819ddb97",
+   "n": 24,
+   "differs": 24
+  },
+  "9018121000": {
+   "sha256": "8ce72ac5b8f4482962bafad1f299552c36f4ec931c122d6c1360c6cdcc546ef5",
+   "n": 24,
+   "differs": 0
+  },
+  "9018129110": {
+   "sha256": "f99c4ce7359be77d001ffc6ee078062c35a7675a1e574366947b134633abade5",
+   "n": 24,
+   "differs": 0,
+   "same_as_new": [
+    "9018129190"
+   ]
+  },
+  "9018129190": {
+   "sha256": "b591d00ce5690794ad84c541105506929ab3f7d90a6a4faa8bc3039ddf52b22d",
+   "n": 24,
+   "differs": 24
+  },
+  "9018131000": {
+   "sha256": "df456534d0a0d64b0c6608d8c9d11aa40b873fd0c75595cf924d6129d34e5f70",
+   "n": 24,
+   "differs": 0
+  },
+  "9018390000": {
+   "sha256": "ebb00188deac6264ca9f7b1b48619d1a892e659b9b3d6ef6241f23721d283deb",
+   "n": 24,
+   "differs": 24
+  },
+  "9021901100": {
+   "sha256": "4f35ae6b6e714ed18052fc3eb3a308c5d10d5281e262ede4ea80c3197fef1a3b",
+   "n": 24,
+   "differs": 24
+  },
+  "9022120000": {
+   "sha256": "70b8ae254729f1784e815283ea1c19a9d451747eb5d482ab9639aa51879fa30e",
+   "n": 24,
+   "differs": 0
+  },
+  "9027501000": {
+   "sha256": "f05e7d81b86b8955d36ab272c394162340ee43a5a5365c53622a7dff790b386c",
+   "n": 24,
+   "differs": 0
+  },
+  "9027899090": {
+   "sha256": "9d7d14aef65ba68966e4d7b2aeba54d9ec25da4b7bae79a981ed5ecd5f90fe60",
+   "n": 24,
+   "differs": 24
+  },
+  "3002410011": {
+   "sha256": "d826fdaf72962c33fce26d75779fe80478ab1ad37668d9dd4c6549763963f278",
+   "n": 24,
+   "differs": 24,
+   "same_as_new": [
+    "3002410019",
+    "3002410090"
+   ]
+  },
+  "3002410019": {
+   "sha256": "e87d7733675547974e1268e6215d505b8f3b3d6f14e070c3eb60add42279d25b",
+   "n": 24,
+   "differs": 0,
+   "same_as_new": [
+    "3002410090"
+   ]
+  },
+  "3002410090": {
+   "sha256": "3726f300e957834b1850b1fcc96b7915ab74398bb6d4646d087c0d5f6ad989cf",
+   "n": 24,
+   "differs": 0,
+   "same_as_new": [
+    "3002410019"
+   ]
+  }
+ },
+ "rule": "未获独立分税号月表前不按单品使用。仅可经复核解除",
+ "changed": [
+  "2934996000",
+  "2936210000",
+  "2936220000",
+  "2936240000",
+  "2936290000",
+  "2936901000",
+  "2937221000",
+  "2941500000",
+  "3822190090",
+  "9018129190",
+  "9018390000",
+  "9021901100",
+  "9027899090",
+  "3002410011"
+ ],
+ "collisions": [
+  "2934996000",
+  "2934997000",
+  "2936210000",
+  "2936220000",
+  "2936280000",
+  "2936290000",
+  "2936901000",
+  "2937210000",
+  "2937221000",
+  "3002410011",
+  "3002410019",
+  "3002410090",
+  "9018129110",
+  "9018129190"
+ ]
+}
