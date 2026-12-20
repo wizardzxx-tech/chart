@@ -2109,6 +2109,7 @@ datasets:
   latest_data_period: '2026-12-17'
   local_data_path: v2/ivd-icl/public-data/service-prices.json
   related_paths:
+  - v2/ivd-icl/public-data/method-references.json
   - v2/ivd-icl/public-data/xj-202612-mapping.json
   - v2/ivd-icl/public-data/xj-202612-retired.json
   updater_script: null

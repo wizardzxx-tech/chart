@@ -52,7 +52,9 @@ def build(destination):
     publish(ROOT,destination,state)
     from build.pipeline import build as pipeline
     (destination / "v2/update-center/status.json").write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n")
+    from research.trade_check import summarize
     batches = revision_batches(ROOT, tasks)
+    summarize(ROOT,batches)
     summary = [{**{k: v for k, v in batch.items() if k != "tasks"}, "open_tasks": len(batch["tasks"]),
                 "first_period": min(t["period"] for t in batch["tasks"]),
                 "last_period": max(t["period"] for t in batch["tasks"])} for batch in batches]

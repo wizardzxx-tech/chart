@@ -168,7 +168,7 @@ def trade_exports(root, conflict, status):
                 quantity = number(r.get("qty"))
                 flags = [r.get("quality") or "", str((r.get("world") or [None, None, ""])[2])]
                 # Unlabeled or estimated quantities are not observations for our ASP calculation.
-                if not unit or any("估算" in f or "待核" in f for f in flags):
+                if str(r["code"]) in {"901812","90181210","90181291"} or not unit or any("估算" in f or "待核" in f for f in flags):
                     quantity = None
                 asp = number(r.get("asp")) if quantity is not None else None
                 code = r["code"]

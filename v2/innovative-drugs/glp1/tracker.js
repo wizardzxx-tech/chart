@@ -1,3 +1,4 @@
+import {growth,ratio,composition,productIncome} from '../../drugs/sales-calcs.js';
 import {aligned,rolling,geography} from '../../drugs/sales-scope.js';
 import {connectEndpointGuide} from '../endpoint-guide.js';
 import {all,chart,colors,el,escape,fmt,handlePoint,index,openLazy,option,pct,readAsset,rowTable,sourceLink,table} from '../components.js';
@@ -9,7 +10,7 @@ const active=new Set(['RECRUITING','ACTIVE_NOT_RECRUITING','NOT_YET_RECRUITING',
 const regions={world:'全球',us:'美国',intl:'国际业务', 'china-region':'Novo 中国区', 'north-america':'北美业务',
   emea:'EMEA',eucan:'EUCAN',apac:'APAC',emerging:'新兴市场','rest-of-world':'其余地区'};
 const windows={quarter:'单季',ytd:'年内累计',fy:'全年',ttm:'TTM'};
-const modeLabels={yoy:'报告币种同比',cer:'官方 CER 同比',value:'绝对值',structure:'产品收入结构',geography:'地区收入结构'};
+const modeLabels={yoy:'报告币种同比',cer:'官方 CER 同比',value:'绝对值',structure:'产品收入结构（已覆盖产品）',geography:'地区收入结构'};
 const periodOrdinal=p=>Number(p.slice(0,4))*4+Number(p.at(-1))-1;
 const previous=p=>`${Number(p.slice(0,4))-1}${p.slice(4)}`;
 const companyNames={novo:'诺和诺德',lilly:'礼来'};
@@ -52,41 +53,36 @@ async function mountSales(summary){
   let visible=[];
   const getExport=()=>visible.map(r=>({'公司':companyNames[r.company_id],'产品':products.get(r.product_id).name,
     '地区':regions[r.region],'地区定义':r.geo_scope,'报告期':r.period,'期间':windows[pick('window')],'收入基础':r.basis,
-    '金额（百万）':r.million,'原币':r.currency,'美元（百万）':r.usd,'报告币种同比%':r.yoy,'CER同比%':r.cer_yoy,
-    '基期类型':r.baseKind,'基期金额':r.before?.million,'原披露基期':r.before?.original,'同比增量':r.before?r.million-r.before.million:null,'基期来源':r.before?.source,'基期定位':r.before?.locator,'区域/产品占比%':r.share,'拨备冲回（百万原币）':r.provision_reversal_million,'DKK/USD':r.fx_rate,'证据位置':r.locator,
+    '金额（百万）':r.million,'原币':r.currency,'美元（百万）':r.usd,'报告币种同比%':r.yoy,'同比状态':r.state,'公司披露同比%':r.reported_yoy,'结构分母（百万）':r.denominator,'结构说明':r.reason,'分母产品':r.components.join('|'),'CER同比%':r.cer_yoy,
+    '基期类型':r.baseKind,'基期金额':r.before?.million,'原披露基期':r.before?.original,'同比增量':r.delta,'基期来源':r.before?.source,'基期定位':r.before?.locator,'区域/产品占比%':r.share,'拨备冲回（百万原币）':r.provision_reversal_million,'DKK/USD':r.fx_rate,'证据位置':r.locator,
     '来源':r.releases?.join(' | ')||r.source,'来源哈希':summary.sales_sources[r.source_id]?.sha256}));
   function drill(row){
     el('sales-detail').innerHTML=`<strong>${escape(companyNames[row.company_id])} · ${escape(products.get(row.product_id).name)} · ${row.period}</strong>
-      <p>${escape(regions[row.region])} · ${fmt(row.million)} ${row.currency} 百万 · ${pct(row.yoy)} · CER ${pct(row.cer_yoy)}</p>
+      <p>${escape(regions[row.region])} · ${fmt(row.million)} ${row.currency} 百万 · 同比 ${row.state==='可比'?pct(row.yoy):row.state} · 增量 ${fmt(row.delta)} · CER ${pct(row.cer_yoy)}</p>
+      <p>${escape(row.reason)} · 分母 ${fmt(row.denominator)} 百万 · 占比 ${row.share==null?'—':row.share.toFixed(2)+'%'} · ${escape(row.components.join(' / '))}</p>
       <p class="muted">${row.before?.kind?'同比基期 '+row.before.kind+' · '+escape(row.before.locator)+' · ':''}${escape(row.locator)} ${row.geo_scope?'· '+escape(row.geo_scope):''}</p>
       ${(row.releases||[row.source]).map((u,i)=>sourceLink(u,'财报原件'+(row.releases?` ${i+1}`:''))).join('')}`;
   }
   async function render(){
     const mode=pick('mode'),company=pick('company'),product=pick('product'),basis=pick('basis');
-    const tableRows=salesPeriods(raw,pick('window')).filter(r=>matches(company,r.company_id)&&r.basis===basis);
+    const tableRows=salesPeriods(raw,pick('window')).filter(r=>matches(company,r.company_id)&&r.basis===basis&&productIncome(r));
     const lookup=index(tableRows.map(x=>({...x,id:[x.company_id,x.product_id,x.region,x.period,x.currency].join('/')})));
     const latest=tableRows.reduce((p,r)=>r.period>p?r.period:p,'');
     const minDate=pick('years')==='all'?0:periodOrdinal(latest)-19;
     const relevant=tableRows.filter(r=>matches(product,r.product_id)&&periodOrdinal(r.period)>=minDate&&
       (mode==='geography'?['us','intl','north-america'].includes(r.region):r.region===pick('region')));
-    const totals=new Map();
-    const pool=r=>[r.company_id,r.period,r.currency,geography(r),r.fiscal_year_end].join('/');
-    if(mode==='structure'){
-      for(const r of relevant){
-        const id=pool(r);
-        totals.set(id,(totals.get(id)||0)+r.million);
-      }
-    }
+    // The product filter affects display only.
+    const pools=composition(tableRows);
     visible=relevant.map(r=>{
       const prior=lookup.get([r.company_id,r.product_id,r.region,previous(r.period),r.currency].join('/'));
       const before=r.window==='ttm'?r.prior:aligned(r,prior);
-      const yoy=before?.million>0&&r.million>=0?(r.million/before.million-1)*100:prior?null:r.reported_yoy??null;
+      const change=growth(r,before,prior);
       const usd=r.usd??(r.currency==='USD'?r.million:r.fx_rate?r.million/r.fx_rate:null);
-      const total=mode==='structure'?totals.get(pool(r)):
-        // IFRS global totals have no area split tag. Keep period, basis and issuer fixed.
-        lookup.get([r.company_id,r.product_id,'world',r.period,r.currency].join('/'))?.million;
-      const share=total>0&&r.million>=0&&geography(r)!=null?r.million/total*100:null;
-      return {...r,yoy,usd,share,before,baseKind:before?(before.kind||'reported'):prior?'incomparable':'missing'};
+      const world=lookup.get([r.company_id,r.product_id,'world',r.period,r.currency].join('/'))?.million;
+      const geo=geography(r)==null?null:ratio(r.million,world);
+      const mix=mode==='structure'?pools.get(r):{denominator:world,components:[r.product_id],
+        reason:geo==null?'地域分母缺失、非正或份额越界':'同产品全球销售',share:geo};
+      return {...r,...change,...mix,usd,before,baseKind:before?(before.kind||'reported'):prior?'incomparable':'missing'};
     });
     if(mode==='geography'){
       // Use the non-overlapping market buckets in each source reporting period.
@@ -110,7 +106,7 @@ async function mountSales(summary){
       traces.push({type:'scatter',mode:'lines+markers',name:title,x:built.map(r=>r.period),
         y:built.map(r=>r.missing?null:yOf(r)),customdata:built.map(r=>r.missing?null:r.id),connectgaps:false,
         line:{color:colors[i%colors.length],width:2},marker:{size:5},
-        hovertext:built.map(r=>r.missing?'':`${escape(title)} · ${r.period}<br>${escape(regions[r.region])} · ${fmt(yOf(r))} ${absolute?(native?r.currency:'USD')+' 百万':'%'}<br>${fmt(r.million)} ${r.currency} 百万`),
+        hovertext:built.map(r=>r.missing?'':`${escape(title)} · ${r.period}<br>${escape(regions[r.region])} · ${['structure','geography'].includes(mode)&&r.share!=null?r.share.toFixed(2):fmt(yOf(r))} ${absolute?(native?r.currency:'USD')+' 百万':'%'}<br>${fmt(r.million)} ${r.currency} 百万${mode==='structure'||mode==='geography'?'<br>'+escape(r.reason)+' · 分母 '+fmt(r.denominator)+' 百万 · '+r.components.length+' 项':''}`),
         hovertemplate:'%{hovertext}<extra></extra>',yaxis:absolute&&native&&first.currency==='USD'&&company==='all'?'y2':'y'});
     }
     const both=absolute&&native&&company==='all';
@@ -121,6 +117,12 @@ async function mountSales(summary){
     const status=el('sales-status');
     const real=visible.filter(r=>mode==='yoy'?r.yoy!=null:mode==='cer'?r.cer_yoy!=null:mode==='value'?native||r.usd!=null:r.share!=null);
     status.textContent=`筛选后 ${real.length} / ${visible.length} 项可显示 · ${real.map(r=>r.period).sort().at(-1)||'暂无可比期间'}。空值保留。点选数据查看原件。`;
+    if(mode==='structure'||mode==='geography'){
+      const omit=visible.filter(r=>r.share==null);
+      status.textContent+=(mode==='structure'?' 分母为同公司、同期、同地区、同币种、同基础下本站已覆盖产品净销售额，仅筛选显示项。覆盖随期间变化，不代表公司全部收入。':' 同一产品全球净销售额为分母，负值及超出 100% 的份额不展示。');
+      if(omit.length)status.textContent+=' 未展示原因见 CSV · '+[...new Set(omit.map(r=>r.reason))].join('、');
+    }
+    if(mode==='yoy')status.textContent+=' NM '+visible.filter(r=>r.state==='NM').length+' 条（基期非正或当期为负），增量及官方同比见下载。';
     downloadControl(el('sales-export'),'glp1-sales-filtered.csv',getExport);
     plotControl(el('sales-export'),graph,'glp1-sales',real.length>0);
   }

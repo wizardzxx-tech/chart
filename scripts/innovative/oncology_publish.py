@@ -74,7 +74,7 @@ def commercial_snapshot(rows):
         snapshot[currency] = {
             "period": period, "currency": currency, "million": sum(r["million"] for r in now.values()),
             "product_ids": sorted(now), "comparable_products": same,
-            "yoy": (sum(now[k]["million"] for k in same)/base-1)*100 if base else None,
+            "yoy": (sum(now[k]["million"] for k in same)/base-1)*100 if base>0 and sum(now[k]["million"] for k in same)>=0 else None,
             "source_ids": sorted({r["source_id"] for r in now.values()}),
         }
     return snapshot

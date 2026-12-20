@@ -2,6 +2,7 @@
 from hashlib import sha256
 import os
 import time
+from threading import Lock
 from urllib.parse import urlsplit
 
 import requests
@@ -10,6 +11,21 @@ import requests
 def sec_user_agent():
     contact = os.environ.get("SEC_CONTACT_EMAIL") or "https://github.com/wizardzxx-tech/chart/issues"
     return f"HealthcareDataLibrary {contact}"
+
+
+_sec_lock = Lock()
+_sec_next = 0.0
+
+def pace_sec(url):
+    """Reserve at most four starts/sec across issuer workers, including retries."""
+    if urlsplit(url).hostname not in ('data.sec.gov','www.sec.gov','sec.gov'):
+        return
+    global _sec_next
+    with _sec_lock:
+        delay = _sec_next - time.monotonic()
+        if delay > 0:
+            time.sleep(delay)
+        _sec_next = time.monotonic() + 0.25
 
 
 class SourceUnavailable(Exception):
@@ -31,6 +47,7 @@ class HTTP:
             raise ValueError("Official sources must use HTTPS")
         for attempt in range(3):
             try:
+                pace_sec(url)
                 with self.session.get(url, params=params, timeout=(6, 12), stream=True,
                                       headers=headers, allow_redirects=headers is None) as response:
                     if headers and response.is_redirect:

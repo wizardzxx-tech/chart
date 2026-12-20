@@ -36,3 +36,35 @@ assert.equal(aligned({...ozQ3.r,geo_scope:'U.S. and International'},ozQ3.prev).m
 const regional=sales.filter(r=>r.company_id==='novo'&&r.period==='2026Q3'&&r.region!=='world'&&r.million);
 assert.equal(regional.length,105);
 assert(regional.every(x=>Math.abs(x.million)<200000));
+
+const {growth,composition,ratio}=await import('../../v2/drugs/sales-calcs.js');
+const novo=sales.filter(x=>x.company_id==='novo');
+const mix=composition(novo);
+const oz=novo.find(x=>x.id==='novo/ozempic/world/2026Q3/quarter/reported');
+assert.deepEqual([mix.get(oz).components.length,mix.get(oz).denominator,mix.get(oz).share.toFixed(2)],[6,60895,'48.78']);
+for(const [key,n] of [['wegovy/china-region/2025Q4',-154],['rybelsus/china-region/2026Q2',-25],['victoza/us/2026Q3',-81]]){
+ const row=novo.find(x=>x.id==='novo/'+key+'/quarter/reported');
+ const prev=novo.find(x=>x.id===row.id.replace(row.period.slice(0,4),Number(row.period.slice(0,4))-1));
+ assert.equal(row.million,n);
+ assert.equal(mix.get(row).share,null);
+ if(prev){const c=growth(row,aligned(row,prev));assert.deepEqual([c.state,c.yoy,c.delta],['NM',null,n-aligned(row,prev).million])}
+}
+for(const [a,b,expected,state] of [[3,0,null,'NM'],[2,-1,null,'NM'],[2,2,0,'可比'],[0,2,-100,'可比'],[1,null,null,'缺失']]){
+ const c=growth({million:a},{million:b});assert.deepEqual([c.yoy,c.state],[expected,state]);
+}
+assert.equal(ratio(120,100),null);
+const clone=(product_id,million,fields)=>({...oz,product_id,million,...fields});
+const partial=[clone('saxenda',2),clone('novo-obesity-combined',5),clone('alliance',200,{income_type:'royalty'}),clone('x',4)];
+assert.equal(composition(partial).get(partial.at(-1)).denominator,9);
+assert.equal(composition([...partial,clone('wegovy',6)]).get(partial.at(-1)).denominator,12);
+for(const set of [novo,rolling(novo)]){
+ const sums=new Map();
+ for(const [row,x]of composition(set)){
+  if(x.share==null)continue;
+  assert(x.share>=0&&x.share<=100);
+  const key=[row.company_id,row.region,row.basis,row.period,row.currency,row.window].join('/');
+  sums.set(key,(sums.get(key)||0)+x.share);
+ }
+ assert(sums.size>10);
+ for(const total of sums.values())assert(Math.abs(total-100)<1e-7);
+}

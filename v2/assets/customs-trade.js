@@ -154,6 +154,20 @@ async function start() {
       product.series.sort((a,b)=>a.year-b.year||a.flow.localeCompare(b.flow));
     }
   }
+  // Work on the presentation clone only. The declared raw units remain in source JSON.
+  const uncertain=code=>['901812','90181210','90181291'].includes(String(code));
+  for(const product of products){
+    for(const row of product.series){
+      if(!uncertain(row.code)&&!uncertain(product.code))continue;
+      const reason='范围含零件或数量待核，不作为整机台数及单价依据';
+      if(row.world){row.world[1]=null;row.world[2]=reason;}
+      for(const partner of row.partners||[]){partner[2]=null;partner[3]=reason;}
+    }
+  }
+  for(const line of dataset.recent?.monthly||[])if(uncertain(line.code)){
+    for(const point of line.points)point[2]=null;
+    line.unit=null;
+  }
   if(root.dataset.topic==='api' && products.some(p=>p.series.some(row=>row.flow==='M'))){
     controls.flow.add(new Option('进口','M'));
     root.querySelector('h2').textContent='海关进出口';

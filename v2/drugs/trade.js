@@ -133,7 +133,7 @@ export default async function(A){
     const t=r.r;
     pack.push({品牌:id,期间:t.period,美国上市依据:date?.source,起点:date?.us,全球首发:date?.global_first,财报首销:date?.first_report,
      区域:t.region,披露方:A.company(t.company_id),币种:t.currency,...Object.fromEntries(measures.map(k=>[k,r[k]])),
-     公司收入百万:r.revenue,公司证据:r.proof,两产品合计:r.total,另一产品来源:src[r.other?.source_id]?.url,
+     同比状态:r.state,披露同比:t.reported_yoy,披露CER:t.cer_yoy,公司收入百万:r.revenue,公司证据:r.proof,两产品合计:r.total,另一产品来源:src[r.other?.source_id]?.url,
      横轴:launch?'Q'+r.x:t.period,范围:t.geo_scope||t.scope,来源:src[t.source_id]?.url,同比基期百万:r.prev?.million,原披露基期百万:r.prev?.original,基期类型:r.baseKind,基期定位:r.prev?.locator,基期来源:r.prev?.source||src[r.prev?.source_id]?.url,重列原件哈希:r.prev?.sha256,定位:t.locator,序列:t.id})
    }
    for(const c of unique(item.rows.map(x=>x.r.currency))){
@@ -172,7 +172,7 @@ export default async function(A){
   if(pack.length)D.append(btn('销售底表 CSV',()=>exportCsv('sales.csv',pack)));
   if(launch&&pack.length&&!warnings.length)D.append(btn('查看自然季度（含美国上市前）',()=>{view.value='销售与同比';run()}));
   if(notes.length)D.append(el('p',notes.join('。 '),'muted'));
-  D.append(el('p','同比使用同一产品、披露方、地区、期间类型和币种的上年同期。公司贡献仅使用有合并收入凭据的全球单季度。','muted'));
+  D.append(el('p','NM 表示基期非正或当期为负，保留绝对增量。两产品结构仅比较所选两项，有负净额时不计算。同比使用同一产品、披露方、地区、期间类型和币种的上年同期。公司贡献仅使用有合并收入凭据的全球单季度。','muted'));
   const evidence=selected.map(id=>{
    const r=dates[id];
    if(!r?.us)return [name(id),r?.reason||'待核','待核','待核','—'];
@@ -180,7 +180,7 @@ export default async function(A){
     r.first_report?link(r.first_report,r.report_source):'待核',box(r.scope||'—',raw(r))]
   });
   section('上市与报告口径','产品 美国上市 全球首发 财报首销 范围及依据',evidence);
-  section('原始披露','品牌 时间 对齐 区域 币种 百万 同比% 增量 结构% 收入占比% 证据',pack.map(x=>[x.品牌,x.期间,x.横轴,x.区域,x.币种,x.销售额,fmt(x['同比 %']),fmt(x.同比增量),fmt(x['两产品结构 %']),fmt(x['公司收入贡献 %']),box(link('财报',x.来源),raw(x))]));
+  section('原始披露','品牌 时间 对齐 区域 币种 百万 同比% 增量 两产品结构% 收入占比% 证据',pack.map(x=>[x.品牌,x.期间,x.横轴,x.区域,x.币种,x.销售额,x.同比状态==='可比'?fmt(x['同比 %']):x.同比状态,fmt(x.同比增量),fmt(x['两产品结构 %']),fmt(x['公司收入贡献 %']),box(link('财报',x.来源),raw(x))]));
   D.append(details('核对全部所选记录 · 含未纳入项',...rawRows.map(x=>raw(x))))
  });
  run()

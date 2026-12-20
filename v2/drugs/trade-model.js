@@ -1,3 +1,4 @@
+import {growth,ratio} from './sales-calcs.js';
 import {aligned,geography} from './sales-scope.js';
 // Sales eligibility, time alignment and denominator checks shared with the coverage audit.
 export const measures=['销售额','同比 %','同比增量','两产品结构 %','公司收入贡献 %'];
@@ -77,7 +78,7 @@ export function compare(items,o,ledgers={}){
   base.set([r.product_id,group(r),r.period].join('|'),r);
   if(structure){
    const other=pairs.get(r.period);
-   pairs.set(r.period,other?(geography(r)!=null&&geography(other)===geography(r)&&r.fiscal_year_end===other.fiscal_year_end?[other.million+r.million,other,r]:null):r)
+   pairs.set(r.period,other?(other.million>=0&&r.million>=0&&geography(r)!=null&&geography(other)===geography(r)&&r.fiscal_year_end===other.fiscal_year_end?[other.million+r.million,other,r]:null):r)
   }
  }
  return items.map(item=>{
@@ -88,11 +89,12 @@ export function compare(items,o,ledgers={}){
    const pair=pairs.get(r.period),total=pair?.[0];
    const [revenue,proof]=o.region==='world'&&o.window==='quarter'&&!bundle(r)?
     ledgers[r.company_id+'|'+r.currency]?.[r.period]||[]:[];
-   return {r,prev,baseKind:prev?(prev.kind||"reported"):prior?"incomparable":"missing",revenue,proof,total,other:total>0?(pair[1]===r?pair[2]:pair[1]):null,
+   const change=growth(r,prev,prior);
+   return {r,prev,state:change.state,baseKind:prev?(prev.kind||"reported"):prior?"incomparable":"missing",revenue,proof,total,other:total>0?(pair[1]===r?pair[2]:pair[1]):null,
     x:axis(r.period,r.window)-(o.launch?axis(item.start,'quarter'):0),
-    '销售额':r.million,'同比 %':prev?.million>0?(r.million/prev.million-1)*100:null,
-    '同比增量':prev?r.million-prev.million:null,'两产品结构 %':total>0?r.million/total*100:null,
-    '公司收入贡献 %':revenue>0?r.million/revenue*100:null}
+    '销售额':r.million,'同比 %':change.yoy,
+    '同比增量':change.delta,'两产品结构 %':ratio(r.million,total),
+    '公司收入贡献 %':ratio(r.million,revenue)}
   });
   return {...item,rows,structure}
  })
@@ -100,7 +102,7 @@ export function compare(items,o,ledgers={}){
 export function status(item,measure){
  if(item.code!=='ok')return [item.code,item.reason];
  if(item.rows.some(r=>Number.isFinite(r[measure])))return ['ok',''];
- if(measure===measures[3])return ['denominator',item.structure?'无同期正数合计':'结构需恰好两个同披露方、同币种的独立产品，且有同期销售'];
+ if(measure===measures[3])return ['denominator',item.structure?'无同期可用合计或存在负净额':'结构需恰好两个同披露方、同币种的独立产品，且有同期销售'];
  if(measure===measures[4])return ['denominator','缺少同币种、同季公司合并收入或产品不能归属单一公司，仅支持全球单季度'];
  return ['base',measure===measures[1]?'缺少大于零的同口径上年同期销售':'缺少同口径上年同期销售']
 }

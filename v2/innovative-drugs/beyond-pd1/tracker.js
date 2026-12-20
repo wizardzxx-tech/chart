@@ -1,3 +1,4 @@
+import {growth as salesGrowth} from '../../drugs/sales-calcs.js';
 import {connectEndpointGuide} from '../endpoint-guide.js';
 import {all,chart,colors,el,escape,fmt,handlePoint,index,option,pct,readAsset,rowTable,sourceLink} from '../components.js';
 import {annotateReport} from '../clinical-report-layout.js';
@@ -206,7 +207,7 @@ function mountSales(data){
     const lookup=new Map(rows.map(r=>[pointKey(r),r]));
     const detail=rows.map(r=>{
       const base=lookup.get(pointKey({...r,period:`${Number(r.period.slice(0,4))-1}${r.period.slice(4)}`}));
-      return {...r,yoy:r.reported_yoy??(base?.million>0&&r.million!=null?(r.million/base.million-1)*100:null)};
+      return {...r,...salesGrowth(r,base)};
     }).sort((a,b)=>a.period.localeCompare(b.period));
     const groups=[...Map.groupBy(detail,salesKey).values()];
     const traces=groups.map((rs,i)=>({
@@ -219,13 +220,13 @@ function mountSales(data){
       exportPlot('sales-export','beyond-pd1-product-sales',detail.map(r=>({
         '产品':data.product.get(r.product_id).name,'公司':data.company.get(r.company_id)?.name,'地区':region[r.region],'期间':r.period,'口径':r.window,
         '产品类别':salesClasses[classFor(r)],'收入类别':income[r.income_type||'product'],'披露范围':r.geo_scope,
-        '报告币种':r.currency,'报告金额（百万）':r.million,'同比（%）':r.yoy,'CER（%）':r.cer_yoy,'原件':r.source,'原文位置':r.locator,
+        '报告币种':r.currency,'报告金额（百万）':r.million,'同比（%）':r.yoy,'同比状态':r.state,'同比增量':r.delta,'公司披露同比':r.reported_yoy,'CER（%）':r.cer_yoy,'原件':r.source,'原文位置':r.locator,
         '取数方法':r.calculation||'财报实报','基期原件':data.source.get(r.baseline_source_id)?.url,
         'TTM组成原件':r.component_sources?.map(id=>data.source.get(id)?.url).join(' | ')})),graph);
       handlePoint(graph,p=>{
         const r=p.customdata;
         if(r)el('sales-detail').innerHTML=`<strong>${escape(data.product.get(r.product_id).name)} · ${escape(r.period)}</strong>
-          <p>${fmt(r.million)} ${escape(r.currency)} 百万 · 同比 ${escape(pct(r.yoy))} · ${escape(income[r.income_type||'product'])}</p>
+          <p>${fmt(r.million)} ${escape(r.currency)} 百万 · 同比 ${escape(r.state==='可比'?pct(r.yoy):r.state)} · ${escape(income[r.income_type||'product'])}</p>
           <p>${escape(r.calculation||r.geo_scope)}</p>
           ${(r.component_sources||[r.source_id,r.baseline_source_id].filter(Boolean)).map(id=>link(data,id)).join(' · ')}`;
       });

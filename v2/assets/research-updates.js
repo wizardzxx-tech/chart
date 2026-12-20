@@ -174,6 +174,10 @@ async function monthlyTrade(topic,feed) {
     flow:series.flow,amount,qty:null,unit:null,quality:series.quantityStatus,
     source:master.recent.sources[series.source].url})));
   const feeds={original:data?.records||[],summary:summary?.records||[],hs6:hs6?.records||[],history:history?.records||[],manual};
+  for(const [name,rows] of Object.entries(feeds)){
+    feeds[name]=rows.map(r=>['901812','90181210','90181291'].includes(String(r.code))?
+      {...r,qty:null,asp:null,unit:null,quality:'范围含零件或数量待核，不作为整机台数及单价依据'}:r);
+  }
   const section=panel(parent,'月度进出口与来源版本');
   section.dataset.monthlyTrade=topic;
   section.append(elem('p','全国单月美元值。各来源和税号分别展示。同比、年内累计和滚动额要求同来源、同编码及可比月份齐备。'));
@@ -229,6 +233,7 @@ async function monthlyTrade(topic,feed) {
     const chosen=byMonth.get(end);
     const unit={kg:'千克',number:'申报计数'}[chosen.unit]||chosen.unit||'待核实';
     output.append(elem('p',`已核对至 ${monthLabel(end)} · HS ${chosen.code} · 数量单位 ${unit}`));
+    if(vintage.value==='history')output.append(elem('p','第三方历史舍入金额，未核实修订不覆盖原版。超声整机与零件、疫苗各编码存在跨税号重合风险，不可直接合计。批次证据见更新中心。'));
     chart(output,fields[view.value],points.map(([m,row])=>[m,row?.[view.value]]),'');
     table(output,['月份','金额（美元）','数量','单位金额','金额同比%','年内累计金额','滚动三个月金额','数量口径','来源'],
       points.slice(-36).reverse().map(([m,d])=>[m,...['amount','qty','asp','growth','ytd','rolling'].map(k=>format(d?.[k])),

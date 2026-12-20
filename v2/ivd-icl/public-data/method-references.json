@@ -1,0 +1,1384 @@
+{
+ "hn-202612": {
+  "source": "https://ybj.hunan.gov.cn/ybj/zfgs/202612/34123172/files/f32aff269d134735b629601f5fa1b18e.xlsx",
+  "sha256": "def22ec883331b138b82a97e3cd4571bc0d4740faceda9db05d5be3b649f0cd3",
+  "mapping_sha256": "b153f7d77218a2c2fd5dc958bb7c264b9eb1ca4004f4c902d3d8c17532350f52",
+  "rows": {
+   "012205000370000": [
+    {
+     "code": "250306011",
+     "item": "血同型半胱氨酸测定",
+     "scope": "指各种免疫学方法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "①化学发光法加收28元；②色谱法加收28元；③酶法加收10元。",
+     "price": 10,
+     "document": "湘医保发〔2025〕23号",
+     "mapping_row": 541,
+     "retired_row": 384
+    }
+   ],
+   "012205000440000": [
+    {
+     "code": "250309004",
+     "item": "血清维生素测定",
+     "scope": "维生素D以外的各类维生素分别参照执行",
+     "excluded": null,
+     "unit": "每种\n维生素",
+     "terms": null,
+     "price": 20,
+     "document": null,
+     "mapping_row": 553,
+     "retired_row": 437
+    }
+   ],
+   "012205000450000": [
+    {
+     "code": "250101023",
+     "item": "红细胞叶酸定量检测",
+     "scope": "样本类型：采集静脉血、签收、处理，加入试剂，水浴、洗涤（反复2次），检测样本，打印结果，发送报告；按规定处理废弃物；接受临床相关咨询。",
+     "excluded": null,
+     "unit": "次",
+     "terms": null,
+     "price": 162,
+     "document": "湘医保发[2021]70号",
+     "mapping_row": 554,
+     "retired_row": 33
+    },
+    {
+     "code": "250309003",
+     "item": "叶酸测定",
+     "scope": null,
+     "excluded": null,
+     "unit": "项",
+     "terms": null,
+     "price": 20,
+     "document": null,
+     "mapping_row": 555,
+     "retired_row": 436
+    }
+   ],
+   "012205000460000": [
+    {
+     "code": "250309004",
+     "item": "血清维生素测定",
+     "scope": "维生素D以外的各类维生素分别参照执行",
+     "excluded": null,
+     "unit": "每种\n维生素",
+     "terms": null,
+     "price": 20,
+     "document": null,
+     "mapping_row": 556,
+     "retired_row": 437
+    }
+   ],
+   "012205000470000": [
+    {
+     "code": "250309004",
+     "item": "血清维生素测定",
+     "scope": "维生素D以外的各类维生素分别参照执行",
+     "excluded": null,
+     "unit": "每种\n维生素",
+     "terms": null,
+     "price": 20,
+     "document": null,
+     "mapping_row": 558,
+     "retired_row": 437
+    }
+   ],
+   "012205000480000": [
+    {
+     "code": "250309004",
+     "item": "血清维生素测定",
+     "scope": "维生素D以外的各类维生素分别参照执行",
+     "excluded": null,
+     "unit": "每种\n维生素",
+     "terms": null,
+     "price": 20,
+     "document": null,
+     "mapping_row": 559,
+     "retired_row": 437
+    }
+   ],
+   "012205000490000": [
+    {
+     "code": "250309001",
+     "item": "25羟维生素D测定",
+     "scope": "指免疫学法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "色谱法加收100%",
+     "price": 40,
+     "document": null,
+     "mapping_row": 560,
+     "retired_row": 434
+    },
+    {
+     "code": "250309002",
+     "item": "1，25双羟维生素D测定",
+     "scope": null,
+     "excluded": null,
+     "unit": "项",
+     "terms": null,
+     "price": 40,
+     "document": null,
+     "mapping_row": 561,
+     "retired_row": 435
+    }
+   ],
+   "012205000500000": [
+    {
+     "code": "250309004",
+     "item": "血清维生素测定",
+     "scope": "维生素D以外的各类维生素分别参照执行",
+     "excluded": null,
+     "unit": "每种\n维生素",
+     "terms": null,
+     "price": 20,
+     "document": null,
+     "mapping_row": 563,
+     "retired_row": 437
+    }
+   ],
+   "012205000510000": [
+    {
+     "code": "250309004",
+     "item": "血清维生素测定",
+     "scope": "维生素D以外的各类维生素分别参照执行",
+     "excluded": null,
+     "unit": "每种\n维生素",
+     "terms": null,
+     "price": 20,
+     "document": null,
+     "mapping_row": 564,
+     "retired_row": 437
+    }
+   ],
+   "012205000830000": [
+    {
+     "code": "250301007",
+     "item": "血清转铁蛋白测定",
+     "scope": "指免疫比浊法，粪便、胃液等参照执行",
+     "excluded": null,
+     "unit": "项",
+     "terms": "化学发光法加收200%",
+     "price": 10,
+     "document": "湘医保函[2019]81号",
+     "mapping_row": 614,
+     "retired_row": 271
+    },
+    {
+     "code": "250307007",
+     "item": "尿转铁蛋白测定",
+     "scope": "指各种免疫学方法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "报告尿TF/gCr比值时应另加收尿肌酐测定费用，化学发光法加收200%",
+     "price": 16,
+     "document": "湘医保发[2021]70号",
+     "mapping_row": 615,
+     "retired_row": 396
+    }
+   ],
+   "012205000940000": [
+    {
+     "code": "250306008",
+     "item": "血清肌钙蛋白T测定",
+     "scope": "指干化学法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "①干免疫法加收100%；②各种免疫学方法加收200%；③化学发光法加收200%",
+     "price": 40,
+     "document": null,
+     "mapping_row": 636,
+     "retired_row": 381
+    },
+    {
+     "code": "250306009",
+     "item": "肌钙蛋白Ⅰ测定",
+     "scope": "指干免疫法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "①化学发光法、干式荧光法、荧光免疫法加收70元；②其它各种免疫学方法加收30元。",
+     "price": 25,
+     "document": "湘医保发〔2025〕23号",
+     "mapping_row": 637,
+     "retired_row": 382
+    }
+   ],
+   "012205000950000": [
+    {
+     "code": "250102008",
+     "item": "尿肌红蛋白定性检查",
+     "scope": null,
+     "excluded": null,
+     "unit": "项",
+     "terms": null,
+     "price": 6,
+     "document": "湘医保发[2021]70号",
+     "mapping_row": 638,
+     "retired_row": 44
+    },
+    {
+     "code": "250306010",
+     "item": "血清肌红蛋白测定",
+     "scope": "指各种免疫学方法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "化学发光法加收30元;高双抗夹心荧光免疫法测定55元",
+     "price": 10,
+     "document": "湘医保发〔2025〕23号",
+     "mapping_row": 639,
+     "retired_row": 383
+    }
+   ],
+   "012205001020000": [
+    {
+     "code": "250310054",
+     "item": "降钙素原检测",
+     "scope": "指各种方法学",
+     "excluded": null,
+     "unit": "项",
+     "terms": null,
+     "price": 80,
+     "document": "湘医保发〔2024〕54号、湘医保发〔2025〕23号",
+     "mapping_row": 647,
+     "retired_row": 497
+    }
+   ],
+   "012205001100000": [
+    {
+     "code": "250301008",
+     "item": "血清铁蛋白测定",
+     "scope": "指各种免疫学方法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "化学发光法加收200%；加测酸性铁蛋白等加收50%",
+     "price": 20,
+     "document": null,
+     "mapping_row": 655,
+     "retired_row": 272
+    }
+   ],
+   "012205001110000": [
+    {
+     "code": "250301009",
+     "item": "可溶性转铁蛋白受体测定",
+     "scope": null,
+     "excluded": null,
+     "unit": "项",
+     "terms": null,
+     "price": 10,
+     "document": null,
+     "mapping_row": 656,
+     "retired_row": 273
+    }
+   ],
+   "012205001390000": [
+    {
+     "code": "250306001",
+     "item": "血清肌酸激酶测定",
+     "scope": "指速率法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "①干化学法加收11元；②化学发光法加收20元。",
+     "price": 7,
+     "document": "湘医保发〔2025〕23号",
+     "mapping_row": 688,
+     "retired_row": 374
+    }
+   ],
+   "012205001400000": [
+    {
+     "code": "250306004",
+     "item": "血清肌酸激酶同工酶电泳分析",
+     "scope": null,
+     "excluded": null,
+     "unit": "项",
+     "terms": null,
+     "price": 10,
+     "document": "湘医保发〔2025〕23号",
+     "mapping_row": 689,
+     "retired_row": 377
+    }
+   ],
+   "012205001410000": [
+    {
+     "code": "250306002",
+     "item": "血清肌酸激酶－MB同工酶活性测定",
+     "scope": "指速率法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "①干化学法加收9元；②金标法加收18元。",
+     "price": 7,
+     "document": "湘医保发〔2025〕23号",
+     "mapping_row": 690,
+     "retired_row": 375
+    }
+   ],
+   "012205001420000": [
+    {
+     "code": "250306003",
+     "item": "血清肌酸激酶－MB同工酶质量测定",
+     "scope": null,
+     "excluded": null,
+     "unit": "项",
+     "terms": "高双抗夹心荧光免疫法测定55元。",
+     "price": 10,
+     "document": "湘医保发〔2025〕23号",
+     "mapping_row": 691,
+     "retired_row": 376
+    }
+   ],
+   "012205001700000": [
+    {
+     "code": "250310003",
+     "item": "血清生长激素测定",
+     "scope": "指各种免疫学方法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "化学发光法加收200%",
+     "price": 20,
+     "document": null,
+     "mapping_row": 728,
+     "retired_row": 446
+    }
+   ],
+   "012205001750000": [
+    {
+     "code": "250310041",
+     "item": "血清C肽测定",
+     "scope": "指各种免疫学方法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "化学发光法加收200%",
+     "price": 20,
+     "document": null,
+     "mapping_row": 735,
+     "retired_row": 484
+    }
+   ],
+   "012205001760000": [
+    {
+     "code": "250310039",
+     "item": "血清胰岛素测定",
+     "scope": "指各种免疫学方法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "化学发光法加收200%",
+     "price": 20,
+     "document": null,
+     "mapping_row": 736,
+     "retired_row": 482
+    }
+   ],
+   "012205001820000": [
+    {
+     "code": "250310050",
+     "item": "心纳素测定",
+     "scope": "指各种免疫学方法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "化学发光法加收200%",
+     "price": 18,
+     "document": "湘医保发[2021]70号",
+     "mapping_row": 743,
+     "retired_row": 493
+    }
+   ],
+   "012205001830000": [
+    {
+     "code": "250306012",
+     "item": "B型钠尿肽（BNP）测定",
+     "scope": "指酶免疫法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "高双抗夹心荧光法或化学发光法加收200%",
+     "price": 50,
+     "document": "湘医保发[2023]50号、湘医保发〔2024〕46号",
+     "mapping_row": 744,
+     "retired_row": 385
+    },
+    {
+     "code": "250306013",
+     "item": "B型钠尿肽前体（PRO-BNP）测定",
+     "scope": "指N端proBNP",
+     "excluded": null,
+     "unit": "项",
+     "terms": "定量分析加收200%",
+     "price": 50,
+     "document": "湘医保发[2023]45号、湘医保发[2023]50号、湘医保发〔2024〕46号",
+     "mapping_row": 745,
+     "retired_row": 386
+    }
+   ],
+   "012205001840000": [
+    {
+     "code": "250310008",
+     "item": "降钙素测定",
+     "scope": "指各种免疫学方法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "化学发光法加收200%",
+     "price": 20,
+     "document": null,
+     "mapping_row": 746,
+     "retired_row": 451
+    }
+   ],
+   "012205001860000": [
+    {
+     "code": "250310038",
+     "item": "血清人绒毛膜促性腺激素测定",
+     "scope": "指各种免疫学方法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "化学发光法加收200%",
+     "price": 20,
+     "document": null,
+     "mapping_row": 748,
+     "retired_row": 481
+    },
+    {
+     "code": "250102021",
+     "item": "尿妊娠试验",
+     "scope": "指乳胶凝集法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "酶免法或金标法加收100%",
+     "price": 5,
+     "document": null,
+     "mapping_row": 749,
+     "retired_row": 57
+    }
+   ],
+   "012205001870000": [
+    {
+     "code": "250310055",
+     "item": "特异β人绒毛膜促性腺激素（β-HCG）测定",
+     "scope": null,
+     "excluded": null,
+     "unit": "项",
+     "terms": null,
+     "price": 50,
+     "document": null,
+     "mapping_row": 751,
+     "retired_row": 498
+    }
+   ],
+   "012205001880000": [
+    {
+     "code": "250310063",
+     "item": "β人游离绒毛膜促性腺激素（freeβ-HCG）测定",
+     "scope": "样本类型：血液。样本采集、签收、处理，定标和质控，检测样本，审核结果，录入实验室信息系统或人工登记，发送报告；按规定处理废弃物；接受临床相关咨询。",
+     "excluded": null,
+     "unit": "次",
+     "terms": null,
+     "price": 80,
+     "document": null,
+     "mapping_row": 752,
+     "retired_row": 505
+    }
+   ],
+   "012205002050000": [
+    {
+     "code": "250310018",
+     "item": "血浆皮质醇测定",
+     "scope": "指各种免疫学方法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "化学发光法加收200%",
+     "price": 20,
+     "document": null,
+     "mapping_row": 780,
+     "retired_row": 461
+    }
+   ],
+   "012205002060000": [
+    {
+     "code": "250310019",
+     "item": "24小时尿游离皮质醇测定",
+     "scope": "指各种免疫学方法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "化学发光法加收200%",
+     "price": 20,
+     "document": null,
+     "mapping_row": 782,
+     "retired_row": 462
+    }
+   ],
+   "012206000170000": [
+    {
+     "code": "250301017",
+     "item": "超敏C反应蛋白测定",
+     "scope": null,
+     "excluded": null,
+     "unit": "项",
+     "terms": null,
+     "price": 18,
+     "document": "湘医保发[2021]70号",
+     "mapping_row": 842,
+     "retired_row": 281
+    },
+    {
+     "code": "250401025",
+     "item": "C—反应蛋白测定(CRP)",
+     "scope": "指单扩法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "各种免疫学方法加收100%",
+     "price": 10,
+     "document": null,
+     "mapping_row": 843,
+     "retired_row": 543
+    }
+   ],
+   "012206000230000": [
+    {
+     "code": "250301008",
+     "item": "血清铁蛋白测定",
+     "scope": "指各种免疫学方法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "化学发光法加收200%；加测酸性铁蛋白等加收50%",
+     "price": 20,
+     "document": null,
+     "mapping_row": 849,
+     "retired_row": 272
+    }
+   ],
+   "012206000580000": [
+    {
+     "code": "250104036",
+     "item": "磷酸化胰岛素样生长因子结合蛋白测定",
+     "scope": "胰岛素样生长因子-1测定、胰岛素样生长因子结合蛋白-3测定参照执行。",
+     "excluded": null,
+     "unit": "次",
+     "terms": null,
+     "price": 180,
+     "document": "湘医保发〔2024〕54号",
+     "mapping_row": 899,
+     "retired_row": 119
+    }
+   ],
+   "012206000590000": [
+    {
+     "code": "250104036",
+     "item": "磷酸化胰岛素样生长因子结合蛋白测定",
+     "scope": "胰岛素样生长因子-1测定、胰岛素样生长因子结合蛋白-3测定参照执行。",
+     "excluded": null,
+     "unit": "次",
+     "terms": null,
+     "price": 180,
+     "document": "湘医保发〔2024〕54号",
+     "mapping_row": 900,
+     "retired_row": 119
+    }
+   ],
+   "012206002200000": [
+    {
+     "code": "250402035",
+     "item": "类风湿因子(RF)测定",
+     "scope": "指凝集法",
+     "excluded": null,
+     "unit": "项",
+     "terms": "各种免疫学方法加收200%",
+     "price": 10,
+     "document": null,
+     "mapping_row": 1177,
+     "retired_row": 593
+    }
+   ]
+  }
+ },
+ "ln-202610": {
+  "source": "https://ybj.ln.gov.cn/ybj/zfxxgk/fdzdgknr/lzyj/bbmgfxwj/D082B4EA21D54C1BAA897F109012DE50/P020201201538535843706.pdf",
+  "sha256": "5f3f74ef82f1e99be9c56f2a0b2c96cc38ad831036c935e83062f9c2ea820e5f",
+  "rows": {
+   "012205000940000": [
+    {
+     "code": "250306008",
+     "suffix": "00",
+     "item": "血清肌钙蛋白T测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 91.0,
+     "terms": "发光法",
+     "page": 55
+    },
+    {
+     "code": "250306008",
+     "suffix": "01",
+     "item": "血清肌钙蛋白T测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 83.0,
+     "terms": "金标法",
+     "page": 55
+    },
+    {
+     "code": "250306009",
+     "suffix": "00",
+     "item": "血清肌钙蛋白Ⅰ测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 39.0,
+     "terms": "干化学法，金标法",
+     "page": 55
+    },
+    {
+     "code": "250306009",
+     "suffix": "01",
+     "item": "血清肌钙蛋白Ⅰ测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 44.0,
+     "terms": "酶免法",
+     "page": 55
+    },
+    {
+     "code": "250306009",
+     "suffix": "02",
+     "item": "血清肌钙蛋白Ⅰ测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 101.0,
+     "terms": "化学发光法、荧光定量法",
+     "page": 55
+    }
+   ],
+   "012205000950000": [
+    {
+     "code": "250306010",
+     "suffix": "00",
+     "item": "血清肌红蛋白测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 61.0,
+     "terms": "化学发光法，金标法",
+     "page": 55
+    },
+    {
+     "code": "250306010",
+     "suffix": "01",
+     "item": "血清肌红蛋白测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 83.0,
+     "terms": "干免疫法（定量）",
+     "page": 55
+    }
+   ],
+   "012205000490000": [
+    {
+     "code": "250309001",
+     "suffix": "",
+     "item": "25羟维生素D测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 22.0,
+     "terms": "",
+     "page": 58
+    },
+    {
+     "code": "250309002",
+     "suffix": "",
+     "item": "1，25双羟维生素D测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 88.0,
+     "terms": "",
+     "page": 58
+    }
+   ],
+   "012205001740000": [
+    {
+     "code": "250310001",
+     "suffix": "00",
+     "item": "血清促甲状腺激素测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 11.0,
+     "terms": "放免法、酶免法",
+     "page": 59
+    },
+    {
+     "code": "250310001",
+     "suffix": "01",
+     "item": "血清促甲状腺激素测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 51.0,
+     "terms": "发光法",
+     "page": 59
+    }
+   ],
+   "012205001680000": [
+    {
+     "code": "250310002",
+     "suffix": "00",
+     "item": "血清泌乳素测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 11.0,
+     "terms": "放免法",
+     "page": 59
+    },
+    {
+     "code": "250310002",
+     "suffix": "01",
+     "item": "血清泌乳素测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 51.0,
+     "terms": "发光法",
+     "page": 59
+    }
+   ],
+   "012205001730000": [
+    {
+     "code": "250310004",
+     "suffix": "00",
+     "item": "血清促卵泡刺激素测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 11.0,
+     "terms": "放免法",
+     "page": 59
+    },
+    {
+     "code": "250310004",
+     "suffix": "01",
+     "item": "血清促卵泡刺激素测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 41.0,
+     "terms": "发光法",
+     "page": 59
+    }
+   ],
+   "012205001720000": [
+    {
+     "code": "250310005",
+     "suffix": "00",
+     "item": "血清促黄体生成素测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 11.0,
+     "terms": "放免法",
+     "page": 59
+    },
+    {
+     "code": "250310005",
+     "suffix": "01",
+     "item": "血清促黄体生成素测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 41.0,
+     "terms": "发光法",
+     "page": 59
+    }
+   ],
+   "012205001930000": [
+    {
+     "code": "250310010",
+     "suffix": "00",
+     "item": "血清甲状腺素(T4)测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 5.5,
+     "terms": "放免法",
+     "page": 60
+    },
+    {
+     "code": "250310010",
+     "suffix": "01",
+     "item": "血清甲状腺素(T4)测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 11.0,
+     "terms": "酶免法",
+     "page": 60
+    },
+    {
+     "code": "250310010",
+     "suffix": "02",
+     "item": "血清甲状腺素(T4)测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 41.0,
+     "terms": "发光法",
+     "page": 60
+    }
+   ],
+   "012205001940000": [
+    {
+     "code": "250310011",
+     "suffix": "00",
+     "item": "血清三碘甲状原氨酸(T3)测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 5.5,
+     "terms": "放免法",
+     "page": 60
+    },
+    {
+     "code": "250310011",
+     "suffix": "01",
+     "item": "血清三碘甲状原氨酸(T3)测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 11.0,
+     "terms": "酶免法",
+     "page": 60
+    },
+    {
+     "code": "250310011",
+     "suffix": "02",
+     "item": "血清三碘甲状原氨酸(T3)测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 41.0,
+     "terms": "发光法",
+     "page": 60
+    }
+   ],
+   "012205001950000": [
+    {
+     "code": "250310013",
+     "suffix": "00",
+     "item": "血清游离甲状腺素(FT4)测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 11.0,
+     "terms": "放免法",
+     "page": 60
+    },
+    {
+     "code": "250310013",
+     "suffix": "01",
+     "item": "血清游离甲状腺素(FT4)测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 51.0,
+     "terms": "发光法",
+     "page": 60
+    }
+   ],
+   "012205001960000": [
+    {
+     "code": "250310014",
+     "suffix": "00",
+     "item": "血清游离三碘甲状原氨酸(FT3)测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 11.0,
+     "terms": "放免法",
+     "page": 60
+    },
+    {
+     "code": "250310014",
+     "suffix": "01",
+     "item": "血清游离三碘甲状原氨酸(FT3)测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 51.0,
+     "terms": "发光法",
+     "page": 60
+    }
+   ],
+   "012205002140000": [
+    {
+     "code": "250310030",
+     "suffix": "00",
+     "item": "睾酮测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 11.0,
+     "terms": "各种免疫学方法",
+     "page": 61
+    },
+    {
+     "code": "250310030",
+     "suffix": "01",
+     "item": "睾酮测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 61.0,
+     "terms": "化学发光法",
+     "page": 61
+    }
+   ],
+   "012205002090000": [
+    {
+     "code": "250310036",
+     "suffix": "00",
+     "item": "雌二醇测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 11.0,
+     "terms": "各种免疫学方法",
+     "page": 62
+    },
+    {
+     "code": "250310036",
+     "suffix": "01",
+     "item": "雌二醇测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 51.0,
+     "terms": "发光法",
+     "page": 62
+    }
+   ],
+   "012205002120000": [
+    {
+     "code": "250310037",
+     "suffix": "00",
+     "item": "孕酮测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 11.0,
+     "terms": "各种免疫学方法",
+     "page": 62
+    },
+    {
+     "code": "250310037",
+     "suffix": "01",
+     "item": "孕酮测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 41.0,
+     "terms": "发光法",
+     "page": 62
+    }
+   ],
+   "012206001310000": [
+    {
+     "code": "250403004",
+     "suffix": "00",
+     "item": "乙型肝炎表面抗原测定(HBsAg)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 5.1,
+     "terms": "酶免法、金标法",
+     "page": 69
+    },
+    {
+     "code": "250403004",
+     "suffix": "01",
+     "item": "乙型肝炎表面抗原测定(HBsAg)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 8.3,
+     "terms": "放免法（定量）",
+     "page": 69
+    },
+    {
+     "code": "250403004",
+     "suffix": "02",
+     "item": "乙型肝炎表面抗原测定(HBsAg)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 41.0,
+     "terms": "发光法",
+     "page": 69
+    },
+    {
+     "code": "250403006",
+     "suffix": "00",
+     "item": "乙型肝炎e抗原测定(HBeAg)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 5.1,
+     "terms": "酶免法、金标法",
+     "page": 69
+    },
+    {
+     "code": "250403006",
+     "suffix": "01",
+     "item": "乙型肝炎e抗原测定(HBeAg)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 8.3,
+     "terms": "放免法（定量）",
+     "page": 69
+    },
+    {
+     "code": "250403006",
+     "suffix": "02",
+     "item": "乙型肝炎e抗原测定(HBeAg)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 41.0,
+     "terms": "发光法",
+     "page": 69
+    }
+   ],
+   "012206001300000": [
+    {
+     "code": "250403005",
+     "suffix": "00",
+     "item": "乙型肝炎表面抗体测定(Anti-HBs)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 5.1,
+     "terms": "酶免法、金标法",
+     "page": 69
+    },
+    {
+     "code": "250403005",
+     "suffix": "01",
+     "item": "乙型肝炎表面抗体测定(Anti-HBs)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 8.3,
+     "terms": "放免法（定量）",
+     "page": 69
+    },
+    {
+     "code": "250403005",
+     "suffix": "02",
+     "item": "乙型肝炎表面抗体测定(Anti-HBs)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 41.0,
+     "terms": "发光法",
+     "page": 69
+    },
+    {
+     "code": "250403007",
+     "suffix": "00",
+     "item": "乙型肝炎e抗体测定(Anti-HBe)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 5.1,
+     "terms": "酶免法、金标法",
+     "page": 70
+    },
+    {
+     "code": "250403007",
+     "suffix": "01",
+     "item": "乙型肝炎e抗体测定(Anti-HBe)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 8.3,
+     "terms": "放免法（定量）",
+     "page": 70
+    },
+    {
+     "code": "250403007",
+     "suffix": "02",
+     "item": "乙型肝炎e抗体测定(Anti-HBe)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 41.0,
+     "terms": "发光法",
+     "page": 70
+    },
+    {
+     "code": "250403009",
+     "suffix": "00",
+     "item": "乙型肝炎核心抗体测定(Anti-HBc)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 5.1,
+     "terms": "酶免法、金标法",
+     "page": 70
+    },
+    {
+     "code": "250403009",
+     "suffix": "01",
+     "item": "乙型肝炎核心抗体测定(Anti-HBc)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 8.3,
+     "terms": "放免法（定量）",
+     "page": 70
+    },
+    {
+     "code": "250403009",
+     "suffix": "02",
+     "item": "乙型肝炎核心抗体测定(Anti-HBc)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 41.0,
+     "terms": "发光法",
+     "page": 70
+    }
+   ],
+   "012206001320000": [
+    {
+     "code": "250403014",
+     "suffix": "00",
+     "item": "丙型肝炎抗体测定(Anti-HCV)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 15.4,
+     "terms": "酶免法",
+     "page": 70
+    },
+    {
+     "code": "250403014",
+     "suffix": "01",
+     "item": "丙型肝炎抗体测定(Anti-HCV)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 15.4,
+     "terms": "金标法",
+     "page": 70
+    },
+    {
+     "code": "250403014",
+     "suffix": "02",
+     "item": "丙型肝炎抗体测定(Anti-HCV)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 121.0,
+     "terms": "发光法",
+     "page": 70
+    }
+   ],
+   "012206001430000": [
+    {
+     "code": "250403019",
+     "suffix": "00",
+     "item": "人免疫缺陷病毒抗体测定(Anti-HIV)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 23.1,
+     "terms": "筛查试验、金标法",
+     "page": 71
+    },
+    {
+     "code": "250403019",
+     "suffix": "01",
+     "item": "人免疫缺陷病毒抗体测定(Anti-HIV)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 55.0,
+     "terms": "发光法",
+     "page": 71
+    },
+    {
+     "code": "250403019",
+     "suffix": "02",
+     "item": "人免疫缺陷病毒抗体测定(Anti-HIV)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 66.0,
+     "terms": "确认实验室筛查法、尿液酶免法",
+     "page": 71
+    }
+   ],
+   "012206001650000": [
+    {
+     "code": "250403053",
+     "suffix": "00",
+     "item": "梅毒螺旋体特异抗体测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 5.5,
+     "terms": "凝集法",
+     "page": 73
+    },
+    {
+     "code": "250403053",
+     "suffix": "01",
+     "item": "梅毒螺旋体特异抗体测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 30.0,
+     "terms": "血凝法、酶免法",
+     "page": 73
+    },
+    {
+     "code": "250403053",
+     "suffix": "02",
+     "item": "梅毒螺旋体特异抗体测定",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 55.0,
+     "terms": "发光法",
+     "page": 73
+    }
+   ],
+   "012206001770000": [
+    {
+     "code": "250404001",
+     "suffix": "00",
+     "item": "癌胚抗原测定(CEA)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 8.3,
+     "terms": "放免法、酶免法",
+     "page": 75
+    },
+    {
+     "code": "250404001",
+     "suffix": "01",
+     "item": "癌胚抗原测定(CEA)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 83.0,
+     "terms": "发光法",
+     "page": 75
+    }
+   ],
+   "012206001780000": [
+    {
+     "code": "250404002",
+     "suffix": "00",
+     "item": "甲胎蛋白测定(AFP)",
+     "scope": "包括神经管缺陷筛查",
+     "excluded": "",
+     "unit": "项",
+     "price": 8.3,
+     "terms": "放免法、酶免法",
+     "page": 75
+    },
+    {
+     "code": "250404002",
+     "suffix": "01",
+     "item": "甲胎蛋白测定(AFP)",
+     "scope": "包括神经管缺陷筛查",
+     "excluded": "",
+     "unit": "项",
+     "price": 83.0,
+     "terms": "发光法",
+     "page": 75
+    }
+   ],
+   "012206001810000": [
+    {
+     "code": "250404005",
+     "suffix": "00",
+     "item": "总前列腺特异性抗原测定(TPSA)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 16.5,
+     "terms": "放免法",
+     "page": 75
+    },
+    {
+     "code": "250404005",
+     "suffix": "01",
+     "item": "总前列腺特异性抗原测定(TPSA)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 72.0,
+     "terms": "发光法",
+     "page": 75
+    },
+    {
+     "code": "250404006",
+     "suffix": "00",
+     "item": "游离前列腺特异性抗原测定(FPSA)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 16.5,
+     "terms": "放免法",
+     "page": 75
+    },
+    {
+     "code": "250404006",
+     "suffix": "01",
+     "item": "游离前列腺特异性抗原测定(FPSA)",
+     "scope": "",
+     "excluded": "",
+     "unit": "项",
+     "price": 77.0,
+     "terms": "发光法",
+     "page": 75
+    }
+   ],
+   "012206001860000": [
+    {
+     "code": "250404011",
+     "suffix": "00",
+     "item": "糖类抗原测定",
+     "scope": "包括CA-27、CA-29、CA-50、CA-125、CA15－3、CA130、CA19－9、CA24－2、CA72－4等",
+     "excluded": "",
+     "unit": "每种抗原",
+     "price": 30.0,
+     "terms": "放免法",
+     "page": 75
+    },
+    {
+     "code": "250404011",
+     "suffix": "01",
+     "item": "糖类抗原测定",
+     "scope": "包括CA-27、CA-29、CA-50、CA-125、CA15－3、CA130、CA19－9、CA24－2、CA72－4等",
+     "excluded": "",
+     "unit": "每种抗原",
+     "price": 88.0,
+     "terms": "发光法",
+     "page": 76
+    }
+   ]
+  }
+ }
+}

@@ -345,9 +345,9 @@ if (tradeReview) {
     try {
       const rows = await evidenceData('trade-review.json');
       body.replaceChildren(node('p', `${rows.length} 批 · ${rows.reduce((n,r) => n+r.open_tasks,0)} 条开放候选。`),
-        evidenceTable(['数据集','版本／事件','覆盖期','待审条数','原始页面'], rows.map((r) => [r.dataset_id,
+        evidenceTable(['数据集','版本／事件','覆盖期','待审条数','专项核对（保留原值）','原始页面'], rows.map((r) => [r.dataset_id,
           r.original_sha256 ? `${r.original_sha256.slice(0,12)} · ${formatted(r.event)}` : `待核对原件 · ${formatted(r.event)}`,
-          `${r.first_period} 至 ${r.last_period}`,Number(r.open_tasks).toString(),link('查看该税号',r.source)])));
+          `${r.first_period} 至 ${r.last_period}`,Number(r.open_tasks).toString(),r.review_note||'原件及口径待核',link('查看该税号',r.source)])));
       body.dataset.loaded = 'true';
     } catch {body.textContent = '待审批次暂时无法读取。';}
   });

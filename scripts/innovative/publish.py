@@ -83,7 +83,7 @@ def latest_sales(by_id):
         same=[r for r in chosen if r["product_id"] in old]
         base=sum(old[r["product_id"]]["million"] for r in same)
         # All products in the comparable subset have paired same-brand figures.
-        yoy=(sum(r["million"] for r in same)/base-1)*100 if same and base>0 else None
+        yoy=(sum(r["million"] for r in same)/base-1)*100 if same and base>0 and sum(r["million"] for r in same)>=0 else None
         snapshot[company]={"period":latest,"currency":chosen[0]["currency"],"million":sum(r["million"] for r in chosen),
                            "yoy":yoy,"product_count":len(chosen),"comparable_products":len(same)}
     snapshot["combined"]=None
@@ -98,7 +98,7 @@ def latest_sales(by_id):
         comparable=[(r,old) for r,old in match if old and (old["currency"]=="USD" or old.get("fx_rate"))]
         base=sum(usd(old) for _,old in comparable)
         snapshot["combined"]={"period":latest,"currency":"USD","million":sum(usd(r) for r in chosen),
-                              "yoy":(sum(usd(r) for r,_ in comparable)/base-1)*100 if base>0 else None,
+                              "yoy":(sum(usd(r) for r,_ in comparable)/base-1)*100 if base>0 and sum(usd(r) for r,_ in comparable)>=0 else None,
                               "product_count":len(chosen),"comparable_products":len(comparable)}
     return snapshot
 

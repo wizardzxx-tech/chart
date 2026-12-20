@@ -1,3 +1,4 @@
+import {growth as salesGrowth} from '../../drugs/sales-calcs.js';
 import {connectEndpointGuide} from '../endpoint-guide.js';
 import {pathway,legend,relations,direct} from './pathway.js';
 import {renderFixed, fixedConfig} from './fixed-report.js';
@@ -443,7 +444,7 @@ function renderSalesTrends(){
     if(metric==='absolute-usd')return convertUSD(r,db.commercial);
     if(metric==='absolute'||metric==='launch'||metric==='biosimilar')return r.million;
     const previous=quarter.get(n-4);
-    return r.reported_yoy??(previous?.currency===r.currency&&previous.million>0?(r.million/previous.million-1)*100:null);
+    return previous?.currency===r.currency?salesGrowth(r,previous).yoy:null;
   });
   const plot=el('sales-plot');
   const label=metric==='growth'?'同比（%）':`${metric==='absolute-usd'?'USD':latest?.currency||''} 百万`;
