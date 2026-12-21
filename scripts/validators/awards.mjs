@@ -49,3 +49,50 @@ assert.equal(reconcile([part])[0].packageResidual,100);
 assert.equal(reconcile([part])[0].evidenceLevel,'C');
 assert.equal(reconcile([{...part,reportedLineAmount:null}])[0].evidenceLevel,'D');
 assert.equal(reconcile([{...part,reportedLineAmount:1}])[0].evidenceLevel,'E');
+
+// Frozen historical cohort: adding new lots must not silently alter the old basis.
+const {pricePanel,selection,paired}=await import('../../v2/procurement/model.js');
+const fixed=a.slice(0,290);
+assert.deepEqual([countLots(fixed.filter(r=>r.amountEligible)),countLots(fixed.filter(r=>r.qtyEligible)),funds(fixed).金额元],[182,239,661827268]);
+assert.equal(fixed.filter(r=>['2026ACCHZ00223','2026ACCHZ00224'].includes(r.project)&&r.modelKey==='R750'&&r.qtyEligible).length,2);
+assert.equal(fixed.filter(r=>r.modelKey==='M-TURBO'&&r.brandKey==='富士索诺声').length,4);
+assert(!fixed.some(r=>r.modelKey.includes('ARIETTA')&&r.brandKey==='富士索诺声'));
+assert.deepEqual(['STORZ','KARL STORZ','史托斯','SIUI（汕头彩超）','VINNO'].map(brand=>reconcile([{...base,brand}])[0].brandKey),['史托斯','史托斯','史托斯','汕超','飞依诺']);
+const us=selection(fixed,{category:'超声',from:'2026-01',to:'2026-11',brandKey:'迈瑞'});
+for(const [i,sample]of [us.base,us.selected].entries()){
+ const price=pricePanel(sample);
+ assert.deepEqual([price.out.有价台套,price.out.金额元],[[52,45987998],[25,17455400]][i]);
+ for(const [k,money,qty]of [['安徽',[33722398,11353600],[38,18]],['福建',[18213600,10651800],[19,11]],['[350722]MY[GK]2026001',[40988898,15840800],[36,16]]]){
+  const item=price.leave.find(r=>r.对象===k||r.对象.includes(k+'||1'));
+  assert.equal(item.剔除后均价元,money[i]/qty[i]);
+ }
+}
+assert.equal(pricePanel(us.base).out.可比均价元,null);
+assert.equal(reconcile([{...base,holdForReview:true}])[0].qtyEligible,false);
+assert.equal(paired([{...base,qtyEligible:true}]).length,0);
+const all=rows.concat(...fs.readdirSync('config/procurement').filter(f=>/^awards-.*\.json$/.test(f)).sort().map(f=>JSON.parse(fs.readFileSync('config/procurement/'+f))));
+const receipts=JSON.parse(fs.readFileSync('config/procurement/line-checks.json'));
+for(const r of all)if(receipts[r.recordId]){
+ assert.equal(r.sha256,receipts[r.recordId].sha256);
+ Object.assign(r,receipts[r.recordId]);
+}
+const checked=reconcile(all),added=checked.slice(rows.length);
+assert.equal(new Set(checked.map(x=>x.recordId)).size,checked.length);
+assert.equal(checked.filter(r=>r.amountEligible).length,new Set(checked.filter(r=>r.amountEligible).map(r=>r.detailId)).size);
+for(const r of added){
+ assert(r.sha256&&r.url.startsWith('https://')&&r.locator);
+ if(r.aspEligible)assert.equal(r.lineAmount,Math.round(r.qty*r.unitPrice*100)/100);
+ else assert.equal(r.lineAmount,null);
+}
+assert.deepEqual(added.filter(x=>x.project==='N5101892026000450'&&['4','5'].includes(x.lot)).map(x=>[x.qty,x.aspEligible]),[[19,false],[18,false]]);
+assert.equal(added.find(r=>r.project==='N5107032026000094').lineAmount,944000);
+assert.equal(added.find(r=>r.project==='N5101052025000046').lineAmount,178600);
+
+const accelerator=checked.find(r=>r.project==='2022CGSH232');
+assert.equal(accelerator.lineAmount,21480000);
+assert.equal(accelerator.packageAmount,25480000);
+assert.equal(reconcile([{...accelerator,companionLines:[['错误附件',1,3999999]]}])[0].qtyEligible,false);
+assert(checked.filter(r=>receipts[r.recordId]).every(r=>r.evidenceLevel==='B'));
+const overlap=paired(['2025-02','2026-02'].flatMap((m,i)=>['A','B'].map((modelKey,j)=>({...base,qtyEligible:true,aspEligible:true,modelKey,brandKey:'甲',date:m+'-01',qty:1+i*j,lineAmount:(1+i*j)*(10+10*j+i)})))).find(r=>r.范围==='同省同型号');
+assert(Math.abs(overlap.组内价差元-1)<1e-8);
+assert(Math.abs(overlap.权重变化元-5/3)<1e-8);

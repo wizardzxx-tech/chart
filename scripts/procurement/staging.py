@@ -105,7 +105,10 @@ def yueyang(doc):
 
 def candidates(src,e,body):
     if hashlib.sha256(body).hexdigest()!=e['sha']:raise ValueError('cache digest mismatch')
-    if src=='yy':rows=yueyang(BeautifulSoup(body.decode('gb18030','replace'),'html.parser'))
+    if src in ('sc','lyg','yz','sz','ny'):
+        from procurement.regional import regional
+        rows=regional(src,body)
+    elif src=='yy':rows=yueyang(BeautifulSoup(body.decode('gb18030','replace'),'html.parser'))
     elif src in ('ha','hf'):
         parser=hefei if src=='hf' else huaian
         rows=parser(BeautifulSoup(body,'html.parser'))
@@ -136,7 +139,9 @@ def review(cache):
                 queue.append([src,e['url'],e['error']]);continue
             body=(folder/e['sha']).read_bytes()
             if e['kind']=='index':
-                items=listing(src,e['url'],body)
+                try:items=listing(src,e['url'],body)
+                except (IndexError,ValueError,KeyError):
+                    queue.append([src,e['url'],'目录结构不匹配或无记录字段']);continue
                 if items:pages.append(e['url'])
                 all_urls.update(items);continue
             if e['kind']!='notice':continue

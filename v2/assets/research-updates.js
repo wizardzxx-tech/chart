@@ -263,6 +263,11 @@ async function agencyCoverage() {
   for(const date of dates)picker.add(new Option(date+' 截止周',date));
   section.append(picker);
   const scope=topic==='vaccines'?'vax':'blood';
+  const status=await get('update-center/status.json');
+  const dataset=status.datasets.find(d=>d.dataset_id===scope+'.lot-release');
+  const confirmed=data.records.filter(r=>Number.isFinite(r.verified_week_counts?.[scope])).map(r=>r.period).sort().at(-1);
+  const directory=data.records.map(r=>r.registry_latest).filter(Boolean).sort().at(-1);
+  section.append(elem('p','全国完整期 '+(dataset?.latest_data_period||'待核')+' · 本品类单机构可核周末 '+(confirmed||dataset?.partial_source_period||'待核')+' · 机构目录最晚日期 '+(directory||'待核')+'（不代表已发布本品类或全国完整）'));
   const official=dates.slice().reverse().map(date=>[date,data.records.find(r=>r.period===date).national?.[scope]]);
   if(official.some(([,value])=>value?.complete)){
     chart(section,'全国已核验周批签发',official.map(([date,value])=>[date,value?.batches]),'批');

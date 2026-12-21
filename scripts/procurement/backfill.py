@@ -8,7 +8,17 @@ import requests
 from bs4 import BeautifulSoup
 
 ROOT=Path(__file__).resolve().parents[2]
+FORM={'ny':('002002003','title'),'zj':('002002002','titlenew'),'sc':('002002003','titlenew'),'yt':('003002004','searchtitle')}
 SITES={
+ 'zj':('浙江','ggzy.zj.gov.cn'),
+ 'sc':('四川','ggzyjy.sc.gov.cn'),
+ 'yt':('山东','ggzyjy.yantai.gov.cn'),
+ 'hb':('安徽','ggzy.huaibei.gov.cn'),
+ 'jz':('河南','ggzy.jiaozuo.gov.cn'),
+ 'ny':('河南','ggzyjy.nanyang.gov.cn'),
+ 'sz':('江苏','ggzy.suzhou.gov.cn'),
+ 'lyg':('江苏','ggzy.lyg.gov.cn'),
+ 'yz':('湖南','ggzy.yzcity.gov.cn'),
  'hf':('安徽','ggzy.hefei.gov.cn'),
  'yy':('湖南','ggzy.yueyang.gov.cn'),
  'ha':('江苏','ggzy.huaian.gov.cn'),
@@ -23,6 +33,17 @@ def params(n,k):
  return dict(token='',pn=(n-1)*10,rn=10,sdt='',edt='',wd=k,inc_wd='',exc_wd='',fields='title',cnum='001',sort='{"ordernum":"0","webdate":"0","pubinwebdate":"0"}',ssort='title',cl=200,terminal='',condition=[dict(fieldName="categorynum",equal='003002004',isLike=True,likeType=2)],time=None,highlights='',statistics=None,unionCondition=None,accuracy='',noParticiple='0',isBusiness='1')
 
 def catalog(source,n):
+    if source in ('lyg','yz'):
+        section,first={'lyg':('/lygweb/jyxx/001004/001004002/','tradeInfo.html'),'yz':('/jyxx/003002/003002003/','about-trade.html')}[source]
+        yield source,'https://'+SITES[source][1]+section+(first if n==1 else str(n)+'.html')
+    if source in ('jz','hb'):
+        sec={'jz':'006002/006002004','hb':'002002/002002002'}[source]
+        yield source,'https://'+SITES[source][1]+'/jyxx/'+sec+'/'+str(n+1)+'.html'
+    if source=='sz':
+        yield 'sz','https://ggzy.suzhou.gov.cn/jyxx/003004/003004006/'+f'{n+1}.html'
+    if source in FORM:
+        for q in ['超声','磁共振','CT','彩超','多普勒','DSA','加速器','内窥镜','麻醉机','呼吸机','监护仪','医疗设备','除颤','生化分析','化学发光','断层','造影','DR','医疗器械','设备更新']:
+            yield q,'https://'+SITES[source][1]+'/inteligentsearch/rest/esinteligentsearch/getFullTextDataNew#'+q+':'+str(n)
     if source=='yy':
         for path in ['56143/56146','56131/56134/56242','56131/56134']:
             yield path,'https://ggzy.yueyang.gov.cn/56114/'+path+'/'+('index.htm' if n==1 else f'index_{n-1}.htm')
@@ -43,8 +64,10 @@ def catalog(source,n):
         yield 'jl',f"https://was.jl.gov.cn/was5/web/search?channelid=237687&page={n}&prepage=10&searchword=modal<>3 and gtitle<>'' and gtitle<>'null' and tType='政府采购'  and iType='中标公告'  &callback=result"
 
 def listing(src,url,raw):
-    if src in ('ha','tl'):
-        data=json.loads(raw)['result']
+    if src in ('ha','tl') or src in FORM:
+        data=json.loads(raw)
+        if src=='yt':data=json.loads(data['content'])
+        data=data['result']
         return {urljoin(url,x['linkurl']):x.get('customtitle') or x['title'] for x in data['records'] if x.get('linkurl')}
     if src=='jl':
         text=raw.decode('utf-8')
@@ -63,6 +86,7 @@ def listing(src,url,raw):
 
 class Store:
     def __init__(self,folder,src):
+        self.src=src
         self.folder=folder.resolve()
         if self.folder.is_relative_to(ROOT):raise ValueError('Cache outside repository required')
         self.folder.mkdir(parents=True,exist_ok=True)
@@ -92,10 +116,16 @@ class Store:
         for i in range(2):
             time.sleep(max(1,rule.crawl_delay('*')or 0)*(1+i))
             try:
-                if host in (SITES['tl'][1],SITES['ha'][1]) and '#' in u:
+                if (self.src in FORM or self.src in ('tl','ha')) and '#' in u:
                     # Site's public form POST. Fragment only namespaces the local cache.
                     q,n=urlsplit(u).fragment.split(':')
                     data=params(int(n),q)
+                    if self.src in FORM:
+                        code,field=FORM[self.src]
+                        data.update(wd='',pn=(int(n)-1)*12,rn=12,sort='{"webdate":"0"}',condition=[
+                            dict(fieldName='categorynum',equal=code,isLike=True,likeType=2),
+                            dict(fieldName=field,equal=q,isLike=True,likeType=0)])
+                    if self.src=='ny':data.update(wd=q,fields='title;categorynum',condition=data['condition'][:1])
                     if host==SITES['ha'][1]:data['condition'][0]['equal']='001004005'
                     response=self.session.post(u.split('#')[0],json=data,timeout=20,allow_redirects=False,stream=True)
                 else:response=self.session.get(u,timeout=(6,18),allow_redirects=False,stream=True)
@@ -150,7 +180,7 @@ def run(src,store,start,end,pages,refresh,interval):
                 dt=m[1]+(m[2]or'01')if m else ''
                 if dt:dates.append(dt)
                 if dt and (dt[:6]<start[:6] or dt[:6]>end[:6]):continue
-                if not KEY.search(title) or EXCLUDE.search(title):continue
+                if not (KEY.search(title) or re.search('除颤|血球|凝血分析|血液分析|血细胞|全自动流水线|医疗器具|诊断仪|医共体|医疗卫生|医院.*设备|卫生院.*设备|血管.*X|彩色多谱勒',title)) or EXCLUDE.search(title):continue
                 store.get(u,'notice',refresh,section=section,title=title,page=n)
             if dates and max(dates)[:6]<start[:6]:ended.add(section)
             print(src,section,n,len(items),len(seen),min(dates,default=''),len(store.cache),flush=True)

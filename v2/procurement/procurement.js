@@ -3,7 +3,7 @@ import {loadSeries} from '../assets/research-series.js';
 import {plot,theme,colors} from '../assets/chart.js';
 import {exportCsv} from '../assets/research-export.js';
 const fmt=x=>Number.isFinite(x)?x.toLocaleString('zh-CN',{maximumFractionDigits:2}):'—';
-import {key,reconcile,stats,monthRows,concentration,exportRows,categories,sum} from './model.js';
+import {selection,pricePanel,paired,key,reconcile,stats,monthRows,concentration,exportRows,categories,sum} from './model.js';
 export {reconcile};
 const unique=a=>new Set(a.map(key)).size;
 function coverage(region,period,category,rows){
@@ -29,17 +29,20 @@ async function init(){
   const a=data.filter(r=>r.region===m.省份&&r.date.startsWith(m.月份));
   return categories.map(c=>coverage(m.省份,m.月份,c,a.filter(r=>r.category===c)));
  }));
- const controls={device:'category',region:'region',stage:'stage',brand:'brandKey'};
+ const periods=[...new Set(data.map(r=>r.date.slice(0,7)))].sort();
+ for(const id of ['from','to'])for(const s of ['',...periods])$(id).add(new Option(s||'不限',s));
+ const controls={spec:'subtype',model:'modelKey',device:'category',region:'region',stage:'stage',brand:'brandKey'};
  for(const [id,k] of Object.entries(controls)){
   $(id).add(new Option('全部',''));for(const s of new Set(data.map(r=>r[k]).filter(Boolean)))$(id).add(new Option(s,s))
  }
- for(const id of [...Object.keys(controls),'group']){if([...$(id).options].some(o=>o.value===q.get(id)))$(id).value=q.get(id);$(id).onchange=render}
+ for(const id of [...Object.keys(controls),'group','from','to']){if([...$(id).options].some(o=>o.value===q.get(id)))$(id).value=q.get(id);$(id).onchange=render}
  function render(){
  const by=$('group').value;
- const selected=data.filter(r=>Object.entries(controls).every(([id,k])=>!$(id).value||$(id).value===r[k]));
- history.replaceState(null,'','?'+new URLSearchParams([...Object.keys(controls),'group'].map(id=>[id,$(id).value]))+location.hash);
+ const {base,selected}=selection(data,Object.fromEntries(Object.entries({...controls,from:'from',to:'to'}).map(([id,k])=>[k,$(id).value])));
+ const universe=base.filter(r=>r.qtyEligible),priced=universe.filter(r=>r.amountEligible);
+ history.replaceState(null,'','?'+new URLSearchParams([...Object.keys(controls),'group','from','to'].map(id=>[id,$(id).value]))+location.hash);
  const a=selected.filter(r=>r.qtyEligible),ok=a.filter(r=>r.amountEligible),groups=new Map();
- const one=new Set(a.map(x=>x.category)).size===1&&!$('brand').value;
+ const one=new Set(universe.map(x=>x.category)).size===1&&a.length>0;
  $('note').textContent=selected.length+' 条阶段记录 · '+unique(selected)+' 个项目标包 · '+unique(ok)+' 个计入量价 · '+unique(a)+' 个可核数量 · '+(sum(a,'qty')||'—')+' 台／套 · '+(ok.length?fmt(sum(ok,'lineAmount')/1e4):'—')+' 万元';
  const pct=(n,d)=>d?fmt(n/d*100)+'%':'—';
  const shares=(list,k)=>{
@@ -48,7 +51,7 @@ async function init(){
   const domestic=known.filter(x=>x.brandOrigin==='境内品牌');
   return pct(sum(domestic,k),sum(known,k))+'（已分类 '+pct(sum(known,k),sum(list,k))+'） / '+[3,5].map(n=>fmt(concentration(list,k,n))).join(' / ');
  };
- $('concentration').textContent=one?'境内品牌占已分类样本 / CR3 / CR5（%） · 数量 '+shares(a,'qty')+' · 金额 '+shares(ok,'lineAmount'):'限定单一设备、全部品牌后计算样本集中度。';
+ $('concentration').textContent=one?'同筛选全部品牌 · 境内品牌占已分类样本 / CR3 / CR5（%） · 数量 '+shares(universe,'qty')+' · 金额 '+shares(priced,'lineAmount'):'限定单一设备、全部品牌后计算样本集中度。';
  for(const r of a){
  const x=({季度:r.date.slice(0,4)+'Q'+Math.ceil(+r.date.slice(5,7)/3),月度:r.date.slice(0,7),品牌:r.brandKey,地区:r.region,设备:r.category,等级:r.grade||'未披露',型号:r.brandKey+" "+r.modelKey+" · "+r.date.slice(0,7),方式:r.mode,规格:r.category+' · '+r.subtype})[by];
  if(!groups.has(x))groups.set(x,[]);groups.get(x).push(r)}
@@ -58,9 +61,22 @@ async function init(){
  const values=g.map(([x,list])=>{
    const v=stats(list),display=t=>t?fmt(t/1e4):'—';
    return [x,unique(list),v.台套,v.量价齐全台套||'—',display(v.金额元),display(v.均价元),display(v.中位数元),display(v.P25元),display(v.P75元),
-   one&&by==='品牌'?pct(v.台套,sum(a,'qty')):'—',one&&by==='品牌'&&v.金额元?pct(v.金额元,sum(ok,'lineAmount')):'—'];
+   one&&by==='品牌'?pct(v.台套,sum(universe,'qty')):'—',one&&by==='品牌'&&v.金额元?pct(v.金额元,sum(priced,'lineAmount')):'—'];
  });
  $('groups').replaceChildren(g.length?table([by,'可核数量标包','台／套','量价齐全台套','金额（万元）','均价（万元）','中位数（万元）','P25','P75','数量占比','金额占比'],values):el('p','无可核中标量价。可查看下方阶段记录。'));
+ $('diagnosis').hidden=!one;
+ $('prices').textContent='';
+ if(one){
+  const {out:v,leave}=pricePanel(a),pair=paired(a);
+  const wan=n=>Number.isFinite(n)?fmt(n/1e4):'—';
+  $('prices').textContent='有价 '+(v.有价台套||'—')+' 台套 · 覆盖 '+pct(v.有价台套||0,v.可核台套)+' · 综合成交均价 '+wan(v.综合成交均价元)+' · 可比均价 '+wan(v.可比均价元)+' · P25 / 中位 / P75 '+[v.P25元,v.中位数元,v.P75元].map(wan).join(' / ')+' 万元';
+  $('contrib').replaceChildren(table(['有价样本','最大数量 %','前三数量 %','最大金额 %','前三金额 %'],['标包','省份'].map(k=>[k,...['前1台套','前3台套','前1金额元','前3金额元'].map(f=>fmt(v[k+f+'占比']*100||null))])));
+  for(const [id,list,button] of [['pairs',pair,'pairCSV'],['leave',leave,'leaveCSV']]){
+   $(button).disabled=!list.length;
+   $(button).onclick=()=>exportCsv(id+'.csv',list);
+   $(id).replaceChildren(list.length?table(Object.keys(list[0]),list.map(r=>Object.entries(r).map(([k,x])=>typeof x==='number'?k.endsWith('占比')?pct(x,1):fmt(x):x??'—'))):el('p',id==='pairs'?'缺共同月份，暂不计算同比。':'无可核金额。'));
+  }
+ }
  const monthly=monthRows(a);
  $('monthly').disabled=!monthly.length;
  $('monthly').onclick=()=>exportCsv('award-month.csv',monthly);

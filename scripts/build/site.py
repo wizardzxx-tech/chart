@@ -34,6 +34,24 @@ def build(destination):
     copy2(ROOT / "index.html", destination)
     copy2(ROOT / ".nojekyll", destination)
     copytree(ROOT / "v2", destination / "v2", dirs_exist_ok=True)
+    # Keep the published resource and historical record IDs stable across imports.
+    purchases = destination / "v2/medical-devices/purchases.json"
+    awards = json.loads(purchases.read_text())
+    for batch in sorted((ROOT / "config/procurement").glob("awards-*.json")):
+        awards.extend(json.loads(batch.read_text()))
+    receipts = json.loads((ROOT / "config/procurement/line-checks.json").read_text())
+    for row in awards:
+        evidence = receipts.pop(row.get('recordId'), None)
+        if evidence:
+            if row.get("sha256") != evidence["sha256"]:
+                raise ValueError("Re-review revised award before applying price evidence")
+            row.update(evidence)
+    if receipts:
+        raise ValueError("Unmatched procurement evidence")
+    ids = [x["recordId"] for x in awards if x.get("recordId")]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate procurement record")
+    purchases.write_text(json.dumps(awards, ensure_ascii=False, separators=(",", ":")) + "\n")
     tasks = json.loads((ROOT / "logs/review.json").read_text())["tasks"]
     finance = read_standard_finance(destination)
     for item in state['datasets']:
