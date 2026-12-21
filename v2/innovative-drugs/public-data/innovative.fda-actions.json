@@ -1,48 +1,69 @@
 {
   "dataset_id": "innovative.fda-actions",
-  "updated_at": "2026-12-11T00:23:12+00:00",
+  "updated_at": "2026-12-21T02:36:55+00:00",
   "source_files": [
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22DULAGLUTIDE%22&limit=100&skip=0",
-      "sha256": "09cab21f10b66818406cc5dae89599db75638c77a216edfb37771a4f463ef5b3",
-      "bytes": 20147,
-      "etag": "W/\"4eb3-vJoGQ81rIDsTsBc5LYQwOMoceGM\""
+      "sha256": "1a6fe4c46469beb6dde96b2be47a86e4283680a951f57702f5a00d08e367b2eb",
+      "bytes": 21849,
+      "etag": "W/\"5559-8UYoTLoxHTmD8JvADY+cZAbLbYY\"",
+      "retrieved_at": "2026-12-21T02:41:58.312002+00:00",
+      "extractor": "6.2B",
+      "archived": false
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22INSULIN+DEGLUDEC%22&limit=100&skip=0",
-      "sha256": "bdc35a642cff067f9c45bd53b3b8cdad46ee08d7f25d973e9ef46537ef6c43eb",
+      "sha256": "addc24d0a88e7d1a5eb0aa431746fbda05c511d7cd9620bc9a2ecd507d2e73bd",
       "bytes": 42186,
-      "etag": "W/\"a4ca-mOA2zaaY/d7n28UAVaLm/broIHM\""
+      "etag": "W/\"a4ca-NhSD3+Nx2uwyJaQkkw8ptyq09sc\"",
+      "retrieved_at": "2026-12-21T02:41:58.857893+00:00",
+      "extractor": "6.2B",
+      "archived": false
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22LIRAGLUTIDE%22&limit=100&skip=0",
-      "sha256": "65243de364639cbf9f61eafaa57792a871b32aa7ce8a0905165d51e53dd97c35",
-      "bytes": 85005,
-      "etag": "W/\"14c0d-QAl8cpZT8M8WanwaCkqMzkVu6Yc\""
+      "sha256": "181cc5edc346ae35e8a01783b64368c1bf90948b8a8f29abc558d478d7c86dc0",
+      "bytes": 84955,
+      "etag": "W/\"14bdb-Zldd05wB4WtrORb2M6j+Mc5X068\"",
+      "retrieved_at": "2026-12-21T02:41:59.021311+00:00",
+      "extractor": "6.2B",
+      "archived": false
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22LIXISENATIDE%22&limit=100&skip=0",
-      "sha256": "dcda7666f49f79ea6cf3f287147049be1cf8e4193bcc10de0c58a7bb508cf074",
+      "sha256": "e1632282f4e802169480f83cb203b1a3451448b70b78417c67b8284827cb3a65",
       "bytes": 20747,
-      "etag": "W/\"510b-UEjonkcALkG7KTO64lz5Ja5CMns\""
+      "etag": "W/\"510b-C1mvYaAphgVNWO/JEeYjhCwqsEE\"",
+      "retrieved_at": "2026-12-21T02:41:59.175525+00:00",
+      "extractor": "6.2B",
+      "archived": false
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22ORFORGLIPRON+CALCIUM%22&limit=100&skip=0",
-      "sha256": "92babb383c75cbcd7a168a3b20ebdb6c49f37fb107531a2518070c6fbf8294ca",
-      "bytes": 6720,
-      "etag": "W/\"1a40-PhjZUm0ipFp0s9eDcdFXUt6Z71c\""
+      "sha256": "c3a7a09d2711fd4641b81bba916f4727edd02a8b1300b8fdedceb4523b16049c",
+      "bytes": 8625,
+      "etag": "W/\"21b1-3py8InMdjtYXQJRMRUmlFCAYkn4\"",
+      "retrieved_at": "2026-12-21T02:41:59.723830+00:00",
+      "extractor": "6.2B",
+      "archived": false
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22SEMAGLUTIDE%22&limit=100&skip=0",
-      "sha256": "a9754aaa156cfdf04dc28f6304989d7c5671555a5803ae53643e65bb2d91a6ed",
-      "bytes": 66584,
-      "etag": "W/\"10418-4+HMNgoelx1rG7sbmgBhYsBNZxU\""
+      "sha256": "6921e86d54be9061958111611a47318a23717c5a8033ac3845bda19ccfc71973",
+      "bytes": 64353,
+      "etag": "W/\"fb61-KkFrFcv530DbjsOI2n7MYJM3yeE\"",
+      "retrieved_at": "2026-12-21T02:42:00.274448+00:00",
+      "extractor": "6.2B",
+      "archived": false
     },
     {
       "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name.exact%3A%22TIRZEPATIDE%22&limit=100&skip=0",
-      "sha256": "6ecc368c203642450f8f73d38c9dc02d53ff0a3cb019ae33e4b39daec74a0303",
-      "bytes": 50684,
-      "etag": "W/\"c5fc-L5lNXs4pqwqksd+DpzVsebq4Lwc\""
+      "sha256": "61700622c088d7a37391f6edbe9d7c1309945500630459a5df0da805c7a9a8c1",
+      "bytes": 58761,
+      "etag": "W/\"e589-ngJRt4Q/qclOorMwimHxM81AiOU\"",
+      "retrieved_at": "2026-12-21T02:42:00.430020+00:00",
+      "extractor": "6.2B",
+      "archived": false
     }
   ],
   "records": [
@@ -2580,6 +2601,64 @@
         "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213051",
         "title": "Drugs@FDA NDA213051",
         "sha256": "15cacab86997ee98ba8a276cc56dd19a63dcaf8ef174b58cb17a56fab6094f2d",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA220934/SUPPL/2/2026-12-11",
+      "period": "2026-12-11",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220934",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA220934/SUPPL/2/2026-12-11",
+        "application": "NDA220934",
+        "submission": "2",
+        "period": "2026-12-11",
+        "source_id": "15b56822904a3e720d55",
+        "brand": "FOUNDAYO",
+        "product_id": "foundayo",
+        "molecule_ids": [],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Efficacy",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "15b56822904a3e720d55",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220934",
+        "title": "Drugs@FDA NDA220934",
+        "sha256": "17f365ad47dbb3f0ebeab0cf44a201466d04839304dfac45b4e8f7f40af19a0a",
+        "kind": "fda_registry",
+        "locator": "Drugs@FDA application submission metadata"
+      }
+    },
+    {
+      "id": "NDA220934/SUPPL/8/2026-12-11",
+      "period": "2026-12-11",
+      "source": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220934",
+      "basis": "FDA approval decision",
+      "item": {
+        "id": "NDA220934/SUPPL/8/2026-12-11",
+        "application": "NDA220934",
+        "submission": "8",
+        "period": "2026-12-11",
+        "source_id": "15b56822904a3e720d55",
+        "brand": "FOUNDAYO",
+        "product_id": "foundayo",
+        "molecule_ids": [],
+        "region": "US",
+        "action_kind": "supplement",
+        "category": "labelled brand",
+        "scope": "Labeling",
+        "indication_id": null
+      },
+      "provenance": {
+        "id": "15b56822904a3e720d55",
+        "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220934",
+        "title": "Drugs@FDA NDA220934",
+        "sha256": "17f365ad47dbb3f0ebeab0cf44a201466d04839304dfac45b4e8f7f40af19a0a",
         "kind": "fda_registry",
         "locator": "Drugs@FDA application submission metadata"
       }

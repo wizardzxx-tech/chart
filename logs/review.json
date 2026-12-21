@@ -26597,6 +26597,383 @@
       "priority": "P1",
       "classification": "unreproduced",
       "blocker_reason": "历史参考版本未复现，不得覆盖"
+    },
+    "2bae40b98e8ce925c434dc1f": {
+      "title": "关于检验类医疗服务价格项目立项指南征求意见采纳情况的公告",
+      "url": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202612/d439122d503543c8a0c1a0e92d473bdc.shtml",
+      "published": "2026-12-17",
+      "period": "2026-12-17",
+      "indicators": "新疆检验收费与体外诊断集采公告",
+      "revision": false,
+      "dataset_id": "ivd.policy-xinjiang",
+      "topic": "ivd-icl",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P1",
+      "classification": "document",
+      "blocker_reason": "待核原件、披露期及提取字段"
+    },
+    "b9b0b015e1448c7d4fbc8a79": {
+      "title": "关于规范检验类医疗服务价格项目的通知",
+      "url": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202612/d27a39238b744d3293a60099e8ab72a7.shtml",
+      "published": "2026-12-17",
+      "period": "2026-12-17",
+      "indicators": "新疆检验收费与体外诊断集采公告",
+      "revision": false,
+      "dataset_id": "ivd.policy-xinjiang",
+      "topic": "ivd-icl",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P1",
+      "classification": "document",
+      "blocker_reason": "待核原件、披露期及提取字段"
+    },
+    "7c49e7a9d330c6f316ce1be9": {
+      "title": "新疆 · 关于做好国家组织人工关节、骨科脊柱类及5批省际联盟医用耗材和糖代谢等生化类检验试剂集中带量采购下一年度执行工作的通知",
+      "url": "https://ylbzj.xinjiang.gov.cn/ylbzj/yphczc/202612/a1f04206e8fc4b5990593b6e98163942.shtml",
+      "published": "2026-12-18",
+      "period": "2026-12-18",
+      "indicators": "全国31省级地区检验收费及试剂集采发现",
+      "attachment_error": "未从公告解析出同站附件",
+      "dataset_id": "ivd.policy-provinces",
+      "topic": "ivd-icl",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P1",
+      "classification": "document",
+      "blocker_reason": "待核原件、披露期及提取字段"
+    },
+    "6d9d7064933f2fdc78923d51": {
+      "title": "新疆 · 关于检验类医疗服务价格项目立项指南征求意见采纳情况的公告",
+      "url": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202612/d439122d503543c8a0c1a0e92d473bdc.shtml",
+      "published": "2026-12-17",
+      "period": "2026-12-17",
+      "indicators": "全国31省级地区检验收费及试剂集采发现",
+      "dataset_checksum": "33352baf404b25ffcf7692a33bcf8ef41649947da5a21e2e90e87c773e25d12f",
+      "attachments": [
+        {
+          "url": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202612/d439122d503543c8a0c1a0e92d473bdc/files/附件.检验类立项指南征求意见汇总表.xlsx",
+          "sha256": "1931c905996b46455003c27daab511ea98afa52d97766878dfc52f55aa08eaaf"
+        }
+      ],
+      "revision": false,
+      "dataset_id": "ivd.policy-provinces",
+      "topic": "ivd-icl",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P1",
+      "classification": "document",
+      "blocker_reason": "待核原件、披露期及提取字段"
+    },
+    "e79f0fa468acb204d29903cf": {
+      "title": "新疆 · 关于规范检验类医疗服务价格项目的通知",
+      "url": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202612/d27a39238b744d3293a60099e8ab72a7.shtml",
+      "published": "2026-12-17",
+      "period": "2026-12-17",
+      "indicators": "全国31省级地区检验收费及试剂集采发现",
+      "dataset_checksum": "3e18b28e244c31a894681255d2790d73af13a66cc6fbbb2ebf07a3b0c9688055",
+      "attachments": [
+        {
+          "url": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202612/d27a39238b744d3293a60099e8ab72a7/files/附件1.检验类医疗服务价格项目立项指南-20261217160228161.xlsx",
+          "sha256": "a59be6d19aefd17dbc6198105385e840ee29efd236b4b5036d6f4f7274affdf8"
+        },
+        {
+          "url": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202612/d27a39238b744d3293a60099e8ab72a7/files/附件2.检验类医疗服务价格项目立项指南映射关系表-20261217160256675.xlsx",
+          "sha256": "9ced75bf98cd0f1d33e42b6f245026a6dfdab296ea6da32577becc800e9b9866"
+        },
+        {
+          "url": "https://ylbzj.xinjiang.gov.cn/ylbzj/tzgg/202612/d27a39238b744d3293a60099e8ab72a7/files/附件3.取消部分医疗服务价格项目-20261217160309254.xlsx",
+          "sha256": "e0acb6908343d4a1d56eea67bd90537674b099fcbc9792fcbdea58cf2283c884"
+        }
+      ],
+      "revision": true,
+      "dataset_id": "ivd.policy-provinces",
+      "topic": "ivd-icl",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P1",
+      "classification": "revision",
+      "blocker_reason": "需比对原公告与修订版明细"
+    },
+    "041b5936f601e65a90051b03": {
+      "title": "A Phase 2 Study to Evaluate the Efficacy, Safety, and Pharmacokinetics of SAL0150 Tablets in Chinese Adults With Overweight or Obesity",
+      "published": "2026-12-16",
+      "period": "2026-12-16",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT07998510",
+      "indicators": "新增分子候选、申办方及受体映射",
+      "dataset_checksum": "ed97550956bbcb3f6624bc8916cdcd111d92cc1c5fcaa2e8850a40eaf06103bc",
+      "dataset_id": "innovative.discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
+    },
+    "3b7b00e2459c2a3df91b21dd": {
+      "title": "A Study to Investigate the Effects of Elecoglipron in Adult Participants With Obesity or Overweight With or Without Type 2 Diabetes Mellitus",
+      "published": "2026-12-15",
+      "period": "2026-12-15",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT07995533",
+      "indicators": "新增分子候选、申办方及受体映射",
+      "dataset_checksum": "68900ba70302b60eb60400a9099f5b025f23a34ab11fa8a7f5e62a412937a452",
+      "dataset_id": "innovative.discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
+    },
+    "2f7460170bceb9aefbaa0dd8": {
+      "title": "Canagliflozin Combined With Immunotherapy and Antiangiogenic Therapy in Older Adults With Non-Small Cell Lung Cancer",
+      "published": "2026-12-15",
+      "period": "2026-12-15",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT07994519",
+      "indicators": "肿瘤新登记、方案及治疗场景",
+      "featured_review_candidate": false,
+      "oncology_indications": [
+        "nsclc"
+      ],
+      "dataset_checksum": "4e91858759fac25855f91744f7cdc34204aee9085d1578e0e46f7815c667ad97",
+      "dataset_id": "innovative.oncology-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
+    },
+    "bdfeb8194aee8883dd1b5271": {
+      "title": "Durvalumab ± Tremelimumab in Combination With Platinum Based Chemotherapy in Untreated Extensive-Stage Small Cell Lung Cancer (CASPIAN)",
+      "published": "2026-12-14",
+      "period": "2026-12-14",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT03043872",
+      "indicators": "肿瘤组间结果、数据截止日及统计层级",
+      "featured_review_candidate": true,
+      "oncology_indications": [
+        "sclc"
+      ],
+      "dataset_checksum": "5c155c966e3b7c8fa7a3df8f84dc6b82fe6fc1e2ce582951d6222d1df3d9530c",
+      "dataset_id": "innovative.oncology-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
+    },
+    "6ba22314c0f84b79297b5ba2": {
+      "title": "Does High-dose Radiotherapy Prolong Survival in Limited-stage Small-cell Lung Cancer?",
+      "published": "2026-12-18",
+      "period": "2026-12-18",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT08002371",
+      "indicators": "肿瘤新登记、方案及治疗场景",
+      "featured_review_candidate": false,
+      "oncology_indications": [
+        "sclc"
+      ],
+      "dataset_checksum": "691b51b686906cf49ba994fb4a4d3878ce01f826c3a58165979608b218c60a09",
+      "dataset_id": "innovative.oncology-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
+    },
+    "d00ab2059724e74e22cf8ca4": {
+      "title": "A Study of Ivonescimab Versus Durvalumab Following Concurrent Chemoradiation Therapy in Patients With Unresectable Stage III Non-Small Cell Lung Cancer (HARMONi-10)",
+      "published": "2026-12-17",
+      "period": "2026-12-17",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT07986290",
+      "indicators": "肿瘤新登记、方案及治疗场景",
+      "featured_review_candidate": false,
+      "oncology_indications": [
+        "nsclc"
+      ],
+      "dataset_checksum": "f18f206ebf6a437ea1f89a2c868e25888524db4109b2b1efe97c630213e1302f",
+      "dataset_id": "innovative.oncology-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
+    },
+    "31a1990e95e87ff15ee7aa1f": {
+      "title": "Study Of Ivonescimab In Neoadjuvant Treatment For Non-small Cell Lung Cancer Patients",
+      "published": "2026-12-17",
+      "period": "2026-12-17",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT07999797",
+      "indicators": "肿瘤新登记、方案及治疗场景",
+      "featured_review_candidate": false,
+      "oncology_indications": [
+        "nsclc"
+      ],
+      "dataset_checksum": "151c984bae280faf1561659635f85682f847fde40be59c46a3e7dcf598687db5",
+      "dataset_id": "innovative.oncology-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
+    },
+    "d7ccfcf2699ea10f4794c821": {
+      "title": "MK-3475 and Gemcitabine in Non-Small Cell Lung Cancer (NSCLC)",
+      "published": "2026-12-18",
+      "period": "2026-12-18",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02422381",
+      "indicators": "肿瘤组间结果、数据截止日及统计层级",
+      "featured_review_candidate": false,
+      "oncology_indications": [
+        "nsclc"
+      ],
+      "dataset_checksum": "3c07411e3fbc00c29bc652cd405c912d4d7819468292c9a416296200a6afad84",
+      "dataset_id": "innovative.oncology-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
+    },
+    "4e13f23ee777d53c3309c6b9": {
+      "title": "Tralokinumab Monotherapy for Children With Moderate-to-severe Atopic Dermatitis - TRAPEDS 1 (TRAlokinumab PEDiatric Trial no. 1)",
+      "published": "2026-12-18",
+      "period": "2026-12-18",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT05388760",
+      "indicators": "自免随机组应答、安全性与分析人群",
+      "featured_review_candidate": false,
+      "immunology_indications": [
+        "ad"
+      ],
+      "dataset_checksum": "9745811a68c4188a62e4f8f72078f152e4455e0101f903607516b609e0746f0f",
+      "dataset_id": "innovative.immunology-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
+    },
+    "9d6557730306c4837f908b4c": {
+      "title": "Adalimumab Compared With Ustekinumab for Treatment of Psoriasis: A Nationwide Cluster Randomized Study",
+      "published": "2026-12-14",
+      "period": "2026-12-14",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT07977359",
+      "indicators": "自免新登记、药物及适应症",
+      "featured_review_candidate": false,
+      "immunology_indications": [
+        "pso"
+      ],
+      "dataset_checksum": "36238d59aa446fe6e72503e83246952b5612b358e7ca7a2fda6c5c86f4b754ee",
+      "dataset_id": "innovative.immunology-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
+    },
+    "4caac3f0ba20ce07ecfb9be0": {
+      "title": "Subcutaneous Anifrolumab in Adult Patients With Systemic Lupus Erythematosus",
+      "published": "2026-12-14",
+      "period": "2026-12-14",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT04877691",
+      "indicators": "自免随机组应答、安全性与分析人群",
+      "featured_review_candidate": true,
+      "immunology_indications": [
+        "sle"
+      ],
+      "dataset_checksum": "d4f9db048e996bf4782e9d003d2a018a1e5f4f0ef4814e8afa600f4adefeeabb",
+      "dataset_id": "innovative.immunology-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
+    },
+    "2393c391b6a379ce83f3d836": {
+      "title": "Phase III Study of Telitacicept Injection in Pediatric Patients With Primary IgAN",
+      "published": "2026-12-17",
+      "period": "2026-12-17",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT07999134",
+      "indicators": "自免新登记、药物及适应症",
+      "featured_review_candidate": false,
+      "immunology_indications": [
+        "igan"
+      ],
+      "dataset_checksum": "73d1257c00fc9fcf5509604cc7aac909659a90d688fa57c26e41d0e1ab374473",
+      "dataset_id": "innovative.immunology-discovery",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
+    },
+    "8180683bc272e39d9c9cb6d3": {
+      "title": "Neuropsychiatric systemic lupus erythematosus: emerging insights into pathogenesis, diagnosis, and management.",
+      "published": "2026-12-17",
+      "period": "2026-12-17",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43194667/",
+      "indicators": "自免论文或更正候选。核实研究版本、分析人群、终点定义及队列重叠；审批前不写入研究表。",
+      "dataset_checksum": "afa855c5f1bec22f6d6194467970e0ba987c98270211b43605fd2c96c28d30d6",
+      "dataset_id": "innovative.immunology-publications",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
+    },
+    "711a3767bc7b01a8164c2136": {
+      "title": "Case Report: Multi-target immunotherapy for postoperative myasthenic crisis in AChR-Ab-positive thymoma-associated myasthenia gravis.",
+      "published": "2026-11-27",
+      "period": "2026-11-27",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43178507/",
+      "indicators": "自免论文或更正候选。核实研究版本、分析人群、终点定义及队列重叠；审批前不写入研究表。",
+      "dataset_checksum": "2631af21aca04586dfe5cbc3d6de670b5e46bd4119d42920daed08591489c66f",
+      "dataset_id": "innovative.immunology-publications",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
+    },
+    "50ac7c4a030577cd16f75597": {
+      "title": "Adjunctive telitacicept for lupus-associated acute pancreatitis: A case report.",
+      "published": "2026-12-01",
+      "period": "2026-12-01",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43210643/",
+      "indicators": "自免论文或更正候选。核实研究版本、分析人群、终点定义及队列重叠；审批前不写入研究表。",
+      "dataset_checksum": "ff407b87ba7f5ec51f386fecccee14a2cc34932eb289756bfb6b7cd90f693c14",
+      "dataset_id": "innovative.immunology-publications",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
+    },
+    "76be2ac410bc569739f759d4": {
+      "title": "Trajectories of the EUSTAR activity index, American College of Rheumatology Scleroderma Composite Index (ACR CRISS) and Revised CRISS in patients treated with CD19-CAR T-cell therapy with diffuse cutaneous systemic sclerosis.",
+      "published": "2026-12-01",
+      "period": "2026-12-01",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43155754/",
+      "indicators": "自免论文或更正候选。核实研究版本、分析人群、终点定义及队列重叠；审批前不写入研究表。",
+      "dataset_checksum": "b34f49373ec30bc6ddf5a799ae29a9fe36cde52da005ac8a108aa9cab6bf4956",
+      "dataset_id": "innovative.immunology-publications",
+      "topic": "innovative-drugs",
+      "first_seen": "2026-12-21T02:36:55+00:00",
+      "status": "open",
+      "priority": "P2",
+      "classification": "discovery",
+      "blocker_reason": "待核研究对象、终点与重复发表"
     }
   }
 }
