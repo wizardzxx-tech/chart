@@ -3,7 +3,7 @@ import {loadSeries} from '../assets/research-series.js';
 import {plot,theme,colors} from '../assets/chart.js';
 import {exportCsv} from '../assets/research-export.js';
 const fmt=x=>Number.isFinite(x)?x.toLocaleString('zh-CN',{maximumFractionDigits:2}):'—';
-import {selection,pricePanel,paired,key,reconcile,stats,monthRows,concentration,exportRows,categories,sum} from './model.js';
+import {fixedPrices,reviewLinks,currentMonth,selection,pricePanel,paired,key,reconcile,stats,monthRows,concentration,exportRows,categories,sum} from './model.js';
 export {reconcile};
 const unique=a=>new Set(a.map(key)).size;
 function coverage(region,period,category,rows){
@@ -14,6 +14,7 @@ function coverage(region,period,category,rows){
 }
 async function init(){
  const data=reconcile(await json('../medical-devices/purchases.json')),q=new URLSearchParams(location.search);
+ reviewLinks(data);
  const months=[],regions='北京 天津 河北 山西 内蒙古 辽宁 吉林 黑龙江 上海 江苏 浙江 安徽 福建 江西 山东 河南 湖北 湖南 广东 广西 海南 重庆 四川 贵州 云南 西藏 陕西 甘肃 青海 宁夏 新疆'.split(' ');
  const until=[new Date().toISOString().slice(0,7),...data.map(x=>x.date.slice(0,7))].sort().at(-1);
  for(let i=0;i<1200;i++){
@@ -35,12 +36,15 @@ async function init(){
  for(const [id,k] of Object.entries(controls)){
   $(id).add(new Option('全部',''));for(const s of new Set(data.map(r=>r[k]).filter(Boolean)))$(id).add(new Option(s,s))
  }
- for(const id of [...Object.keys(controls),'group','from','to']){if([...$(id).options].some(o=>o.value===q.get(id)))$(id).value=q.get(id);$(id).onchange=render}
+ for(const id of [...Object.keys(controls),'group','from','to','cycle']){if([...$(id).options].some(o=>o.value===q.get(id)))$(id).value=q.get(id);$(id).onchange=render}
  function render(){
  const by=$('group').value;
- const {base,selected}=selection(data,Object.fromEntries(Object.entries({...controls,from:'from',to:'to'}).map(([id,k])=>[k,$(id).value])));
+ const filters=Object.fromEntries(Object.entries({...controls,from:'from',to:'to'}).map(([id,k])=>[k,$(id).value]));
+ const {base,selected}=selection(data,filters);
+ const historyRows=selection(data,{...filters,from:'',to:''}).selected.filter(x=>x.qtyEligible);
+ const visible=m=>(!filters.from||filters.from<=m)&&(!filters.to||filters.to>=m);
  const universe=base.filter(r=>r.qtyEligible),priced=universe.filter(r=>r.amountEligible);
- history.replaceState(null,'','?'+new URLSearchParams([...Object.keys(controls),'group','from','to'].map(id=>[id,$(id).value]))+location.hash);
+ history.replaceState(null,'','?'+new URLSearchParams([...Object.keys(controls),'group','from','to','cycle'].map(id=>[id,$(id).value]))+location.hash);
  const a=selected.filter(r=>r.qtyEligible),ok=a.filter(r=>r.amountEligible),groups=new Map();
  const one=new Set(universe.map(x=>x.category)).size===1&&a.length>0;
  $('note').textContent=selected.length+' 条阶段记录 · '+unique(selected)+' 个项目标包 · '+unique(ok)+' 个计入量价 · '+unique(a)+' 个可核数量 · '+(sum(a,'qty')||'—')+' 台／套 · '+(ok.length?fmt(sum(ok,'lineAmount')/1e4):'—')+' 万元';
@@ -67,7 +71,11 @@ async function init(){
  $('diagnosis').hidden=!one;
  $('prices').textContent='';
  if(one){
-  const {out:v,leave}=pricePanel(a),pair=paired(a);
+  const {out:v,leave}=pricePanel(a),pair=paired(historyRows).filter(r=>visible(r.月份));
+  const indices=fixedPrices(historyRows,filters.from,filters.to,$('cycle').value);
+  $('fixedCSV').disabled=!indices.length;
+  $('fixedCSV').onclick=()=>exportCsv('fixed.csv',indices);
+  $('fixed').replaceChildren(indices.length?table(Object.keys(indices[0]),indices.map(row=>Object.values(row).map(x=>typeof x==='number'?fmt(x):x??'—'))):el('p','所选区间未包含完整周期，或末月尚未结束。请调整起止月份。'));
   const wan=n=>Number.isFinite(n)?fmt(n/1e4):'—';
   $('prices').textContent='有价 '+(v.有价台套||'—')+' 台套 · 覆盖 '+pct(v.有价台套||0,v.可核台套)+' · 综合成交均价 '+wan(v.综合成交均价元)+' · 可比均价 '+wan(v.可比均价元)+' · P25 / 中位 / P75 '+[v.P25元,v.中位数元,v.P75元].map(wan).join(' / ')+' 万元';
   $('contrib').replaceChildren(table(['有价样本','最大数量 %','前三数量 %','最大金额 %','前三金额 %'],['标包','省份'].map(k=>[k,...['前1台套','前3台套','前1金额元','前3金额元'].map(f=>fmt(v[k+f+'占比']*100||null))])));
@@ -77,11 +85,14 @@ async function init(){
    $(id).replaceChildren(list.length?table(Object.keys(list[0]),list.map(r=>Object.entries(r).map(([k,x])=>typeof x==='number'?k.endsWith('占比')?pct(x,1):fmt(x):x??'—'))):el('p',id==='pairs'?'缺共同月份，暂不计算同比。':'无可核金额。'));
   }
  }
- const monthly=monthRows(a);
+ const monthly=monthRows(historyRows).filter(r=>visible(r.公告月)).map(r=>{
+  if(r.公告月>=currentMonth())for(const k in r)if(/同比|YTD|MMA/.test(k))r[k]=null;
+  return r;
+ });
  $('monthly').disabled=!monthly.length;
  $('monthly').onclick=()=>exportCsv('award-month.csv',monthly);
  $('rates').replaceChildren(...(monthly.length?[table(Object.keys(monthly[0]),monthly.map(x=>Object.values(x).map((v,i)=>i?fmt(v):v)))]:[]));
- $('lots').replaceChildren(table(['阶段及依据','采购单位','类别','品牌与型号','数量','单价（元）','分项计入（元）','原包 / 阶段总额（元）','分级','处理','地区','日期','编号 / 包'],selected.map(r=>[link(r.stage+' ↗',r.url),r.buyer,r.category,[r.brand,r.model].join(' ')||'—',fmt(r.qty),fmt(r.unitPrice),fmt(r.lineAmount),fmt(r.amount),r.evidenceLevel,r.exclusionReason||r.decision,r.region,r.date,r.project+' / '+r.lot])));
+ $('lots').replaceChildren(table(['阶段及依据','采购单位','类别','品牌与型号','数量','单价（元）','分项计入（元）','原包 / 阶段总额（元）','分级','处理','地区','日期','编号 / 包'],selected.map(r=>[link(r.stage+' ↗',r.url),r.buyer,r.category,[r.brand,r.model].join(' ')||'—',fmt(r.qty),fmt(r.unitPrice),fmt(r.lineAmount),fmt(r.amount),r.evidenceLevel,r.correctionURL?link(r.awardStatus+' ↗',r.correctionURL):[r.exclusionReason||r.decision,r.highRisk?'跨项目待核':'',r.purpose].filter(Boolean).join(' · '),r.region,r.date,r.project+' / '+r.lot])));
  $('csv').disabled=!selected.length;
  $('csv').onclick=()=>exportCsv('imaging-sample.csv',exportRows(selected))
  }

@@ -1,4 +1,4 @@
-const norm=s=>String(s??'').normalize('NFKC').toUpperCase().replace(/\s/g,'').replace(/[‐‑–—]/g,'-');
+const norm=s=>String(s??'').normalize('NFKC').toUpperCase().replace(/[⻜⻔⻢⻓]/g,c=>({'⻜':'飞','⻔':'门','⻢':'马','⻓':'长'})[c]).replace(/\s/g,'').replace(/[‐‑–—−﹣]/g,'-');
 const brands={'深圳迈瑞':'迈瑞','迈瑞/深圳':'迈瑞','迈瑞WATOEX-65':'迈瑞','MINDRAY':'迈瑞','上海联影':'联影','UNITEDIMAGING':'联影','通用电气':'GE','西门子医疗':'西门子','SIEMENS':'西门子','飞利浦(苏州)':'飞利浦','PHILIPS':'飞利浦','深圳开立':'开立','东软医疗':'东软','中国佳能':'佳能','北京万东医疗科技股份有限公司':'万东'};
 Object.assign(brands,{'上海.上海西门子医疗器械有限公司':'西门子','GEHEALTHCARE':'GE','联影/上海':'联影','南京迈瑞':'迈瑞','美亚':'美亚光电','通用电气GE':'GE','SIUI':'汕超','西门子医疗系统':'西门子','SIEMENSHEALTHINEERS':'西门子','CANON':'佳能','富士胶片':'富士','FUJIFILM':'富士','SAMSUNG':'三星','OLYMPUS':'奥林巴斯','VARIAN':'瓦里安','ELEKTA':'医科达','深圳新产业':'新产业','SONOSCAPE':'开立','NEUSOFT':'东软'});
 const aliases={
@@ -24,9 +24,51 @@ const references={
 };
 const local=new Set('联影 迈瑞 新产业 东软 开立 万东 理邦 科曼 美亚光电 英美达 欧谱曼迪 上海澳华 朗视 汕超 飞依诺 安科 谊安 科瑞康 科华 祥生 亚辉龙 安图 安保 中旗 迪瑞 朗润 宝莱特 视新 久心 有方 深圳市莱康宁 安健科技 赛诺威盛 珠海普利德'.split(' '));
 const overseas=new Set('GE 飞利浦 西门子 瓦里安 富士 三星 佳能 奥林巴斯 德尔格 医科达 史托斯 富士索诺声 迈柯唯 罗氏 PENTAX 狼牌'.split(' '));
+Object.assign(references,{
+ "普美康": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225185114.PDF#page=167",
+ "MSD": "https://www.mesoscale.com/~/media/files/manuals/meso-quickplex-sq-120mm-user-guide.pdf#page=6",
+ "西安大医": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202604/t20260410_26389099.htm",
+ "赛诺联合": "https://www.sinounion.com/newsinfo/10919728.html",
+ "中科福晴": "https://www.ustcfq.cn/",
+ "盈纬达": "https://www.envistaco.com.cn/",
+ "微创踪影": "https://www.microport.com.cn/news/xinwendongtai/1775.html",
+ "宽腾": "https://www.kuanteng.com/",
+ "大为": "https://www.daweimedical.com/",
+ "国药新光": "https://guoyaoxinguang.com/",
+ "锐珂": "https://www.carestream.com/zh/cn/newsandevents/news-releases/2026/carestream-health-completes-separation-into-two-companies-to-accelerate-growth",
+ "普博": "https://www.prunusmedical.com/",
+ "华声": "https://www.wisonic.com/",
+ "蓝影": "https://lanmage.com/Concerning/index.aspx",
+ "珠海普利德": "https://hbj.yueyang.gov.cn/uploadfiles/202604/2026043015083066408.pdf#page=76",
+ "沃迩夫": "https://richard-wolf.cn/%E5%9B%BD%E4%BA%A7%E5%8C%96%E4%BA%A7%E5%93%81",
+ "时空候": "https://ybj.fujian.gov.cn/ztzl/yxcg/xxgkl/202507/W020250722598199070661.pdf#page=17",
+ "桐庐斯科": "https://obs.gcy.zfcg.gxzf.gov.cn/guangxi-gov-open-doc/1024FPA/10005531140/16705e63-9b19-42a0-aff0-42106f22a31-1767945857281.pdf#page=1",
+ "艾瑞康": "https://ggzyjyzx.tl.gov.cn/tlsggzy/AttachStorage/27dd4ae6-40f3-48a1-a264-f970043cd92a/%E4%B8%AD%E5%B0%8F%E4%BC%81%E4%B8%9A%E5%A3%B0%E6%98%8E%E5%87%BD.pdf#page=6",
+ "迈克": "https://www.csrc.gov.cn/csrc/c100090/c1519649/1519649/files/%E7%94%B3%E6%8A%A5%E4%BC%9A%E8%AE%A1%E5%B8%88%E5%85%B3%E4%BA%8E%E5%8F%91%E8%A1%8C%E6%B3%A8%E5%86%8C%E7%8E%AF%E8%8A%82%E5%8F%8D%E9%A6%88%E6%84%8F%E8%A7%81%E8%90%BD%E5%AE%9E%E5%87%BD%E4%B9%8B%E5%9B%9E%E5%A4%8D%EF%BC%88%E4%BA%8C%E8%BD%AE%EF%BC%89.pdf#page=71",
+ "中元汇吉": "https://m.12371.gov.cn/content/2025-04/28/content_490017.html",
+ "优利特": "https://mdx.gov.cn/info/1421/50664.htm",
+ "海信智能": "https://www.sdxc.gov.cn/sy/jrywsy/202609/t20260927_18158721.htm",
+ "斯百瑞": "https://gxt.hunan.gov.cn/gxt/ztzl/zzgdzt/zzgdkqy/202408/t20240826_33439053.html",
+ "融昕": "https://mpa.hunan.gov.cn/mpa/zcgg/202404/t20240409_33713545.html",
+ "瑞迈特": "https://xxcx.yjj.beijing.gov.cn/eportal/ui?exampleId=5affdee4113f49df8f7e9d0b063d1ece&pageId=723916",
+ "好克": "https://obs.gcy.zfcg.gxzf.gov.cn/guangxi-gov-open-doc/1024FPA/10005455353/e2c1c6ca-6e10-442f-8445-1c32a2b1c5f-1770884469598.pdf#page=1",
+ "优亿": "https://ggzy.qingdao.gov.cn/c/TradeDetals-ZtbShow/154320-5070-1-2-0/130b7029-5cf7-41df-8159-2ebfc37677b3-B03CE5B6FC1D2D3C2D5FCEBC39AA2406.html",
+ "沈阳沈大": "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202311/t20231101_20992098.htm",
+ "万东百胜": "https://obs.gcy.zfcg.gxzf.gov.cn/guangxi-gov-open-doc/1024FPA/459900/10007931703/20261/e0a74b31-5269-4ecd-b414-d3d137a0180b.pdf#page=1",
+ "百胜": "https://www.esaote.com/esaote-group/who-we-are/at-a-glance/"
+});
+Object.assign(brands,{'上海联影医疗科技股份有限公司':'联影','上海联影医疗科技股份有限公司/中国':'联影','联影(常州)医疗科技有限公司':'联影','普美康(江苏)':'普美康',PRIMEDIC:'普美康','百胜医疗':'百胜','中元汇吉生物':'中元汇吉','浙江优亿':'优亿'});
+for(const k of '西安大医 赛诺联合 中科福晴 微创踪影 宽腾 大为 国药新光 普博 华声 蓝影 时空候 桐庐斯科 艾瑞康 迈克 中元汇吉 优利特 海信智能 斯百瑞 融昕 瑞迈特 好克 优亿 沈阳沈大 万东百胜'.split(' '))local.add(k);
+for(const k of '普美康 百胜 盈纬达 锐珂 沃迩夫'.split(' '))overseas.add(k);
 function identify(r){
  const b=norm(r.brand),m=norm(r.model),t=norm(r.item);
  let k=brands[b]||b,model=m,source=references[k],manufacturer=r.manufacturer||null,parent=r.parentCompany||null;
+ if(k==='福晴医疗'&&m==='CLIMBER035'){k='中科福晴';source=references[k]}
+ if(k==='普美康'&&r.date>='2024-01-01'&&r.date<='2026-12-21')parent??='鱼跃医疗（集团）';
+ if(k==='百胜'&&r.date>'2026-10-09'&&r.date<='2026-12-21'){
+  parent??='美的集团（间接控制）'; source+=' | https://static.cninfo.com.cn/finalpage/2026-10-10/1225598567.PDF#page=1';
+ }
+ if(k==='普利德'&&m==='PLD5600'&&r.category==='DR'){k='珠海普利德';source=references[k]}
  if(k==='富士'&&r.category==='超声'&&/^(SONOSITE|M-?TURBO$|EDGEII$)/.test(m))k='富士索诺声';
  if(k==='富士索诺声'){
   model=m.replace(/^SONOSITE(?=.)/,'').replace(/^MTURBO$/,'M-TURBO');
@@ -42,7 +84,7 @@ function identify(r){
   raw_brand:r.brand,canonical_brand:k,brand_origin:origin,raw_model:r.model,canonical_model:model,parent_company:parent,
   manufacturing_origin:r.manufacturePlace||null,device_category:r.category,device_subcategory:sub,
   classification_source:[r.url,source].filter(Boolean).join(' | '),classification_confidence:!origin?'归属待核':source?'品牌资料与公告':'公告及品牌字典',
-  originBasis:origin?'品牌归属，不代表制造地或采购资格':null};
+  originBasis:origin?'品牌来源地，不代表当期控制人、制造地或采购资格':null};
 }
 const id=s=>norm(s).replace(/[【〔]/g,'[').replace(/[】〕]/g,']');
 const lot=s=>id(s).replace(/^(?:第|合同包|采购包|标包|包件|包|标段)[:：]?/,'').replace(/(标段|包)$/,'').replace(/^0+(?=\d)/,'')||'未列包号';
@@ -54,7 +96,7 @@ const line=x=>key(x)+'|'+number(x);
 const clean=s=>norm(s).replace(/[()·、，,-]/g,'').replace(/^[\u4e00-\u9fff]{2,3}省/,'');
 const gap=(a,b)=>a&&b&&Date.parse(b)>=Date.parse(a)?(Date.parse(b)-Date.parse(a))/86400000:null;
 const cents=x=>Math.round(x*100);
-export const categories='CT MRI PET/CT DSA 超声 LINAC DR PET/MR 监护仪 麻醉机 呼吸机 内窥镜 生化分析仪 化学发光免疫分析仪 CBCT 除颤仪 凝血分析仪 血球分析仪 检验流水线'.split(' ');
+export const categories='CT MRI PET/CT DSA 超声 LINAC DR PET/MR 监护仪 麻醉机 呼吸机 内窥镜 生化分析仪 化学发光免疫分析仪 CBCT 除颤仪 凝血分析仪 血球分析仪 检验流水线 科研检测设备 用途待核 工业检测设备 兽用设备 教学与模拟设备'.split(' ');
 function subtype(x){
  const t=norm(x.item),match=re=>t.match(re)?.[0];
  switch(x.category){
@@ -72,7 +114,14 @@ function subtype(x){
 export function reconcile(input){
  const seen=new Map(),bad=new Set(),cancelled=new Map(),dates=new Map(),lots=new Map(),peers=new Map();
  const version=x=>[x.qty,x.unitPrice,x.amount,x.modelKey,x.category,x.brandKey].join('/');
- const rows=input.map(r=>{
+ const rows=input.map(raw=>{
+  let r=raw;
+  if(/QUICKPLEX|多因子.*(?:发光|检测)/i.test(norm(raw.item)+norm(raw.model))){
+   r={...raw,category:'科研检测设备',rawCategory:raw.rawCategory||raw.category,purpose:raw.purpose||'科研检测设备',technology:raw.technology||'多因子检测平台'};
+  }else if(/分析仪|检验流水线/.test(raw.category)){
+   r={...raw,technology:raw.category,purpose:raw.purpose||(/医院|卫生|血站|保健院|医疗|健康|监狱|残疾人联合会/.test(raw.buyer)?'临床诊断设备':'用途待核')};
+   if(r.purpose!=='临床诊断设备')r={...r,rawCategory:raw.category,category:r.purpose,holdForReview:true};
+  }
   const noticeId=r.platformId||address(r),noticeVersionId=noticeId+'@'+(r.sha256||r.date);
   return {...r,recordId:r.recordId||[r.region,r.buyer,r.project||r.url,String(r.lot??'').replace(/^0+(?=\d)/,'')].map(norm).join('|')+'|'+[number(r),r.stage,r.date,r.sha256||r.url].join('|'),
    noticeId,noticeVersionId,projectId:project(r),packageId:key(r),detailId:line(r),buyerKey:clean(r.buyer),
@@ -132,7 +181,7 @@ export function reconcile(input){
  }
  return rows.map(r=>{
   const k=key(r),d=dates.get(k),winner=seen.get(line(r)),pkg=packages.get(k)||{};
-  const blocked=r.holdForReview?'补充说明待核':r.stage!=='中标'?'阶段单列':cancelled.has(k)?'撤销或更正待核':bad.has(k)?'跨版本冲突':winner!==r?'重复公告':r.suspect?'疑似转载待核':!r.sha256?'待取原件':!['新装','更新','未披露'].includes(r.mode)||/维保|租赁|软件升级|耗材|维修/.test(r.item||'')?'范围不符':!(r.qty>0&&Number.isInteger(r.qty)&&r.brandKey)?'缺明细':null;
+  const blocked=(/^(原结果已|合同已解除)/.test(r.awardStatus))?r.awardStatus:r.holdForReview&&r.reviewNote?.startsWith('跨月')?'跨月关系待核':r.holdForReview?'补充说明待核':r.stage!=='中标'?'阶段单列':cancelled.has(k)?'撤销或更正待核':bad.has(k)?'跨版本冲突':winner!==r?'重复公告':r.suspect?'疑似转载待核':!r.sha256?'待取原件':!['新装','更新','未披露'].includes(r.mode)||/维保|租赁|软件升级|耗材|维修/.test(r.item||'')?'范围不符':!(r.qty>0&&Number.isInteger(r.qty)&&r.brandKey)?'缺明细':null;
   const partial=!!pkg.mixed&&r.verifiedLine&&r.reportedLineAmount>0&&pkg.residual>0&&r.unitPrice>0;
   const eligible=!!(!blocked&&!r.mixedModels&&(pkg.balanced||partial));
   const qtyEligible=!!(eligible||!blocked&&(r.quantityReviewed||r.mixedModels));
@@ -191,7 +240,7 @@ export function monthRows(rows){
  });
 }
 export function exportRows(rows){
- const fields='recordId projectId packageId noticeId noticeVersionId listingPlatform detailId duplicateOf suspect buyerKey reviewNote lineReview tenderDate tenderToAwardDays awardToContractDays parentCompany manufacturePlace date awardDate contractDate intentDate intentToAwardDays region city county buyer grade institutionType project projectName lot lineId stage method category subtype item brand brandKey brandOrigin originBasis manufacturer agent supplier model modelKey modelNote qty unit unitPrice lineAmount reportedLineAmount packageAmount quantity quantityEligible evidenceLevel priceSource packageReconciled packageResidual allocationMethod exclusionReason amount bundle mixedModels maintenance installation services budget mode importStatus url attachmentURL attachmentStatus locator sourceType sha256 firstSeen checked revision qtyEligible amountEligible aspEligible decision priceBoundary raw_brand canonical_brand parent_company brand_origin manufacturing_origin raw_model canonical_model device_category device_subcategory classification_source classification_confidence rawQty rawUnitPrice rawItem derivedUnit companionEvidence'.split(' ');
+ const fields='recordId projectId packageId noticeId noticeVersionId listingPlatform detailId duplicateOf suspect buyerKey reviewNote lineReview tenderDate tenderToAwardDays awardToContractDays parentCompany manufacturePlace date awardDate contractDate intentDate intentToAwardDays region city county buyer grade institutionType project projectName lot lineId stage method category subtype item brand brandKey brandOrigin originBasis manufacturer agent supplier model modelKey modelNote qty unit unitPrice lineAmount reportedLineAmount packageAmount quantity quantityEligible evidenceLevel priceSource packageReconciled packageResidual allocationMethod exclusionReason amount bundle mixedModels maintenance installation services budget mode importStatus url attachmentURL attachmentStatus locator sourceType sha256 firstSeen checked revision qtyEligible amountEligible aspEligible decision priceBoundary raw_brand canonical_brand parent_company brand_origin manufacturing_origin raw_model canonical_model device_category device_subcategory classification_source classification_confidence rawQty rawUnitPrice rawItem derivedUnit companionEvidence attachmentSha256 rawCategory purpose technology purposeSource awardStatus rawModel correctionReason correctionDate correctionURL correctionSha256 revisedSupplier revisedPackageAmount relatedProject riskLinks'.split(' ');
  return rows.map(r=>Object.fromEntries(fields.map(k=>[k,r[k]??null])));
 }
 const buckets=(a,key)=>{
@@ -223,13 +272,20 @@ export function pricePanel(rows){
 }
 const spec=r=>r.subtype==='未披露'?null:r.category+'|'+r.subtype;
 const model=r=>exactModel(r)?r.category+'|'+r.brandKey+'|'+r.modelKey:null;
-export function paired(rows){
+export function channel(x){
+ if(!x.url)return null;
+ const u=new URL(x.url,'https://invalid.local');
+ return [x.listingPlatform||'',u.host,u.pathname.split('/').slice(1,-1).filter(s=>!/^20\d{2}(?:\d{2}){0,2}$/.test(s)).join('/'),u.searchParams.get('channelCode')||''].join('|');
+}
+export const currentMonth=()=>new Date(Date.now()+28800000).toISOString().slice(0,7);
+export function paired(rows,cutoff=currentMonth()){
  const q=rows.filter(r=>r.qtyEligible),all=buckets(q,x=>x.date.slice(0,7)),out=[];
  for(const m of [...all.keys()].sort()){
+  if(m>=cutoff)continue;
   const prev=all.get((+m.slice(0,4)-1)+m.slice(4));
   if(!prev)continue;
   const now=all.get(m);
-  for(const [name,k] of [['全样本',()=>1],['同省',r=>r.region],['同来源',r=>r.url?.split('/')[2]],['同规格',spec],['同型号',model],['同省同型号',r=>model(r)&&r.region+'|'+model(r)]]){
+  for(const [name,k] of [['全样本',()=>1],['同省',r=>r.region],['同来源',channel],['同规格',spec],['同型号',model],['同省同型号',r=>model(r)&&r.region+'|'+model(r)]]){
    const filter=priced=>{
     const a=now.filter(r=>!priced||r.aspEligible),b=prev.filter(r=>!priced||r.aspEligible);
     const l=new Set(a.map(k)),r=new Set(b.map(k));
@@ -250,4 +306,80 @@ export function paired(rows){
   }
  }
  return out;
+}
+
+// Audit cross-project links separately. Similarity is not proof of cancellation.
+export function reviewLinks(rows){
+ for(const row of rows){delete row.highRisk;delete row.riskLinks}
+ const byBuyer=buckets(rows.filter(x=>x.stage==='中标'&&x.buyerKey),x=>x.buyerKey),links=[];
+ for(const group of byBuyer.values()){
+  const projects=[...buckets(group,r=>r.projectId).values()].map(list=>{
+   const lines=[...buckets(list,r=>r.detailId).values()].map(a=>a[0]);
+   const r=lines[0],title=clean(r.projectName).replace(/重新招标|重新采购|更正|第?[一二三四五12345]次|重招|重采|采购项目/g,'');
+   const bundle=[...buckets(lines,x=>x.category)].map(([c,g])=>c+':'+sum(g,'qty')).sort();
+   const amount=sum([...buckets(lines,x=>x.packageId).values()].map(x=>x[0]),'amount');
+   return {r,title,lines,bundle,amount};
+  }).sort((a,b)=>a.r.date.localeCompare(b.r.date));
+  for(const [i,a] of projects.entries())for(const b of projects.slice(i+1)){
+   const same=a.bundle.filter(s=>b.bundle.includes(s));
+   const sameModel=a.lines.some(x=>model(x)&&b.lines.some(y=>model(x)===model(y)));
+   const title=!!a.title&&a.title===b.title;
+   const tokens=s=>new Set([...s].slice(1).map((c,i)=>s[i]+c));
+   const l=tokens(a.title),r=tokens(b.title),sim=[...l].filter(x=>r.has(x)).length/new Set([...l,...r]).size;
+   const near=(x,y)=>x>0&&y>0&&Math.abs(x/y-1)<=.03;
+   const price=near(a.amount,b.amount)||near(a.r.budget,b.r.budget);
+   const repeat=/重招|重新|第?[二三23]次|更正/.test(a.r.projectName+b.r.projectName);
+   if(!same.length&&!sameModel&&!title&&!(sim>=.7))continue;
+   const risk=!!same.length&&(same.length>1||title||sim>=.7||sameModel&&price||repeat&&price);
+   const resolved=[a.r,b.r].find(x=>/^(原结果已|合同已解除)/.test(x.awardStatus))?.awardStatus;
+   const separate=[a.r,b.r].map(x=>x.project).sort().join('/')==='2026ACCHZ00223/2026ACCHZ00224';
+   const status=separate?'已确认独立采购':resolved|| (risk?'高度疑似待核':'证据不足');
+   links.push({buyer:a.r.buyer,first:a.r.project,second:b.r.project,days:gap(a.r.date,b.r.date),same:same.join('/'),sameModel,title,similarity:sim||null,price,repeat,status,source:a.r.url,next:b.r.url,proof:a.r.correctionURL||b.r.correctionURL});
+   for(const [x,y] of [[a,b],[b,a]])for(const row of x.lines){
+    row.riskLinks=[row.riskLinks,y.r.project+' '+status].filter(Boolean).join(' / ');
+    if(status==='高度疑似待核')row.highRisk=true;
+   }
+  }
+ }
+ return links;
+}
+
+const ym=(y,m)=>new Date(Date.UTC(y,m-1,1)).toISOString().slice(0,7);
+export function fixedPrices(rows,from,to,period='YTD',cutoff=currentMonth()){
+ const end=to||rows.map(x=>x.date.slice(0,7)).filter(m=>m<cutoff).sort().at(-1);
+ if(!end||end>=cutoff||from>end)return [];
+ const [year,month]=end.split('-').map(Number);
+ const size={月度:1,季度:3,半年:6,年度:12,YTD:month,'滚动12月':12}[period];
+ if(!size||(!['YTD','滚动12月'].includes(period)&&month%size))return [];
+ const start=ym(year,month-size+1);
+ if(from&&from>start)return [];
+ const samples=[1,0].map(d=>rows.filter(x=>x.aspEligible&&x.date.slice(0,7)>=ym(year-d,month-size+1)&&x.date.slice(0,7)<=ym(year-d,month)));
+ const result=[];
+ for(const variant of ['全部','各期去最大金额包','剔除高风险项目']){
+  const sets=samples.map(s=>{
+   if(variant==='全部')return s;
+   if(variant==='剔除高风险项目')return s.filter(x=>!x.highRisk);
+   const top=[...buckets(s,x=>x.packageId)].sort((a,b)=>sum(b[1],'lineAmount')-sum(a[1],'lineAmount'))[0]?.[0];
+   return s.filter(r=>r.packageId!==top);
+  });
+  for(const [name,field] of [['同型号',''],['同省同型号','region'],['同机构同型号','buyerKey']]){
+   const [a,b]=sets.map(s=>buckets(s.filter(x=>model(x)&&(!field||x[field])),x=>[model(x),x[field]].join('|')));
+   const keys=[...a.keys()].filter(k=>b.has(k));
+   const row={期间:start+' 至 '+end,基期:ym(year-1,month-size+1)+' 至 '+ym(year-1,month),范围:name,敏感性:variant,匹配组:keys.length};
+   const avg=s=>s.length?sum(s,'lineAmount')/sum(s,'qty'):null;
+   let thin=keys.length<10;
+   for(const [i,k] of ['上年','本年'].entries()){
+    const s=sets[i],g=keys.flatMap(t=>[a,b][i].get(t)),n=sum(g,'qty'),v=sum(g,'lineAmount');
+    const top=Math.max(0,...[...buckets(g,x=>x.projectId).values()].map(p=>sum(p,'lineAmount')));
+    const coverage=n/sum(s,'qty'),regions=new Set(g.map(x=>x.region));
+    thin||=coverage<.3||top/v>.4||regions.size<3;
+    Object.assign(row,{[k+'原始ASP元']:avg(s),[k+'有价台套']:sum(s,'qty')||null,[k+'匹配台套']:n||null,[k+'匹配元']:v||null,[k+'匹配覆盖%']:s.length?100*coverage:null,[k+'匹配金额覆盖%']:s.length?100*v/sum(s,'lineAmount'):null,[k+'省份']:[...regions].sort().join('、')||null,[k+'最大项目金额%']:v?100*top/v:null});
+   }
+   const cost=(p,q)=>keys.reduce((v,k)=>v+avg(p.get(k))*sum(q.get(k),'qty'),0);
+   const l=cost(b,a)/cost(a,a),p=cost(b,b)/cost(a,b),rates=keys.map(k=>avg(b.get(k))/avg(a.get(k))).sort((x,y)=>x-y);
+   const n=rates.length,pc=x=>Number.isFinite(x)?(x-1)*100:null;
+   result.push({...row,'Laspeyres%':pc(l),'Paasche%':pc(p),'Fisher%':pc(Math.sqrt(l*p)),'中位%':pc((rates[Math.floor((n-1)/2)]+rates[Math.floor(n/2)])/2),'等权%':pc(rates.reduce((x,y)=>x+y,0)/n),判断:!n?'无共同型号':thin?'样本不足':'限样本方向参考'});
+  }
+ }
+ return result;
 }

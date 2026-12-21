@@ -42,7 +42,7 @@ def items(src,doc,s):
         if len(rows)<2:continue
         h=[compact(i)for i in rows[0]]
         if '供应商名称'in h:
-            if src=='ny' and h[0]=='包号':
+            if src in ('ny','xy') and h[0]=='包号':
                 for tr in t.find_all('tr'):
                     if tr.find_parent('table')!=t:continue
                     line=tr.find_all('td',recursive=False)
@@ -77,7 +77,7 @@ def items(src,doc,s):
             for i,m in enumerate(re.finditer(r'名称:([^:]{1,95}?)品牌(?:\(如有\))?:([^:]{1,70}?)规格型号:([^:]{1,70}?)数量:([^:]{1,12}?)单价(?:\(元\))?:([¥\d.,]+万?元?)(?:/[台套条个支])?(?=$|名称|备注|采购包|货物类|[;。])',info),1):
                 matches.append((lot,str(i),*m.groups(),None))
     for lot,num,name,brand,model,q,price,cost in matches:
-        if lot not in winners:continue
+        if lot not in winners or '详见附件' in model:continue
         supplier,total=winners[lot]
         qty=re.fullmatch(r'(\d+)(?:\.0+)?(?:\(?([台套条个部支根]|台/套)\)?)?',compact(q))
         if not qty or not int(qty[1]) or not total:continue
@@ -90,11 +90,12 @@ def regional(src,body):
     doc=BeautifulSoup(body,'html.parser')
     s=compact(doc.get_text(' ',strip=True))
     date=field(r'(?:信息时间|发布时间|发布日期):([0-9]{4}-\d\d-\d\d)',s)
+    if src=='xy':date=field(r'发稿时间:(20\d\d-\d\d-\d\d)',s)
     buyer=field(r'采购人信息.{0,125}?(?:单位)?名称:(.{2,85}?)(?:单位)?地址:',s)
     project=field(r'一、项目编号:([^:]{3,60}?)二、',s)
     title=field(r'二、项目名称:?(?::)?(.{2,150}?)三、',s)
     if src=='yz':project=field(r'项目编号:(.{3,55}?)委托代理编号',s)
-    if src=='ny':
+    if src in ('ny','xy'):
         project=field(r'1、采购项目编号:(.{3,60}?)2、',s)
         title=field(r'2、采购项目名称:(.{3,150}?)3、',s)
     if not all([date,buyer,project,title]) or not re.search('中标|成交',s[:420]):return

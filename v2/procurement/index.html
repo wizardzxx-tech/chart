@@ -7,9 +7,13 @@
 <p>公开项目样本，非全国市场。按公告月统计。仅数量行保留可核台套，金额只加可核分项。A 独立包，B 整包勾稽，C 仅核部分分项，D 仅数量，E 不计。空白月份不补零，不推算全国份额或产地。</p>
 <div class="tools"><label>设备<select id="device"></select></label><label>地区<select id="region"></select></label><label>阶段<select id="stage"></select></label><label>品牌<select id="brand"></select></label><label>起月<select id="from"></select></label><label>止月<select id="to"></select></label><label>规格<select id="spec"></select></label><label>型号<select id="model"></select></label><label>分组<select id="group"><option>季度</option><option>月度</option><option>品牌</option><option>地区</option><option>设备</option><option>等级</option><option>规格</option><option>型号</option><option>方式</option></select></label><button id="csv">导出明细</button></div><p id="note"></p><div class="panel"><div class="plot" id="trend"></div><p id="concentration"></p><p id="prices"></p>
 <details id="diagnosis" hidden><summary>样本敏感性与同月对照</summary>
-<p>以有价台套加权，分位数按台套排序。仅诊断样本，非全国行情。规格仅据可辨识披露，混合规格不报可比均价。相同来源按域名，按月份分别取两年共同组，台套与有价样本分别交集。以当期权重计算组内价差，上年组价固定计算权重变化，两项之和为匹配样本均价差。不同维度不可相加。少量成交不能判定趋势。</p>
+<p>以有价台套加权，分位数按台套排序。仅诊断样本，非全国行情。规格仅据可辨识披露，混合规格不报可比均价。相同来源按平台、站点与公告栏目路径，按月份分别取两年共同组，台套与有价样本分别交集。以当期权重计算组内价差，上年组价固定计算权重变化，两项之和为匹配样本均价差。不同维度不可相加。少量成交不能判定趋势。</p>
 <button id="leaveCSV">逐省与逐包 CSV</button><button id="pairCSV">匹配同比 CSV</button>
-<div id="contrib"></div><div id="pairs"></div><div id="leave"></div></details>
+<div id="contrib"></div><h3>固定型号成交价格 · 同比</h3>
+<label>截至所选末月的完整周期 <select id="cycle"><option>YTD</option><option>月度</option><option>季度</option><option>半年</option><option>年度</option><option>滚动12月</option></select></label>
+<button id="fixedCSV">价格指数 CSV</button>
+<p>未选末月时用最近已结束的成交月。按两期品牌与型号交集，组价为成交金额除以有价数量。Laspeyres 固定上年数量，Paasche 固定本年数量，Fisher 取两指数几何平均。覆盖按各期有价样本计算。任一期匹配量不足 30%、不足 3 省、最大项目超过 40% 或不足 10 组，标记样本不足。每期去最大包按所选设备成交额。无成交月份留空，日历周期完整不代表采集齐全。同型号仍有配置、服务差异。</p>
+<div id="fixed"></div><h3>逐月共同样本</h3><div id="pairs"></div><div id="leave"></div></details>
 <div id="groups"></div><details><summary>月度同比、累计同比和移动平均</summary><p>按台套加权均价及中位数，四分位按台套取最近秩，单位万元。不同类别、规格或配置未明的不同型号不合算均价，按规格或型号查看。同比要求两端有样本，年初累计和移动平均要求窗内逐月有样本。样本构成会变化。集中度分母为相应可核样本，品牌不足时留空。公告日不替代决定日，意向和中标日期均有依据才导出间隔。</p><button id="monthly">月度指标 CSV</button><div id="rates"></div></details></div>
 <details><summary>项目归并与统计边界</summary><p>按项目、轮次、标包和品目识别转载，采购人别名单列，阶段分列，多个独立包分计。重复公告取相同版本，金额或规格冲突整包待核。无编号记录暂用公告键。意向、预算、合同、验收、维保、租赁不计入中标量价。混合包的每行保留原包总额，不可逐行累加。未披露字段留空。新装或更新不明确时保持未披露。品牌归属按已识别品牌，非制造地。等级不由院名推断。公示日不等于交付日。</p></details><details><summary>省份 × 月份采集范围</summary><p>按公告日期统计，未采到不等于无采购。集中采购按标包计数，部分拆分仅计明确披露并复核的单价及分项金额，不分摊余款。公开样本地域集中，不能推算全国市场份额。</p><button id="coverage">下载 31 省月度覆盖</button><button id="matrix">省 × 月 × 设备 CSV</button><div id="months"></div></details><div id="lots"></div>
 <section class="panel" id="global"><h2>海外收入与制造基地</h2><p>迈瑞按营业收入分地区，联影按主营业务。按各自披露计算同比，不直接比较份额。迈瑞 2024 分业务采用 2025 年报重列。联影单台收入是销售收入与销量之比，可能受型号、验收与汇率影响。</p><div id="overseas"></div>

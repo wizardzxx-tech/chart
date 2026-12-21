@@ -21,3 +21,20 @@ class AwardTable(unittest.TestCase):
         row,=regional('sc',body)
         self.assertEqual(row['amount'],600000)
         self.assertTrue(row['holdForReview'])
+
+class UseAndCoverage(unittest.TestCase):
+    def test_evidence_boundaries(self):
+        from procurement.awards import category,purpose
+        self.assertEqual(category('超敏多因子电化学发光分析仪'),'科研检测设备')
+        self.assertEqual(category('化学发光分析仪'),'用途待核')
+        self.assertEqual(purpose('免疫分析仪','MESO QuickPlex SQ 120MM','生物制品批签发'),'药品及生物制品质量控制设备')
+        for item,label in [('兽用','兽用设备'),('模拟教学','教学与模拟设备'),('工业检测','工业检测设备')]:
+            self.assertEqual(purpose(item+'化学发光免疫分析仪'),label)
+        self.assertEqual(purpose('化学发光免疫分析仪','CL-2000i','人民医院'),'临床诊断设备')
+    def test_public_routes(self):
+        from procurement.backfill import listing,catalog
+        for src,code in [('xy','002002003'),('xy-amend','002002002'),('xy-accept','002002005')]:
+            url=next(catalog(src,2))[1]
+            fragment=f'<a href="/jyxx/002002/{code}/20260506/s.html">Title</a>'
+            self.assertEqual(len(listing(src,url,fragment.encode())),1)
+        self.assertFalse(list(catalog('wf',7)))

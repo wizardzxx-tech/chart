@@ -16,7 +16,22 @@ def yuan(s):
     if m:
         return round(float(m[1])*{None:1,'万':10000,'亿':100000000}[m[2]],2)
 
+def purpose(item,model='',context=''):
+    t=compact(item+' '+(model or '')+' '+context)
+    for pattern,label in [('兽用|动物疫|兽医','兽用设备'),('模拟教学|教学|实训','教学与模拟设备'),
+                          ('药品检验|生物制品批签发|药品质量','药品及生物制品质量控制设备'),
+                          ('工业检测|工业用','工业检测设备'),('QUICKPLEX|科研|多因子|仅供研究','科研检测设备')]:
+        if re.search(pattern,t,re.I):return label
+    if re.search('医院|卫生院|临床|卫生健康|血站|保健院|社区卫生',context):return '临床诊断设备'
+    return '用途待核'
+
 def category(s):
+    if re.search('QUICKPLEX|多因子.*(?:分析|检测)|科研.*工作站',s,re.I):return '科研检测设备'
+    if re.search('发光.*分析|生化分析',s):
+        use=purpose(s)
+        if use not in ('临床诊断设备','用途待核'):return use
+        if '发光'in s and '免疫'not in s:return '用途待核'
+
     if re.search('DRG|数据库|内镜高频|内镜治疗平台|波谱仪|顺磁共振|光学相干|配件|维修|维保|保养|探头|导管|耗材|租赁|改造|升级|工作站|手柄|内镜清洗|动物|关节镜器械',s):return
     for name,pat in [
         ('PET/CT','PET[-/]?CT'),('PET/MR','PET[-/]?MR'),('CBCT','口腔.*CT|锥形束|CBCT'),
@@ -24,7 +39,7 @@ def category(s):
         ('CT','断层扫描|断层摄影|螺旋CT|^CT|排CT|层CT|X射线计算机'),
         ('DR','数字化?X[线射]|DR系统|^DR(?![A-Za-z])|移动DR'),('内窥镜','内[窥视]?镜|胃镜|肠镜|腹腔镜|支气管镜|膀胱镜|宫腔镜|输尿管镜'),
         ('超声','超声诊断|彩超|超声成像|多普勒超声|超声显像|彩色超声|超声系统'),
-        ('麻醉机','麻醉机|麻醉系统'),('监护仪','监护仪|监护系统'),('呼吸机','呼吸机'),
+        ('麻醉机','麻醉机|麻醉系统|麻醉呼吸机'),('监护仪','监护仪|监护系统'),('呼吸机','呼吸机'),
         ('生化分析仪','生化分析'),('化学发光免疫分析仪','发光(?:免疫)?分析')]:
         if re.search(pat,s,re.I):return name
 

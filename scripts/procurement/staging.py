@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,re,sys,collections
 from bs4 import BeautifulSoup
-from procurement.awards import stage,category,compact,field,yuan
+from procurement.awards import stage,category,purpose,compact,field,yuan
 from procurement.backfill import listing,SITES,KEY,EXCLUDE,Store
 
 def table_rows(t):
@@ -105,7 +105,8 @@ def yueyang(doc):
 
 def candidates(src,e,body):
     if hashlib.sha256(body).hexdigest()!=e['sha']:raise ValueError('cache digest mismatch')
-    if src in ('sc','lyg','yz','sz','ny'):
+    if src in ('xy-amend','xy-accept','sc-amend','zb','wf'):return  # evidence only
+    if src in ('sc','lyg','yz','sz','ny','xy'):
         from procurement.regional import regional
         rows=regional(src,body)
     elif src=='yy':rows=yueyang(BeautifulSoup(body.decode('gb18030','replace'),'html.parser'))
@@ -120,6 +121,12 @@ def candidates(src,e,body):
                grade=None,category=cat,stage='中标',revision=1,sourceType='政府网站原文',url=e['url'],sha256=e['sha'],
                firstSeen=e['at'],checked=e['at'],mode='更新' if '设备更新' in r['projectName'] else '未披露')
         x.update(r)
+        if re.search('发光|生化|检验流水|血球|凝血|多因子|科研|QUICKPLEX',r['item']+str(r.get('model')),re.I):
+            use=purpose(r['item'],r.get('model'),r['buyer']+' '+r['projectName'])
+            x.update(purpose=use,rawCategory=cat)
+            if use!='临床诊断设备':
+                x['category']='科研检测设备' if use.startswith(('药品','科研')) else use
+                if use=='用途待核':x['holdForReview']=True
         if src=='tl' and x['lot']=='未列包号':
             mark=field(r'第([一二三四五六七八九]|[0-9]+)包',x['projectName'])
             if mark:x['lot']=mark if mark.isdigit() else str('一二三四五六七八九'.index(mark)+1)

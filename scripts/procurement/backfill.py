@@ -8,9 +8,17 @@ import requests
 from bs4 import BeautifulSoup
 
 ROOT=Path(__file__).resolve().parents[2]
-FORM={'ny':('002002003','title'),'zj':('002002002','titlenew'),'sc':('002002003','titlenew'),'yt':('003002004','searchtitle')}
-SITES={
+FORM={'sc-amend':('002002002','titlenew'),'ny':('002002003','title'),'zj':('002002002','titlenew'),'sc':('002002003','titlenew'),'yt':('003002004','searchtitle')}
+REGIONAL={
+ 'xy-amend':('河南','ggzyjy.xinyang.gov.cn','/jyxx/002002/002002002/','moreinfo.html'),
+ 'xy-accept':('河南','ggzyjy.xinyang.gov.cn','/jyxx/002002/002002005/','moreinfo.html'),
+ 'xy':('河南','ggzyjy.xinyang.gov.cn','/jyxx/002002/002002003/','moreinfo.html'),
+ 'zb':('山东','ggzyjy.zibo.gov.cn','/jyxx/002002/002002004/','gonggongziyuan2.html'),
+ 'wf':('山东','ggzy.weifang.gov.cn','/wfggzy/jyxx/007002/007002006/','trade.html'),
+}
+SITES={**{k:v[:2] for k,v in REGIONAL.items()},
  'zj':('浙江','ggzy.zj.gov.cn'),
+ 'sc-amend':('四川','ggzyjy.sc.gov.cn'),
  'sc':('四川','ggzyjy.sc.gov.cn'),
  'yt':('山东','ggzyjy.yantai.gov.cn'),
  'hb':('安徽','ggzy.huaibei.gov.cn'),
@@ -33,6 +41,11 @@ def params(n,k):
  return dict(token='',pn=(n-1)*10,rn=10,sdt='',edt='',wd=k,inc_wd='',exc_wd='',fields='title',cnum='001',sort='{"ordernum":"0","webdate":"0","pubinwebdate":"0"}',ssort='title',cl=200,terminal='',condition=[dict(fieldName="categorynum",equal='003002004',isLike=True,likeType=2)],time=None,highlights='',statistics=None,unionCondition=None,accuracy='',noParticiple='0',isBusiness='1')
 
 def catalog(source,n):
+    if source in REGIONAL:
+        if n>{'zb':10,'wf':6}.get(source,100):return
+        _,host,path,start=REGIONAL[source]
+        page=n
+        yield source,'https://'+host+path+(start if page==1 else f'{page}.html')
     if source in ('lyg','yz'):
         section,first={'lyg':('/lygweb/jyxx/001004/001004002/','tradeInfo.html'),'yz':('/jyxx/003002/003002003/','about-trade.html')}[source]
         yield source,'https://'+SITES[source][1]+section+(first if n==1 else str(n)+'.html')
@@ -42,7 +55,7 @@ def catalog(source,n):
     if source=='sz':
         yield 'sz','https://ggzy.suzhou.gov.cn/jyxx/003004/003004006/'+f'{n+1}.html'
     if source in FORM:
-        for q in ['超声','磁共振','CT','彩超','多普勒','DSA','加速器','内窥镜','麻醉机','呼吸机','监护仪','医疗设备','除颤','生化分析','化学发光','断层','造影','DR','医疗器械','设备更新']:
+        for q in (['医用直线加速器','彩色多普勒超声诊断仪','麻醉机采购项目','便携式彩超'] if source=='sc-amend' else ['超声','磁共振','CT','彩超','多普勒','DSA','加速器','内窥镜','麻醉机','呼吸机','监护仪','医疗设备','除颤','生化分析','化学发光','断层','造影','DR','医疗器械','设备更新']):
             yield q,'https://'+SITES[source][1]+'/inteligentsearch/rest/esinteligentsearch/getFullTextDataNew#'+q+':'+str(n)
     if source=='yy':
         for path in ['56143/56146','56131/56134/56242','56131/56134']:
@@ -75,9 +88,15 @@ def listing(src,url,raw):
         return {x['docpuburl'].replace('http://www.jl.gov.cn','https://www.jl.gov.cn'):x['title']for x in feed['datas']}
     doc=BeautifulSoup(raw.decode('gb18030','replace') if src=='yy' else raw,'html.parser')
     d={}
+    if src=='zb':
+        for cell in doc.select('td.ggtitle[onclick]'):
+            m=re.search(r"(/jyxx/002002/002002004/20[0-9]{6}/[a-fA-F0-9-]+[.]html)",cell['onclick'])
+            if m:d[urljoin(url,m[1])]=cell.get_text(strip=True)
+        return d
     for a in doc.select('a[href]'):
         link=urljoin(url,a['href'])
         if urlsplit(link).netloc!=urlsplit(url).netloc:continue
+        if src in REGIONAL and not urlsplit(link).path.startswith(REGIONAL[src][2]):continue
         if src=='yy' and re.search(r'/content_\d+\.html$',link):
             d[link]=a.get('title') or a.get_text(strip=True);continue
         if not re.search(r'/20\d{4,6}/[^/]+\.s?html$',urlsplit(link).path):continue
