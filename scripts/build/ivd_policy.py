@@ -185,7 +185,14 @@ def build(cache, target=TARGET):
     pricing = price_rows(cache, manifest)
     vbp = vbp_rows(cache, manifest)
     for name, data in [('service-prices', {'regions': pricing}), ('reagent-vbp', vbp)]:
-        (target / f'{name}.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n')
+        # Legacy workbooks cover only part of the maintained tariffs. Never
+        # replace a versioned schedule with the original two-region seed.
+        path = target / f'{name}.json'
+        if name == 'service-prices' and path.exists():
+            previous = json.loads(path.read_bytes())
+            if previous.get('history') or previous.get('coverage'):
+                continue
+        path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n')
 
 
 if __name__ == '__main__':

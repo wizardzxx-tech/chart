@@ -48,3 +48,11 @@ class Review(unittest.TestCase):
         self.assertEqual([x['price'] for x in tsh['legacy']],[25,50])
         for key,n in [('mapping',1507),('retired',1180)]:
             self.assertEqual(len(json.loads((folder/r[key]['asset']).read_bytes())),n)
+
+    def test_renewal_is_not_actual_volume(self):
+        manifest=json.loads((ROOT/'config/ivd_policy.json').read_bytes())
+        product=json.loads((ROOT/'v2/ivd-icl/public-data/reagent-vbp.json').read_bytes())
+        self.assertEqual(manifest['vbp']['events'],product['events'])
+        r,=[x for x in product['events'] if 'a1f04206e8fc4b5990593b6e98163942' in x['source']]
+        self.assertEqual([r['effective'],r['end']],['2027-01-01','2027-12-31'])
+        self.assertNotIn('quantity',r)
