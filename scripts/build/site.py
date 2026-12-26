@@ -40,8 +40,14 @@ def build(destination):
     for batch in sorted((ROOT / "config/procurement").glob("awards-*.json")):
         awards.extend(json.loads(batch.read_text()))
     receipts = json.loads((ROOT / "config/procurement/line-checks.json").read_text())
+    scopes = json.loads((ROOT / "config/procurement/scope-checks.json").read_text())
+    if receipts.keys() & scopes.keys():
+        raise ValueError("Conflicting review overlays")
+    receipts.update(scopes)
     for row in awards:
-        evidence = receipts.pop(row.get('recordId'), None)
+        # Early awards predate explicit record IDs. Pin by project, lot and original hash.
+        pointer = row.get('recordId') or f"legacy:{row.get('project')}|{row.get('lot')}"
+        evidence = receipts.pop(pointer, None)
         if evidence:
             if row.get("sha256") != evidence["sha256"]:
                 raise ValueError("Re-review revised award before applying price evidence")

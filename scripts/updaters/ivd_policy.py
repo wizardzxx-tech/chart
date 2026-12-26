@@ -10,6 +10,59 @@ from updaters.http import SourceUnavailable
 ROOT = Path(__file__).resolve().parents[2] / 'v2/ivd-icl/public-data'
 
 
+def policy_index(raw, index):
+    """Only dated, linkable records from the official host count as index evidence."""
+    import re
+    from urllib.parse import urlsplit, urljoin
+    from bs4 import BeautifulSoup
+    from datetime import date
+
+    host = urlsplit(index).hostname
+    soup = BeautifulSoup(raw.decode('utf-8-sig'), 'html.parser')
+    if not soup.title:
+        raise ValueError('省级栏目没有标题')
+    if host in ('ylbz.henan.gov.cn', 'ybj.hubei.gov.cn'):
+        # The official HTTPS page still emits same-host HTTP links.
+        raw = raw.replace(('http://' + host + '/').encode(), ('https://' + host + '/').encode())
+    if host == 'ybj.hubei.gov.cn':
+        raw = re.sub(rb'(<em>)(20[0-9]{2})[.]([0-9]{2})[.]([0-9]{2})(</em>)',
+                     rb'\1\2-\3-\4\5', raw)
+    if host == 'ybj.hlj.gov.cn':
+        for stamp in soup.select('li > a[href] > span.date'):
+            stamp.parent.insert_after(stamp.extract())
+        raw = str(soup).encode()
+    rows = notices.notices_from_html(raw, index, '.')
+    if host == 'ybj.jiangxi.gov.cn':
+        for match in re.finditer(r'articleList:\s*(\[.*?\])\s*,?\s*$', raw.decode('utf-8-sig'), re.M):
+            for item in json.loads(match[1]):
+                title = item.get('title', '').strip()
+                url = urljoin(index, json.loads(item.get('urls') or '{}').get('pc',''))
+                link = urlsplit(url)
+                if not title or link.hostname != host or link.scheme != 'https' or not re.fullmatch(
+                        r'/jxsylbzj/col/col[0-9]+/content/content_[0-9]+[.]html',link.path):
+                    continue
+                day = date.fromisoformat(item['pubDate'][:10])
+                rows.append(dict(title=title, url=url, published=day.isoformat()))
+    return soup, rows
+
+
+def attachment_sha(raw):
+    """Reject login/challenge HTML returned with HTTP 200 and broken Office files."""
+    from zipfile import ZipFile, BadZipFile
+    from io import BytesIO
+    if raw.startswith(b'PK'):
+        try:
+            with ZipFile(BytesIO(raw)) as data:
+                if data.namelist():
+                    return sha256(raw).hexdigest()
+        except BadZipFile:
+            pass
+    if (raw.startswith(b'%PDF-') and b'%%EOF' in raw[-2048:]) or (
+            raw.startswith(bytes.fromhex('D0CF11E0A1B11AE1')) and len(raw)>=512):
+        return sha256(raw).hexdigest()
+    raise ValueError('未取得可识别的政策附件，检查访问限制或地址变更')
+
+
 def originals(province):
     prices = json.loads((ROOT / 'service-prices.json').read_text())
     for region in prices['regions']:
@@ -87,12 +140,9 @@ def national(spec, http, start, end):
                     continue
                 try:
                     raw = client.get(index)
-                    visible = BeautifulSoup(raw, 'html.parser')
-                    if len(visible.select('a[href]')) < 10 or visible.select_one('title') is None:
-                        raise ValueError('省级栏目未返回可识别公告索引')
-                    for row in notices.notices_from_html(raw,index,spec['title_pattern']):
-                        if start <= row['published'] <= end:
-                            discovered[row['url']] = row
+                    visible, rows = policy_index(raw, index)
+                    dated = [r for r in rows if start <= r['published'] <= end]
+                    found = {r['url']: r for r in dated if re.search(spec['title_pattern'], r['title'])}
                     if province=='广东':
                         for anchor in visible.select('a[href*="/hdjlpt/yjzj/answer/"]'):
                             title=anchor.get('title') or anchor.get_text(strip=True)
@@ -102,17 +152,18 @@ def national(spec, http, start, end):
                             page=BeautifulSoup(client.get(url),'html.parser')
                             date=page.select_one('meta[name="PubDate"]')
                             if date and start<=date['content'][:10]<=end:
-                                discovered[url]=dict(title=title,url=url,published=date['content'][:10])
-                    if not discovered and index!=urls[0] and not notices.notices_from_html(raw,index,'.'):
-                        issues.append('结构待核 · 未识别可定位日期的公告')
+                                found[url]=dict(title=title,url=url,published=date['content'][:10])
+                    if not found and index != urls[0] and not dated:
+                        issues.append('结构或时效待核 · 未识别窗口内带日期的公告')
                         continue
                     # A fallback homepage cannot prove there were no new policies.
-                    if not discovered and index == urls[0]:
+                    if not found and index == urls[0]:
                         issues.append('备用首页未检出带日期的匹配公告')
                         continue
+                    discovered.update(found)
                     valid.append(index)
-                except (SourceUnavailable, ValueError) as error:
-                    issues.append(str(error))
+                except (SourceUnavailable, ValueError, KeyError, TypeError, AttributeError) as error:
+                    issues.append(f'{index} · {error}')
             if valid:
                 checks.append(unit(province,'provincial policy catalog',end,'records' if discovered else 'no_new',
                                    count=len(discovered),detail=' / '.join(valid)))
@@ -136,7 +187,7 @@ def national(spec, http, start, end):
                         urlsplit(urljoin(row['url'],a['href'])).hostname == urlsplit(row['url']).hostname})
                     if not attachments:
                         raise ValueError('未从公告解析出同站附件')
-                    files = [{'url':url,'sha256':sha256(client.get(url,limit=24_000_000)).hexdigest()} for url in attachments[:12]]
+                    files = [{'url':url,'sha256':attachment_sha(client.get(url,limit=24_000_000))} for url in attachments[:12]]
                     digest = sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()
                     checks.append(unit(f'{province}/{row["url"]}', 'policy attachments', end,'records',count=len(files)))
                     seen = {item['sha256'] for item in (region, region.get('retired'), region.get('mapping')) if item} if region else set()
@@ -162,7 +213,7 @@ def national(spec, http, start, end):
                         signature = b'%PDF-' if url.lower().endswith('.pdf') else b'PK'
                         if not raw.startswith(signature):
                             raise ValueError('附件格式与已核文件不符')
-                        digest=sha256(raw).hexdigest()
+                        digest=attachment_sha(raw)
                         changed=digest != item['sha256']
                         checks.append(unit(province+'/'+url,'approved price attachment',end,'records' if changed else 'no_new',count=int(changed)))
                         if changed:

@@ -105,7 +105,7 @@ const match5=p=>cohort.find(r=>r.project===p);
 assert.equal(match5('N5100012026002658').category,'科研检测设备');
 assert.equal(match5('N5100012026002658').lineAmount,1469000);
 assert(!cohort.some(x=>x.category==='化学发光免疫分析仪'&&x.aspEligible&&/^2026-(0\d|10|11)/.test(x.date)));
-assert(links5.some(x=>x.first==='N5103012026000197'&&x.days>100&&x.status==='原结果已撤销'));
+assert(links5.some(x=>x.first==='N5103012026000197'&&x.days>100&&x.firstStatus==='原结果已撤销'&&x.status==='关系待核（含失效项目）'&&x.secondStatus!==x.firstStatus));
 assert(links5.some(x=>x.first==='N5116232025000049'&&x.second==='N5116232025000180'&&x.same.includes('超声:18')));
 assert(links5.some(x=>x.first.startsWith('固财招标采购-2025-74')&&x.status==='高度疑似待核'));
 assert(links5.some(x=>x.first.startsWith('2026ACCHZ0022')&&x.status==='已确认独立采购'));
@@ -177,3 +177,41 @@ for(const invalid of [{awardStatus:'原结果已撤销'},{awardStatus:'原结果
  assert(!rec.candidateAmount&&!rec.aspEligible&&!rec.qtyEligible);
  assert.equal(scenarioRows([synthetic,rec]).length,1);
 }
+
+// RM6 – re-run against the RM5 procurement window, without fabricated production pairs.
+const {ultrasoundPrices}=await import('../../v2/procurement/model.js');
+const orion5=cohort.filter(r=>r.project==='HBCZ-2518051420-254292');
+assert.deepEqual(orion5.map(r=>r.modelKey).sort(),['UCTORIONPLUS','UCTORIONPRO']);
+assert(orion5.every(r=>r.raw_model.includes('0rion')&&r.modelSource.endsWith('#page=41')));
+for(const change of [{brand:'GE'},{project:'other'},{category:'MRI'},{model:'uCT 0rion S'}])
+ assert(reconcile([{...orion5[0],...change}])[0].modelKey.includes('0RION'));
+const pn='N5104012026000168';
+assert.equal(links5.filter(l=>[l.first,l.second].includes(pn)&&l.buyer.includes('攀枝花市妇幼')).length,3);
+assert(!links5.some(l=>l.status==='合同已解除'));
+for(const l of links5.filter(l=>[l.first,l.second].includes(pn))){
+ assert.equal(l.first===pn?l.firstStatus:l.secondStatus,'合同已解除');
+ assert.notEqual(l.first===pn?l.secondStatus:l.firstStatus,'合同已解除');
+}
+const us5=cohort.filter(r=>r.category==='超声');
+const calc6=rs=>fixedPrices(rs,'2026-01','2026-11','YTD','2026-12')[0];
+const contrib6=ultrasoundPrices(us5,calc6(us5));
+const layer6=contrib6.filter(r=>r.分层==='同型号');
+assert.equal(layer6.length,16);
+assert(Math.abs(sum(layer6,'贡献百分点')-calc6(us5)['Laspeyres%'])<1e-10);
+assert.equal(sum(layer6.filter(x=>x.品牌==='GE'),'占净变化%').toFixed(2),'72.33');
+assert.equal(calc6(us5.filter(x=>x.brandKey!=='GE'))['Laspeyres%'].toFixed(2),'-9.41');
+assert.equal(calc6(us5.filter(x=>x.project!=='JSZC-320700-JZCG-G2026-0117'))['Laspeyres%'].toFixed(2),'-12.42');
+assert(!contrib6.some(r=>r.分层==='严格配置 A'));
+const usRaw={...base,category:'超声',model:'X1',brand:'GE',item:'彩超',price_comparability:'A'};
+const configured={...usRaw,configurationReviewed:true,configuration_version:'a',probe_count:2,probe_models:'x,y',
+ software_modules:'z',warranty_years:2,service_scope:'standard',price_scope:'整套',configuration_source:usRaw.url};
+for(const [r,grade]of [[usRaw,'C'],[configured,'A'],[{...configured,price_comparability:'B'},'B'],[{...configured,price_comparability:'D'},'D'],[{...configured,model:'系列'},'E']])
+ assert.equal(reconcile([r])[0].price_comparability,grade);
+const duo=[{...configured,date:'2025-03-01'},{...configured,date:'2026-03-01',project:'new-synthetic',url:'https://example.org/new'}];
+const strict6=xs=>ultrasoundPrices(reconcile(xs),calc6(reconcile(xs))).filter(r=>r.分层==='严格配置 A');
+assert.equal(strict6(duo).length,1);
+assert.equal(strict6([duo[0],{...duo[1],price_scope:'裸机'}]).length,0);
+const scopes=JSON.parse(fs.readFileSync('config/procurement/scope-checks.json'));
+const cq6=rows.find(r=>r.project==='CQS26A00117');
+const cqRecord=reconcile([{...cq6,...scopes['legacy:CQS26A00117|1']}])[0];
+assert.deepEqual([cqRecord.qtyEligible,cqRecord.aspEligible,cqRecord.lineAmount,cqRecord.qty],[true,false,null,1]);

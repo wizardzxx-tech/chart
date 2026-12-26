@@ -1,0 +1,277 @@
+{
+  "task_id": "6f68157a3d84588364e630a2",
+  "receipt_sha256": "955245871323b5006fefab6de37eb7658449afe28cd5b915c5eba20d29387d84",
+  "reviewed_at": "2026-12-26T06:47:12+00:00",
+  "reviewed_by": "local-reviewer",
+  "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612251746372339986.html",
+  "source_sha256": [
+    "31cce38ac34096010d5600ee48032e77aa56965a8e0f15733b79aadd38fc90e6",
+    "871f031081917a91372fc6bddedfe2e2e4e6cfb2cc841c354b5045896e7a8ebe"
+  ],
+  "receipt_version": 2,
+  "dataset_id": "vax.lot-release",
+  "write_targets": [
+    "v2/vaccines/center-updates.json"
+  ],
+  "files": [
+    {
+      "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612251746372339986.html",
+      "sha256": "31cce38ac34096010d5600ee48032e77aa56965a8e0f15733b79aadd38fc90e6",
+      "bytes": 110204
+    },
+    {
+      "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+      "sha256": "871f031081917a91372fc6bddedfe2e2e4e6cfb2cc841c354b5045896e7a8ebe",
+      "bytes": 67740
+    }
+  ],
+  "old": null,
+  "comparison_base": null,
+  "candidate": {
+    "period": "2026-12-20",
+    "start": "2026-12-14",
+    "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612251746372339986.html",
+    "sha256": "31cce38ac34096010d5600ee48032e77aa56965a8e0f15733b79aadd38fc90e6",
+    "basis": "center-issued certificates",
+    "unit": "批",
+    "agency": "中国药品检定研究院",
+    "national": {
+      "official_index": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+      "index_sha256": "871f031081917a91372fc6bddedfe2e2e4e6cfb2cc841c354b5045896e7a8ebe",
+      "agencies_indexed": 20,
+      "agencies_with_overlapping_links": 12,
+      "agencies": {
+        "中国药品检定研究院": 0,
+        "北京市药品检验研究院": 1,
+        "上海市食品药品检验研究院": 1,
+        "广东省药品检验所": 3,
+        "四川省药品检验研究院(四川省医疗器械检测中心)": 1,
+        "湖北省药品监督检验研究院": 2,
+        "吉林省药品检验研究院": 1,
+        "甘肃省药品检验研究院": 1,
+        "重庆市食品药品检验检测研究院": 2,
+        "山东省食品药品检验研究院": 0,
+        "辽宁省药品检验检测院": 0,
+        "云南省食品药品监督检验研究院": 0,
+        "河北省药品医疗器械检验研究院": 0,
+        "浙江省食品药品检验研究院": 0,
+        "江苏省药品监督检验研究院": 1,
+        "江西省药品检验检测研究院": 1,
+        "河南省药品医疗器械检验院(河南省疫苗批签中心)": 0,
+        "福建省食品药品质量检验研究院": 1,
+        "湖南省药品检验检测研究院": 1,
+        "新疆维吾尔自治区药品检验研究院": 0
+      },
+      "national_reconciled": false
+    },
+    "total": 18,
+    "aggregates": [
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "HPV",
+        "company": "沃森生物（300142）",
+        "product": "双价人乳头瘤病毒疫苗(毕赤酵母)",
+        "batches": 1
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "HPV",
+        "company": "默沙东",
+        "product": "九价人乳头瘤病毒疫苗(酿酒酵母)",
+        "batches": 1
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "乙肝",
+        "company": "康泰生物（300601）",
+        "product": "重组乙型肝炎疫苗(酿酒酵母)",
+        "batches": 1
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "卡介苗",
+        "company": "中国生物（国药集团）",
+        "product": "皮内注射用卡介苗",
+        "batches": 4
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "狂犬病",
+        "company": "博晖生物制药股份有限公司",
+        "product": "人用狂犬病疫苗(地鼠肾细胞)",
+        "batches": 5
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "破伤风",
+        "company": "中国生物（国药集团）",
+        "product": "吸附破伤风疫苗",
+        "batches": 3
+      },
+      {
+        "kind": "vax",
+        "agency": "中国药品检定研究院",
+        "category": "霍乱",
+        "company": "上海联合赛尔生物工程有限公司",
+        "product": "重组B亚单位/菌体霍乱疫苗(肠溶胶囊)",
+        "batches": 3
+      }
+    ],
+    "audited_batches": 35,
+    "duplicate_rows": 0,
+    "exclusions": {
+      "other_biologics": 13
+    }
+  },
+  "diff": {
+    "period": {
+      "before": null,
+      "after": "2026-12-20"
+    },
+    "start": {
+      "before": null,
+      "after": "2026-12-14"
+    },
+    "source": {
+      "before": null,
+      "after": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612251746372339986.html"
+    },
+    "sha256": {
+      "before": null,
+      "after": "31cce38ac34096010d5600ee48032e77aa56965a8e0f15733b79aadd38fc90e6"
+    },
+    "basis": {
+      "before": null,
+      "after": "center-issued certificates"
+    },
+    "unit": {
+      "before": null,
+      "after": "批"
+    },
+    "agency": {
+      "before": null,
+      "after": "中国药品检定研究院"
+    },
+    "national": {
+      "before": null,
+      "after": {
+        "official_index": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+        "index_sha256": "871f031081917a91372fc6bddedfe2e2e4e6cfb2cc841c354b5045896e7a8ebe",
+        "agencies_indexed": 20,
+        "agencies_with_overlapping_links": 12,
+        "agencies": {
+          "中国药品检定研究院": 0,
+          "北京市药品检验研究院": 1,
+          "上海市食品药品检验研究院": 1,
+          "广东省药品检验所": 3,
+          "四川省药品检验研究院(四川省医疗器械检测中心)": 1,
+          "湖北省药品监督检验研究院": 2,
+          "吉林省药品检验研究院": 1,
+          "甘肃省药品检验研究院": 1,
+          "重庆市食品药品检验检测研究院": 2,
+          "山东省食品药品检验研究院": 0,
+          "辽宁省药品检验检测院": 0,
+          "云南省食品药品监督检验研究院": 0,
+          "河北省药品医疗器械检验研究院": 0,
+          "浙江省食品药品检验研究院": 0,
+          "江苏省药品监督检验研究院": 1,
+          "江西省药品检验检测研究院": 1,
+          "河南省药品医疗器械检验院(河南省疫苗批签中心)": 0,
+          "福建省食品药品质量检验研究院": 1,
+          "湖南省药品检验检测研究院": 1,
+          "新疆维吾尔自治区药品检验研究院": 0
+        },
+        "national_reconciled": false
+      }
+    },
+    "total": {
+      "before": null,
+      "after": 18
+    },
+    "aggregates": {
+      "before": null,
+      "after": [
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "HPV",
+          "company": "沃森生物（300142）",
+          "product": "双价人乳头瘤病毒疫苗(毕赤酵母)",
+          "batches": 1
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "HPV",
+          "company": "默沙东",
+          "product": "九价人乳头瘤病毒疫苗(酿酒酵母)",
+          "batches": 1
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "乙肝",
+          "company": "康泰生物（300601）",
+          "product": "重组乙型肝炎疫苗(酿酒酵母)",
+          "batches": 1
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "卡介苗",
+          "company": "中国生物（国药集团）",
+          "product": "皮内注射用卡介苗",
+          "batches": 4
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "狂犬病",
+          "company": "博晖生物制药股份有限公司",
+          "product": "人用狂犬病疫苗(地鼠肾细胞)",
+          "batches": 5
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "破伤风",
+          "company": "中国生物（国药集团）",
+          "product": "吸附破伤风疫苗",
+          "batches": 3
+        },
+        {
+          "kind": "vax",
+          "agency": "中国药品检定研究院",
+          "category": "霍乱",
+          "company": "上海联合赛尔生物工程有限公司",
+          "product": "重组B亚单位/菌体霍乱疫苗(肠溶胶囊)",
+          "batches": 3
+        }
+      ]
+    },
+    "audited_batches": {
+      "before": null,
+      "after": 35
+    },
+    "duplicate_rows": {
+      "before": null,
+      "after": 0
+    },
+    "exclusions": {
+      "before": null,
+      "after": {
+        "other_biologics": 13
+      }
+    }
+  },
+  "validation": {
+    "passed": true,
+    "adapter": "lot"
+  }
+}

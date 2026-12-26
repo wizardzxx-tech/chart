@@ -26985,10 +26985,38 @@
       "dataset_id": "blood.lot-release",
       "topic": "blood-products",
       "first_seen": "2026-12-26T03:11:55+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "reviewed_at": "2026-12-26T06:47:09+00:00",
+      "receipt_sha256": "bb8831589aff7e4fc4cb967f8a2b1e1ac7080a180de61d01fbd31978ddecccd3",
+      "source_versions": [
+        {
+          "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612251746372339986.html",
+          "sha256": "31cce38ac34096010d5600ee48032e77aa56965a8e0f15733b79aadd38fc90e6",
+          "bytes": 110204
+        },
+        {
+          "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+          "sha256": "871f031081917a91372fc6bddedfe2e2e4e6cfb2cc841c354b5045896e7a8ebe",
+          "bytes": 67740
+        }
+      ],
+      "approval": {
+        "task_id": "168137d14c71aa9a4ea7bcbb",
+        "receipt_sha256": "bb8831589aff7e4fc4cb967f8a2b1e1ac7080a180de61d01fbd31978ddecccd3",
+        "reviewed_at": "2026-12-26T06:47:09+00:00",
+        "reviewed_by": "local-reviewer",
+        "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612251746372339986.html",
+        "source_sha256": [
+          "31cce38ac34096010d5600ee48032e77aa56965a8e0f15733b79aadd38fc90e6",
+          "871f031081917a91372fc6bddedfe2e2e4e6cfb2cc841c354b5045896e7a8ebe"
+        ]
+      },
+      "write_targets": [
+        "v2/blood-products/center-updates.json"
+      ]
     },
     "6f68157a3d84588364e630a2": {
       "title": "中检院生物制品批签发信息公示表(签发日期:2026年12月14日至2026年12月20日)",
@@ -27000,10 +27028,38 @@
       "dataset_id": "vax.lot-release",
       "topic": "vaccines",
       "first_seen": "2026-12-26T03:11:55+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "reviewed_at": "2026-12-26T06:47:12+00:00",
+      "receipt_sha256": "955245871323b5006fefab6de37eb7658449afe28cd5b915c5eba20d29387d84",
+      "source_versions": [
+        {
+          "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612251746372339986.html",
+          "sha256": "31cce38ac34096010d5600ee48032e77aa56965a8e0f15733b79aadd38fc90e6",
+          "bytes": 110204
+        },
+        {
+          "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+          "sha256": "871f031081917a91372fc6bddedfe2e2e4e6cfb2cc841c354b5045896e7a8ebe",
+          "bytes": 67740
+        }
+      ],
+      "approval": {
+        "task_id": "6f68157a3d84588364e630a2",
+        "receipt_sha256": "955245871323b5006fefab6de37eb7658449afe28cd5b915c5eba20d29387d84",
+        "reviewed_at": "2026-12-26T06:47:12+00:00",
+        "reviewed_by": "local-reviewer",
+        "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612251746372339986.html",
+        "source_sha256": [
+          "31cce38ac34096010d5600ee48032e77aa56965a8e0f15733b79aadd38fc90e6",
+          "871f031081917a91372fc6bddedfe2e2e4e6cfb2cc841c354b5045896e7a8ebe"
+        ]
+      },
+      "write_targets": [
+        "v2/vaccines/center-updates.json"
+      ]
     },
     "8cebb0d11e167688ccccaa06": {
       "title": "financials.standard · 688670.SH/2024-03-31 历史修订",
@@ -29071,6 +29127,55 @@
       "priority": "P1",
       "classification": "revision",
       "blocker_reason": "需比对原公告与修订版明细"
+    },
+    "ef22547c619a620598a6ee73": {
+      "title": "江西 · 关于规范整合检验类医疗服务价格项目的通知",
+      "url": "https://ybj.jiangxi.gov.cn/jxsylbzj/col/col27600/content/content_2136374784635928576.html",
+      "published": "2026-12-25",
+      "period": "2026-12-25",
+      "indicators": "全国31省级地区检验收费及试剂集采发现",
+      "dataset_checksum": "a62a61970ce5143feccdcb3bd9320f523d1ffabdeb9e47709eb1345c9a7f71f5",
+      "attachments": [
+        {
+          "url": "https://ybj.jiangxi.gov.cn/jxsylbzj/col27600/2136374784635928576/1tUS1YsO.xlsx",
+          "sha256": "7572066e96559c194e78095324652eb7c3253aeaef44695e5ce84624d4831f8b"
+        },
+        {
+          "url": "https://ybj.jiangxi.gov.cn/jxsylbzj/col27600/2136374784635928576/CM05AwFA.docx",
+          "sha256": "20069ef9edb551943d0c27fd604f42c6351f1a744fa5ff085ab95afda54a2d02"
+        },
+        {
+          "url": "https://ybj.jiangxi.gov.cn/jxsylbzj/col27600/2136374784635928576/E927EAh6.xlsx",
+          "sha256": "48b62a9808ec58f5f8faf94b7682a2d95937c570bc3d0f9d9c1e3b9396b69da2"
+        },
+        {
+          "url": "https://ybj.jiangxi.gov.cn/jxsylbzj/col27600/2136374784635928576/KCDbXq91.xlsx",
+          "sha256": "1213659aa5f653fb91cb01485fb414c59e34f4e1baeec3cb79cd7da733872e56"
+        }
+      ],
+      "revision": true,
+      "dataset_id": "ivd.policy-provinces",
+      "topic": "ivd-icl",
+      "first_seen": "2026-12-26T07:05:34+00:00",
+      "status": "open",
+      "priority": "P1",
+      "classification": "revision",
+      "blocker_reason": "需比对原公告与修订版明细"
+    },
+    "40b1a16a315893849e93fc64": {
+      "title": "广东 · 广东省医疗保障局关于对检验类医疗服务价格项目公开征求意见的公示",
+      "url": "https://hsa.gd.gov.cn/hdjlpt/yjzj/answer/54681",
+      "published": "2026-12-10",
+      "period": "2026-12-10",
+      "indicators": "全国31省级地区检验收费及试剂集采发现",
+      "attachment_error": "未从公告解析出同站附件",
+      "dataset_id": "ivd.policy-provinces",
+      "topic": "ivd-icl",
+      "first_seen": "2026-12-26T07:05:34+00:00",
+      "status": "open",
+      "priority": "P1",
+      "classification": "document",
+      "blocker_reason": "待核原件、披露期及提取字段"
     }
   }
 }

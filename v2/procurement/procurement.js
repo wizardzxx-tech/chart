@@ -3,7 +3,7 @@ import {loadSeries} from '../assets/research-series.js';
 import {plot,theme,colors} from '../assets/chart.js';
 import {exportCsv} from '../assets/research-export.js';
 const fmt=x=>Number.isFinite(x)?x.toLocaleString('zh-CN',{maximumFractionDigits:2}):'—';
-import {fixedPrices,reviewLinks,currentMonth,selection,pricePanel,paired,key,reconcile,stats,monthRows,concentration,exportRows,categories,sum} from './model.js';
+import {ultrasoundPrices,fixedPrices,reviewLinks,currentMonth,selection,pricePanel,paired,key,reconcile,stats,monthRows,concentration,exportRows,categories,sum} from './model.js';
 export {reconcile};
 const unique=a=>new Set(a.map(key)).size;
 function coverage(region,period,category,rows){
@@ -74,10 +74,24 @@ async function init(){
  $('diagnosis').hidden=!one&&!pendingMRI;
  $('mriNote').hidden=!mriOnly;
  $('prices').textContent='';
+ $('us-analysis').hidden=true;
  if(one||pendingMRI){
   const {out:v,leave}=pricePanel(a),pair=paired(historyRows).filter(r=>visible(r.月份));
   const comparison=mriOnly?historySelection.filter(x=>x.category==='MRI'&&(x.qtyEligible||x.candidateAmount>0)):historyRows;
   const indices=fixedPrices(comparison,filters.from,filters.to,$('cycle').value);
+  if(one&&a[0].category==='超声'&&indices.length){
+   const detail=ultrasoundPrices(comparison,indices[0]);
+   $('us-analysis').hidden=false;
+   $('us-layers').textContent=['同型号','严格配置 A','配置不明 C'].map(layer=>{
+    const g=detail.filter(r=>r.分层===layer);
+    return layer+' · '+(g.length?g.length+' 组 '+fmt(sum(g,'贡献百分点'))+'%':'无匹配，不计算');
+   }).join(' ／ ');
+   $('us-download').disabled=!detail.length;
+   $('us-download').onclick=()=>exportCsv('ultrasound-contributions.csv',detail);
+   const cols=Object.keys(detail[0]||{}).slice(1,14);
+   $('us-detail').replaceChildren(detail.length?table(cols,detail.filter(r=>r.分层==='同型号')
+    .sort((x,y)=>x.贡献百分点-y.贡献百分点).map(r=>cols.map(k=>typeof r[k]==='number'?fmt(r[k]):r[k]??'—'))):el('p','两期无共同型号'));
+  }
   $('fixedCSV').disabled=!indices.length;
   $('fixedCSV').onclick=()=>exportCsv('fixed.csv',indices);
   $('fixed').replaceChildren(indices.length?table(Object.keys(indices[0]),indices.map(row=>Object.values(row).map(x=>typeof x==='number'?fmt(x):x??'—'))):el('p','所选区间未包含完整周期，或末月尚未结束。请调整起止月份。'));

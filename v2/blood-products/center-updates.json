@@ -258,6 +258,68 @@
       "exclusions": {
         "other_biologics": 23
       }
+    },
+    {
+      "period": "2026-12-20",
+      "start": "2026-12-14",
+      "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612251746372339986.html",
+      "sha256": "31cce38ac34096010d5600ee48032e77aa56965a8e0f15733b79aadd38fc90e6",
+      "basis": "center-issued certificates",
+      "unit": "批",
+      "agency": "中国药品检定研究院",
+      "national": {
+        "official_index": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+        "index_sha256": "871f031081917a91372fc6bddedfe2e2e4e6cfb2cc841c354b5045896e7a8ebe",
+        "agencies_indexed": 20,
+        "agencies_with_overlapping_links": 12,
+        "agencies": {
+          "中国药品检定研究院": 0,
+          "北京市药品检验研究院": 1,
+          "上海市食品药品检验研究院": 1,
+          "广东省药品检验所": 3,
+          "四川省药品检验研究院(四川省医疗器械检测中心)": 1,
+          "湖北省药品监督检验研究院": 2,
+          "吉林省药品检验研究院": 1,
+          "甘肃省药品检验研究院": 1,
+          "重庆市食品药品检验检测研究院": 2,
+          "山东省食品药品检验研究院": 0,
+          "辽宁省药品检验检测院": 0,
+          "云南省食品药品监督检验研究院": 0,
+          "河北省药品医疗器械检验研究院": 0,
+          "浙江省食品药品检验研究院": 0,
+          "江苏省药品监督检验研究院": 1,
+          "江西省药品检验检测研究院": 1,
+          "河南省药品医疗器械检验院(河南省疫苗批签中心)": 0,
+          "福建省食品药品质量检验研究院": 1,
+          "湖南省药品检验检测研究院": 1,
+          "新疆维吾尔自治区药品检验研究院": 0
+        },
+        "national_reconciled": false
+      },
+      "total": 4,
+      "aggregates": [
+        {
+          "kind": "blood",
+          "agency": "中国药品检定研究院",
+          "category": "静丙",
+          "company": "天坛生物（600161）",
+          "product": "静注人免疫球蛋白",
+          "batches": 2
+        },
+        {
+          "kind": "blood",
+          "agency": "中国药品检定研究院",
+          "category": "静丙",
+          "company": "贵州泰邦生物制品有限公司",
+          "product": "静注人免疫球蛋白",
+          "batches": 2
+        }
+      ],
+      "audited_batches": 35,
+      "duplicate_rows": 0,
+      "exclusions": {
+        "other_biologics": 13
+      }
     }
   ]
 }

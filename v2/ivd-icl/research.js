@@ -137,10 +137,10 @@ const revisionLabel = r => [r.province, r.published, stateOf(r)[1]].join(' · ')
 function reference(r, row, grade) {
   if (grade!==0 || !row?.legacy) return '';
   const ln=r.id==='ln-202610';
-  const warning=ln?'辽宁历史最高限价，按分析物关联，非官方新旧映射。':'旧一类在长部省属，限原方法和范围。';
+  const warning=r.id==='jx-202612'?'在昌省直医院，旧价按方法和范围分列。':ln?'辽宁历史最高限价，按分析物关联，非官方新旧映射。':'旧一类在长部省属，限原方法和范围。';
   return warning+'未核实执行衔接，不计算降幅。'+row.legacy.map(x=>
     [x.code+(x.suffix?' / '+x.suffix:''),x.item,x.price+' 元/'+x.unit,x.terms,
-     !ln&&x.terms==='化学发光法加收200%'?'满足条件时按基价 × 3 推算 '+(x.price*3)+' 元/'+x.unit+'（非实收）':'',
+     r.id==='hn-202612'&&x.terms==='化学发光法加收200%'?'满足条件时按基价 × 3 推算 '+(x.price*3)+' 元/'+x.unit+'（非实收）':'',
      x.scope,x.excluded&&'除外 '+x.excluded,x.document,ln?'历史限价 PDF 第 '+x.page+' 页':'映射 '+x.mapping_row+' 行 / 废止 '+x.retired_row+' 行'].filter(Boolean).join(' · ')).join(' / ');
 }
 function pricing(prices) {
@@ -179,7 +179,8 @@ function pricing(prices) {
     caption.append(link(r.source, '政策原文'), ' · ', link(r.file, '收费附件'));
     if (r.mapping?.file) caption.append(' · ', link(r.mapping.file, '映射原件'));
     if (r.retired) caption.append(' · ', link(r.retired.file, r.supersedes ? '取消清单原件' : '停用旧项目附件'));
-    if (r.supersedes) caption.append(' · '+r.document+'。参考映射可为多对多，取消清单含分类行，不据此推算旧价。');
+    if (r.id==='jx-202612') caption.append(' · 仅在昌省直医院价格，各市另定。原项目名称、编码可过渡结算至 2027-02-28。参考映射不可直接用于降幅。');
+    else if (r.supersedes) caption.append(' · '+r.document+'。参考映射可为多对多，取消清单含分类行，不据此推算旧价。');
     if (prices.history?.includes(r)) caption.append(' · 历史版本，已发布正式通知。');
     if (r.province==='江苏') caption.append(' · 拟价不分院级。普通套餐按单项计费，同一份样本、一次操作的联检才可折算。');
     if (r.province==='山西') caption.append(' · 反馈截至 2026-12-22。六种原表口径，未定项留空，不作零价。');
@@ -197,7 +198,7 @@ function pricing(prices) {
       return cell;
     };
     const selection = mode.value === 'matched' ? matched : all;
-    downloadControl($('price-download'), 'ivd-service-prices.csv', () => selection.map((row) => ({province:r.province, period:r.published, effective:r.effective, grade:r.basis[tier], quality:stateOf(r)[1], tier:r.tier || 1, code:row.code, item:row.item, unit:row.unit, currency:'CNY', old:row.prior?.prices[tier], value:row.prices[tier], change_pct:percentage(row.prices[tier],row.prior?.prices[tier]), source:r.file, sheet:r.sheet, row:row.row, page:row.page, revision:r.id, price_text:row.price_text?.[tier], category:row.kind, terms:row.terms, payment:row.payment, policy:r.source, sha256:r.sha256, old_reference:reference(r,row,tier), method_source:r.methodFile, method_sha256:r.methodHash, mapping_sha256:r.mapping?.sha256, mapping_url:r.mapping?.file, retired_url:r.retired?.file})));
+    downloadControl($('price-download'), 'ivd-service-prices.csv', () => selection.map((row) => ({province:r.province, period:r.published, effective:r.effective, grade:r.basis[tier], quality:stateOf(r)[1], tier:r.tier || 1, code:row.code, item:row.item, unit:row.unit, currency:'CNY', old:row.prior?.prices[tier], value:row.prices[tier], change_pct:percentage(row.prices[tier],row.prior?.prices[tier]), source:r.file, sheet:r.sheet, row:row.row, page:row.page, revision:r.id, transition_end:r.transition_end, price_text:row.price_text?.[tier], category:row.kind, terms:row.terms, payment:row.payment, policy:r.source, sha256:r.sha256, old_reference:reference(r,row,tier), method_source:r.methodFile, method_sha256:r.methodHash, mapping_sha256:r.mapping?.sha256, mapping_url:r.mapping?.file, retired_url:r.retired?.file})));
     paginate($('price-table'), $('price-pages'), ['项目编码', '项目／类别', '计价单位', '原指导价（元）', '新指导价（元）', '变化', '加收／扩展与支付', '附件定位'],
       (row) => [row.code, `${row.item} · ${row.group}`, row.prior && row.prior.unit !== row.unit ? row.prior.unit + ' → ' + row.unit : row.unit,
         display(row.prior?.prices[tier]), row.price_text?.[tier] || display(row.prices[tier]),
