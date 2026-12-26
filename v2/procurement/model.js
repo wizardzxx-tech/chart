@@ -129,8 +129,17 @@ export function reconcile(input){
    institutionType:r.buyer.match(/卫生院|卫生健康委员会|卫生健康局|医院|保健院|血站/)?.[0]||null,
    revision:r.revision??1,firstSeen:r.firstSeen??null};
  });
+ // A replacement changes the evidence used to balance a lot, not the lot's identity.
+ // Separate old prices only when both notices explicitly point at each other.
+ const balanceId=r=>r.replacedByNotice?key(r)+'@'+r.noticeVersionId:key(r);
+ const replacements=new Map(rows.filter(r=>r.originalNoticeURL&&r.awardStatus==='更正后有效').map(r=>[key(r),r]));
  for(const r of rows){
-  const k=key(r);
+  const next=replacements.get(key(r));
+  if(next&&r.awardStatus==='原结果已替换'&&r.url===next.originalNoticeURL&&r.sha256===next.originalNoticeSha256&&
+     r.correctionURL===next.url&&r.correctionSha256===next.sha256&&r.revisedSupplier===next.supplier&&r.revisedPackageAmount===next.amount){
+   r.replacedByNotice=next.noticeVersionId;
+  }
+  const k=balanceId(r);
   if(['废标','撤销','更正','终止','流标'].includes(r.stage))cancelled.set(k,r);
   if(!dates.has(k))dates.set(k,{});
   for(const f of ['intentDate','tenderDate','contractDate'])if(r[f])dates.get(k)[f]=r[f];
@@ -141,9 +150,10 @@ export function reconcile(input){
   if(!prev||score(r)>score(prev))seen.set(line(r),r);
  }
  for(const r of seen.values()){
-  const k=key(r),v=version(r);
+  const k=balanceId(r),v=version(r);
   if(!lots.has(k))lots.set(k,[]);
   lots.get(k).push(r);
+  if(r.replacedByNotice)continue;
   for(const p of peers.get(v)||[]){
    if(cancelled.has(p.packageId)||cancelled.has(k)||p.packageId===k||Math.abs(Date.parse(p.date)-Date.parse(r.date))>7*86400000)continue;
    if(p.projectId===r.projectId&&p.noticeId===r.noticeId&&lot(p.lot)!==lot(r.lot))continue;
@@ -180,15 +190,22 @@ export function reconcile(input){
   packages.set(k,{mixed,residual:total>0&&subtotal?(total-subtotal)/100:null,balanced:complete&&total>0&&total===subtotal&&!bad.has(k)});
  }
  return rows.map(r=>{
-  const k=key(r),d=dates.get(k),winner=seen.get(line(r)),pkg=packages.get(k)||{};
-  const blocked=(/^(原结果已|合同已解除)/.test(r.awardStatus))?r.awardStatus:r.holdForReview&&r.reviewNote?.startsWith('跨月')?'跨月关系待核':r.holdForReview?'补充说明待核':r.stage!=='中标'?'阶段单列':cancelled.has(k)?'撤销或更正待核':bad.has(k)?'跨版本冲突':winner!==r?'重复公告':r.suspect?'疑似转载待核':!r.sha256?'待取原件':!['新装','更新','未披露'].includes(r.mode)||/维保|租赁|软件升级|耗材|维修/.test(r.item||'')?'范围不符':!(r.qty>0&&Number.isInteger(r.qty)&&r.brandKey)?'缺明细':null;
+  const k=balanceId(r),d=dates.get(k),winner=seen.get(line(r)),pkg=packages.get(k)||{};
+  const invalid=(/^(原结果已|合同已解除)/.test(r.awardStatus))?r.awardStatus:r.stage!=='中标'?'阶段单列':cancelled.has(k)?'撤销或更正待核':bad.has(k)?'跨版本冲突':winner!==r?'重复公告':r.suspect?'疑似转载待核':!r.sha256?'待取原件':!['新装','更新','未披露'].includes(r.mode)||/维保|租赁|软件升级|耗材|维修/.test(r.item||'')?'范围不符':!(r.qty>0&&Number.isInteger(r.qty)&&r.brandKey)?'缺明细':null;
+  const relationPending=r.reviewBlocker==='project_relation';
+  const blocked=invalid||(relationPending?'跨月关系待核':r.holdForReview?'补充说明待核':null);
   const partial=!!pkg.mixed&&r.verifiedLine&&r.reportedLineAmount>0&&pkg.residual>0&&r.unitPrice>0;
-  const eligible=!!(!blocked&&!r.mixedModels&&(pkg.balanced||partial));
+  const priced=!!(!invalid&&!r.mixedModels&&(pkg.balanced||partial));
+  const eligible=!blocked&&priced;
+  // A candidate must clear every other gate, including a fully reconciled price scope.
+  const candidate=relationPending&&r.holdForReview===true&&r.category==='MRI'&&priced&&pkg.balanced&&r.verifiedLine===true&&
+   r.priceScopeVerified===true&&exactModel(r)&&!r.awardStatus&&!!r.url&&!!r.locator;
+  const candidateAmount=candidate?cents(r.qty*r.unitPrice)/100:null;
   const qtyEligible=!!(eligible||!blocked&&(r.quantityReviewed||r.mixedModels));
   const evidenceLevel=eligible?pkg.balanced?pkg.mixed?'B':'A':'C':qtyEligible?'D':'E';
   const decision=blocked||(eligible?'计入':qtyEligible?'仅数量':r.bundle?'混包待核':'量价不符');
   const exclusionReason=eligible?null:decision==='仅数量'?r.mixedModels?'配置混合':'未核完整分项金额':decision;
-  return {...r,companionEvidence:r.companionLines?JSON.stringify(r.companionLines):null,decision,evidenceLevel,qtyEligible,quantityEligible:qtyEligible,quantity:r.qty,exclusionReason,
+  return {...r,relationPending,candidateAmount,rawPriceVerified:priced,companionEvidence:r.companionLines?JSON.stringify(r.companionLines):null,decision,evidenceLevel,qtyEligible,quantityEligible:qtyEligible,quantity:r.qty,exclusionReason,
    amountEligible:eligible,aspEligible:eligible,duplicateOf:decision==='重复公告'?winner.recordId:null,
    packageAmount:r.stage==='中标'?r.amount:null,lineAmount:eligible?cents(r.qty*r.unitPrice)/100:null,
    priceSource:eligible?r.derivedUnit?'补充说明分项总价 ÷ 数量（推导）':r.reportedLineAmount?'原文单价及分项金额':'原文单价 × 数量与整包勾稽':null,
@@ -240,7 +257,7 @@ export function monthRows(rows){
  });
 }
 export function exportRows(rows){
- const fields='recordId projectId packageId noticeId noticeVersionId listingPlatform detailId duplicateOf suspect buyerKey reviewNote lineReview tenderDate tenderToAwardDays awardToContractDays parentCompany manufacturePlace date awardDate contractDate intentDate intentToAwardDays region city county buyer grade institutionType project projectName lot lineId stage method category subtype item brand brandKey brandOrigin originBasis manufacturer agent supplier model modelKey modelNote qty unit unitPrice lineAmount reportedLineAmount packageAmount quantity quantityEligible evidenceLevel priceSource packageReconciled packageResidual allocationMethod exclusionReason amount bundle mixedModels maintenance installation services budget mode importStatus url attachmentURL attachmentStatus locator sourceType sha256 firstSeen checked revision qtyEligible amountEligible aspEligible decision priceBoundary raw_brand canonical_brand parent_company brand_origin manufacturing_origin raw_model canonical_model device_category device_subcategory classification_source classification_confidence rawQty rawUnitPrice rawItem derivedUnit companionEvidence attachmentSha256 rawCategory purpose technology purposeSource awardStatus rawModel correctionReason correctionDate correctionURL correctionSha256 revisedSupplier revisedPackageAmount relatedProject riskLinks'.split(' ');
+ const fields='recordId projectId packageId noticeId noticeVersionId listingPlatform detailId duplicateOf suspect buyerKey reviewNote lineReview tenderDate tenderToAwardDays awardToContractDays parentCompany manufacturePlace date awardDate contractDate intentDate intentToAwardDays region city county buyer grade institutionType project projectName lot lineId stage method category subtype item brand brandKey brandOrigin originBasis manufacturer agent supplier model modelKey modelNote qty unit unitPrice lineAmount reportedLineAmount packageAmount quantity quantityEligible evidenceLevel priceSource packageReconciled packageResidual allocationMethod exclusionReason amount bundle mixedModels maintenance installation services budget mode importStatus url attachmentURL attachmentStatus locator sourceType sha256 firstSeen checked revision qtyEligible amountEligible aspEligible decision priceBoundary raw_brand canonical_brand parent_company brand_origin manufacturing_origin raw_model canonical_model device_category device_subcategory classification_source classification_confidence rawQty rawUnitPrice rawItem derivedUnit companionEvidence attachmentSha256 rawCategory purpose technology purposeSource awardStatus rawModel correctionReason correctionDate correctionURL correctionSha256 revisedSupplier revisedPackageAmount relatedProject riskLinks originalNoticeDate originalNoticeURL originalNoticeSha256 replacedByNotice reviewBlocker relationPending priceScopeVerified rawPriceVerified candidateAmount'.split(' ');
  return rows.map(r=>Object.fromEntries(fields.map(k=>[k,r[k]??null])));
 }
 const buckets=(a,key)=>{
@@ -311,7 +328,7 @@ export function paired(rows,cutoff=currentMonth()){
 // Audit cross-project links separately. Similarity is not proof of cancellation.
 export function reviewLinks(rows){
  for(const row of rows){delete row.highRisk;delete row.riskLinks}
- const byBuyer=buckets(rows.filter(x=>x.stage==='中标'&&x.buyerKey),x=>x.buyerKey),links=[];
+ const byBuyer=buckets(rows.filter(x=>x.stage==='中标'&&x.buyerKey&&!x.replacedByNotice),x=>x.buyerKey),links=[];
  for(const group of byBuyer.values()){
   const projects=[...buckets(group,r=>r.projectId).values()].map(list=>{
    const lines=[...buckets(list,r=>r.detailId).values()].map(a=>a[0]);
@@ -353,9 +370,36 @@ export function fixedPrices(rows,from,to,period='YTD',cutoff=currentMonth()){
  if(!size||(!['YTD','滚动12月'].includes(period)&&month%size))return [];
  const start=ym(year,month-size+1);
  if(from&&from>start)return [];
- const samples=[1,0].map(d=>rows.filter(x=>x.aspEligible&&x.date.slice(0,7)>=ym(year-d,month-size+1)&&x.date.slice(0,7)<=ym(year-d,month)));
+ const windows=[1,0].map(d=>rows.filter(x=>x.date.slice(0,7)>=ym(year-d,month-size+1)&&x.date.slice(0,7)<=ym(year-d,month)));
+ const mri=rows.length>0&&rows.every(x=>x.category==='MRI');
+ const candidates=mri?windows.flat().filter(x=>x.relationPending&&x.candidateAmount>0):[];
+ const ids=[...new Set(candidates.map(x=>x.projectId))].sort();
  const result=[];
- for(const variant of ['全部','各期去最大金额包','剔除高风险项目']){
+ // Baseline keeps the standard sensitivity variants. Hypotheses do not mutate eligibility.
+ for(const include of [[],...ids.map(id=>[id]),...(ids.length>1?[ids]:[])]){
+  const samples=windows.map(periodRows=>periodRows.flatMap(x=>{
+   if(x.aspEligible)return [x];
+   if(candidates.includes(x)&&include.includes(x.projectId))return [{...x,lineAmount:x.candidateAmount}];
+   return [];
+  }));
+  const scenario=mri?{情景:include.length?'假设纳入待核':'仅确认',假设项目:include.map(id=>candidates.find(x=>x.projectId===id).project).join('、')||null}:{};
+  if(mri)for(const [i,label]of [[1,'本年'],[0,'上年']]){
+   const extra=samples[i].filter(x=>x.candidateAmount>0);
+   scenario[label+'候选台套']=sum(extra,'qty')||null;
+   scenario[label+'候选中标额元']=sum(extra,'candidateAmount')||null;
+  }
+  result.push(...priceComparisons(samples,scenario,include.length?['全部']:['全部','各期去最大金额包','剔除高风险项目'],start,end,ym(year-1,month-size+1),ym(year-1,month)));
+ }
+ // Keep confirmation and each hypothesis adjacent for the same comparison.
+ const order=['同型号','同省同型号','同机构同型号'];
+ if(candidates.length)result.sort((a,b)=>Number(b.敏感性==='全部')-Number(a.敏感性==='全部')||
+  (a.敏感性==='全部'?order.indexOf(a.范围)-order.indexOf(b.范围):0));
+ return result;
+}
+
+function priceComparisons(samples,scenario,variants,start,end,priorStart,priorEnd){
+ const result=[];
+ for(const variant of variants){
   const sets=samples.map(s=>{
    if(variant==='全部')return s;
    if(variant==='剔除高风险项目')return s.filter(x=>!x.highRisk);
@@ -365,7 +409,9 @@ export function fixedPrices(rows,from,to,period='YTD',cutoff=currentMonth()){
   for(const [name,field] of [['同型号',''],['同省同型号','region'],['同机构同型号','buyerKey']]){
    const [a,b]=sets.map(s=>buckets(s.filter(x=>model(x)&&(!field||x[field])),x=>[model(x),x[field]].join('|')));
    const keys=[...a.keys()].filter(k=>b.has(k));
-   const row={期间:start+' 至 '+end,基期:ym(year-1,month-size+1)+' 至 '+ym(year-1,month),范围:name,敏感性:variant,匹配组:keys.length};
+   const dates={期间:start+' 至 '+end,基期:priorStart+' 至 '+priorEnd};
+   const row=scenario.情景?{范围:name,匹配组:keys.length,...scenario,敏感性:variant,...dates}
+    :{...dates,范围:name,敏感性:variant,匹配组:keys.length};
    const avg=s=>s.length?sum(s,'lineAmount')/sum(s,'qty'):null;
    let thin=keys.length<10;
    for(const [i,k] of ['上年','本年'].entries()){

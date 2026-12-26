@@ -128,3 +128,52 @@ for(const [k,val]of [['Laspeyres%',34/35],['Paasche%',28/20],['Fisher%',Math.sqr
 assert.equal(paired(synth).length,0);
 assert(!fixedPrices(synth,'','2026-02','季度','2026-04').length);
 assert(paired(use,'2026-12').some(x=>x.月份==='2026-11'));
+
+// One lot, two notice versions. Historical prices stay out even if input order changes.
+const linshui=all.filter(x=>x.project==='N5116232025000180'&&x.lot==='1');
+for(const versions of [linshui,[...linshui].reverse()]){
+ const lotRows=reconcile(versions),active=lotRows.filter(x=>x.aspEligible);
+ assert.equal(lotRows.length,4);
+ assert.equal(new Set(lotRows.map(x=>x.projectId)).size,1);
+ assert.equal(new Set(lotRows.map(x=>x.packageId)).size,1);
+ assert.equal(new Set(lotRows.map(x=>x.noticeVersionId)).size,2);
+ assert(lotRows.every(x=>x.packageReconciled&&x.packageResidual===0));
+ assert.deepEqual(active.map(x=>[x.brand,x.model,x.qty,x.unitPrice,x.lineAmount]).sort(),
+  [['开立','E1',18,121500,2187000],['科曼','S1A',14,33000,462000]].sort());
+ assert(active.every(x=>x.date==='2026-02-24'&&x.originalNoticeDate==='2025-12-09'&&
+  x.originalNoticeURL!==x.url&&x.attachmentSha256&&x.supplier==='成都践修医疗科技有限公司'&&!x.contractDate));
+ const companions=active.flatMap(x=>x.companionLines||[]);
+ assert.equal(companions.length,1);
+ const [[label,n,price]]=companions;
+ assert(label.includes('博美 E200A'));
+ assert.equal(sum(active,'lineAmount')+n*price,2796000);
+ assert(lotRows.filter(x=>x.brand==='迈瑞').every(x=>x.packageAmount===2384000&&x.replacedByNotice&&!x.qtyEligible&&x.lineAmount===null));
+ assert(!reconcile(versions.map(x=>x.model==='S1A'?{...x,companionLines:[]}:x)).some(x=>x.aspEligible));
+}
+
+// Only the project relationship is open. No simulated row ever enters the dataset.
+const heldMRI=all.filter(x=>['固财招标采购-2025-74','固财招标采购-2026-26'].includes(x.project));
+assert.equal(heldMRI.length,2);
+const synthetic={...heldMRI[0],date:'2025-03-01',project:'test-only',recordId:'test-only',holdForReview:false,
+ reviewBlocker:null,reviewNote:null,amount:10000000,unitPrice:10000000};
+const mriSample=reconcile([synthetic,...heldMRI]);
+reviewLinks(mriSample);
+const beforeMRI=structuredClone(mriSample);
+assert(mriSample.slice(1).every(x=>x.rawPriceVerified&&!x.qtyEligible&&!x.aspEligible&&!x.amountEligible&&x.lineAmount===null));
+const scenarioRows=x=>fixedPrices(x,'2026-01','2026-11','YTD','2026-12').filter(r=>r.范围==='同型号'&&r.敏感性==='全部');
+const cases=scenarioRows(mriSample);
+assert.deepEqual(cases.map(x=>[x.情景,x.假设项目,x.匹配组,x.本年匹配台套,x.本年候选中标额元,x.本年匹配元]),[
+ ['仅确认',null,0,null,null,null],
+ ['假设纳入待核','固财招标采购-2025-74',1,1,14360000,14360000],
+ ['假设纳入待核','固财招标采购-2026-26',1,1,14350000,14350000],
+ ['假设纳入待核','固财招标采购-2025-74、固财招标采购-2026-26',1,2,28710000,28710000]
+]);
+assert.equal(cases[3].本年原始ASP元,14355000);
+assert(scenarioRows(mriSample.slice(1)).every(r=>!r.匹配组&&r['Laspeyres%']===null));
+assert.deepEqual(mriSample,beforeMRI);
+for(const invalid of [{awardStatus:'原结果已撤销'},{awardStatus:'原结果已替换'},{awardStatus:'合同已解除'},
+ {stage:'撤销'},{priceScopeVerified:false},{verifiedLine:false},{mixedModels:true},{sha256:null},{amount:123},{reviewBlocker:'price'}]){
+ const rec=reconcile([{...heldMRI[0],...invalid}])[0];
+ assert(!rec.candidateAmount&&!rec.aspEligible&&!rec.qtyEligible);
+ assert.equal(scenarioRows([synthetic,rec]).length,1);
+}

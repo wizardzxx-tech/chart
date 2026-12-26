@@ -41,7 +41,10 @@ async function init(){
  const by=$('group').value;
  const filters=Object.fromEntries(Object.entries({...controls,from:'from',to:'to'}).map(([id,k])=>[k,$(id).value]));
  const {base,selected}=selection(data,filters);
- const historyRows=selection(data,{...filters,from:'',to:''}).selected.filter(x=>x.qtyEligible);
+ const historySelection=selection(data,{...filters,from:'',to:''}).selected;
+ const historyRows=historySelection.filter(x=>x.qtyEligible);
+ const mriOnly=selected.length>0&&selected.every(x=>x.category==='MRI');
+ const pendingMRI=mriOnly&&selected.some(x=>x.candidateAmount>0);
  const visible=m=>(!filters.from||filters.from<=m)&&(!filters.to||filters.to>=m);
  const universe=base.filter(r=>r.qtyEligible),priced=universe.filter(r=>r.amountEligible);
  history.replaceState(null,'','?'+new URLSearchParams([...Object.keys(controls),'group','from','to','cycle'].map(id=>[id,$(id).value]))+location.hash);
@@ -68,11 +71,13 @@ async function init(){
    one&&by==='品牌'?pct(v.台套,sum(universe,'qty')):'—',one&&by==='品牌'&&v.金额元?pct(v.金额元,sum(priced,'lineAmount')):'—'];
  });
  $('groups').replaceChildren(g.length?table([by,'可核数量标包','台／套','量价齐全台套','金额（万元）','均价（万元）','中位数（万元）','P25','P75','数量占比','金额占比'],values):el('p','无可核中标量价。可查看下方阶段记录。'));
- $('diagnosis').hidden=!one;
+ $('diagnosis').hidden=!one&&!pendingMRI;
+ $('mriNote').hidden=!mriOnly;
  $('prices').textContent='';
- if(one){
+ if(one||pendingMRI){
   const {out:v,leave}=pricePanel(a),pair=paired(historyRows).filter(r=>visible(r.月份));
-  const indices=fixedPrices(historyRows,filters.from,filters.to,$('cycle').value);
+  const comparison=mriOnly?historySelection.filter(x=>x.category==='MRI'&&(x.qtyEligible||x.candidateAmount>0)):historyRows;
+  const indices=fixedPrices(comparison,filters.from,filters.to,$('cycle').value);
   $('fixedCSV').disabled=!indices.length;
   $('fixedCSV').onclick=()=>exportCsv('fixed.csv',indices);
   $('fixed').replaceChildren(indices.length?table(Object.keys(indices[0]),indices.map(row=>Object.values(row).map(x=>typeof x==='number'?fmt(x):x??'—'))):el('p','所选区间未包含完整周期，或末月尚未结束。请调整起止月份。'));
@@ -92,7 +97,13 @@ async function init(){
  $('monthly').disabled=!monthly.length;
  $('monthly').onclick=()=>exportCsv('award-month.csv',monthly);
  $('rates').replaceChildren(...(monthly.length?[table(Object.keys(monthly[0]),monthly.map(x=>Object.values(x).map((v,i)=>i?fmt(v):v)))]:[]));
- $('lots').replaceChildren(table(['阶段及依据','采购单位','类别','品牌与型号','数量','单价（元）','分项计入（元）','原包 / 阶段总额（元）','分级','处理','地区','日期','编号 / 包'],selected.map(r=>[link(r.stage+' ↗',r.url),r.buyer,r.category,[r.brand,r.model].join(' ')||'—',fmt(r.qty),fmt(r.unitPrice),fmt(r.lineAmount),fmt(r.amount),r.evidenceLevel,r.correctionURL?link(r.awardStatus+' ↗',r.correctionURL):[r.exclusionReason||r.decision,r.highRisk?'跨项目待核':'',r.purpose].filter(Boolean).join(' · '),r.region,r.date,r.project+' / '+r.lot])));
+ const evidence=r=>{
+  const cell=el('div');
+  cell.append(link(r.originalNoticeURL?'更正后中标 ↗':r.stage+' ↗',r.url));
+  if(r.originalNoticeURL)cell.append(el('br'),link('原公告 '+r.originalNoticeDate+' ↗',r.originalNoticeURL));
+  return cell;
+ };
+ $('lots').replaceChildren(table(['阶段及依据','采购单位','类别','品牌与型号','数量','单价（元）','分项计入（元）',...(pendingMRI?['候选中标额（元）']:[]),'原包 / 阶段总额（元）','分级','处理','地区','日期','编号 / 包','中标人','分项依据'],selected.map(r=>[evidence(r),r.buyer,r.category,[r.brand,r.model].join(' ')||'—',fmt(r.qty),fmt(r.unitPrice),fmt(r.lineAmount),...(pendingMRI?[fmt(r.candidateAmount)]:[]),fmt(r.amount),r.evidenceLevel,r.correctionURL?link(r.awardStatus+' ↗',r.correctionURL):[r.exclusionReason||r.decision,r.highRisk?'跨项目待核':'',r.purpose].filter(Boolean).join(' · '),r.region,r.date,r.project+' / '+r.lot,r.supplier||'—',r.locator||'—'])));
  $('csv').disabled=!selected.length;
  $('csv').onclick=()=>exportCsv('imaging-sample.csv',exportRows(selected))
  }

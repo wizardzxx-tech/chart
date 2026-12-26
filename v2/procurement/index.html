@@ -12,6 +12,7 @@
 <div id="contrib"></div><h3>固定型号成交价格 · 同比</h3>
 <label>截至所选末月的完整周期 <select id="cycle"><option>YTD</option><option>月度</option><option>季度</option><option>半年</option><option>年度</option><option>滚动12月</option></select></label>
 <button id="fixedCSV">价格指数 CSV</button>
+<p id="mriNote" hidden>仅确认沿用默认统计。假设纳入待核只用于敏感性分析，按项目逐一、合并试算。候选中标额按窗口列示，不计入默认数量、均价或份额。没有同型号基期时不计算价格变化。</p>
 <p>未选末月时用最近已结束的成交月。按两期品牌与型号交集，组价为成交金额除以有价数量。Laspeyres 固定上年数量，Paasche 固定本年数量，Fisher 取两指数几何平均。覆盖按各期有价样本计算。任一期匹配量不足 30%、不足 3 省、最大项目超过 40% 或不足 10 组，标记样本不足。每期去最大包按所选设备成交额。无成交月份留空，日历周期完整不代表采集齐全。同型号仍有配置、服务差异。</p>
 <div id="fixed"></div><h3>逐月共同样本</h3><div id="pairs"></div><div id="leave"></div></details>
 <div id="groups"></div><details><summary>月度同比、累计同比和移动平均</summary><p>按台套加权均价及中位数，四分位按台套取最近秩，单位万元。不同类别、规格或配置未明的不同型号不合算均价，按规格或型号查看。同比要求两端有样本，年初累计和移动平均要求窗内逐月有样本。样本构成会变化。集中度分母为相应可核样本，品牌不足时留空。公告日不替代决定日，意向和中标日期均有依据才导出间隔。</p><button id="monthly">月度指标 CSV</button><div id="rates"></div></details></div>
