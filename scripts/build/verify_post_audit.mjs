@@ -42,6 +42,12 @@ export async function verifyPostAudit(page, url, check) {
       await page.locator('#method-status button').waitFor({timeout:15000});
       const csv=await downloadText(page.locator('#price-download button').first());
       assert(csv.includes('250310015-2')&&csv.includes('排除比较'));
+      assert.equal(await page.locator('#method-status').getAttribute('data-state'),'failed');
+      await page.locator('#basket-controls select').first().scrollIntoViewIfNeeded();
+      await page.locator('#basket-table[data-history=ready]').waitFor();
+      await page.locator('#basket-controls select').first().selectOption('2');
+      const fees=await downloadText(page.locator('#basket-download button'));
+      assert(fees.includes('method_status')&&fees.includes('failed')&&fees.includes('141.4')&&!fees.includes('141.399999'));
       return 'Jiangxi current fee and export usable during and after optional resource timeout';
     } finally {finish();await page.unroute(pattern,stall);}
   },true);

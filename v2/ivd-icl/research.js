@@ -135,6 +135,11 @@ function attachments(region) {
 
 const schedules = prices => [...prices.regions,...(prices.history || [])];
 const revisionLabel = r => [r.province, r.published, stateOf(r)[1]].join(' · ');
+// The historical method file and prior basket are independent optional sources.
+const methodStatus = r => r.methodRows ? 'ready' :
+  ['hn-202612','ln-202610'].includes(r.id) ? $('method-status').dataset.state || 'loading' : '';
+// Remove floating point noise only from calculated combination fees in downloads.
+const feeCSV = value => Number.isFinite(value) ? Number(value.toFixed(10)) : null;
 function reference(r, row, grade) {
   if (grade!==0 || !row?.legacy) return '';
   const ln=r.id==='ln-202610';
@@ -218,7 +223,7 @@ function pricing(prices) {
     };
     $('price-table').dataset.revision=r.id;
     const selection = mode.value === 'matched' ? matched : all;
-    downloadControl($('price-download'), 'ivd-service-prices.csv', () => selection.map((row) => ({province:r.province, period:r.published, effective:r.effective, grade:r.basis[tier], quality:stateOf(r)[1], tier:r.tier || 1, code:row.code, item:row.item, unit:row.unit, currency:'CNY', old:row.prior?.prices[tier], value:row.prices[tier], change_pct:percentage(row.prices[tier],row.prior?.prices[tier]), source:r.file, sheet:r.sheet, row:row.row, page:row.page, revision:r.id, transition_end:r.transition_end, price_text:row.price_text?.[tier], category:row.kind, terms:row.terms, payment:row.payment, policy:r.source, sha256:r.sha256, old_reference:reference(r,row,tier), evidence_status:row.legacy?.map(x=>x.review).filter(Boolean).join(' / '), method_source:r.methodFile, method_sha256:r.methodHash, mapping_sha256:r.mapping?.sha256, mapping_url:r.mapping?.file, retired_url:r.retired?.file})));
+    downloadControl($('price-download'), 'ivd-service-prices.csv', () => selection.map((row) => ({province:r.province, period:r.published, effective:r.effective, grade:r.basis[tier], quality:stateOf(r)[1], tier:r.tier || 1, code:row.code, item:row.item, unit:row.unit, currency:'CNY', old:row.prior?.prices[tier], value:row.prices[tier], change_pct:percentage(row.prices[tier],row.prior?.prices[tier]), source:r.file, sheet:r.sheet, row:row.row, page:row.page, revision:r.id, transition_end:r.transition_end, price_text:row.price_text?.[tier], category:row.kind, terms:row.terms, payment:row.payment, policy:r.source, sha256:r.sha256, old_reference:reference(r,row,tier), evidence_status:row.legacy?.map(x=>x.review).filter(Boolean).join(' / '), method_status:methodStatus(r), method_source:r.methodFile, method_sha256:r.methodHash, mapping_sha256:r.mapping?.sha256, mapping_url:r.mapping?.file, retired_url:r.retired?.file})));
     paginate($('price-table'), $('price-pages'), ['项目编码', '项目／类别', '计价单位', '原指导价（元）', '新指导价（元）', '变化', '加收／扩展与支付', '附件定位'],
       (row) => [row.code, `${row.item} · ${row.group}`, row.prior && row.prior.unit !== row.unit ? row.prior.unit + ' → ' + row.unit : row.unit,
         display(row.prior?.prices[tier]), row.price_text?.[tier] || display(row.prices[tier]),
@@ -297,7 +302,7 @@ function crossProvince(prices, selection) {
       const p = priceSets[i].get(key);
       return p ? [{province:r.province, period:r.published, effective:r.effective, quality:stateOf(r)[1], grade:r.basis[grade],
         code:p.code, item:p.item, unit:p.unit, currency:'CNY', old:p.prior?.prices?.[grade], value:p.prices[grade],
-        change_pct:percentage(p.prices[grade], p.prior?.prices?.[grade]), old_reference:reference(r,p,grade), method_source:r.methodFile, method_sha256:r.methodHash, mapping_sha256:r.mapping?.sha256, mapping_url:r.mapping?.file, retired_url:r.retired?.file, source:r.file, revision:r.id}] : [];
+        change_pct:percentage(p.prices[grade], p.prior?.prices?.[grade]), old_reference:reference(r,p,grade), method_status:methodStatus(r), method_source:r.methodFile, method_sha256:r.methodHash, mapping_sha256:r.mapping?.sha256, mapping_url:r.mapping?.file, retired_url:r.retired?.file, source:r.file, revision:r.id}] : [];
     })));
     table($('province-matrix'), ['地区','政策状态','最新公布','新价项目','旧价附件','映射附件或已配对','已核对配对','生效日','政策与附件'], prices.coverage.filter((r) => status.value === 'all' ||
       (status.value === 'missing' ? !r.file : stateOf(r)[0] === status.value)).map((r) => {
@@ -356,8 +361,8 @@ function baskets(prices, historical, selection) {
     const historyState=$('basket-table').dataset.history;
     const download=downloadControl($('basket-download'), 'ivd-baskets.csv', () => rows.map(({r,grade,old,raw,rawPrior,joint,jointPrior}) => ({
       province:r.province, period:r.published, effective:r.effective, grade:r.basis[grade], basket:basket.label,analytes:basket.definition,lines:basket.lines.map(([k,n])=>k+' × '+n).join(' / '),conditional_scenario:scenario(r,basket,raw,joint), quality:stateOf(r)[1],
-      unit:'元', currency:'CNY', separate_old:rawPrior, separate_new:raw, separate_change_pct:percentage(raw,rawPrior),
-      joint_old:jointPrior, joint_new:joint, joint_change_pct:percentage(joint,jointPrior), source:r.file, history_status:historyState, prior_source:old?.file, retired_url:r.retired?.file, method_source:r.methodFile, method_sha256:r.methodHash, mapping_sha256:r.mapping?.sha256, mapping_url:r.mapping?.file, old_reference:basket.lines.map(([code])=>reference(r,r.records.find(x=>x.code===code),grade)).filter(Boolean).join(' / '), revision:r.id, condition:r.basket_citation, policy:r.source,
+      unit:'元', currency:'CNY', separate_old:feeCSV(rawPrior), separate_new:feeCSV(raw), separate_change_pct:percentage(raw,rawPrior),
+      joint_old:feeCSV(jointPrior), joint_new:feeCSV(joint), joint_change_pct:percentage(joint,jointPrior), source:r.file, history_status:historyState, prior_source:old?.file, retired_url:r.retired?.file, method_status:methodStatus(r), method_source:r.methodFile, method_sha256:r.methodHash, mapping_sha256:r.mapping?.sha256, mapping_url:r.mapping?.file, old_reference:basket.lines.map(([code])=>reference(r,r.records.find(x=>x.code===code),grade)).filter(Boolean).join(' / '), revision:r.id, condition:r.basket_citation, policy:r.source,
     })));
     if(!historyState || historyState==='loading'){
       download.disabled=true;
@@ -733,8 +738,13 @@ function start() {
       }
     }
     async function augment(){
+      $('method-status').dataset.state='loading';
+      $('method-status').textContent='正在补充湖南和辽宁历史方法价，当前可查看新价。';
       try {
         const methods=await json('public-data/method-references.json');
+        for(const id of ['hn-202612','ln-202610']){
+          if(!methods[id]?.rows)throw Error('历史方法价不完整');
+        }
         for(const r of data.regions){
           const entry=methods[r.id];
           if(!entry)continue;
@@ -746,8 +756,12 @@ function start() {
           if(r.detail)addMethods(r,r.detail);
         }
         if(data.regions.some(r=>r.id===selection.value&&r.methodRows&&r.detail))selection.refresh();
+        $('method-status').dataset.state='ready';
         $('method-status').replaceChildren();
-      } catch {moduleError($('method-status'),'辅助历史方法价（新价可用）',augment);}
+      } catch {
+        $('method-status').dataset.state='failed';
+        moduleError($('method-status'),'辅助历史方法价（新价可用）',augment);
+      }
     }
     const observer=new IntersectionObserver(entries=>{
       if(entries.some(e=>e.isIntersecting)){observer.disconnect();oldBaskets();}
