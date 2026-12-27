@@ -98,6 +98,13 @@ def collect(spec, http, start, end):
         raise ValueError(' / '.join(errors))
     if not notices and not spec.get("allow_empty_index"):
         raise ValueError("Official listing did not expose parseable report links")
+    # A dated listing can establish what was observed, not an official release calendar.
+    if spec.get('dataset_id')=='services.activity':
+        monthly=[x for x in notices if '全国医疗服务情况' in x['title'] and '月' in x['title']]
+        if not monthly:
+            raise ValueError('未解析出全国月报，不能判定官方尚未发布')
+        notices=monthly
+        observed=max(reporting_end(x['title'],x['published']) for x in notices)
     tasks = []
     for notice in notices:
         period = reporting_end(notice["title"], notice["published"])
@@ -112,4 +119,6 @@ def collect(spec, http, start, end):
             task['source_document']=candidate
             task['indicators']+=' · 备用公告目录，须人工核对原表及统计范围'
         return {"notices":tasks,"warnings":errors}
+    if spec.get('dataset_id')=='services.activity':
+        return {"notices":tasks,"observed_month":observed}
     return {"notices": tasks}

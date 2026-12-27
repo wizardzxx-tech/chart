@@ -1,7 +1,7 @@
 """Parse result sections only. Emit candidates for source and lot review, never budget proxies."""
 import re,hashlib
 from bs4 import BeautifulSoup
-from procurement.awards import category,field,compact,yuan
+from procurement.awards import category,field,compact,yuan,equipment_scope
 
 def amount(s):
     s=compact(s).replace('人民币','').replace('￥','').replace('¥','').strip()
@@ -9,7 +9,7 @@ def amount(s):
     return yuan(s.split('/')[0]) if value else None
 
 def classify(item):
-    x=compact(item).strip('▲★*')
+    x=equipment_scope(compact(item).strip('▲★*'))
     if re.search('配套耗材|维修|升级|改造|服务|投放|试剂|租赁|以旧换新|维保|附件|配件|专用|清洗|工作站|软件|刀头|辅助|造影剂|导管|招标代理|治疗仪|治疗系统|理疗|超声刀|经颅|血管内|内镜用|骨密度|多普勒血流|碎石|眼科|兽用|教育|教学|消毒|心电图机|内窥镜用|超声炮|高频电刀|模块|光源|手术导航|推车$|磁共振.*线圈|模拟|功能监护|电生理|胎心|实验动物|试验|乳腺|冲击波|注射|高压氧|耗材|^项目|家具|办公|器械包|CT定位|彩超探|无影灯|防护|摄像头|穿刺|训练',x):return
     if re.search('球管|加速管|光学断层|光相干|OCT|SPECT|单光子|放射性核素|配套设备|模体|冷刀|洗消|储存柜|治疗车|转运车|镜头|刨削|灌注泵|手术动力|加压器|磁共振用|复合介入|Angio-CT',x,re.I):return
     if re.search('除颤',x):return '除颤仪'

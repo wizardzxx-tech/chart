@@ -1,3 +1,4 @@
+import {plotly as loadPlotly} from '../assets/research-topic.js';
 import {palette,plotFont,stroke,valueAxis,dateAxis} from '../assets/chart-reading.js';
 import {basketPrice, combinationPrice, fixedCommon, operatingChange, policyStatus, tariffKey} from './comparability.js';
 import {downloadControl, exportCsv, plotControl} from '../assets/research-export.js';
@@ -141,7 +142,7 @@ function reference(r, row, grade) {
   return warning+'未核实执行衔接，不计算降幅。'+row.legacy.map(x=>
     [x.code+(x.suffix?' / '+x.suffix:''),x.item,x.price+' 元/'+x.unit,x.terms,
      r.id==='hn-202612'&&x.terms==='化学发光法加收200%'?'满足条件时按基价 × 3 推算 '+(x.price*3)+' 元/'+x.unit+'（非实收）':'',
-     x.scope,x.excluded&&'除外 '+x.excluded,x.document,ln?'历史限价 PDF 第 '+x.page+' 页':'映射 '+x.mapping_row+' 行 / 废止 '+x.retired_row+' 行'].filter(Boolean).join(' · ')).join(' / ');
+     x.review,x.scope,x.excluded&&'除外 '+x.excluded,x.document,ln?'历史限价 PDF 第 '+x.page+' 页':'映射 '+x.mapping_row+' 行 / 废止 '+x.retired_row+' 行'].filter(Boolean).join(' · ')).join(' / ');
 }
 function pricing(prices) {
   const controls = $('price-controls');
@@ -157,10 +158,28 @@ function pricing(prices) {
     $('price-table').closest('details').open = true;
   }
   const mode = select(controls, '项目范围', [['all', '全部收费项目'], ['matched', '仅已核对新旧收费']], 'all', render);
-  function render() {
+  let token=0;
+  async function render() {
+    const mine=++token;
     const state = $('policy-status').value;
     options(region, versions.filter(r => state==='all' || stateOf(r)[0]===state).map(r => [r.id, revisionLabel(r)]));
-    const r = versions.find(row => row.id===region.value);
+    const meta=versions.find(row => row.id===region.value);
+    $('price-table').removeAttribute('data-revision');
+    if(meta && !meta.detail){
+      for(const id of ['price-download','tariff-annexes','price-table','price-pages']) $(id).replaceChildren();
+      $('price-summary').textContent=meta.province+' · 正在读取价表…';
+      try {
+        const detail=await json('public-data/'+meta.asset);
+        if(!Array.isArray(detail)||!detail.length)throw Error('价表为空');
+        meta.detail=detail;
+        if(meta.methodRows) addMethods(meta,detail);
+      } catch {
+        if(mine===token)moduleError($('price-summary'),meta.province+'价表',render);
+        return;
+      }
+      if(mine!==token)return;
+    }
+    const r=meta && {...meta,records:meta.detail};
     attachments(r);
     if (!r) {
       $('price-summary').textContent = '该状态暂无已核价表。政策原件见地区覆盖表。';
@@ -181,7 +200,7 @@ function pricing(prices) {
     if (r.retired) caption.append(' · ', link(r.retired.file, r.supersedes ? '取消清单原件' : '停用旧项目附件'));
     if (r.id==='jx-202612') caption.append(' · 仅在昌省直医院价格，各市另定。原项目名称、编码可过渡结算至 2027-02-28。参考映射不可直接用于降幅。');
     else if (r.supersedes) caption.append(' · '+r.document+'。参考映射可为多对多，取消清单含分类行，不据此推算旧价。');
-    if (prices.history?.includes(r)) caption.append(' · 历史版本，已发布正式通知。');
+    if (prices.history?.includes(meta)) caption.append(' · 历史版本，已发布正式通知。');
     if (r.province==='江苏') caption.append(' · 拟价不分院级。普通套餐按单项计费，同一份样本、一次操作的联检才可折算。');
     if (r.province==='山西') caption.append(' · 反馈截至 2026-12-22。六种原表口径，未定项留空，不作零价。');
     if (r.province==='湖南') caption.append(' · 在长部省属医疗机构与价格基准分列，减收项按原表符号展示。');
@@ -197,8 +216,9 @@ function pricing(prices) {
       if (row.prior) cell.append(' ／ ', link(r.retired.file, '旧 ' + row.prior.row));
       return cell;
     };
+    $('price-table').dataset.revision=r.id;
     const selection = mode.value === 'matched' ? matched : all;
-    downloadControl($('price-download'), 'ivd-service-prices.csv', () => selection.map((row) => ({province:r.province, period:r.published, effective:r.effective, grade:r.basis[tier], quality:stateOf(r)[1], tier:r.tier || 1, code:row.code, item:row.item, unit:row.unit, currency:'CNY', old:row.prior?.prices[tier], value:row.prices[tier], change_pct:percentage(row.prices[tier],row.prior?.prices[tier]), source:r.file, sheet:r.sheet, row:row.row, page:row.page, revision:r.id, transition_end:r.transition_end, price_text:row.price_text?.[tier], category:row.kind, terms:row.terms, payment:row.payment, policy:r.source, sha256:r.sha256, old_reference:reference(r,row,tier), method_source:r.methodFile, method_sha256:r.methodHash, mapping_sha256:r.mapping?.sha256, mapping_url:r.mapping?.file, retired_url:r.retired?.file})));
+    downloadControl($('price-download'), 'ivd-service-prices.csv', () => selection.map((row) => ({province:r.province, period:r.published, effective:r.effective, grade:r.basis[tier], quality:stateOf(r)[1], tier:r.tier || 1, code:row.code, item:row.item, unit:row.unit, currency:'CNY', old:row.prior?.prices[tier], value:row.prices[tier], change_pct:percentage(row.prices[tier],row.prior?.prices[tier]), source:r.file, sheet:r.sheet, row:row.row, page:row.page, revision:r.id, transition_end:r.transition_end, price_text:row.price_text?.[tier], category:row.kind, terms:row.terms, payment:row.payment, policy:r.source, sha256:r.sha256, old_reference:reference(r,row,tier), evidence_status:row.legacy?.map(x=>x.review).filter(Boolean).join(' / '), method_source:r.methodFile, method_sha256:r.methodHash, mapping_sha256:r.mapping?.sha256, mapping_url:r.mapping?.file, retired_url:r.retired?.file})));
     paginate($('price-table'), $('price-pages'), ['项目编码', '项目／类别', '计价单位', '原指导价（元）', '新指导价（元）', '变化', '加收／扩展与支付', '附件定位'],
       (row) => [row.code, `${row.item} · ${row.group}`, row.prior && row.prior.unit !== row.unit ? row.prior.unit + ' → ' + row.unit : row.unit,
         display(row.prior?.prices[tier]), row.price_text?.[tier] || display(row.prices[tier]),
@@ -206,7 +226,8 @@ function pricing(prices) {
         originalRows(row)], selection);
   }
   $('policy-status').addEventListener('change', render);
-  render();
+  region.refresh=render;
+  region.ready=render();
   return region;
 }
 
@@ -299,6 +320,12 @@ function baskets(prices, historical, selection) {
   const selected = select(host, '固定检验组合', prices.baskets.map((b, i) => [String(i),b.label]), '0', render);
   const hospital = select(host, '组合医院等级', [['三级','三级'],['二级','二级'],['一级','一级'],['一级及以下','一级及以下'],['first','各地公布首列（含统一拟价）']], defaultBasis(prices,selection), render);
   const status = $('policy-status');
+  function scenario(r,basket,raw,joint) {
+    if(!r.thyroid_reference||basket.label!=='甲功五项'||!Number.isFinite(raw)||!Number.isFinite(joint))return '';
+    const old=r.thyroid_reference.sum;
+    return '条件情景估算 · 若旧化学发光单项合计 '+old+' 元仍有效且同范围，分别检测差 '+signed(percentage(raw,old))+
+      '，符合条件的联检相对旧单项合计差 '+signed(percentage(joint,old))+'。旧执行价和联检规则待核，非实际降幅。';
+  }
   function render() {
     const basket = prices.baskets[Number(selected.value)];
     const count = basket.lines.reduce((total,[,n]) => total+n,0);
@@ -311,13 +338,14 @@ function baskets(prices, historical, selection) {
       const allPrior = byCode(old?.records || []);
       const raw = basketPrice(basket.lines,current,grade);
       const rawPrior = basketPrice(basket.lines,allPrior,grade);
-      const joint = combinationPrice(raw, count, r.multiplex);
-      const jointPrior = old?.packages?.[basket.label]?.prices?.[grade] ?? combinationPrice(rawPrior, count, old?.multiplex);
+      const joint = count>1 ? combinationPrice(raw, count, r.multiplex) : null;
+      const jointPrior = count===1 ? null : old?.packages?.[basket.label]?.prices?.[grade] ?? combinationPrice(rawPrior, count, old?.multiplex);
       return [{r, grade, old, current, raw, rawPrior, joint, jointPrior}];
     });
     table($('basket-table'), ['地区及口径','分别检测新费（元）','同次联检新费（元）','分别检测旧费（元）','分别检测新旧变化','同次联检旧费（元）','联检新旧变化','计价证据'], rows.map(({r,grade,old,current,raw,rawPrior,joint,jointPrior}) => {
       const evidence = el('span', r.basket_citation || '联检规则待核');
       evidence.append(' · ',link(r.file,'新价表'));
+      if(r.thyroid_reference && basket.label==='甲功五项') evidence.append(el('div',scenario(r,basket,raw,joint)),link(r.retired.file,'旧方法价原表'));
       if (grade===0 && r.id==='hn-202612') evidence.append(' · ',link(r.mapping.file,'旧价按方法分列，参见下载'));
       if (r.id==='ln-202610'&&r.methodFile) evidence.append(' · ',link(r.methodFile,'历史限价按方法分列，参见下载'));
       if (old) evidence.append(' · ',link(old.file, `旧目录第 ${old.rule_row} 行`), ' · '+old.rule);
@@ -326,7 +354,7 @@ function baskets(prices, historical, selection) {
         signed(percentage(raw,rawPrior)),money(jointPrior),signed(percentage(joint,jointPrior)),evidence];
     }));
     downloadControl($('basket-download'), 'ivd-baskets.csv', () => rows.map(({r,grade,old,raw,rawPrior,joint,jointPrior}) => ({
-      province:r.province, period:r.published, effective:r.effective, grade:r.basis[grade], basket:basket.label, quality:stateOf(r)[1],
+      province:r.province, period:r.published, effective:r.effective, grade:r.basis[grade], basket:basket.label,analytes:basket.definition,lines:basket.lines.map(([k,n])=>k+' × '+n).join(' / '),conditional_scenario:scenario(r,basket,raw,joint), quality:stateOf(r)[1],
       unit:'元', currency:'CNY', separate_old:rawPrior, separate_new:raw, separate_change_pct:percentage(raw,rawPrior),
       joint_old:jointPrior, joint_new:joint, joint_change_pct:percentage(joint,jointPrior), source:r.file, prior_source:old?.file || r.retired?.file, method_source:r.methodFile, method_sha256:r.methodHash, mapping_sha256:r.mapping?.sha256, mapping_url:r.mapping?.file, old_reference:basket.lines.map(([code])=>reference(r,r.records.find(x=>x.code===code),grade)).filter(Boolean).join(' / '), revision:r.id, condition:r.basket_citation, policy:r.source,
     })));
@@ -613,10 +641,11 @@ function json(path) {
 async function readJSON(path) {
   const endpoint = new URL(path, document.baseURI);
   let failure;
-  for (let attempt = 0; attempt < 2; attempt++) {
+  const auxiliary=path.endsWith('/method-references.json')||path.endsWith('/basket-prior.json');
+  for (let attempt = 0; attempt < (auxiliary?1:2); attempt++) {
     if (attempt) endpoint.searchParams.set('retry', attempt);
     try {
-      const response = await fetch(endpoint, {signal: AbortSignal.timeout(attempt ? 60000 : 30000)});
+      const response = await fetch(endpoint, {signal: AbortSignal.timeout(auxiliary ? 6000 : 12000)});
       if (!response.ok) throw new Error(`${path} HTTP ${response.status}`);
       return await response.json();
     } catch (err) {
@@ -648,6 +677,9 @@ function lazyDetails(mount, task) {
   open();
 }
 
+function addMethods(r,records){
+  for(const row of records)if(r.methodRows[row.code]&&!row.legacy)row.legacy=r.methodRows[row.code];
+}
 function start() {
   const sections = new Map();
   const io = new IntersectionObserver((entries) => {
@@ -665,40 +697,56 @@ function start() {
       }
     }
     sections.set(id, run);
-    io.observe($(id));
+    // At the deep link the empty fee tables initially occupy almost no height.
+    // Observe other panels after layout so they cannot preempt the selected tariff.
+    if(id!=='pricing' && location.hash==='#pricing'){
+      document.addEventListener('tariff-layout',()=>io.observe($(id)),{once:true});
+    }else io.observe($(id));
     if (location.hash === '#'+id) run();
   }
-  const prices = () => json('public-data/service-prices.json');
+  const prices = () => json('public-data/tariff-index.json');
   section('pricing','price-summary', async () => {
-    const data = await prices();
-    let missingMethods=false;
     try {
-      const methods=await json('public-data/method-references.json');
-      for(const r of data.regions){
-        const entry=methods[r.id];
-        if(!entry)continue;
-        if(r.mapping&&(entry.mapping_sha256!==r.mapping.sha256||entry.sha256!==r.retired?.sha256))throw Error('旧价版本待复核');
-        r.methodFile=entry.source;
-        r.methodHash=entry.sha256;
-        for(const row of r.records)if(entry.rows[row.code]&&!row.legacy)row.legacy=entry.rows[row.code];
-      }
-    } catch {missingMethods=true;}
-    const selection = pricing(data);
-    if(missingMethods)$('price-controls').append(el('p','历史方法价附件未能核载，部分参考价缺失。'));
-    crossProvince(data, selection);
-    const setPrior = baskets(data, {}, selection);
-    async function oldBaskets() {
+    const data=await prices();
+    const selection=pricing(data);
+    crossProvince(data,selection);
+    const setPrior=baskets(data,{},selection);
+    async function oldBaskets(){
       try {
         setPrior(await json('public-data/basket-prior.json'));
         $('basket-source-status').replaceChildren();
+        $('basket-table').dataset.history='ready';
       } catch {moduleError($('basket-source-status'),'旧组合费用原件',oldBaskets);}
     }
-    await oldBaskets();
+    async function augment(){
+      try {
+        const methods=await json('public-data/method-references.json');
+        for(const r of data.regions){
+          const entry=methods[r.id];
+          if(!entry)continue;
+          if(r.mapping&&(entry.mapping_sha256!==r.mapping.sha256||entry.sha256!==r.retired?.sha256))throw Error('旧价版本待复核');
+          r.methodFile=entry.source;
+          r.methodHash=entry.sha256;
+          r.methodRows=entry.rows;
+          addMethods(r,r.records);
+          if(r.detail)addMethods(r,r.detail);
+        }
+        if(data.regions.some(r=>r.id===selection.value&&r.methodRows&&r.detail))selection.refresh();
+        $('method-status').replaceChildren();
+      } catch {moduleError($('method-status'),'辅助历史方法价（新价可用）',augment);}
+    }
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)){observer.disconnect();oldBaskets();}
+    },{rootMargin:'180px'});
+    observer.observe($('basket-controls'));
+    await selection.ready;
+    augment();
+    } finally {requestAnimationFrame(()=>document.dispatchEvent(new Event('tariff-layout')))}
   });
-  section('vbp','vbp-caption', async () => procurement(await json('public-data/reagent-vbp-history.json'),prices));
+  section('vbp','vbp-caption', async () => {await loadPlotly();return procurement(await json('public-data/reagent-vbp-history.json'),prices);});
   for (const topic of ['ivd','icl']) {
     section(topic, `${topic}-scope`,async () => {
-      const data = await json(`public-data/${topic}-analytics.json`);
+      const [data] = await Promise.all([json(`public-data/${topic}-analytics.json`), loadPlotly()]);
       const [metric, preferred] = topic === 'ivd' ? ['ivd_new_domestic', ['300832.SZ', '688575.SH']] : ['icl_services_revenue', ['603882.SH', '300244.SZ', '301060.SZ']];
       panel(topic, data.records.concat(data.financial ? financialSeries({records:data.financial}, data.companies) : []),data.companies,metric,preferred);
       lazyDetails($(`${topic}-coverage`), () => coverage(topic,data.records,data.companies));
@@ -743,4 +791,4 @@ function start() {
   }
   snapshot().finally(() => {document.body.dataset.ready = 'true';});
 }
-window.addEventListener('load', start, {once:true});
+start();

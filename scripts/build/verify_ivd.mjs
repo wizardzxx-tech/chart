@@ -32,6 +32,7 @@ export async function verifyIVD(page, url, check) {
     assert.deepEqual(cells.slice(3, 6), ['55', '40', '-27.27%']);
     assert.match(await page.locator('#price-summary').textContent(), /2026-12-01 起执行/);
     await page.getByRole('combobox', {name: '地区与状态'}).selectOption('xj-202611');
+    await page.waitForFunction(id=>document.querySelector('#price-table').dataset.revision===id,'xj-202611');
     assert.match(await page.locator('#price-summary').textContent(), /征求意见稿.*执行日期未定/);
     assert.equal((await page.locator('#price-table tbody tr td').allTextContents())[3], '—');
     assert.equal(pricing.coverage.length, 31);
@@ -45,11 +46,13 @@ export async function verifyIVD(page, url, check) {
     const tariff = () => page.locator('#price-table tbody tr td').nth(4).textContent();
     assert.equal(await tariff(), '34');
     await region.selectOption('xj-202612');
+    await page.waitForFunction(id=>document.querySelector('#price-table').dataset.revision===id,'xj-202612');
     assert.equal(await tariff(), '55');
     assert.match(await page.locator('#price-summary').textContent(), /2027-02-01 起执行/);
     assert.equal(await page.locator('#tariff-annexes button').count(), 2);
     for (const id of ['hn-202612','js-202612']) {
       await region.selectOption(id);
+      await page.waitForFunction(id=>document.querySelector('#price-table').dataset.revision===id,id);
       assert.match(await page.locator('#price-summary').textContent(), /公示稿.*执行日期未定/);
     }
     assert.deepEqual(await page.locator('[aria-label="公布价格口径"] option').allTextContents(), ['统一拟定价格']);
@@ -60,10 +63,16 @@ export async function verifyIVD(page, url, check) {
     await page.getByRole('combobox', {name: '跨省价格口径'}).selectOption('first');
     await page.getByRole('combobox', {name: '跨省比较指标'}).selectOption('change');
     assert.match(await page.locator('#price-heat').textContent(), /河北.*江西.*安徽/);
+    await page.locator('#basket-controls').scrollIntoViewIfNeeded();
+    await page.locator('#basket-table[data-history=ready]').waitFor();
     const qhBasket = page.locator('#basket-table tbody tr').filter({hasText: '青海'});
     assert.deepEqual((await qhBasket.locator('td').allTextContents()).slice(1,7), ['220','176','230','-4.35%','N/A','N/A']);
     await page.getByRole('combobox', {name: '固定检验组合'}).selectOption('2');
     assert.deepEqual((await qhBasket.locator('td').allTextContents()).slice(1,3), ['252','176.4']);
+    await region.selectOption('jx-202612');
+    await page.waitForFunction(()=>document.querySelector('#price-table').dataset.revision==='jx-202612');
+    await page.getByRole('searchbox',{name:'搜索收费项目'}).fill('012205001950000');
+    assert.match(await page.locator('#price-table').innerText(),/原表名称与方法冲突/);
     await page.locator('#vbp').scrollIntoViewIfNeeded();
     await page.locator('#vbp[data-loaded=true]').waitFor();
     await page.getByRole('combobox', {name: '协议量轮次'}).selectOption('ah28');

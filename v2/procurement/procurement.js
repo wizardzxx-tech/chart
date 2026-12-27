@@ -3,7 +3,7 @@ import {loadSeries} from '../assets/research-series.js';
 import {plot,theme,colors} from '../assets/chart.js';
 import {exportCsv} from '../assets/research-export.js';
 const fmt=x=>Number.isFinite(x)?x.toLocaleString('zh-CN',{maximumFractionDigits:2}):'—';
-import {ultrasoundPrices,fixedPrices,reviewLinks,currentMonth,selection,pricePanel,paired,key,reconcile,stats,monthRows,concentration,exportRows,categories,sum} from './model.js';
+import {withTargetedPrices,ultrasoundPrices,fixedPrices,reviewLinks,currentMonth,selection,pricePanel,paired,key,reconcile,stats,monthRows,concentration,exportRows,categories,sum} from './model.js';
 export {reconcile};
 const unique=a=>new Set(a.map(key)).size;
 function coverage(region,period,category,rows){
@@ -32,10 +32,11 @@ async function init(){
  }));
  const periods=[...new Set(data.map(r=>r.date.slice(0,7)))].sort();
  for(const id of ['from','to'])for(const s of ['',...periods])$(id).add(new Option(s||'不限',s));
- const controls={spec:'subtype',model:'modelKey',device:'category',region:'region',stage:'stage',brand:'brandKey'};
+ const controls={form:'form_factor',application:'application_type',tier:'product_tier',quality:'price_comparability',spec:'subtype',model:'modelKey',device:'category',region:'region',stage:'stage',brand:'brandKey'};
  for(const [id,k] of Object.entries(controls)){
-  $(id).add(new Option('全部',''));for(const s of new Set(data.map(r=>r[k]).filter(Boolean)))$(id).add(new Option(s,s))
+  $(id).add(new Option('全部',''));for(const s of new Set(data.flatMap(r=>k==='application_type'?r[k]?.split(' / '):[r[k]]).filter(Boolean)))$(id).add(new Option(s,s))
  }
+ controls.portable='portable_flag';
  for(const id of [...Object.keys(controls),'group','from','to','cycle']){if([...$(id).options].some(o=>o.value===q.get(id)))$(id).value=q.get(id);$(id).onchange=render}
  function render(){
  const by=$('group').value;
@@ -67,10 +68,10 @@ async function init(){
  if(ok.length)plot(host,[{type:'bar',x:g.map(x=>x[0]),y:g.map(x=>{const v=stats(x[1]).金额元;return v?v/1e4:null}),marker:{color:colors[0]}}],theme('万元','可核中标金额 · 按'+by));
  const values=g.map(([x,list])=>{
    const v=stats(list),display=t=>t?fmt(t/1e4):'—';
-   return [x,unique(list),v.台套,v.量价齐全台套||'—',display(v.金额元),display(v.均价元),display(v.中位数元),display(v.P25元),display(v.P75元),
+   return [x,unique(list),v.台套,v.量价齐全台套||'—',display(v.金额元),display(v.综合成交均价元),display(v.同形态样本均价元),display(v.同技术规格样本均价元),display(v.同品牌同型号均价元),display(v.严格同配置均价元),display(v.中位数元),display(v.P25元),display(v.P75元),
    one&&by==='品牌'?pct(v.台套,sum(universe,'qty')):'—',one&&by==='品牌'&&v.金额元?pct(v.金额元,sum(priced,'lineAmount')):'—'];
  });
- $('groups').replaceChildren(g.length?table([by,'可核数量标包','台／套','量价齐全台套','金额（万元）','均价（万元）','中位数（万元）','P25','P75','数量占比','金额占比'],values):el('p','无可核中标量价。可查看下方阶段记录。'));
+ $('groups').replaceChildren(g.length?table([by,'可核数量标包','台／套','量价齐全台套','金额（万元）','综合均价（万元）','同形态','同技术规格','同品牌型号','严格同配置','中位数（万元）','P25','P75','数量占比','金额占比'],values):el('p','无可核中标量价。可查看下方阶段记录。'));
  $('diagnosis').hidden=!one&&!pendingMRI;
  $('mriNote').hidden=!mriOnly;
  $('prices').textContent='';
@@ -86,6 +87,13 @@ async function init(){
     const g=detail.filter(r=>r.分层===layer);
     return layer+' · '+(g.length?g.length+' 组 '+fmt(sum(g,'贡献百分点'))+'%':'无匹配，不计算');
    }).join(' ／ ');
+   const augmented=withTargetedPrices(historySelection);
+   const sensitivity=fixedPrices(augmented,filters.from,filters.to,$('cycle').value)[0];
+   if(sensitivity&&augmented.some(r=>r.model_sample_amount)){
+    const extra=ultrasoundPrices(augmented,sensitivity).filter(d=>d.分层==='同型号');
+    $('us-layers').textContent+=' ／ 含型号定向补录（仅价格情景） · '+(extra.length?extra.length+' 组 '+fmt(sum(extra,'贡献百分点'))+'%':'无匹配');
+    detail.push(...extra.map(d=>({...d,分层:'同型号含定向补录（情景）'})));
+   }
    $('us-download').disabled=!detail.length;
    $('us-download').onclick=()=>exportCsv('ultrasound-contributions.csv',detail);
    const cols=Object.keys(detail[0]||{}).slice(1,14);
@@ -96,7 +104,7 @@ async function init(){
   $('fixedCSV').onclick=()=>exportCsv('fixed.csv',indices);
   $('fixed').replaceChildren(indices.length?table(Object.keys(indices[0]),indices.map(row=>Object.values(row).map(x=>typeof x==='number'?fmt(x):x??'—'))):el('p','所选区间未包含完整周期，或末月尚未结束。请调整起止月份。'));
   const wan=n=>Number.isFinite(n)?fmt(n/1e4):'—';
-  $('prices').textContent='有价 '+(v.有价台套||'—')+' 台套 · 覆盖 '+pct(v.有价台套||0,v.可核台套)+' · 综合成交均价 '+wan(v.综合成交均价元)+' · 可比均价 '+wan(v.可比均价元)+' · P25 / 中位 / P75 '+[v.P25元,v.中位数元,v.P75元].map(wan).join(' / ')+' 万元';
+  $('prices').textContent='有价 '+(v.有价台套||'—')+' 台套 · 覆盖 '+pct(v.有价台套||0,v.可核台套)+' · 综合成交均价 '+wan(v.综合成交均价元)+' · 同形态 '+wan(v.同形态样本均价元)+' · 同技术规格 '+wan(v.同技术规格样本均价元)+' · 同品牌型号 '+wan(v.同品牌同型号均价元)+' · 严格同配置 '+(v.严格同配置均价元?wan(v.严格同配置均价元):'—（缺一致的 A 级配置证据）')+' · P25 / 中位 / P75 '+[v.P25元,v.中位数元,v.P75元].map(wan).join(' / ')+' 万元';
   $('contrib').replaceChildren(table(['有价样本','最大数量 %','前三数量 %','最大金额 %','前三金额 %'],['标包','省份'].map(k=>[k,...['前1台套','前3台套','前1金额元','前3金额元'].map(f=>fmt(v[k+f+'占比']*100||null))])));
   for(const [id,list,button] of [['pairs',pair,'pairCSV'],['leave',leave,'leaveCSV']]){
    $(button).disabled=!list.length;
@@ -114,10 +122,11 @@ async function init(){
  const evidence=r=>{
   const cell=el('div');
   cell.append(link(r.originalNoticeURL?'更正后中标 ↗':r.stage+' ↗',r.url));
+  if(r.contract_source)cell.append(el('br'),link('合同公告 ↗',r.contract_source),el('div','质保 ≥ '+r.warranty_min_years+' 年 · 余款待核 '+fmt(r.contract_residual)+' 元'));
   if(r.originalNoticeURL)cell.append(el('br'),link('原公告 '+r.originalNoticeDate+' ↗',r.originalNoticeURL));
   return cell;
  };
- $('lots').replaceChildren(table(['阶段及依据','采购单位','类别','品牌与型号','数量','单价（元）','分项计入（元）',...(pendingMRI?['候选中标额（元）']:[]),'原包 / 阶段总额（元）','分级','处理','地区','日期','编号 / 包','中标人','分项依据'],selected.map(r=>[evidence(r),r.buyer,r.category,[r.brand,r.model].join(' ')||'—',fmt(r.qty),fmt(r.unitPrice),fmt(r.lineAmount),...(pendingMRI?[fmt(r.candidateAmount)]:[]),fmt(r.amount),r.evidenceLevel,r.correctionURL?link(r.awardStatus+' ↗',r.correctionURL):[r.exclusionReason||r.decision,r.highRisk?'跨项目待核':'',r.purpose].filter(Boolean).join(' · '),r.region,r.date,r.project+' / '+r.lot,r.supplier||'—',r.locator||'—'])));
+ $('lots').replaceChildren(table(['阶段及依据','采购单位','类别','品牌与型号','数量','单价（元）','分项计入（元）',...(pendingMRI?['候选中标额（元）']:[]),'原包 / 阶段总额（元）','分级','处理','地区','日期','编号 / 包','中标人','分项依据'],selected.map(r=>[evidence(r),r.buyer,r.form_factor?r.category+' · '+r.form_factor:r.category,[r.brand,r.model].join(' ')||'—',fmt(r.qty),fmt(r.unitPrice),fmt(r.lineAmount),...(pendingMRI?[fmt(r.candidateAmount)]:[]),fmt(r.amount),r.evidenceLevel,r.correctionURL?link(r.awardStatus+' ↗',r.correctionURL):[r.exclusionReason||r.decision,r.highRisk?'跨项目待核':'',r.purpose].filter(Boolean).join(' · '),r.region,r.date,r.project+' / '+r.lot,r.supplier||'—',r.locator||'—'])));
  $('csv').disabled=!selected.length;
  $('csv').onclick=()=>exportCsv('imaging-sample.csv',exportRows(selected))
  }

@@ -29,6 +29,22 @@ export async function verifyPostAudit(page, url, check) {
     assert.ok(batches.every((r) => /^[a-f0-9]{64}$/.test(r.original_sha256) && r.event && r.source.startsWith('https://')));
     return `${published.pending_revision_tasks} actual financial tasks and ${batches.length} exact source-event groups`;
   }, true);
+  await check('rm61/optional-historical-methods', async () => {
+    const pattern='**/public-data/method-references.json*';
+    let finish;
+    const pending=new Promise(resolve=>{finish=resolve});
+    const stall=async route=>{await pending;await route.abort().catch(()=>{});};
+    await page.route(pattern,stall);
+    try {
+      await navigate('ivd-icl/?tariff=jx-202612&code=012205001950000#pricing');
+      await page.locator('#price-table[data-revision="jx-202612"] tbody td').first().waitFor();
+      assert.match(await page.locator('#price-table').innerText(),/原表名称与方法冲突/);
+      await page.locator('#method-status button').waitFor({timeout:15000});
+      const csv=await downloadText(page.locator('#price-download button').first());
+      assert(csv.includes('250310015-2')&&csv.includes('排除比较'));
+      return 'Jiangxi current fee and export usable during and after optional resource timeout';
+    } finally {finish();await page.unroute(pattern,stall);}
+  },true);
   await check('post-audit/strict-tariffs-and-old-basket', async () => {
     await navigate('ivd-icl/');
     await activate('pricing');
@@ -46,6 +62,8 @@ export async function verifyPostAudit(page, url, check) {
     assert.match(await page.locator('#price-summary').textContent(),/暂无已核价表/);
     assert.ok(await page.locator('#province-matrix tbody tr').count() > 15);
     await page.getByRole('combobox',{name:'政策状态',exact:true}).selectOption('all');
+    await page.locator('#basket-controls').scrollIntoViewIfNeeded();
+    await page.locator('#basket-table[data-history=ready]').waitFor();
     const qh = page.locator('#basket-table tbody tr').filter({hasText:'青海'});
     assert.deepEqual((await qh.locator('td').allTextContents()).slice(1,7), ['220','176','230','-4.35%','N/A','N/A']);
     assert.match(await qh.innerText(),/固定组合单次检出不得拆分/);
@@ -78,7 +96,7 @@ export async function verifyPostAudit(page, url, check) {
     return 'Nonempty AH25 default with independent source views, current CSV and actual PNG bytes';
   }, true);
   await check('post-audit/lazy-modules-catalog-and-failure-isolation', async () => {
-    const failed = '**/public-data/service-prices.json*';
+    const failed = '**/public-data/tariff-index.json*';
     const handler = (route) => route.abort();
     const requested = new Set();
     const listener = (request) => requested.add(new URL(request.url()).pathname.split('/').at(-1));

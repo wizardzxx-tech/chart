@@ -25,7 +25,16 @@ def purpose(item,model='',context=''):
     if re.search('医院|卫生院|临床|卫生健康|血站|保健院|社区卫生',context):return '临床诊断设备'
     return '用途待核'
 
+def equipment_scope(s):
+    # Keep negated accessories from triggering a service classification.
+    if re.search('(?:不含|不包括|不包含)(?:主机|设备)|仅(?:含|采购)?(?:配件|附件|探头)',s):
+        return ''
+    return re.sub('(?:不含|不包括|不包含|不带)(?:探头|附件|配件|维保|工作站|软件|维修|耗材)(?:[、和及](?:探头|附件|配件|维保|工作站|软件|维修|耗材))*','',s)
+
+
 def category(s):
+    s=equipment_scope(s)
+    if not s:return
     if re.search('QUICKPLEX|多因子.*(?:分析|检测)|科研.*工作站',s,re.I):return '科研检测设备'
     if re.search('发光.*分析|生化分析',s):
         use=purpose(s)

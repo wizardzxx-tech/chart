@@ -46,6 +46,10 @@ def build(root,site,tasks):
         datetime.strptime(day,'%Y-%m-%d')
         items.setdefault(key,dict(id=key,ingested=local_day(at),event=day,basis=basis,category=cat,
             kind=kind,topic=topic,title=title,detail=detail,url=url,**extra))
+    doc=read(root/'config/zhifei-20261221.json')
+    emit('distribution/'+doc['ticker']+'/'+doc['document'],doc['ingested'],doc['day'],'商业化','vaccines',
+         doc['title'],doc['detail'],doc['source'],company=doc['company'],basis='公告日',
+         proof=doc['document'],source_sha256=doc['sha256'],pages=doc['pages'],event_type='经销协议终止')
     for key,t in tasks.items():
         if t['dataset_id']=='ivd.policy-provinces' and t.get('attachments') and '检验' in t['title'] and not t.get('revision'):
             emit('policy/'+t['url'],t['first_seen'],t['published'],'政策','ivd-icl',t['title'],
@@ -148,5 +152,10 @@ def build(root,site,tasks):
         s=sources[r['source_id']]
         emit('regulatory/'+r['id'],'2026-12-19T23:11:00+08:00',r['period'],'监管审批','innovative-drugs/glp1',
              r['product_id'].title()+' · '+r['region'],r['scope'],s['url'],proof=s['id'],basis='审批',drugs=[r['product_id'].title()])
+    for row in read(root/'config/research-rm61.json'):
+        key=row.pop('id')
+        if key.startswith('regulatory/') and any('125864' in k for k in items):
+            continue
+        emit(key,'2026-12-27T10:52:00Z',row.pop('day'),row.pop('category'),**row)
     events=sorted(items.values(),key=lambda r:(r['ingested'],r['event'],r['id']),reverse=True)
     (site/'v2/whats-new/feed.json').write_text(json.dumps(events,ensure_ascii=False,separators=(',',':'))+'\n')

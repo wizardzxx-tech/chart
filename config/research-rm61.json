@@ -1,0 +1,79 @@
+[
+  {
+    "id": "operations/300760.SZ/2026-9M",
+    "company": "迈瑞医疗",
+    "category": "公司财报",
+    "topic": "medical-devices",
+    "day": "2026-10-30",
+    "title": "迈瑞医疗 · 2026 年前三季度地区与产线披露",
+    "detail": "国际收入 143.64 亿元（人民币同比 +11.04%，美元口径 +16.02%），国内 127.33 亿元（−1.28%）。新兴业务47.35 亿元、体外诊断105.87 亿元、生命信息与支持73.25 亿元、医学影像43.00 亿元。四项合计 269.47 亿元，比地区合计少 1.50 亿元，差额未分配。",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202610291831179830_1.pdf",
+    "proof": "三季报第 4–5 页",
+    "source_sha256": "48335c9216d77309a0bf93913eef1ddd73ac81ad1f191f0a102e4e1debd1944e",
+    "segments": [
+      {
+        "scope": "地区",
+        "name": "国际",
+        "revenue_cny_100m": 143.64,
+        "yoy_cny_pct": 11.04,
+        "page": 4
+      },
+      {
+        "scope": "地区",
+        "name": "国内",
+        "revenue_cny_100m": 127.33,
+        "yoy_cny_pct": -1.28,
+        "page": 5
+      },
+      {
+        "scope": "产线",
+        "name": "新兴业务",
+        "revenue_cny_100m": 47.35,
+        "yoy_cny_pct": 20.52,
+        "page": 5
+      },
+      {
+        "scope": "产线",
+        "name": "体外诊断",
+        "revenue_cny_100m": 105.87,
+        "yoy_cny_pct": 7.79,
+        "page": 5
+      },
+      {
+        "scope": "产线",
+        "name": "生命信息与支持",
+        "revenue_cny_100m": 73.25,
+        "yoy_cny_pct": -1.27,
+        "page": 5
+      },
+      {
+        "scope": "产线",
+        "name": "医学影像",
+        "revenue_cny_100m": 43.0,
+        "yoy_cny_pct": -6.18,
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "regulatory/FDA/125864/0",
+    "category": "监管审批",
+    "topic": "innovative-drugs",
+    "company": "Kite Pharma",
+    "day": "2026-12-21",
+    "title": "FDA 加速批准 Zenddmya（anitocabtagene autoleucel）",
+    "detail": "BCMA CAR-T，既往至少三线且包括 PI、IMiD 及抗 CD38 单抗的成人复发或难治多发性骨髓瘤。iMMagine-1（NCT05396885）美国开放单臂，推荐剂量范围内可评估 113 人。FDA 复核 IRC（IMWG）结果，ORR 95%（95% CI 88.8–98.0），CR 含 sCR 61.0%（51.4–70.1），中位缓解持续 25.6 个月（20.3–未能估计）。无随机对照。黑框警告涉及 CRS、ICANS、IEC-HS、长期血细胞减少和 T 细胞恶性肿瘤。",
+    "url": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-anitocabtagene-autoleucel-relapsed-or-refractory-multiple-myeloma?type=content",
+    "letter": "https://www.fda.gov/media/197473/download",
+    "proof": "BL 125864/0",
+    "drugs": [
+      "Zenddmya"
+    ],
+    "basis": "审批",
+    "trial": "NCT05396885",
+    "dose": "105–125 × 10⁶ CAR+ viable T cells once",
+    "median_dor_followup_months": 14,
+    "cutoff": null,
+    "p_value": null
+  }
+]

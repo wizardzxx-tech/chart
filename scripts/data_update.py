@@ -164,6 +164,8 @@ def check_one(spec, state, http, args, tasks, now):
             return "Pending review", f"{count} 份来源文件待审核。", output, archive
         if spec.get("adapter") in {"ivd_policy", "innovative_review", "notices"} and response.get("warnings"):
             return "Partial success", "部分公告或原始附件检查失败。", output, archive
+        if name=='services.activity' and response.get('observed_month'):
+            return "No new data", "本次目录可核月报截至 "+response["observed_month"]+"，未见本次窗口内更新，不代表官方已确认未发布。", output, archive
         return "No new data", "已检查官方目录。", output, archive
 
     path = ROOT / spec["local_data_path"]

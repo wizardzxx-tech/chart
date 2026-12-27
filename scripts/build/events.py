@@ -33,7 +33,7 @@ def build(v):
             charts=links.get((ticker,metric,kind,source,period[:4]),set())
             if len(charts)==1:
                 r['chart']=next(iter(charts))
-        if cat=='商业化':
+        if cat=='商业化' and not r['id'].startswith('distribution/'):
             period=r['id'].split('/')[-1]
         if cat=='历史修订':
             period=r['id'].split('/')[2]

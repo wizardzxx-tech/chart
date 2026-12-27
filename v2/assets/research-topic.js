@@ -9,7 +9,7 @@ const metricTitle = (entry) => entry.company && !entry.title.includes(entry.comp
 const plotlyFile = new URL('../dashboard/vendor/plotly-basic-2.35.2.min.js',import.meta.url);
 let plotlyPromise;
 
-async function plotly() {
+export async function plotly() {
   if (globalThis.Plotly) return globalThis.Plotly;
   if (!plotlyPromise) {
     plotlyPromise = new Promise((resolve,reject) => {

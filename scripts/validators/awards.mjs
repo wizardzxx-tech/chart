@@ -215,3 +215,38 @@ const scopes=JSON.parse(fs.readFileSync('config/procurement/scope-checks.json'))
 const cq6=rows.find(r=>r.project==='CQS26A00117');
 const cqRecord=reconcile([{...cq6,...scopes['legacy:CQS26A00117|1']}])[0];
 assert.deepEqual([cqRecord.qtyEligible,cqRecord.aspEligible,cqRecord.lineAmount,cqRecord.qty],[true,false,null,1]);
+
+// RM6.1: attributes are independent and model-directed retrieval is not a market sample.
+const {attributes,withTargetedPrices}=await import('../../v2/procurement/model.js');
+const classify61=item=>attributes({item,category:'超声'}).out;
+for(const item of ['非手持式','床旁','非移动式'])assert.equal(classify61(item).portable_flag,null);
+assert.equal(classify61('非全自动').automation,'非全自动');
+assert.equal(classify61('非侵入式').invasiveness,'无创');
+assert.equal(classify61('无创').invasiveness,'无创');
+assert.equal(classify61('有创').invasiveness,'有创');
+for(const item of ['不含主机','仅配件','不包括设备'])assert(!reconcile([{...usRaw,item}])[0].qtyEligible);
+for(const term of ['探头','维保','软件','工作站']){
+ const [line]=reconcile([{...usRaw,item:'高端床旁便携式彩超，不含'+term}]);
+ assert(line.qtyEligible&&line.excluded_terms.includes(term));
+ assert.deepEqual([line.form_factor,line.application_type,line.product_tier],['便携式','床旁','高端']);
+}
+const project61=all.filter(x=>x.project==='JSZC-320500-JZCG-G2026-0227').map(r=>({...r,...scopes[r.recordId]}));
+const suzhou61=reconcile(project61.concat(project61.map(r=>({...r,stage:'合同'}))));
+assert.equal(sum(suzhou61.filter(r=>r.qtyEligible),'qty'),9);
+assert.equal(sum(suzhou61.filter(r=>r.stage==='中标'),'contract_residual'),2306000);
+assert(suzhou61.every(r=>r.portable_flag===false&&!r.aspEligible&&r.form_factor==='非便携式（具体形态待核）'));
+assert.throws(()=>reconcile([{...project61[0],contract_qty:50}]));
+const scope61=selection(checked,{category:'超声',from:'2026-01',to:'2026-11',portable_flag:'true',brandKey:'迈瑞'});
+const portable61=scope61.base.filter(r=>r.qtyEligible);
+assert.deepEqual([sum(portable61,'qty'),sum(portable61.filter(r=>r.aspEligible),'qty'),sum(portable61.filter(r=>r.brandOrigin==='境内品牌'),'qty'),sum(scope61.selected.filter(r=>r.qtyEligible),'qty')],[66,62,58,26]);
+assert.equal(sum(selection(portable61,{application_type:'床旁'}).selected,'qty'),2);
+assert(stats(portable61).综合成交均价元>0);
+assert.equal(stats(portable61).严格同配置均价元,null);
+assert.equal(stats(reconcile([usRaw])).同品牌同型号均价元,usRaw.unitPrice);
+assert.equal(stats(reconcile([usRaw])).均价元,null);
+assert.equal(stats(reconcile([configured])).严格同配置均价元,configured.unitPrice);
+assert.equal(stats(reconcile([{...configured,software_modules:'未知'}])).均价元,null);
+const targeted61=checked.filter(r=>r.collection_method==='按型号定向补录');
+assert(targeted61.length>=5&&targeted61.every(r=>!r.qtyEligible&&!r.aspEligible&&!r.amountEligible));
+assert.equal(withTargetedPrices(targeted61).length,targeted61.length);
+assert(targeted61.every(r=>!r.aspEligible));

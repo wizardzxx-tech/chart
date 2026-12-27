@@ -13,6 +13,8 @@ def build(site):
     def write(name, value):
         (target / (name + '.json')).write_text(json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n')
 
+    from build.tariff_views import build as tariffs
+    tariffs(target)
     all_operating = read('update-center/operating-metrics.json')['records']
     from build.snibe import snibe_records
     # Keep estimates in the IVD research view, outside the approved financial ledger.

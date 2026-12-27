@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../dashboard/dashboard.css">
   <link rel="stylesheet" href="research.css">
-  <script defer src="../dashboard/vendor/plotly-basic-2.35.2.min.js"></script>
+
   <script type="module" src="research.js"></script>
 <link rel="stylesheet" href="../assets/research-section.css"><script type="module" src="../assets/research-topic.js"></script>
 </head>
@@ -40,6 +40,9 @@
       <div class="controls chart-options" id="price-controls"></div>
       <div class="chart-card" id="price-summary"></div>
       <div class="export-controls" id="tariff-annexes"></div>
+      <details class="data-caption"><summary>收费项目原表</summary><div class="export-controls" id="price-download"></div>
+      <div class="scroll-table" id="price-table"></div><div class="table-nav" id="price-pages"></div></details>
+      <div id="method-status" role="status"></div>
       <h3 class="minor-heading">跨省绝对收费与新旧变化</h3>
       <div class="controls chart-options" id="cross-price-controls"></div>
       <div class="export-controls" id="cross-download"></div><div class="scroll-table" id="cross-prices"></div><div class="table-nav" id="cross-pages"></div>
@@ -47,8 +50,7 @@
       <div class="scroll-table" id="price-heat"></div>
       <h3 class="minor-heading">固定共同项目等权变化</h3><div class="scroll-table" id="price-common-heat"></div>
       <p class="section-note" id="price-heat-note"></p>
-      <details class="data-caption"><summary>收费项目原表</summary><div class="export-controls" id="price-download"></div>
-      <div class="scroll-table" id="price-table"></div><div class="table-nav" id="price-pages"></div></details>
+
       <h3 class="minor-heading">固定检验组合 · Test Basket Tracker</h3>
       <div class="controls chart-options" id="basket-controls"></div>
       <p class="section-note" id="basket-scope"></p><div id="basket-source-status"></div>
