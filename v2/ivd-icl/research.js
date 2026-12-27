@@ -353,11 +353,16 @@ function baskets(prices, historical, selection) {
       return [revisionLabel(r)+' · '+r.basis[grade],money(raw),money(joint),money(rawPrior),
         signed(percentage(raw,rawPrior)),money(jointPrior),signed(percentage(joint,jointPrior)),evidence];
     }));
-    downloadControl($('basket-download'), 'ivd-baskets.csv', () => rows.map(({r,grade,old,raw,rawPrior,joint,jointPrior}) => ({
+    const historyState=$('basket-table').dataset.history;
+    const download=downloadControl($('basket-download'), 'ivd-baskets.csv', () => rows.map(({r,grade,old,raw,rawPrior,joint,jointPrior}) => ({
       province:r.province, period:r.published, effective:r.effective, grade:r.basis[grade], basket:basket.label,analytes:basket.definition,lines:basket.lines.map(([k,n])=>k+' × '+n).join(' / '),conditional_scenario:scenario(r,basket,raw,joint), quality:stateOf(r)[1],
       unit:'元', currency:'CNY', separate_old:rawPrior, separate_new:raw, separate_change_pct:percentage(raw,rawPrior),
-      joint_old:jointPrior, joint_new:joint, joint_change_pct:percentage(joint,jointPrior), source:r.file, prior_source:old?.file || r.retired?.file, method_source:r.methodFile, method_sha256:r.methodHash, mapping_sha256:r.mapping?.sha256, mapping_url:r.mapping?.file, old_reference:basket.lines.map(([code])=>reference(r,r.records.find(x=>x.code===code),grade)).filter(Boolean).join(' / '), revision:r.id, condition:r.basket_citation, policy:r.source,
+      joint_old:jointPrior, joint_new:joint, joint_change_pct:percentage(joint,jointPrior), source:r.file, history_status:historyState, prior_source:old?.file, retired_url:r.retired?.file, method_source:r.methodFile, method_sha256:r.methodHash, mapping_sha256:r.mapping?.sha256, mapping_url:r.mapping?.file, old_reference:basket.lines.map(([code])=>reference(r,r.records.find(x=>x.code===code),grade)).filter(Boolean).join(' / '), revision:r.id, condition:r.basket_citation, policy:r.source,
     })));
+    if(!historyState || historyState==='loading'){
+      download.disabled=true;
+      download.textContent='组合旧价加载后可下载';
+    }else if(historyState==='failed')download.textContent='下载新价 CSV（旧组合价读取失败）';
   }
   for (const control of [selection, status]) {
     control.addEventListener('change', () => { hospital.value=defaultBasis(prices,selection); render(); });
@@ -712,11 +717,20 @@ function start() {
     crossProvince(data,selection);
     const setPrior=baskets(data,{},selection);
     async function oldBaskets(){
+      $('basket-table').dataset.history='loading';
+      $('basket-source-status').textContent='正在读取旧组合费用…';
+      setPrior({});
       try {
-        setPrior(await json('public-data/basket-prior.json'));
+        const prior=await json('public-data/basket-prior.json');
+        if(!prior?.['qh-202611']?.records?.length)throw Error('组合旧价不完整');
         $('basket-source-status').replaceChildren();
         $('basket-table').dataset.history='ready';
-      } catch {moduleError($('basket-source-status'),'旧组合费用原件',oldBaskets);}
+        setPrior(prior);
+      } catch {
+        $('basket-table').dataset.history='failed';
+        setPrior({});
+        moduleError($('basket-source-status'),'旧组合费用原件',oldBaskets);
+      }
     }
     async function augment(){
       try {

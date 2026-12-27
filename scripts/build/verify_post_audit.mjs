@@ -45,6 +45,25 @@ export async function verifyPostAudit(page, url, check) {
       return 'Jiangxi current fee and export usable during and after optional resource timeout';
     } finally {finish();await page.unroute(pattern,stall);}
   },true);
+  await check('rm61/basket-export-while-loading', async () => {
+    const pattern='**/public-data/basket-prior.json*';
+    let finish;
+    const pending=new Promise(resolve=>{finish=resolve});
+    const stall=async route=>{await pending;await route.continue().catch(()=>{});};
+    await page.route(pattern,stall);
+    try {
+      await navigate('ivd-icl/?tariff=jx-202612#pricing');
+      await page.locator('#basket-controls select').first().scrollIntoViewIfNeeded();
+      await page.locator('#basket-table[data-history=loading]').waitFor();
+      const button=page.locator('#basket-download button');
+      assert(await button.isDisabled());
+      finish();
+      await page.locator('#basket-table[data-history=ready]').waitFor();
+      const csv=await downloadText(button);
+      assert(csv.includes('230')&&csv.includes('ready')&&csv.includes('9505a21aff8c4e8dacc0e97411ab0187'));
+      return 'No silent partial download during delayed prior basket fetch';
+    } finally {finish();await page.unroute(pattern,stall);}
+  },true);
   await check('post-audit/strict-tariffs-and-old-basket', async () => {
     await navigate('ivd-icl/');
     await activate('pricing');
