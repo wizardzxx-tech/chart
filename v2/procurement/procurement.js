@@ -3,10 +3,11 @@ import {loadSeries} from '../assets/research-series.js';
 import {plot,theme,colors} from '../assets/chart.js';
 import {exportCsv} from '../assets/research-export.js';
 const fmt=x=>Number.isFinite(x)?x.toLocaleString('zh-CN',{maximumFractionDigits:2}):'—';
-import {withTargetedPrices,ultrasoundPrices,fixedPrices,reviewLinks,currentMonth,selection,pricePanel,paired,key,reconcile,stats,monthRows,concentration,exportRows,categories,sum} from './model.js';
+import {marketSource,reach,rankStress,revisionBridge,withTargetedPrices,ultrasoundPrices,fixedPrices,reviewLinks,currentMonth,selection,pricePanel,paired,key,reconcile,stats,monthRows,concentration,exportRows,categories,sum} from './model.js';
 export {reconcile};
 const unique=a=>new Set(a.map(key)).size;
 function coverage(region,period,category,rows){
+ rows=rows.filter(marketSource);
  const eligible=rows.filter(x=>x.qtyEligible),ok=rows.filter(x=>x.amountEligible);
  const state=eligible.length?'已取得部分采购记录':rows.some(r=>r.attachmentStatus)?'附件未取得':rows.length?'数据待审核或仅阶段记录':'尚未完成采集';
  return {省份:region,月份:period,设备:category,采集:state,公告:rows.length?new Set(rows.map(x=>x.url)).size:null,
@@ -36,6 +37,7 @@ async function init(){
  for(const [id,k] of Object.entries(controls)){
   $(id).add(new Option('全部',''));for(const s of new Set(data.flatMap(r=>k==='application_type'?r[k]?.split(' / '):[r[k]]).filter(Boolean)))$(id).add(new Option(s,s))
  }
+ controls.sample='collection_origin';
  controls.portable='portable_flag';
  for(const id of [...Object.keys(controls),'group','from','to','cycle']){if([...$(id).options].some(o=>o.value===q.get(id)))$(id).value=q.get(id);$(id).onchange=render}
  function render(){
@@ -72,6 +74,17 @@ async function init(){
    one&&by==='品牌'?pct(v.台套,sum(universe,'qty')):'—',one&&by==='品牌'&&v.金额元?pct(v.金额元,sum(priced,'lineAmount')):'—'];
  });
  $('groups').replaceChildren(g.length?table([by,'可核数量标包','台／套','量价齐全台套','金额（万元）','综合均价（万元）','同形态','同技术规格','同品牌型号','严格同配置','中位数（万元）','P25','P75','数量占比','金额占比'],values):el('p','无可核中标量价。可查看下方阶段记录。'));
+ $('rank-panel').hidden=!one;
+ if(one){
+  const spread=reach(universe),stress=rankStress(universe);
+  const pctText=v=>v==null?'—':fmt(v)+'%';
+  $('reach').replaceChildren(table(['品牌','台套','数量占比','金额占比','项目覆盖率','采购方覆盖率','终端覆盖率','每项目台套','品牌最大项目权重'],spread.map(r=>[r.品牌,r.台套,...[r.数量比,r.金额比,r.项目覆盖,r.采购方覆盖,r.终端覆盖].map(pctText),fmt(r.每项目台套),pctText(r.最大项目)])));
+  const swings=stress.filter(r=>r.首位反转);
+  $('rank-note').textContent=spread[0].项目总数+' 个项目，'+spread[0].采购方总数+' 家采购方。'+(swings.length?'排名敏感，剔除单一项目或省份后首位反转 '+swings.length+' 次。':'仅限当前采购样本，不能推断全国排名。');
+  $('reach-export').onclick=()=>exportCsv('brand-reach.csv',spread);
+  $('stress-export').disabled=!stress.length;
+  $('stress-export').onclick=()=>exportCsv('brand-exclusions.csv',stress);
+ }
  $('diagnosis').hidden=!one&&!pendingMRI;
  $('mriNote').hidden=!mriOnly;
  $('prices').textContent='';
@@ -87,11 +100,18 @@ async function init(){
     const g=detail.filter(r=>r.分层===layer);
     return layer+' · '+(g.length?g.length+' 组 '+fmt(sum(g,'贡献百分点'))+'%':'无匹配，不计算');
    }).join(' ／ ');
+   $('revision').textContent='';$('bridge-export').hidden=true;
    const augmented=withTargetedPrices(historySelection);
    const sensitivity=fixedPrices(augmented,filters.from,filters.to,$('cycle').value)[0];
    if(sensitivity&&augmented.some(r=>r.model_sample_amount)){
     const extra=ultrasoundPrices(augmented,sensitivity).filter(d=>d.分层==='同型号');
     $('us-layers').textContent+=' ／ 含型号定向补录（仅价格情景） · '+(extra.length?extra.length+' 组 '+fmt(sum(extra,'贡献百分点'))+'%':'无匹配');
+    const bridge=revisionBridge(detail,extra);
+    if(bridge.共同型号){
+     $('revision').textContent='同一比较期 · 补录引起的 L 指数修订，价格贡献 '+fmt(bridge.价格贡献)+'，基期数量权重贡献 '+fmt(bridge.权重贡献)+'，进入 '+fmt(bridge.进入贡献)+'，退出 '+fmt(bridge.退出贡献)+' 个百分点。共同型号取两种更新顺序均值，配置影响未识别。不能据此判断近期降价加速。';
+     $('bridge-export').hidden=false;
+     $('bridge-export').onclick=()=>exportCsv('sample-revision.csv',[{基期:indices[0].基期,期间:indices[0].期间,...bridge}]);
+    }
     detail.push(...extra.map(d=>({...d,分层:'同型号含定向补录（情景）'})));
    }
    $('us-download').disabled=!detail.length;

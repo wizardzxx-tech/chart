@@ -27,7 +27,7 @@ export async function clinical(A){
   const ind=unique([s?.indication_id,im?.indication_id,...(!s&&!im?t.indication_ids:[])]);
   const drugs=ids(a),value=hr?x.hr:x.value;
   const effect=hr?'HR':metric.includes('adjusted')?'安慰剂调整差值':metric.endsWith('_hr')?'HR':metric==='weight'?'较基线相对变化':x.unit||'原始值';
-  const o={id:x.id,x,t,a,c,ad,im,h2h,ctrl,hr,s,drugs,ind,metric,visit,pop,value,effect,design,label:name(a),control:x.external|| (ctrl?name(ctrl):c&&!c.control_arm_id?'单臂':'未匹配'),unit:hr?'HR':x.unit,est:x.estimand||'未列出',bg:im?.background||s?.prior_therapy||'',target:unique(drugs.flatMap(m=>A.drugs[m]?.targets||[]))};
+  const o={id:x.id,x,t,a,c,ad,im,h2h,ctrl,hr,s,drugs,ind,metric,visit,pop,value,effect,design,label:name(a),control:x.external|| (!ctrl&&design.includes('单臂')?'无同期对照':ctrl?name(ctrl):c&&!c.control_arm_id?'单臂':'未匹配'),unit:hr?'HR':x.unit,est:x.estimand||'未列出',bg:im?.background||s?.prior_therapy||'',target:unique(drugs.flatMap(m=>A.drugs[m]?.targets||[]))};
   o.comparison=[c?.id,im?.id,ad?.id].filter(Boolean).join("|");
   rows.push(o)
   }
@@ -55,7 +55,15 @@ export default async function(A){
  const mode=field('mode','视图',Object.entries(title).map(([k,v])=>[v,k]),'forest');
  const disease=field('i','疾病',A.indications.map(x=>[x.name,x.disease_id]),'nsclc'),setting=field('setting','肿瘤场景',all('所有场景',K.treatment_settings.map(x=>[x.name,x.id]))),m=field('m','分子 / 实验组分',all('所有分子',A.molecules.map(x=>[x.name,x.id]))),target=field('target','靶点',all('全部靶点',A.targets.map(x=>[x.name,x.id]))),trial=field('trial','试验',all('全部登记',unique(rows.map(r=>r.t.id)).sort())),metric=field('metric','单一终点',unique(rows.map(r=>r.metric)).sort(),'PFS'),group=field('group','人群',all('全部人群',unique(rows.map(r=>r.pop)))),visit=field('visit','疗程',all('全部访视',unique(rows.map(r=>r.visit)))),est=field('est','Estimand',all('所有估计策略',unique(rows.map(r=>r.est)))),background=field('bg','背景治疗',all('全部背景',unique(rows.map(r=>r.bg)))),origin=field('origin','数字化估算',[['排除估算','exact'],['仅数字化','digitized']]);
  // Do not apply the NSCLC default to molecule-only links for other indications.
+ const mm=['anitocabtagene-autoleucel','talquetamab'];
  const syncStudy=(initial=false)=>{
+  if(mm.includes(m.value)&&(!initial||!q.has('i')))disease.value='multiple-myeloma';
+  if(disease.value==='multiple-myeloma'){
+   if(!initial||!q.has('setting'))setting.value='';
+   if(!initial||!q.has('mode'))mode.value='matrix';
+   if(!initial||!q.has('metric'))metric.value=m.value==='talquetamab'?'pfs_hr':'ORR';
+   return;
+  }
   if(m.value==='cadonilimab'){
    const gastric=trial.value==='NCT05008783'||(!trial.value&&disease.value==='gastric-gej');
    if(!initial||!q.has('i'))disease.value=gastric?'gastric-gej':'cervical-cancer';
@@ -66,8 +74,12 @@ export default async function(A){
   }
  };
  syncStudy(true);
- m.addEventListener('input',()=>{if(['cadonilimab','diranersen'].includes(m.value)){trial.value='';syncStudy()}});
+ m.addEventListener('input',()=>{if(['cadonilimab','diranersen',...mm].includes(m.value)){trial.value='';syncStudy()}});
  disease.addEventListener('input',()=>{
+  if(disease.value==='multiple-myeloma'){
+   if(!mm.includes(m.value))m.value='';
+   trial.value='';syncStudy();return;
+  }
   if(m.value==='cadonilimab'){
    trial.value='';setting.value='';
    if(disease.value==='gastric-gej')metric.value='OS'
@@ -98,6 +110,7 @@ export default async function(A){
   metric.disabled=mat;origin.disabled=km;
   const data=rows.filter(r=>r.ind.includes(id)&&pick(trial,r.t.id)&&pick(setting,r.s?.id)&&(!m.value||r.drugs.includes(m.value))&&(!target.value||r.target.includes(target.value))&&pick(group,r.pop)&&pick(visit,r.visit)&&pick(est,r.est)&&pick(background,r.bg)&&(mat||r.metric===metric.value)&&(!forest||r.hr)&&(v==='subgroup'?r.x.subgroup_id:!forest||!r.x.subgroup_id)&&(km||(r.x.origin==='digitized')===(origin.value==='digitized')));
   D.replaceChildren(el('p','跨试验仅描述，未经调整不能证明优效。各臂与 HR、差值、不同人群和访视分列。停药或缺失值处理未披露时保持未知。','warn'));
+  if(data.some(r=>r.t.id==='NCT05396885'))D.append(note('iMMagine-1 为开放单臂试验。登记 136 人，输注安全集 124 人，推荐剂量疗效集 113 人，缓解持续时间分析 107 人。不可与随机试验直接比较。'));
   if(data.some(r=>r.t.id==='NCT06662383'))D.append(note('TRIUMPH-5 · 863 人，随机双盲活性药头对头。80 周体重结果为各组较基线变化，按最大耐受剂量比较。总体安全性不分摊至 T2D 亚组。'));
   if(data.some(r=>r.x.external))D.append(note('Clarity AD 五年随访采用开放标签延长期及外部自然史资料，不与安慰剂随机期合并。'));
   const celia=data.find(r=>r.t.id==='NCT05399888')?.ad;

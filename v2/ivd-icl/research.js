@@ -334,7 +334,7 @@ function baskets(prices, historical, selection) {
   function render() {
     const basket = prices.baskets[Number(selected.value)];
     const count = basket.lines.reduce((total,[,n]) => total+n,0);
-    $('basket-scope').textContent = `${basket.definition}。分别检测按单项计费。联检仅限利用联检试剂或平台对同一份样本一次操作检测多个指标。普通套餐不自动折价。价格不含额外加收、除外耗材或医保报销。`;
+    $('basket-scope').textContent = `${basket.definition}。分别检测按单项计费。联检仅限利用联检试剂或平台对同一份样本一次操作检测多个指标。普通套餐不自动折价。联检列为政策条件下的数学假设，未核实整组注册产品、样本类型、方法及同批操作，不代表医院实际可收费。价格不含额外加收、除外耗材或医保报销。`;
     const rows = comparisonRows(prices,status.value,selection.value).flatMap((r) => {
       const grade = hospital.value === 'first' ? 0 : r.basis.indexOf(hospital.value);
       if (grade < 0) return [];
@@ -348,7 +348,7 @@ function baskets(prices, historical, selection) {
       return [{r, grade, old, current, raw, rawPrior, joint, jointPrior}];
     });
     table($('basket-table'), ['地区及口径','分别检测新费（元）','同次联检新费（元）','分别检测旧费（元）','分别检测新旧变化','同次联检旧费（元）','联检新旧变化','计价证据'], rows.map(({r,grade,old,current,raw,rawPrior,joint,jointPrior}) => {
-      const evidence = el('span', r.basket_citation || '联检规则待核');
+      const evidence = el('span', (count===1?'单项不适用':joint==null?'无可核联检情景':'联检假设 · 整组平台待核')+' · '+(r.basket_citation || '联检规则待核'));
       evidence.append(' · ',link(r.file,'新价表'));
       if(r.thyroid_reference && basket.label==='甲功五项') evidence.append(el('div',scenario(r,basket,raw,joint)),link(r.retired.file,'旧方法价原表'));
       if (grade===0 && r.id==='hn-202612') evidence.append(' · ',link(r.mapping.file,'旧价按方法分列，参见下载'));
@@ -362,7 +362,7 @@ function baskets(prices, historical, selection) {
     const download=downloadControl($('basket-download'), 'ivd-baskets.csv', () => rows.map(({r,grade,old,raw,rawPrior,joint,jointPrior}) => ({
       province:r.province, period:r.published, effective:r.effective, grade:r.basis[grade], basket:basket.label,analytes:basket.definition,lines:basket.lines.map(([k,n])=>k+' × '+n).join(' / '),conditional_scenario:scenario(r,basket,raw,joint), quality:stateOf(r)[1],
       unit:'元', currency:'CNY', separate_old:feeCSV(rawPrior), separate_new:feeCSV(raw), separate_change_pct:percentage(raw,rawPrior),
-      joint_old:feeCSV(jointPrior), joint_new:feeCSV(joint), joint_change_pct:percentage(joint,jointPrior), source:r.file, history_status:historyState, prior_source:old?.file, retired_url:r.retired?.file, method_status:methodStatus(r), method_source:r.methodFile, method_sha256:r.methodHash, mapping_sha256:r.mapping?.sha256, mapping_url:r.mapping?.file, old_reference:basket.lines.map(([code])=>reference(r,r.records.find(x=>x.code===code),grade)).filter(Boolean).join(' / '), revision:r.id, condition:r.basket_citation, policy:r.source,
+      joint_evidence:count===1?'单项不适用':joint==null?'无可核规则或价格':'仅数学假设 · 整组产品与同次操作未核实',actual_joint:null,joint_old:feeCSV(jointPrior), joint_new:feeCSV(joint), joint_change_pct:percentage(joint,jointPrior), source:r.file, history_status:historyState, prior_source:old?.file, retired_url:r.retired?.file, method_status:methodStatus(r), method_source:r.methodFile, method_sha256:r.methodHash, mapping_sha256:r.mapping?.sha256, mapping_url:r.mapping?.file, old_reference:basket.lines.map(([code])=>reference(r,r.records.find(x=>x.code===code),grade)).filter(Boolean).join(' / '), revision:r.id, condition:r.basket_citation, policy:r.source,
     })));
     if(!historyState || historyState==='loading'){
       download.disabled=true;

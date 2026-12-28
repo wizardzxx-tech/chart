@@ -29,13 +29,17 @@ export default async function(A){
   add(c.trial_id,{ind:c.indication_id,ids:[a.molecule_id],pop:r.group,prior:c.background,role:a.label||a.dose})
  }
  for(const x of K.alzheimer_comparisons)add(x.trial_id,{ind:'alzheimers',ids:x.arm_ids.map(k=>arms[k]?.molecule_id),pop:[x.stage,x.population,x.eligibility].join(' '),role:x.dose,failed:x.status==='failed'});
+ for(const a of K.trial_arms.filter(x=>x.topic==='hematology'&&x.role==='experimental')){
+  const evidence=K.trial_results.filter(r=>r.arm_id===a.id);
+  if(evidence.length)add(a.trial_id,{ind:'multiple-myeloma',ids:[a.molecule_id],role:a.label+' · '+evidence[0].design,pop:evidence[0].group});
+ }
  for(const t of K.trials){
   for(const c of comps.get(t.id)||t.indication_ids.map(ind=>({ind,ids:t.molecule_ids,role:'登记关联 · 可能为对照',pop:t.conditions?.join(' ')}))){
    const status=c.failed||t.result_status==='failed'?'失败':['TERMINATED','WITHDRAWN'].includes(t.status)?'已终止':t.status==='COMPLETED'?'登记完成':['RECRUITING','NOT_YET_RECRUITING','ACTIVE_NOT_RECRUITING','ENROLLING_BY_INVITATION'].includes(t.status)?'临床开发':'状态未核实';
    for(const m of unique(c.ids))if(A.drugs[m])rows.push({...c,m,t,status,phase:t.phases.join(' ')})
   }
  }
- for(const r of K.regulatory_events.filter(x=>x.indication_id&&['approval','indication_expansion','initial'].includes(x.action_kind))){
+ for(const r of K.regulatory_events.filter(x=>x.indication_id&&(['approval','indication_expansion','initial'].includes(x.action_kind)||x.topic==='hematology'&&['conversion','supplement'].includes(x.action_kind)))){
   for(const m of unique([...(r.molecule_ids||[]),r.molecule_id,A.productsBy[r.product_id]?.molecule_id]))if(A.drugs[m])rows.push({ind:r.indication_id,m,role:r.scope,phase:r.region+' · '+r.period,status:'批准动作',setting:settings[r.setting_id],t:r})
  }
  const ref=await sources([...K.standard_of_care,...K.target_disease_evidence,...rows.map(x=>x.t)],A.L);

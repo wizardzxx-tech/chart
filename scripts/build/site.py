@@ -44,7 +44,18 @@ def build(destination):
     if receipts.keys() & scopes.keys():
         raise ValueError("Conflicting review overlays")
     receipts.update(scopes)
+    def trace(name):
+        return {k:v for file in sorted((ROOT/"config/procurement").glob("trace-"+name+"-*.json"))
+                for k,v in json.loads(file.read_text()).items()}
+    pages, links = trace('pages'), trace('links')
     for row in awards:
+        receipt = links.get(row.get('sha256'))
+        if receipt and not row.get('collection_method'):
+            index_sha, captured = receipt
+            url, section, page = pages[index_sha]
+            row.update(collection_method='按设备品类检索', catalog_url=url, catalog_sha256=index_sha,
+                       catalog_section=section, catalog_page=page, catalog_captured=captured,
+                       catalog_notice_hash=row['sha256'])
         # Early awards predate explicit record IDs. Pin by project, lot and original hash.
         pointer = row.get('recordId') or f"legacy:{row.get('project')}|{row.get('lot')}"
         evidence = receipts.pop(pointer, None)

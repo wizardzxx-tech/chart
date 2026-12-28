@@ -238,8 +238,8 @@ assert(suzhou61.every(r=>r.portable_flag===false&&!r.aspEligible&&r.form_factor=
 assert.throws(()=>reconcile([{...project61[0],contract_qty:50}]));
 const scope61=selection(checked,{category:'超声',from:'2026-01',to:'2026-11',portable_flag:'true',brandKey:'迈瑞'});
 const portable61=scope61.base.filter(r=>r.qtyEligible);
-assert.deepEqual([sum(portable61,'qty'),sum(portable61.filter(r=>r.aspEligible),'qty'),sum(portable61.filter(r=>r.brandOrigin==='境内品牌'),'qty'),sum(scope61.selected.filter(r=>r.qtyEligible),'qty')],[66,62,58,26]);
-assert.equal(sum(selection(portable61,{application_type:'床旁'}).selected,'qty'),2);
+assert.deepEqual([sum(portable61,'qty'),sum(portable61.filter(r=>r.aspEligible),'qty'),sum(portable61.filter(r=>r.brandOrigin==='境内品牌'),'qty'),sum(scope61.selected.filter(r=>r.qtyEligible),'qty')],[79,75,70,38]);
+assert.equal(sum(selection(portable61,{application_type:'床旁'}).selected,'qty'),6);
 assert(stats(portable61).综合成交均价元>0);
 assert.equal(stats(portable61).严格同配置均价元,null);
 assert.equal(stats(reconcile([usRaw])).同品牌同型号均价元,usRaw.unitPrice);
@@ -250,3 +250,44 @@ const targeted61=checked.filter(r=>r.collection_method==='按型号定向补录'
 assert(targeted61.length>=5&&targeted61.every(r=>!r.qtyEligible&&!r.aspEligible&&!r.amountEligible));
 assert.equal(withTargetedPrices(targeted61).length,targeted61.length);
 assert(targeted61.every(r=>!r.aspEligible));
+
+// RM6.2. The same notice can be present in both feeds. Labels alone are not receipts.
+{
+ const {reach,rankStress,revisionBridge,catalogued}=await import('../../v2/procurement/model.js');
+ const t=all.find(x=>x.project==='310117000250218176852-17224791');
+ const c={...t,collection_method:'按设备品类检索',catalog_url:'https://example.org/index',catalog_sha256:'a'.repeat(64),
+  catalog_page:1,catalog_captured:'2026-12-27',catalog_notice_hash:t.sha256};
+ assert(catalogued(c));
+ assert(reconcile([c,{...t,verifiedLine:true}])[0].supplemental_evidence.includes(t.url));
+ assert(!reconcile([t,{...t,collection_method:'常规'}]).some(x=>x.qtyEligible));
+ assert(!reconcile([{...c,catalog_notice_hash:null}])[0].qtyEligible);
+ for(const id of [t.recordId,'A','Z'])for(const tag of ['2001-01-01','2030-01-01'])for(const grade of [true,false]){
+  const regular={...c,recordId:id,firstSeen:tag,verifiedLine:grade,locator:grade?c.locator:null};
+  const repost={...regular,url:'https://example.org/replica',recordId:'copy',listingPlatform:'转载'};
+  for(const items of [[regular,t],[t,regular],[repost,t,regular],[regular,t,repost]]){
+   const result=reconcile(items),hits=result.filter(x=>x.qtyEligible);
+   assert.equal(hits.length,1);assert.equal(hits[0].lineAmount,1588000);
+   assert.equal(hits[0].collection_origin,'catalog');
+   assert.equal(JSON.parse(hits[0].source_ledger).length,items.length);
+   assert.equal(withTargetedPrices(result).length,1);
+   assert.equal(reach(result)[0].台套,1);
+  }
+ }
+ for(const stage of ['更正','废标','撤销','合同解除']){
+  const change={...t,stage,recordId:'later',date:'2025-05-03'};
+  for(const a of [[c,t,change],[change,t,c]])assert(!reconcile(a).some(x=>x.model_sample_eligible||x.qtyEligible));
+ }
+ assert(!reconcile([c,{...c,holdForReview:true}]).some(x=>x.qtyEligible));
+ assert(reconcile([c,{...t,holdForReview:true,qty:9}])[0].qtyEligible);
+ assert.equal(reconcile([{...usRaw,item:'推车式彩超',brand:'迈瑞',model:'TE9'}])[0].portable_flag,null);
+ const trial=reach(portable61);
+ assert.equal(trial[0].台套,38);assert.equal(trial[0].终端覆盖,null);
+ assert.equal(trial[0].项目,new Set(portable61.filter(x=>x.brandKey==='迈瑞').map(x=>x.projectId)).size);
+ assert(rankStress(portable61).some(x=>x.剔除维度==='省份'));
+ const point=(型号,基期台套,基期均价元,当期均价元)=>({分层:'同型号',品牌:'test',型号,基期台套,基期均价元,当期均价元});
+ const bridge=revisionBridge([point('a',1,10,8),point('b',1,10,10),point('exit',2,5,4)],
+  [point('a',2,11,8),point('b',1,10,10),point('new',1,8,9)]);
+ assert.equal(bridge.共同型号,2);assert.match(bridge.进入,/new/);assert.match(bridge.退出,/exit/);
+ assert(Math.abs(bridge.新价原量-100*(18/21-1))<1e-9);
+ assert(Math.abs(bridge.更新指数-bridge.原指数-bridge.价格贡献-bridge.权重贡献-bridge.进入贡献-bridge.退出贡献)<1e-9);
+}

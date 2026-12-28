@@ -218,12 +218,12 @@ def trade_operating(trade):
     return result
 
 
-def new_topic_indicators(root):
+def new_topic_indicators(root, destination=None):
     groups = defaultdict(list)
-    records = read(root, "update-center/operating-metrics.json", {}).get("records", [])
+    records = read(destination / "v2" if destination else root, "update-center/operating-metrics.json", {}).get("records", [])
     for r in records:
         topic_path = "ivd-icl" if r["topic"] in ("ivd", "icl") else r["topic"]
-        if (r["topic"] not in SECTORS or r["topic"] in ("ivd", "icl")) and (root / topic_path / "index.html").exists():
+        if (r.get("extraction")=="rm62-disclosure" or r["topic"] not in SECTORS or r["topic"] in ("ivd", "icl")) and (root / topic_path / "index.html").exists():
             identity = (r["topic"], r["ticker"], r["metric"], r["label"], r["unit"], r["period_kind"], r["scope"])
             suffix = {"half": "H1", "annual": "FY"}.get(r["period_kind"])
             period = r["period"][:4] + suffix if suffix else r["period"]
@@ -234,7 +234,7 @@ def new_topic_indicators(root):
     names = {r["ticker"]: r["name"] for r in read(root.parent, "config/company_registry.json")["companies"]}
     return [series(f"operating/{topic}/{ticker}/{metric}/{period}/{sha256((label+scope).encode()).hexdigest()[:8]}", f"{names.get(ticker, ticker)} · {label}", unit,
                    {"half": "上半年", "annual": "年度", "point": "期末", "9m": "前三季度累计", "quarter": "季度"}.get(period, period),
-                   scope, topic, points, comparable=True, change_type="percent" if metric.endswith("_yoy") else None,
+                   scope, topic, points, comparable=not any(p.get("qualifier") in ("约","超过") for p in points), change_type="percent" if metric.endswith("_yoy") else None,
                    cadence=("期末" if any(pt["p"].endswith("-09-30") for pt in points) else "半年度") if period == "point" else None)
             for (topic, ticker, metric, label, unit, period, scope), points in groups.items()]
 
@@ -270,7 +270,7 @@ def build(repo, destination):
     fin = read(root, FINANCE)
     companies = read(repo, "config/company_registry.json")["companies"]
     metrics = (retail + blood(root) + issuing(root, "blood-products") + issuing(root, "vaccines") +
-               eyes(root) + usa_markets(root) + trade_operating(trade) + new_topic_indicators(root) + innovative_indicators(destination))
+               eyes(root) + usa_markets(root) + trade_operating(trade) + new_topic_indicators(root, destination) + innovative_indicators(destination))
     output = {
         "sectors": [{"id": k, "label": label, "cohort": cohort} for k, (label, cohort) in SECTORS.items()],
         "macro": pooled(root) + medical_services(root) + [r for r in retail if r["id"].startswith("retail/")] + manufacture(root),

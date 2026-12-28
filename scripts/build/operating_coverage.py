@@ -6,7 +6,18 @@ from updaters.operating_metrics import TARGET,schema
 
 
 def build(repo,site):
-    old=json.loads((repo/TARGET).read_text())["records"]
+    snapshot=json.loads((repo/TARGET).read_text())
+    old=snapshot["records"]
+    additions=json.loads((repo/"config/operating-rm62.json").read_text())
+    known={r["id"]:r for r in old}
+    for row in additions:
+        if row["id"] in known:
+            if row!=known[row["id"]]:
+                raise ValueError("Operating disclosure conflict: "+row["id"])
+            continue
+        known[row["id"]]=row
+        old.append(row)
+    (site/TARGET).write_text(json.dumps(snapshot,ensure_ascii=False,separators=(",",":"))+"\n")
     ledger=json.loads((repo/"logs/review.json").read_text())["tasks"]
     config=schema()
     docs=[]

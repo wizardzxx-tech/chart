@@ -23,7 +23,7 @@ II_FDA="innovative.immunology-fda-actions"
 
 
 def glp_topic(record):
-    return record.get("topic") not in {"oncology", "immunology", "alzheimers"}
+    return record.get("topic") not in {"oncology", "immunology", "alzheimers", "hematology"}
 CMS="innovative.cms-partd"
 NOVO="innovative.novo-sales"
 LILLY="innovative.lilly-sales"
@@ -141,7 +141,7 @@ def build(site,today=None,review_tasks=None):
             trial_rows[k]={**(old or {}),**item}
             if old:
                 trial_rows[k]["registry_ids"] = sorted(set(old["registry_ids"]) | set(item["registry_ids"]))
-            if old and old.get("topic") in {"oncology", "immunology", "alzheimers"}:
+            if old and old.get("topic") in {"oncology", "immunology", "alzheimers", "hematology"}:
                 trial_rows[k]["indication_ids"]=sorted(set(old.get("indication_ids", ())) | set(item.get("indication_ids", ())))
             if old and old.get("short_name"):
                 trial_rows[k]["short_name"]=old["short_name"]
@@ -168,6 +168,11 @@ def build(site,today=None,review_tasks=None):
     db["sources"]=list(src.values())
     guidance = [r for r in seeds.get("catalysts", ()) if int(r["period"][:4]) in range(now.year, now.year+3)]
     db["catalysts"]=sorted((*events(db["trials"],now), *guidance), key=lambda r:(r["period"],r["id"]))
+    # Reviewed regulatory cohorts are not registry denominators or GLP-1 arms.
+    overlay=Path(__file__).resolve().parents[2]/"config/hematology-rm62.json"
+    for name,items in json.loads(overlay.read_bytes()).items():
+        db[name].extend(items)
+    src=index(db["sources"])
     # Preserve legacy foreign keys. Public cross-topic joins use the canonical key.
     disease_keys={'ad':'atopic-dermatitis','alzheimers':'alzheimer-disease',
                   'uc':'ulcerative-colitis','urothelial':'urothelial-carcinoma'}
@@ -204,7 +209,7 @@ def build(site,today=None,review_tasks=None):
     clinical_sources.update(r["development_source_id"] for r in db["trial_results"] if r.get("development_source_id"))
     sales_sources={r["source_id"] for r in db["product_sales"]}
     target_ids={r["trial_id"] for r in db["trial_arms"]}
-    clinical_trials=[{**r,"short":short_title(r,db["trial_arms"],db["trial_results"],src)} for r in db["trials"] if r["id"] in target_ids and r.get("topic") not in {"immunology", "alzheimers"}]
+    clinical_trials=[{**r,"short":short_title(r,db["trial_arms"],db["trial_results"],src)} for r in db["trials"] if r["id"] in target_ids and r.get("topic") not in {"immunology", "alzheimers", "hematology"}]
     summary={"as_of":now.isoformat(),"tracked_molecules":len(db["molecules"]),"trial_count":len(db["trials"]),
              "active_molecules":len({m for t in active for m in t["molecule_ids"]}),"active_trials":len(active),
              "active_china":sum(china_site(t) for t in active),"fda_initial":len(first_approvals),

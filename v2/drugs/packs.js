@@ -3,7 +3,7 @@ import {$,el,link,btn,F,D,field,box,note,h,msg,table,records,tables,json,lookup,
 import {sheets,zip} from '../explorer/book.js';
 import {clinical,record} from './clinical.js';
 import {deals,approved} from './trade.js';
-const presets=['GLP-1','NSCLC','自免','阿尔茨海默病','BD 交易'],storeKey='drug-packs-65';
+const presets=['GLP-1','NSCLC','自免','阿尔茨海默病','BD 交易','多发性骨髓瘤'],storeKey='drug-packs-65';
 export default async function(A){
  const name=field('name','本地模板名',null,'创新药跟踪'),checks=[];
  const blocks=el('div','','row');
@@ -22,7 +22,7 @@ export default async function(A){
    const [{rows},K]=await Promise.all([clinical(A),tables('licensing_deals product_sales regulatory_events sources')]);
    const src={...lookup(K.sources),...A.L.evidence},files={'template.json':JSON.stringify(cfg,null,2)},tabs=[],now=new Date().toISOString();
    const add=(name,rows)=>{if(!rows.length)return;tabs.push({name,rows});files[name+'.csv']=csvText(rows)};
-   const groups=[['obesity','t2d'],['nsclc'],['ad','pso','uc','crohns'],['alzheimers']];
+   const groups=[['obesity','t2d'],['nsclc'],['ad','pso','uc','crohns'],['alzheimers'],[],['multiple-myeloma']];
    const refs=cfg.topics.some(k=>k!==presets[4])?Object.values(await reviewed()):[];
    for(const topic of cfg.topics){
     const j=presets.indexOf(topic);

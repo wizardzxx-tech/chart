@@ -1,6 +1,7 @@
 import {el} from './core.js';
 import {colors,theme} from '../assets/chart.js';
 const specs=[
+ ['多发性骨髓瘤','NCT05396885','ORR','iMMagine-1 · 单臂 ORR · 疗效集 113 人（95% CI）'],
  ['GLP-1','NCT03548935','weight','STEP 1 · 68 周体重变化','68 周'],
  ['NSCLC','NCT05840016','OS','HARMONi-6 · 中期 OS 风险比'],
  ['自免','NCT02277743','easi75','SOLO 1 · 16 周 EASI-75','16 周'],
@@ -15,7 +16,8 @@ export async function figures(topics,rows,files){
    if(!topics.includes(topic))continue;
    const series=rows.filter(r=>r.t.id===id&&r.metric===metric&&(!visit||r.visit===visit)&&r.x.origin!=='digitized'&&!r.x.subgroup_id&&Number.isFinite(r.value));
    const r=series[0],key=x=>JSON.stringify([x.unit,x.pop,x.visit,x.est,x.bg,x.x.source_id,x.x.cutoff,x.comparison]);
-   if(!r||series.length!==(r.hr?1:2)||series.some(a=>key(a)!==key(r))||new Set(series.map(a=>a.a.id)).size!==series.length){manifest.push({图:title,状态:'缺项或比较口径改变，待复核'});continue}
+   const single=id==='NCT05396885';
+   if(!r||single&&(r.ctrl||r.x.analysis_n!==113||!r.design.includes('单臂')||![r.x.ci_low,r.x.ci_high].every(Number.isFinite))||series.length!==(r.hr||single?1:2)||series.some(a=>key(a)!==key(r))||new Set(series.map(a=>a.a.id)).size!==series.length){manifest.push({图:title,状态:'缺项或比较口径改变，待复核'});continue}
    const file=id+'-'+metric,labels=series.map(x=>x.label),values=series.map(x=>x.value);
    const layout=theme(r.unit,title);
    Object.assign(layout,{width:1344,height:756,showlegend:false,margin:{l:110,r:70,t:102,b:185},font:{...layout.font,size:20}});
@@ -24,6 +26,10 @@ export async function figures(topics,rows,files){
    layout.annotations=[foot,'来源 '+r.x.source_id+' · 见同包图表索引及证据表 · 限单试验描述'].map((text,i)=>({text,showarrow:false,xref:'paper',yref:'paper',x:0,xanchor:'left',y:-.25-i*.09,font:{size:16,color:'#465967'}}));
    const trace={type:'bar',x:labels,y:values,marker:{color:colors.slice(0,2)},text:values.map(String),textposition:'auto'};
    layout.xaxis.tickangle=0;
+   if(single){
+    trace.error_y={type:'data',symmetric:false,array:[r.x.ci_high-r.value],arrayminus:[r.value-r.x.ci_low]};
+    layout.yaxis.range=[0,105];
+   }
    if(r.hr){
     if(!Number.isFinite(r.x.ci_low)||!Number.isFinite(r.x.ci_high))continue;
     Object.assign(trace,{type:'scatter',mode:'markers+text',textposition:'top center',x:['HR · 95% CI'],marker:{size:16,color:colors[0]},error_y:{type:'data',symmetric:false,array:[r.x.ci_high-r.value],arrayminus:[r.value-r.x.ci_low]}});
