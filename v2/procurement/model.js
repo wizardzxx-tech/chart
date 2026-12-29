@@ -224,7 +224,7 @@ export function reconcile(input){
  const replacements=new Map(ordered.filter(r=>r.originalNoticeURL&&r.awardStatus==='更正后有效').map(r=>[key(r),r]));
  for(const r of ordered){
   const next=replacements.get(key(r));
-  if(next&&r.awardStatus==='原结果已替换'&&r.url===next.originalNoticeURL&&r.sha256===next.originalNoticeSha256&&
+  if(next&&r.stage==='中标'&&r.awardStatus==='原结果已替换'&&r.url===next.originalNoticeURL&&r.sha256===next.originalNoticeSha256&&
      r.correctionURL===next.url&&r.correctionSha256===next.sha256&&r.revisedSupplier===next.supplier&&r.revisedPackageAmount===next.amount){
    r.replacedByNotice=next.noticeVersionId;
   }
@@ -375,7 +375,7 @@ export function monthRows(rows){
  });
 }
 export function exportRows(rows){
- const fields='recordId projectId packageId noticeId noticeVersionId listingPlatform detailId duplicateOf suspect buyerKey reviewNote lineReview tenderDate tenderToAwardDays awardToContractDays parentCompany manufacturePlace date awardDate contractDate intentDate intentToAwardDays region city county buyer grade institutionType project projectName lot lineId stage method category subtype item brand brandKey brandOrigin originBasis manufacturer agent supplier model modelKey modelNote qty unit unitPrice lineAmount reportedLineAmount packageAmount quantity quantityEligible evidenceLevel priceSource packageReconciled packageResidual allocationMethod exclusionReason amount bundle mixedModels maintenance installation services budget mode importStatus url attachmentURL attachmentStatus locator sourceType sha256 firstSeen checked revision qtyEligible amountEligible aspEligible decision priceBoundary raw_brand canonical_brand parent_company brand_origin manufacturing_origin raw_model canonical_model device_category device_subcategory classification_source classification_confidence rawQty rawUnitPrice rawItem derivedUnit companionEvidence attachmentSha256 rawCategory purpose technology purposeSource awardStatus rawModel correctionReason correctionDate correctionURL correctionSha256 revisedSupplier revisedPackageAmount relatedProject riskLinks originalNoticeDate originalNoticeURL originalNoticeSha256 replacedByNotice reviewBlocker relationPending priceScopeVerified rawPriceVerified candidateAmount modelMethod modelSource modelReview modelConfidence base_model commercial_model configuration_version application_type cart_or_portable probe_count probe_models probe_types software_modules workstation warranty_years maintenance_included installation_included trade_in bundle_components configuration_source configuration_confidence price_comparability tenderURL tenderSha256 pauseURL resumeURL previousNotice previousSha256 form_factor portable_flag product_tier excluded_terms parts_only mobility invasiveness automation collection_method model_sample_eligible model_sample_amount contract_id contract_notice_date contract_source contract_pdf contract_qty contract_unit_price contract_amount contract_residual warranty_min_years contract_note sha256_scope source_excerpt price_scope service_scope catalog_url catalog_sha256 catalog_page catalog_section catalog_captured collection_origin source_shadow source_ledger supplemental_evidence form_source form_source_date form_locator'.split(' ');
+ const fields='recordId projectId packageId noticeId noticeVersionId listingPlatform detailId duplicateOf suspect buyerKey reviewNote lineReview tenderDate tenderToAwardDays awardToContractDays parentCompany manufacturePlace date awardDate contractDate intentDate intentToAwardDays region city county buyer grade institutionType project projectName lot lineId stage method category subtype item brand brandKey brandOrigin originBasis manufacturer agent supplier model modelKey modelNote qty unit unitPrice lineAmount reportedLineAmount packageAmount quantity quantityEligible evidenceLevel priceSource packageReconciled packageResidual allocationMethod exclusionReason amount bundle mixedModels maintenance installation services budget mode importStatus url attachmentURL attachmentStatus locator sourceType sha256 firstSeen checked revision qtyEligible amountEligible aspEligible decision priceBoundary raw_brand canonical_brand parent_company brand_origin manufacturing_origin raw_model canonical_model device_category device_subcategory classification_source classification_confidence rawQty rawUnitPrice rawItem derivedUnit companionEvidence attachmentSha256 rawCategory purpose technology purposeSource awardStatus rawModel correctionReason correctionDate correctionURL correctionSha256 revisedSupplier revisedPackageAmount relatedProject riskLinks originalNoticeDate originalNoticeURL originalNoticeSha256 replacedByNotice reviewBlocker relationPending priceScopeVerified rawPriceVerified candidateAmount modelMethod modelSource modelReview modelConfidence base_model commercial_model configuration_version application_type cart_or_portable probe_count probe_models probe_types software_modules workstation warranty_years maintenance_included installation_included trade_in bundle_components configuration_source configuration_confidence price_comparability tenderURL tenderSha256 pauseURL resumeURL previousNotice previousSha256 form_factor portable_flag product_tier excluded_terms parts_only mobility invasiveness automation collection_method model_sample_eligible model_sample_amount contract_id contract_notice_date contract_source contract_pdf contract_qty contract_unit_price contract_amount contract_residual warranty_min_years contract_note sha256_scope source_excerpt price_scope service_scope catalog_url catalog_sha256 catalog_page catalog_section catalog_captured collection_origin source_shadow source_ledger supplemental_evidence form_source form_source_date form_locator added_version change_type contract_ref contract_price configuration_pages pdf_sha256 config_candidates accessories install_training oem_service trade_in bulk_buy host_price'.split(' ');
  return rows.map(r=>Object.fromEntries(fields.map(k=>[k,r[k]??null])));
 }
 const buckets=(a,key)=>{
@@ -592,7 +592,7 @@ export function reach(input){
  const q=a=>sum(a,'qty'),v=a=>sum(a.filter(x=>x.amountEligible),'lineAmount');
  const top=(a,k,j)=>share([...buckets(a,x=>x[k]).values()].map(q).sort((x,y)=>y-x).slice(0,j).reduce((x,y)=>x+y,0),q(a));
  const brands=[...buckets(rows,x=>x.brandKey)].sort((a,b)=>q(b[1])-q(a[1])||a[0].localeCompare(b[0]));
- return brands.map(([brand,g])=>({品牌:brand,台套:q(g),数量比:share(q(g),q(rows)),金额比:share(v(g),v(rows)),
+ return brands.map(([brand,g])=>({品牌:brand,台套:q(g),覆盖省份:n(g,'region'),成交月份:new Set(g.map(x=>x.date.slice(0,7))).size,数量比:share(q(g),q(rows)),金额比:share(v(g),v(rows)),
   项目:n(g,'projectId'),项目覆盖:share(n(g,'projectId'),n(rows,'projectId')),采购方:n(g,'buyerKey'),采购方覆盖:share(n(g,'buyerKey'),n(rows,'buyerKey')),
   终端覆盖:rows.every(r=>r.terminal_verified&&r.terminal_id)?share(n(g,'terminal_id'),n(rows,'terminal_id')):null,
   每项目台套:q(g)/n(g,'projectId'),最大项目:top(g,'projectId',1),前三项目:top(g,'projectId',3),
@@ -628,4 +628,18 @@ export function revisionBridge(before,after){
   价格贡献:common.length?(ba-aa+bb-ab)/2:null,权重贡献:common.length?(ab-aa+bb-ba)/2:null,
   退出贡献:common.length?aa-old:null,进入贡献:common.length?now-bb:null,
   退出:[...A.keys()].filter(k=>!B.has(k)).join(' / '),进入:[...B.keys()].filter(k=>!A.has(k)).join(' / '),配置贡献:null};
+}
+
+// Replay a tagged backfill on the same two periods. Never use the directional price pool here.
+export function backfillEffect(rows,window,version){
+ const added=r=>r.added_version===version&&r.change_type==='历史样本补录';
+ const pair=range=>{
+  const [from,to]=range.split(' 至 ');
+  const pool=rows.filter(r=>r.aspEligible&&marketSource(r)&&r.date.slice(0,7)>=from&&r.date.slice(0,7)<=to);
+  const avg=a=>a.length?sum(a,'lineAmount')/sum(a,'qty'):null;
+  return {before:avg(pool.filter(r=>!added(r))),after:avg(pool),added:sum(pool.filter(added),'qty')};
+ };
+ const b=pair(window.基期),c=pair(window.期间);
+ if(!(b.added+c.added)||![b.before,b.after,c.before,c.after].every(Boolean))return null;
+ return {版本:version,基期补录:b.added,当期补录:c.added,补录前同比:100*(c.before/b.before-1),补录后同比:100*(c.after/b.after-1)};
 }

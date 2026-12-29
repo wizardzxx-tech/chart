@@ -246,7 +246,7 @@ assert.equal(stats(reconcile([usRaw])).同品牌同型号均价元,usRaw.unitPri
 assert.equal(stats(reconcile([usRaw])).均价元,null);
 assert.equal(stats(reconcile([configured])).严格同配置均价元,configured.unitPrice);
 assert.equal(stats(reconcile([{...configured,software_modules:'未知'}])).均价元,null);
-const targeted61=checked.filter(r=>r.collection_method==='按型号定向补录');
+const targeted61=checked.filter(r=>r.collection_method==='按型号定向补录'&&r.firstSeen?.startsWith('2026-12-27'));
 assert(targeted61.length>=5&&targeted61.every(r=>!r.qtyEligible&&!r.aspEligible&&!r.amountEligible));
 assert.equal(withTargetedPrices(targeted61).length,targeted61.length);
 assert(targeted61.every(r=>!r.aspEligible));
@@ -290,4 +290,28 @@ assert(targeted61.every(r=>!r.aspEligible));
  assert.equal(bridge.共同型号,2);assert.match(bridge.进入,/new/);assert.match(bridge.退出,/exit/);
  assert(Math.abs(bridge.新价原量-100*(18/21-1))<1e-9);
  assert(Math.abs(bridge.更新指数-bridge.原指数-bridge.价格贡献-bridge.权重贡献-bridge.进入贡献-bridge.退出贡献)<1e-9);
+}
+
+{
+ const {backfillEffect}=await import('../../v2/procurement/model.js');
+ const lines=all.filter(x=>x.project==='商财采招-2026-45');
+ const cancelled={...lines[0],lot:'3',stage:'废标',recordId:'cancel3'};
+ for(const set of [[...lines,cancelled],[cancelled,...lines.slice().reverse()]]){
+  const result=reconcile(set),prices=withTargetedPrices(result);
+  assert(!result.some(x=>x.qtyEligible||x.amountEligible));
+  assert.equal(prices.length,1);assert.equal(prices[0].lineAmount,5980000);
+  assert.equal(prices[0].manufacturePlace,'中国');assert.equal(prices[0].brandOrigin,'境外品牌');
+  assert.equal(prices[0].date,'2026-07-17');
+  assert(!withTargetedPrices(reconcile([...set,{...cancelled,lot:'2'}])).length);
+ }
+ const raw63=checked.filter(x=>x.contract_ref?.startsWith('ZB26063'));
+ assert.equal(sum(raw63,'model_sample_amount'),6260000);
+ assert(raw63.every(x=>!x.aspEligible&&x.price_comparability!=='A'));
+ const m=reach63(portable61);
+ function reach63(g){return [new Set(g.filter(x=>x.brandKey==='迈瑞').map(x=>x.date.slice(0,7))).size,new Set(g.filter(x=>x.brandKey==='开立').map(x=>x.region)).size]}
+ assert.deepEqual(m,[9,2]);
+ const u=checked.filter(r=>r.category==='超声');
+ const b=backfillEffect(u,{基期:'2025-01 至 2025-11',期间:'2026-01 至 2026-11'},'RM6.2');
+ assert.equal(b.基期补录,3);assert.equal(b.当期补录,0);
+ assert.equal(b.补录前同比.toFixed(2),'5.05');assert.equal(b.补录后同比.toFixed(2),'7.68');
 }

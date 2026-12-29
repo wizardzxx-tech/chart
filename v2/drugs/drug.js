@@ -54,13 +54,13 @@ export default async function(A){
   try{
    const [allArms,comp,compounds]=await Promise.all(['trial_arms','trial_comparisons','regimen_components'].map(k=>records(k)));
    const arms=allArms.filter(a=>a.molecule_id===m||compounds.some(c=>c.regimen_id===a.regimen_id&&c.molecule_id===m));
-   const armIds=arms.map(a=>a.id),cx=comp.filter(c=>armIds.includes(c.experimental_arm_id)||armIds.includes(c.control_arm_id));
+   const armIds=arms.map(a=>a.id).concat(m==='talquetamab'?allArms.filter(a=>a.trial_id==='NCT05455320'&&a.role==='control').map(a=>a.id):[]),cx=comp.filter(c=>armIds.includes(c.experimental_arm_id)||armIds.includes(c.control_arm_id));
    const [results,hr,sales]=await Promise.all(['trial_results','survival_analyses','product_sales'].map(k=>records(k)));
    const data=results.filter(r=>armIds.includes(r.arm_id)),an=hr.filter(r=>cx.some(c=>c.id===r.comparison_id)),sal=sales.filter(r=>idx.brands.includes(r.product_id)).sort((a,b)=>b.period.localeCompare(a.period));
    const evidence=await sources([...data,...an,...sal],A.L);
    const list=(header,rows)=>rows.length?table(header.split(' '),rows):el('p','暂无同口径记录');
    lazy.replaceWith(note('按试验组逐条列出。HR 方向为试验原文实验组相对对照组，分子可能为对照或组合成分。销售分地区、报告方及期间，不合计。'),
-    list('试验组 终点 人群 周数 结果 版本 证据',data.map(x=>[x.arm_id,x.metric,x.group,x.week,x.value+' '+x.unit,raw(x),evidence(x)])),
+    list('试验组 终点 人群 周数 结果 版本 证据',data.map(x=>[x.arm_id,x.metric,[x.group,x.analysis,x.analysis_n?'n='+x.analysis_n:null].filter(Boolean).join(' · '),x.week,x.value==null?x.value_status:x.value+' '+x.unit,raw(x),evidence(x)])),
     list('生存分析 HR 阶段 口径 证据',an.map(x=>[x.id,x.hr,x.analysis_stage,raw(x),evidence(x)])),
     list('期间 品牌 区域 报告方 百万 口径 依据',sal.map(x=>[x.period,x.product_id,x.region,A.company(x.company_id),x.million+' '+x.currency,raw(x),evidence(x)])))
   }catch(e){lazy.disabled=false;lazy.textContent='加载失败，重试'}

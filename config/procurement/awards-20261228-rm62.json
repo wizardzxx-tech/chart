@@ -34,7 +34,9 @@
     "catalog_notice_hash": "96918ade287682b64318fd58513557e2f76ad58f9e6aebba9e48a2519b079d3b",
     "catalog_section": "超声",
     "catalog_page": 2,
-    "catalog_captured": "2026-12-27T14:59:18.411378+00:00"
+    "catalog_captured": "2026-12-27T14:59:18.411378+00:00",
+    "change_type": "历史样本补录",
+    "added_version": "RM6.2"
   },
   {
     "date": "2026-12-22",
@@ -72,6 +74,8 @@
     "catalog_notice_hash": "a28313e7e29e71e1323b017406eaddfcf41b24941aaf029e430ff13b50c4117f",
     "catalog_section": "npztb009003",
     "catalog_page": 1,
-    "catalog_captured": "2026-12-27T14:02:13.960404+00:00"
+    "catalog_captured": "2026-12-27T14:02:13.960404+00:00",
+    "change_type": "当期新增成交",
+    "added_version": "RM6.2"
   }
 ]

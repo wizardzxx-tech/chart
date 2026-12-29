@@ -27,7 +27,7 @@ export async function clinical(A){
   const ind=unique([s?.indication_id,im?.indication_id,...(!s&&!im?t.indication_ids:[])]);
   const drugs=ids(a),value=hr?x.hr:x.value;
   const effect=hr?'HR':metric.includes('adjusted')?'安慰剂调整差值':metric.endsWith('_hr')?'HR':metric==='weight'?'较基线相对变化':x.unit||'原始值';
-  const o={id:x.id,x,t,a,c,ad,im,h2h,ctrl,hr,s,drugs,ind,metric,visit,pop,value,effect,design,label:name(a),control:x.external|| (!ctrl&&design.includes('单臂')?'无同期对照':ctrl?name(ctrl):c&&!c.control_arm_id?'单臂':'未匹配'),unit:hr?'HR':x.unit,est:x.estimand||'未列出',bg:im?.background||s?.prior_therapy||'',target:unique(drugs.flatMap(m=>A.drugs[m]?.targets||[]))};
+  const o={id:x.id,x,t,a,c,ad,im,h2h,ctrl,hr,s,drugs,ind,metric,visit,pop,value,effect,design,label:name(a),control:x.topic==='hematology'&&a.role==='control'?'共享对照，仅一次':x.external|| (!ctrl&&design.includes('单臂')?'无同期对照':ctrl?name(ctrl):c&&!c.control_arm_id?'单臂':'未匹配'),unit:hr?'HR':x.unit,est:x.estimand||'未列出',bg:im?.background||s?.prior_therapy||'',target:unique(drugs.flatMap(m=>A.drugs[m]?.targets||[]))};
   o.comparison=[c?.id,im?.id,ad?.id].filter(Boolean).join("|");
   rows.push(o)
   }
@@ -38,7 +38,7 @@ export async function clinical(A){
 }
 export function record(r){
  const {x,t,a,s,ad,im,source}=r;
- return {结果ID:r.id,比较ID:r.comparison,试验:t.id,登记:t.registry_ids.join('|'),分子:r.drugs.join('|'),疾病:r.ind.join('|'),靶点:r.target.join('|'),场景:s?.name,试验组:a.id,方案:r.label,角色:a.role,对照或配对组:r.control,设计:r.design,剂量:a.dose,人群:r.pop,分析集:x.analysis||x.population,背景:r.bg,终点:r.metric,效应:r.effect,值:r.value,单位:r.unit,访视:r.visit,估计策略:r.est,样本量:x.analysis_n??x.denominator,组样本:a.n,随访月:x.followup_months,截止:x.cutoff,CI下限:x.ci_low,CI上限:x.ci_high,亚组:x.subgroup_id,阶段:x.analysis_stage,结果状态:x.result_status||ad?.status,正式检验:x.formal_test,P:x.p_value,版本:x.version||x.id,来源类别:x.origin,停药处理:x.discontinuation||'见原文或未列明',缺失值处理:x.imputation||'见原文或未列明',评估:x.assessment,终点窗口:x.window,原始来源:source?.url,页表:x.locator||im?.locator||source?.locator,来源ID:x.source_id,原始字段:JSON.stringify(x)}
+ return {结果ID:r.id,比较ID:r.comparison,试验:t.id,登记:t.registry_ids.join('|'),分子:r.drugs.join('|'),疾病:r.ind.join('|'),靶点:r.target.join('|'),场景:s?.name,试验组:a.id,方案:r.label,角色:a.role,对照或配对组:r.control,设计:r.design,剂量:a.dose,人群:r.pop,分析集:x.analysis||x.population,背景:r.bg,终点:r.metric,效应:r.effect,值:r.value??x.value_status,单位:r.unit,访视:r.visit,估计策略:r.est,样本量:x.analysis_n??x.denominator,组样本:x.analysis_n===129&&t.id==='NCT05396885'?null:a.n,随访月:x.followup_months,截止:x.cutoff,CI下限:x.ci_low,CI上限:x.ci_high??x.ci_high_status,亚组:x.subgroup_id,阶段:x.analysis_stage,结果状态:x.result_status||ad?.status,正式检验:x.formal_test,P:x.p_value,版本:x.version||x.id,来源类别:x.origin,停药处理:x.discontinuation||'见原文或未列明',缺失值处理:x.imputation||'见原文或未列明',评估:x.assessment,终点窗口:x.window,原始来源:source?.url,页表:x.locator||im?.locator||source?.locator,来源ID:x.source_id,原始字段:JSON.stringify(x)}
 }
 const title={scatter:'疗效散点',forest:'Forest · HR 与区间',km:'KM 曲线',dose:'剂量反应',time:'疗效时间',matrix:'疗效与安全性矩阵',subgroup:'亚组 · HR',table:'数据表'};
 export default async function(A){
@@ -110,7 +110,7 @@ export default async function(A){
   metric.disabled=mat;origin.disabled=km;
   const data=rows.filter(r=>r.ind.includes(id)&&pick(trial,r.t.id)&&pick(setting,r.s?.id)&&(!m.value||r.drugs.includes(m.value))&&(!target.value||r.target.includes(target.value))&&pick(group,r.pop)&&pick(visit,r.visit)&&pick(est,r.est)&&pick(background,r.bg)&&(mat||r.metric===metric.value)&&(!forest||r.hr)&&(v==='subgroup'?r.x.subgroup_id:!forest||!r.x.subgroup_id)&&(km||(r.x.origin==='digitized')===(origin.value==='digitized')));
   D.replaceChildren(el('p','跨试验仅描述，未经调整不能证明优效。各臂与 HR、差值、不同人群和访视分列。停药或缺失值处理未披露时保持未知。','warn'));
-  if(data.some(r=>r.t.id==='NCT05396885'))D.append(note('iMMagine-1 为开放单臂试验。登记 136 人，输注安全集 124 人，推荐剂量疗效集 113 人，缓解持续时间分析 107 人。不可与随机试验直接比较。'));
+  if(data.some(r=>r.t.id==='NCT05396885'))D.append(note('iMMagine-1 为开放单臂试验。登记 136 人。单采 129 人中 12 人未接受治疗，另 4 人桥接后无可测病灶。推荐剂量疗效集 113 人，缓解者 107 人。安全集 124 人按实际输注定义，不能与单采集直接相减。不可与随机试验直接比较。'));
   if(data.some(r=>r.t.id==='NCT06662383'))D.append(note('TRIUMPH-5 · 863 人，随机双盲活性药头对头。80 周体重结果为各组较基线变化，按最大耐受剂量比较。总体安全性不分摊至 T2D 亚组。'));
   if(data.some(r=>r.x.external))D.append(note('Clarity AD 五年随访采用开放标签延长期及外部自然史资料，不与安慰剂随机期合并。'));
   const celia=data.find(r=>r.t.id==='NCT05399888')?.ad;
@@ -175,7 +175,7 @@ export default async function(A){
    for(const format of ['png','svg'])tools.append(btn(format.toUpperCase(),()=>Plotly.downloadImage(graph,{format,filename:'clinical-'+metric.value,width:1420,height:Math.max(780,layout.height),scale:format==='png'?2:1})))
   }else if(!mat&&v!=='table')warn('当前无满足绘图要求的坐标，保留原始数据。');
   if(seq!==token)return;
-  D.append(el('p',foot),table(['试验 / 组','终点','结果 / 单位','人群 · 访视','设计 / 配对组','分析策略','来源及版本'],data.map(r=>[box(el('b',label(r)),...r.drugs.map(A.drug)),r.metric,[r.value,r.unit,r.hr&&r.x.ci_low!=null?'['+r.x.ci_low+', '+r.x.ci_high+']':''].join(' '),[r.pop,r.visit,r.bg].join(' · '),[r.design,r.control].join(' / '),[r.est,r.x.analysis_stage==='interim'?'期中分析':r.x.analysis_stage,r.x.result_status,r.x.origin,r.x.cutoff,r.x.p_value!=null?'P '+r.x.p_value:''].filter(Boolean).join(' · '),box(link('原文',r.source.url),raw({结果:r.x,组:r.a,设计:r.c,分析:r.ad,人群:r.im,检验:r.h2h,来源:r.source}))])))
+  D.append(el('p',foot),table(['试验 / 组','终点','结果 / 单位','人群 · 访视','设计 / 配对组','分析策略','来源及版本'],data.map(r=>[box(el('b',label(r)),...r.drugs.map(A.drug)),r.metric,[r.value??r.x.value_status,r.value==null?'':r.unit,r.x.ci_low!=null?'['+r.x.ci_low+', '+(r.x.ci_high??r.x.ci_high_status??'未列')+']':''].join(' '),[r.pop,r.x.analysis,r.x.analysis_n?'n='+r.x.analysis_n:null,r.visit,r.bg,r.x.followup_months?'随访 '+r.x.followup_months+' 月':null].filter(Boolean).join(' · '),[r.design,r.control].join(' / '),[r.est,r.x.analysis_stage==='interim'?'期中分析':r.x.analysis_stage,r.x.result_status,r.x.origin,r.x.cutoff,r.x.p_value!=null?'P '+r.x.p_value:''].filter(Boolean).join(' · '),box(link('原文',r.source.url),raw({结果:r.x,组:r.a,设计:r.c,分析:r.ad,人群:r.im,检验:r.h2h,来源:r.source}))])))
  })()
 }
 

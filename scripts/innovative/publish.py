@@ -171,7 +171,9 @@ def build(site,today=None,review_tasks=None):
     # Reviewed regulatory cohorts are not registry denominators or GLP-1 arms.
     overlay=Path(__file__).resolve().parents[2]/"config/hematology-rm62.json"
     for name,items in json.loads(overlay.read_bytes()).items():
-        db[name].extend(items)
+        db[name]=merged(db[name],items)
+    for name,items in json.loads(overlay.with_name("evidence-rm63.json").read_bytes()).items():
+        db[name]=merged(db[name],items)
     src=index(db["sources"])
     # Preserve legacy foreign keys. Public cross-topic joins use the canonical key.
     disease_keys={'ad':'atopic-dermatitis','alzheimers':'alzheimer-disease',

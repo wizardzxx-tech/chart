@@ -9,6 +9,7 @@ def build(repo,site):
     snapshot=json.loads((repo/TARGET).read_text())
     old=snapshot["records"]
     additions=json.loads((repo/"config/operating-rm62.json").read_text())
+    additions+=json.loads((repo/"config/operating-rm63.json").read_text())
     known={r["id"]:r for r in old}
     for row in additions:
         if row["id"] in known:
@@ -17,6 +18,12 @@ def build(repo,site):
             continue
         known[row["id"]]=row
         old.append(row)
+    for row in additions:
+        if row.get("extraction")=="rm63-calculated":
+            current,previous=[known[k] for k in row["input_ids"]]
+            if (current["metric"]!=previous["metric"] or current["unit"]!=previous["unit"] or
+                current["value"]-previous["value"]!=row["value"]):
+                raise ValueError("Recheck quarterly bridge "+row["id"])
     (site/TARGET).write_text(json.dumps(snapshot,ensure_ascii=False,separators=(",",":"))+"\n")
     ledger=json.loads((repo/"logs/review.json").read_text())["tasks"]
     config=schema()

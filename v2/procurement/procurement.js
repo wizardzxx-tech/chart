@@ -3,7 +3,7 @@ import {loadSeries} from '../assets/research-series.js';
 import {plot,theme,colors} from '../assets/chart.js';
 import {exportCsv} from '../assets/research-export.js';
 const fmt=x=>Number.isFinite(x)?x.toLocaleString('zh-CN',{maximumFractionDigits:2}):'—';
-import {marketSource,reach,rankStress,revisionBridge,withTargetedPrices,ultrasoundPrices,fixedPrices,reviewLinks,currentMonth,selection,pricePanel,paired,key,reconcile,stats,monthRows,concentration,exportRows,categories,sum} from './model.js';
+import {backfillEffect,marketSource,reach,rankStress,revisionBridge,withTargetedPrices,ultrasoundPrices,fixedPrices,reviewLinks,currentMonth,selection,pricePanel,paired,key,reconcile,stats,monthRows,concentration,exportRows,categories,sum} from './model.js';
 export {reconcile};
 const unique=a=>new Set(a.map(key)).size;
 function coverage(region,period,category,rows){
@@ -78,7 +78,7 @@ async function init(){
  if(one){
   const spread=reach(universe),stress=rankStress(universe);
   const pctText=v=>v==null?'—':fmt(v)+'%';
-  $('reach').replaceChildren(table(['品牌','台套','数量占比','金额占比','项目覆盖率','采购方覆盖率','终端覆盖率','每项目台套','品牌最大项目权重'],spread.map(r=>[r.品牌,r.台套,...[r.数量比,r.金额比,r.项目覆盖,r.采购方覆盖,r.终端覆盖].map(pctText),fmt(r.每项目台套),pctText(r.最大项目)])));
+  $('reach').replaceChildren(table(['品牌','台套','数量占比','金额占比','项目覆盖率','采购方覆盖率','终端覆盖率','每项目台套','品牌最大项目权重','最大省份权重','省份数','成交月份数'],spread.map(r=>[r.品牌,r.台套,...[r.数量比,r.金额比,r.项目覆盖,r.采购方覆盖,r.终端覆盖].map(pctText),fmt(r.每项目台套),pctText(r.最大项目),pctText(r.最大省),r.覆盖省份,r.成交月份])));
   const swings=stress.filter(r=>r.首位反转);
   $('rank-note').textContent=spread[0].项目总数+' 个项目，'+spread[0].采购方总数+' 家采购方。'+(swings.length?'排名敏感，剔除单一项目或省份后首位反转 '+swings.length+' 次。':'仅限当前采购样本，不能推断全国排名。');
   $('reach-export').onclick=()=>exportCsv('brand-reach.csv',spread);
@@ -114,6 +114,8 @@ async function init(){
     }
     detail.push(...extra.map(d=>({...d,分层:'同型号含定向补录（情景）'})));
    }
+   const backfill=backfillEffect(comparison,indices[0],'RM6.2');
+   if(backfill)$('revision').textContent+=' RM6.2 历史补录 · 基期增加 '+backfill.基期补录+' 台，当期增加 '+backfill.当期补录+' 台。综合 ASP 同比 '+fmt(backfill.补录前同比)+'% → '+fmt(backfill.补录后同比)+'%。同一窗口重算，非近期价格变动。';
    $('us-download').disabled=!detail.length;
    $('us-download').onclick=()=>exportCsv('ultrasound-contributions.csv',detail);
    const cols=Object.keys(detail[0]||{}).slice(1,14);

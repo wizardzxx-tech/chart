@@ -1,7 +1,8 @@
 import {el} from './core.js';
 import {colors,theme} from '../assets/chart.js';
 const specs=[
- ['多发性骨髓瘤','NCT05396885','ORR','iMMagine-1 · 单臂 ORR · 疗效集 113 人（95% CI）'],
+ ['多发性骨髓瘤','NCT05396885','ORR','iMMagine-1 · 单臂 ORR · 单采集 129 人（95% CI）',null,129],
+ ['多发性骨髓瘤','NCT05396885','ORR','iMMagine-1 · 单臂 ORR · 疗效集 113 人（95% CI）',null,113],
  ['GLP-1','NCT03548935','weight','STEP 1 · 68 周体重变化','68 周'],
  ['NSCLC','NCT05840016','OS','HARMONi-6 · 中期 OS 风险比'],
  ['自免','NCT02277743','easi75','SOLO 1 · 16 周 EASI-75','16 周'],
@@ -12,13 +13,13 @@ export async function figures(topics,rows,files){
  const manifest=[],div=el('div');
  div.style.cssText='position:absolute;left:-10000px;width:1344px;height:756px';document.body.append(div);
  try{
-  for(const [topic,id,metric,title,visit] of specs){
+  for(const [topic,id,metric,title,visit,n] of specs){
    if(!topics.includes(topic))continue;
-   const series=rows.filter(r=>r.t.id===id&&r.metric===metric&&(!visit||r.visit===visit)&&r.x.origin!=='digitized'&&!r.x.subgroup_id&&Number.isFinite(r.value));
+   const series=rows.filter(r=>r.t.id===id&&(!n||r.x.analysis_n===n)&&r.metric===metric&&(!visit||r.visit===visit)&&r.x.origin!=='digitized'&&!r.x.subgroup_id&&Number.isFinite(r.value));
    const r=series[0],key=x=>JSON.stringify([x.unit,x.pop,x.visit,x.est,x.bg,x.x.source_id,x.x.cutoff,x.comparison]);
    const single=id==='NCT05396885';
-   if(!r||single&&(r.ctrl||r.x.analysis_n!==113||!r.design.includes('单臂')||![r.x.ci_low,r.x.ci_high].every(Number.isFinite))||series.length!==(r.hr||single?1:2)||series.some(a=>key(a)!==key(r))||new Set(series.map(a=>a.a.id)).size!==series.length){manifest.push({图:title,状态:'缺项或比较口径改变，待复核'});continue}
-   const file=id+'-'+metric,labels=series.map(x=>x.label),values=series.map(x=>x.value);
+   if(!r||single&&(r.ctrl||r.x.analysis_n!==n||!r.design.includes('单臂')||![r.x.ci_low,r.x.ci_high].every(Number.isFinite))||series.length!==(r.hr||single?1:2)||series.some(a=>key(a)!==key(r))||new Set(series.map(a=>a.a.id)).size!==series.length){manifest.push({图:title,状态:'缺项或比较口径改变，待复核'});continue}
+   const file=id+'-'+metric+(n===129?'-apheresis':''),labels=series.map(x=>x.label),values=series.map(x=>x.value);
    const layout=theme(r.unit,title);
    Object.assign(layout,{width:1344,height:756,showlegend:false,margin:{l:110,r:70,t:102,b:185},font:{...layout.font,size:20}});
    layout.title.font.size=28;

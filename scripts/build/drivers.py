@@ -134,6 +134,8 @@ def registry(cat,v,companies,info):
     if family=='operating':
      id=parts[3];b={'annual':'FY','half':'H1','9m':'9M','quarter':'Q','point':'期末'}[parts[4]]
      if b=='期末' or id.startswith('icl_ar_') or 'total_' in id or 'menu' in id:kind='stock'
+     if id in ('mac_lab_signed_net','mac_lab_delivered_net'):
+      status='Calculated';form='前三季度末累计 − 同年半年末累计（同一公司）'
      if id=='icl_filing_fcf':status='Calculated';form='经营现金流 − 资本支出'
     if family=='stores':id='stores_'+('all' if len(parts)==2 else id);kind='stock';b='期末'
     if family=='plasma':
@@ -152,7 +154,7 @@ def registry(cat,v,companies,info):
    if b=='YTD':kind='cumulative'
    if r['unit'] in ['天','%','万元／店','万元／吨','万元／台']:kind='ratio'
    lower=[p['p']for p in pts if re.search('≥|超|以上|下限|^>',str(p.get('qualifier') or ''))]
-   approx=[p['p'] for p in pts if re.search('近|约',str(p.get('qualifier') or ''))]
+   approx=[p['p'] for p in pts if re.search('近|约|可达',str(p.get('qualifier') or ''))]
    estimated=[p['p'] for p in pts if '估算' in str(p.get('qualifier') or '')]
    if len(estimated)==len(pts):status='Estimated'
    grade='代理指标' if status=='Proxy' else '不可比' if status=='Estimated' or len(set(lower+approx+estimated))==len(pts) else '直接可比' if family=='fin' and id not in ('finance','sga') else '条件可比'
