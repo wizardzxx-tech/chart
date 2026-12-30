@@ -26,7 +26,8 @@ def build(v):
             return sum(parts,[])
         return d['records']
     data={p.stem:load(p.stem) for p in sorted((home/'data').glob('*.json')) if '-' not in p.stem}
-    extra=read(Path(__file__).resolve().parents[2]/'config/drug_links.json')
+    from innovative.deal_review import apply as review_deals
+    extra=review_deals(data)
     write('links',extra)
     companies=read(v/'search/companies.json')
     co={}

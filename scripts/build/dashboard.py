@@ -222,8 +222,11 @@ def new_topic_indicators(root, destination=None):
     groups = defaultdict(list)
     records = read(destination / "v2" if destination else root, "update-center/operating-metrics.json", {}).get("records", [])
     for r in records:
+        # Topic-only disclosures may predate coverage by the financial company registry.
+        if r["ticker"] == "300676.SZ" and r.get("extraction") == "rm64-disclosure":
+            continue
         topic_path = "ivd-icl" if r["topic"] in ("ivd", "icl") else r["topic"]
-        if (r.get("extraction") in ("rm62-disclosure","rm63-disclosure","rm63-calculated") or r["topic"] not in SECTORS or r["topic"] in ("ivd", "icl")) and (root / topic_path / "index.html").exists():
+        if (r.get("extraction") in ("rm62-disclosure","rm63-disclosure","rm63-calculated","rm64-disclosure","rm64-calculated") or r["topic"] not in SECTORS or r["topic"] in ("ivd", "icl")) and (root / topic_path / "index.html").exists():
             identity = (r["topic"], r["ticker"], r["metric"], r["label"], r["unit"], r["period_kind"], r["scope"])
             suffix = {"half": "H1", "annual": "FY"}.get(r["period_kind"])
             period = r["period"][:4] + suffix if suffix else r["period"]
@@ -234,7 +237,7 @@ def new_topic_indicators(root, destination=None):
     names = {r["ticker"]: r["name"] for r in read(root.parent, "config/company_registry.json")["companies"]}
     return [series(f"operating/{topic}/{ticker}/{metric}/{period}/{sha256((label+scope).encode()).hexdigest()[:8]}", f"{names.get(ticker, ticker)} · {label}", unit,
                    {"half": "上半年", "annual": "年度", "point": "期末", "9m": "前三季度累计", "quarter": "季度"}.get(period, period),
-                   scope, topic, points, comparable=not any(p.get("qualifier") in ("约","超过","可达") for p in points), change_type="percent" if metric.endswith("_yoy") else None,
+                   scope, topic, points, comparable=not any(p.get("qualifier") for p in points), change_type="percent" if metric.endswith("_yoy") else None,
                    cadence=("期末" if any(pt["p"].endswith("-09-30") for pt in points) else "半年度") if period == "point" else None)
             for (topic, ticker, metric, label, unit, period, scope), points in groups.items()]
 

@@ -643,3 +643,35 @@ export function backfillEffect(rows,window,version){
  if(!(b.added+c.added)||![b.before,b.after,c.before,c.after].every(Boolean))return null;
  return {版本:version,基期补录:b.added,当期补录:c.added,补录前同比:100*(c.before/b.before-1),补录后同比:100*(c.after/b.after-1)};
 }
+
+// Explicit RM6.3 cohort. Later backfills must not silently expand the five projects.
+const e10Projects=['商财采招-2026-45','1408992025AGK00353','[350001]ZXFZ[GK]2025003','ZQ2025080007','0809-26411GJG101001601'];
+export function priceScenarios(rows,window) {
+ const totals=[],items=[];
+ const periods=[window.基期,window.期间].map(s=>s.split(' 至 '));
+ const selected=withTargetedPrices(rows.filter(r=>r.category==='超声')).filter(r=>
+  periods.some(([a,b])=>r.date.slice(0,7)>=a&&r.date.slice(0,7)<=b));
+ const regular=selected.filter(r=>!r.model_sample_amount);
+ const extra=selected.filter(r=>r.model_sample_amount&&r.modelKey==='LOGIQE10S');
+ const include=ids=>regular.concat(extra.filter(r=>ids.includes(r.project)));
+ for(const [name,pool,strict] of [
+  ['常规',regular],['加商丘',include(e10Projects.slice(0,1))],['加运城',include(e10Projects.slice(1,2))],
+  ['加两地',include(e10Projects.slice(0,2))],['加五地 E10s',include(e10Projects)],
+  ['含历次全部有效定向',selected],['常规可溯目录',regular.filter(r=>r.catalog_url)],
+  ['常规严格同配置 A',regular.filter(configKey),true]
+ ]){
+  const group=strict?configKey:model;
+  const [base,current]=periods.map(([a,b])=>pool.filter(r=>r.date.slice(0,7)>=a&&r.date.slice(0,7)<=b));
+  const [x,y]=[base,current].map(s=>buckets(s.filter(group),group));
+  const keys=[...x.keys()].filter(k=>y.has(k));
+  const cost=(ks,map)=>ks.reduce((v,k)=>v+sum(x.get(k),'qty')*sum(map.get(k),'lineAmount')/sum(map.get(k),'qty'),0);
+  const rate=ks=>cost(ks,x)>0?100*(cost(ks,y)/cost(ks,x)-1):null;
+  const ge=keys.filter(k=>x.get(k)[0].brandKey==='GE');
+  const result={情景:name,匹配组:keys.length,基期匹配:sum(keys.flatMap(k=>x.get(k)),'qty'),当期匹配:sum(keys.flatMap(k=>y.get(k)),'qty'),
+   分母元:cost(keys,x)||null,'全品牌L%':rate(keys),'GE分母元':cost(ge,x)||null,'GE指数L%':rate(ge),基期:window.基期,期间:window.期间,有价记录:pool.length};
+  totals.push(result);
+  for(const r of pool)items.push({...result,记录:r.recordId,日期:r.date,地区:r.region,项目:r.project,包:r.lot,采购方:r.buyer,品牌:r.brandKey,型号:r.modelKey,
+   台套:r.qty,金额元:r.lineAmount,匹配:keys.includes(group(r))?'计入指数':'未匹配',采集:r.collection_method,原件:r.url,目录:r.catalog_url});
+ }
+ return {totals,items};
+}

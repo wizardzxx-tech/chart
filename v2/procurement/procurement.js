@@ -3,7 +3,7 @@ import {loadSeries} from '../assets/research-series.js';
 import {plot,theme,colors} from '../assets/chart.js';
 import {exportCsv} from '../assets/research-export.js';
 const fmt=x=>Number.isFinite(x)?x.toLocaleString('zh-CN',{maximumFractionDigits:2}):'—';
-import {backfillEffect,marketSource,reach,rankStress,revisionBridge,withTargetedPrices,ultrasoundPrices,fixedPrices,reviewLinks,currentMonth,selection,pricePanel,paired,key,reconcile,stats,monthRows,concentration,exportRows,categories,sum} from './model.js';
+import {priceScenarios,backfillEffect,marketSource,reach,rankStress,revisionBridge,withTargetedPrices,ultrasoundPrices,fixedPrices,reviewLinks,currentMonth,selection,pricePanel,paired,key,reconcile,stats,monthRows,concentration,exportRows,categories,sum} from './model.js';
 export {reconcile};
 const unique=a=>new Set(a.map(key)).size;
 function coverage(region,period,category,rows){
@@ -94,6 +94,20 @@ async function init(){
   const comparison=mriOnly?historySelection.filter(x=>x.category==='MRI'&&(x.qtyEligible||x.candidateAmount>0)):historyRows;
   const indices=fixedPrices(comparison,filters.from,filters.to,$('cycle').value);
   if(one&&a[0].category==='超声'&&indices.length){
+   const {totals,items}=priceScenarios(historySelection,indices[0]);
+   const panel=el('details');
+   const actions=['情景汇总','项目明细'].map((title,i)=>{
+    const button=el('button',title+' CSV');
+    button.onclick=()=>exportCsv(i?'scenario-projects.csv':'scenarios.csv',i?items:totals);
+    return button;
+   });
+   const fields=Object.keys(totals[0]).slice(0,8);
+   panel.append(el('summary','八种价格情景 · 查看项目与分母'),
+    el('p',indices[0].基期+' 对比 '+indices[0].期间+'。在当前筛选内，以常规样本为起点。分母为共同型号基期数量 × 基期均价之和。定向样本仅用于价格敏感性。目录可溯不代表完整覆盖。无匹配时不计算。'),
+    ...actions,table(fields,totals.map(r=>fields.map(k=>k==='情景'?r[k]:fmt(r[k])))));
+   panel.id='price-cases';
+   $('price-cases')?.remove();
+   $('us-detail').before(panel);
    const detail=ultrasoundPrices(comparison,indices[0]);
    $('us-analysis').hidden=false;
    $('us-layers').textContent=['同型号','严格配置 A','配置不明 C'].map(layer=>{

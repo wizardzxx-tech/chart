@@ -135,7 +135,13 @@ def registry(cat,v,companies,info):
      id=parts[3];b={'annual':'FY','half':'H1','9m':'9M','quarter':'Q','point':'期末'}[parts[4]]
      if b=='期末' or id.startswith('icl_ar_') or 'total_' in id or 'menu' in id:kind='stock'
      if id in ('mac_lab_signed_net','mac_lab_delivered_net'):
-      status='Calculated';form='前三季度末累计 − 同年半年末累计（同一公司）'
+      status='Calculated';form='相邻季末累计差额（同一公司）'
+     if id in ('ivd_new_domestic','ivd_new_overseas','ivd_sales_overseas') and b=='Q' or id=='ivd_auto_new' and t=='688575.SH' and b=='Q':
+      status='Calculated';form='同年相邻两期累计差，装机与销量分列'
+     if id=='yhl_global_new':
+      status='Calculated';form='同季境内新增装机 + 境外新增装机'
+     if id.endswith(('_stock_change','_unexplained')):
+      status='Calculated';form='本期新增 − 期末累计净变动（原因待核）' if id.endswith('_unexplained') else '期末累计 − 期初累计'
      if id=='icl_filing_fcf':status='Calculated';form='经营现金流 − 资本支出'
     if family=='stores':id='stores_'+('all' if len(parts)==2 else id);kind='stock';b='期末'
     if family=='plasma':

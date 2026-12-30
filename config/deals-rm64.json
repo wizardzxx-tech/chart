@@ -1,0 +1,756 @@
+{
+  "tables": {
+    "sources": [
+      {
+        "id": "bd64-1",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0620/2025062000274_c.pdf",
+        "published": "2025-06-20",
+        "kind": "company",
+        "title": "联邦首款",
+        "sha256": "33c8a001319538185533de69cff34ce98e6e22987f6be6a3f09de318b285ffe0"
+      },
+      {
+        "id": "bd64-2",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401919.pdf",
+        "published": "2026-09-24",
+        "kind": "company",
+        "title": "联邦中报",
+        "sha256": "cf27ae334dc72385c47de7c68940fda7f494edb19f7f59e598b81505739042d7"
+      },
+      {
+        "id": "bd64-3",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092402333.pdf",
+        "published": "2026-09-24",
+        "kind": "company",
+        "title": "联邦第二笔",
+        "sha256": "0b33b82a4a7b166d63720f1aac747f53c2ae10ad4eb47a59fcd18884f8ddb28b"
+      },
+      {
+        "id": "bd64-4",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600037.pdf",
+        "published": "2026-12-16",
+        "kind": "company",
+        "title": "瑞博拜耳",
+        "sha256": "a41af96159dc0b19fd1d4cfa74574e38da356943e7c229434f215b5db271fcda"
+      },
+      {
+        "id": "bd64-5",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1210/2026121000019.pdf",
+        "published": "2026-12-10",
+        "kind": "company",
+        "title": "瑞博Sobi",
+        "sha256": "0535d28b5cc5f845044ef92f71b6a58ad85d5cf2e253b0b31eb2c56e3c6c970c"
+      },
+      {
+        "id": "bd64-6",
+        "url": "https://www.sobi.com/en/press-releases/sobi-enters-strategic-partnership-ribo-usd-100-million-upfront-advance-six-sirna-programmes-haematology-nephrology-and-cardiometabolic",
+        "published": "2026-12-09",
+        "kind": "company",
+        "title": "Sobi公告"
+      },
+      {
+        "id": "bd64-7",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0929/2026092900476.pdf",
+        "published": "2026-09-29",
+        "kind": "company",
+        "title": "信达中报",
+        "sha256": "ba12764b6d0c5324b95f05f9ce8f0a9d5ab8415c759bcde9772e287da42279a8"
+      },
+      {
+        "id": "bd64-8",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0208/2026020800009.pdf",
+        "published": "2026-02-08",
+        "kind": "company",
+        "title": "信达礼来",
+        "sha256": "b492cffa5e6fe190fa427879e5ab9667658229199234a0b39b13675bce7f6bb0"
+      },
+      {
+        "id": "bd64-9",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0624/2026062400052_c.pdf",
+        "published": "2026-06-24",
+        "kind": "company",
+        "title": "和誉礼来",
+        "sha256": "5a0a143834fb472d178b3b3d58dd69290fb541cec818265168104b4993034286"
+      },
+      {
+        "id": "bd64-julEN",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0716/2026071600152.pdf",
+        "published": "2026-07-16",
+        "kind": "company",
+        "title": "联邦第一笔",
+        "sha256": "75aa180d4906a0e41cb2b44632144c4b465dd89bd92cbfd792cfb370caf18230"
+      },
+      {
+        "id": "bd64-tk",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/1022/2025102200031.pdf",
+        "published": "2025-10-22",
+        "kind": "company",
+        "title": "信达武田",
+        "sha256": "4cf344b34ecca1b88a55d384b03f70324950818a9c25842401f4575ef7b80de5"
+      },
+      {
+        "id": "bd64-pf",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0529/2026052900029.pdf",
+        "published": "2026-05-29",
+        "kind": "company",
+        "title": "信达辉瑞",
+        "sha256": "5e206d13f180ff9c02b9c87fb3eabdfdf0f51b287fa856f6d2c639860e6e0af5"
+      },
+      {
+        "id": "bd64-ir",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042805171.pdf",
+        "published": "2026-04-28",
+        "kind": "company",
+        "title": "信达年报",
+        "sha256": "fe12614a8ea830dea81fdbd285a38a9fe7f83d6aaa453375167ba6d17c47e958"
+      },
+      {
+        "id": "bd64-f0",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0929/2026092900263.pdf",
+        "published": "2026-09-29",
+        "kind": "company",
+        "title": "恒瑞诺和",
+        "sha256": "98f57ce8078b8a24728c626824efcf9c32a1d7ec8a433af72faed030a449d6d1"
+      },
+      {
+        "id": "bd64-f11",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0102/2025010200009.pdf",
+        "published": "2025-01-02",
+        "kind": "company",
+        "title": "信达罗氏",
+        "sha256": "5149472aea683ecab0ee7ff226383db18e185f30eb22ab0be3a78ec0ddaf817b"
+      },
+      {
+        "id": "bd64-f28",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500526.pdf",
+        "published": "2026-04-15",
+        "kind": "company",
+        "title": "荣昌收款",
+        "sha256": "21e004f491a5bac5dbaf7dd78d31c1672074be63e9a8158b9cab36fff172ed46"
+      },
+      {
+        "id": "bd64-sper",
+        "url": "https://www.sec.gov/Archives/edgar/data/1701108/000119312526458593/spro-20260930.htm",
+        "published": null,
+        "kind": "company",
+        "title": "Spero三季报"
+      }
+    ],
+    "companies": [
+      {
+        "id": "spero",
+        "name": "Spero Therapeutics"
+      },
+      {
+        "id": "abbisko",
+        "name": "和誉医药"
+      }
+    ],
+    "molecules": [
+      {
+        "id": "sr122",
+        "name": "SR122",
+        "company_id": "ribo-life",
+        "mechanism": "PCSK9 / APOC3 siRNA 组合 · 商业项目，不拆单分子权益",
+        "route": null,
+        "aliases": [],
+        "topic": "licensing",
+        "target_ids": [
+          "pcsk9",
+          "apoc3"
+        ]
+      },
+      {
+        "id": "ibi355",
+        "name": "IBI355",
+        "company_id": "innovent",
+        "mechanism": "抗 CD40L 抗体",
+        "route": null,
+        "aliases": [
+          "SP001"
+        ],
+        "topic": "licensing",
+        "target_ids": [
+          "cd40l"
+        ]
+      },
+      {
+        "id": "ibi363",
+        "name": "IBI363",
+        "company_id": "innovent",
+        "mechanism": "PD-1 / IL-2α 偏向融合蛋白",
+        "route": null,
+        "aliases": [
+          "TAK-928"
+        ],
+        "topic": "licensing",
+        "target_ids": [
+          "pd1",
+          "il2r"
+        ]
+      },
+      {
+        "id": "ibi343",
+        "name": "IBI343",
+        "company_id": "innovent",
+        "mechanism": "CLDN18.2 ADC",
+        "route": null,
+        "aliases": [
+          "TAK-921",
+          "arcotatug tavatecan"
+        ],
+        "topic": "licensing",
+        "target_ids": [
+          "cldn182"
+        ]
+      },
+      {
+        "id": "ibi3001",
+        "name": "IBI3001",
+        "company_id": "innovent",
+        "mechanism": "EGFR / B7-H3 ADC",
+        "route": null,
+        "aliases": [],
+        "topic": "licensing",
+        "target_ids": [
+          "egfr",
+          "b7h3"
+        ]
+      },
+      {
+        "id": "ibi3009",
+        "name": "IBI3009",
+        "company_id": "innovent",
+        "mechanism": "DLL3 ADC",
+        "route": null,
+        "aliases": [],
+        "topic": "licensing",
+        "target_ids": [
+          "dll3"
+        ]
+      },
+      {
+        "id": "hrs1596",
+        "name": "HRS-1596",
+        "company_id": "hengrui",
+        "mechanism": "GLP-1R / GIPR 双激动剂",
+        "route": null,
+        "aliases": [],
+        "topic": "licensing",
+        "target_ids": [
+          "glp1r",
+          "gipr"
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "id": "apoc3",
+        "name": "APOC3"
+      },
+      {
+        "id": "pcsk9",
+        "name": "PCSK9"
+      },
+      {
+        "id": "cd40l",
+        "name": "CD40L"
+      },
+      {
+        "id": "cldn182",
+        "name": "CLDN18.2"
+      }
+    ],
+    "molecule_targets": [
+      {
+        "id": "sr122/pcsk9",
+        "molecule_id": "sr122",
+        "target_id": "pcsk9"
+      },
+      {
+        "id": "sr122/apoc3",
+        "molecule_id": "sr122",
+        "target_id": "apoc3"
+      },
+      {
+        "id": "ibi355/cd40l",
+        "molecule_id": "ibi355",
+        "target_id": "cd40l"
+      },
+      {
+        "id": "ibi363/pd1",
+        "molecule_id": "ibi363",
+        "target_id": "pd1"
+      },
+      {
+        "id": "ibi363/il2r",
+        "molecule_id": "ibi363",
+        "target_id": "il2r"
+      },
+      {
+        "id": "ibi343/cldn182",
+        "molecule_id": "ibi343",
+        "target_id": "cldn182"
+      },
+      {
+        "id": "ibi3001/egfr",
+        "molecule_id": "ibi3001",
+        "target_id": "egfr"
+      },
+      {
+        "id": "ibi3001/b7h3",
+        "molecule_id": "ibi3001",
+        "target_id": "b7h3"
+      },
+      {
+        "id": "ibi3009/dll3",
+        "molecule_id": "ibi3009",
+        "target_id": "dll3"
+      },
+      {
+        "id": "hrs1596/glp1r",
+        "molecule_id": "hrs1596",
+        "target_id": "glp1r"
+      },
+      {
+        "id": "hrs1596/gipr",
+        "molecule_id": "hrs1596",
+        "target_id": "gipr"
+      }
+    ],
+    "licensing_deals": [
+      {
+        "id": "innovent/pfizer/2026-05",
+        "source_id": "bd64-pf",
+        "program_label": "信达 × Pfizer · 12 个肿瘤项目",
+        "asset_ids": [],
+        "licensor_id": "innovent",
+        "licensee_id": "pfizer",
+        "territory": "分组授权",
+        "topic": "licensing",
+        "period": "2026-05-29",
+        "announced": "2026-05-29",
+        "currency": "USD",
+        "note": "8 项信达早期资产和 4 项辉瑞提出的发现项目。权益分三组各四项：共研组分担成本、美国及欧洲约定市场共同商业化并分润，信达保留大中华区；其余分别为大中华区外独家、全球独家。中报已披露收款，未给具体到账日。",
+        "upfront_million": 650,
+        "combined_milestones_million": 9850,
+        "deal_type": "许可合作",
+        "potential_total_million": 10500,
+        "royalty": "许可产品最高双位数"
+      },
+      {
+        "id": "innovent/lilly/7",
+        "source_id": "bd64-8",
+        "program_label": "信达 × Lilly · 第七次合作",
+        "asset_ids": [],
+        "licensor_id": "innovent",
+        "licensee_id": "lilly",
+        "territory": "大中华区以外",
+        "topic": "licensing",
+        "period": "2026-02-08",
+        "announced": "2026-02-08",
+        "currency": "USD",
+        "note": "肿瘤及免疫。信达负责在中国至 II 期概念验证，保留大中华区。后续里程碑约数。2026H1 首款已收，列入合同负债，未确认收入。",
+        "upfront_million": 350,
+        "combined_milestones_million": 8500,
+        "deal_type": "许可合作",
+        "royalty": "境外约定地区分级",
+        "obligation": "尚需履约"
+      },
+      {
+        "id": "innovent/takeda/2025-10",
+        "source_id": "bd64-tk",
+        "program_label": "信达 × Takeda · IBI363 / IBI343 / IBI3001",
+        "asset_ids": [
+          "ibi363",
+          "ibi343",
+          "ibi3001"
+        ],
+        "licensor_id": "innovent",
+        "licensee_id": "takeda",
+        "territory": "按资产分列",
+        "topic": "licensing",
+        "period": "2025-10-22",
+        "announced": "2025-10-22",
+        "currency": "USD",
+        "note": "TAK-928 全球共同开发，美国商业损益信达/武田 40/60，其余大中华区外市场由武田商业化。TAK-921 大中华区外独家。IBI3001 仅为选择权。首期总对价 1200 含现金 1100 和股权 100。2026H1 部分许可收入未单列金额。",
+        "upfront_million": 1100,
+        "combined_milestones_million": 10200,
+        "deal_type": "许可合作",
+        "equity_million": 100,
+        "upfront_including_equity_million": 1200,
+        "potential_total_million": 11400,
+        "signed": "2025-10-22",
+        "obligation": "部分履约",
+        "royalty": "大中华区外分级，IBI363 美国例外"
+      },
+      {
+        "id": "innovent/spero/ibi355",
+        "source_id": "bd64-7",
+        "program_label": "信达 × Spero · IBI355 / SP001",
+        "asset_ids": [
+          "ibi355"
+        ],
+        "licensor_id": "innovent",
+        "licensee_id": "spero",
+        "territory": "大中华区以外",
+        "topic": "licensing",
+        "period": "2026-07-08",
+        "announced": null,
+        "currency": "USD",
+        "note": "抗 CD40L。7 月签约、8 月付款，中报期后进展。对价约 11 亿美元，未将里程碑计为实收。",
+        "upfront_million": 35,
+        "combined_milestones_million": 1050,
+        "deal_type": "许可合作",
+        "potential_total_million": 1100,
+        "signed": "2026-07-08",
+        "royalty": "净销售分级",
+        "stage": "II 期准备"
+      },
+      {
+        "id": "abbisko/lilly/2026-06",
+        "source_id": "bd64-9",
+        "program_label": "和誉 × Lilly · 多靶点早研",
+        "asset_ids": [],
+        "licensor_id": "abbisko",
+        "licensee_id": "lilly",
+        "territory": "未逐区披露",
+        "topic": "licensing",
+        "period": "2026-06-24",
+        "announced": "2026-06-24",
+        "currency": "USD",
+        "note": "2026 年新的研究合作与授权，区别于 2022 年协议。未拆首付与后续里程碑。",
+        "upfront_million": null,
+        "combined_milestones_million": null,
+        "deal_type": "许可合作",
+        "potential_total_million": 1900,
+        "royalty": "年度净销售分级"
+      },
+      {
+        "id": "innovent/roche/ibi3009",
+        "source_id": "bd64-f11",
+        "program_label": "信达 × Roche · IBI3009",
+        "asset_ids": [
+          "ibi3009"
+        ],
+        "licensor_id": "innovent",
+        "licensee_id": "roche",
+        "territory": "全球独家",
+        "topic": "licensing",
+        "period": "2025-01-02",
+        "announced": "2025-01-02",
+        "currency": "USD",
+        "note": "DLL3 ADC。2025 年报确认已收首款。",
+        "upfront_million": 80,
+        "combined_milestones_million": 1000,
+        "deal_type": "许可合作",
+        "royalty": "净销售分级"
+      },
+      {
+        "id": "hengrui/novo/hrs1596",
+        "source_id": "bd64-f0",
+        "program_label": "恒瑞 × Novo · HRS-1596",
+        "asset_ids": [
+          "hrs1596"
+        ],
+        "licensor_id": "hengrui",
+        "licensee_id": "novo",
+        "territory": "大中华区以外",
+        "topic": "licensing",
+        "period": "2026-09-29",
+        "announced": "2026-09-29",
+        "currency": "USD",
+        "note": "口服双激动剂，开发、生产和商业化。合同金额，不代表到账。",
+        "upfront_million": 300,
+        "combined_milestones_million": 2300,
+        "deal_type": "许可合作",
+        "potential_total_million": 2600
+      },
+      {
+        "id": "remegen/abbvie/rc148",
+        "source_id": "bd64-f28",
+        "program_label": "荣昌 × AbbVie · RC148",
+        "asset_ids": [],
+        "licensor_id": "remegen",
+        "licensee_id": "abbvie",
+        "territory": "大中华区以外",
+        "topic": "licensing",
+        "period": "2026-01-12",
+        "announced": "2026-01-12",
+        "currency": "USD",
+        "note": "独家开发、生产和商业化。3 月 10 日生效，4 月公告确认收款，日期未单独说明。",
+        "upfront_million": 650,
+        "combined_milestones_million": 4950,
+        "deal_type": "许可合作",
+        "signed": "2026-01-12",
+        "effective": "2026-03-10",
+        "royalty": "净销售双位数分级"
+      }
+    ]
+  },
+  "updates": {
+    "ubt251/novo/2025-03-24": {
+      "note": "大中华区外。三笔净额分别扣除丹麦预缴税。肥胖里程碑的收入确认与收款分属两期。",
+      "note3_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401919.pdf#page=13",
+      "revenue_2026h1_cny_k": 6165949,
+      "revenue_2025h1_cny_k": 7518683,
+      "license_2026h1_cny_k": 101865,
+      "license_2025h1_cny_k": 1433900
+    },
+    "ribo-bayer-2026-12-16": {
+      "signed": "2026-12-15",
+      "hkex_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600037.pdf"
+    },
+    "ribo-sobi-2026-12-09": {
+      "signed": "2026-12-10",
+      "hkex_announced": "2026-12-10",
+      "hkex_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1210/2026121000019.pdf",
+      "company_url": "https://www.sobi.com/en/press-releases/sobi-enters-strategic-partnership-ribo-usd-100-million-upfront-advance-six-sirna-programmes-haematology-nephrology-and-cardiometabolic",
+      "announced_local": "2026-12-09 18:30 CET",
+      "announced_beijing": "2026-12-10 01:30 UTC+8",
+      "asset_ids": [
+        "sr122"
+      ],
+      "asset_scope": "SR122 血脂异常，包括重度高甘油三酯及混合型血脂异常。2026 年 11 月欧洲递交 I 期申请。心代谢两项行权后大中华区除外。"
+    },
+    "ak112/akeso-summit": {
+      "cash_component_million": 474.9,
+      "share_consideration_million": 25.1
+    }
+  },
+  "events": [
+    {
+      "event_date": "2025-06-20",
+      "accounting_period": null,
+      "contractual_amount": 200,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": 180,
+      "revenue_recognized": null,
+      "contract_liability": null,
+      "deal_id": "ubt251/novo/2025-03-24",
+      "event_id": "ubt251/novo/2025-03-24/1/首付",
+      "event_type": "首付",
+      "announcement_date": "2025-06-20",
+      "currency": "USD",
+      "payment_status": "已收净额",
+      "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0620/2025062000274_c.pdf",
+      "source_page": "1",
+      "source_excerpt": "扣除丹麦预缴税后到账，未披露税额。",
+      "verification_status": "原件核对 · 摘要译述"
+    },
+    {
+      "event_date": "2026-07-15",
+      "accounting_period": null,
+      "contractual_amount": null,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": 13.5,
+      "revenue_recognized": null,
+      "contract_liability": null,
+      "deal_id": "ubt251/novo/2025-03-24",
+      "event_id": "ubt251/novo/2025-03-24/julEN/超重或肥胖全球 II 期",
+      "event_type": "超重或肥胖全球 II 期",
+      "announcement_date": "2026-07-16",
+      "currency": "USD",
+      "payment_status": "已收净额",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0716/2026071600153_c.pdf",
+      "source_page": "1",
+      "source_excerpt": "扣除丹麦预缴税后到账，未披露税额。",
+      "verification_status": "原件核对 · 摘要译述",
+      "source_en": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0716/2026071600152.pdf",
+      "source_sha256": "9bfae8c732bbd3a50a764df7ec87cc3bde1b714b4c94d77e1857dce5e23e2f11",
+      "related_event": "ubt251/novo/2025-03-24/2/许可收入"
+    },
+    {
+      "event_date": "2026-09-23",
+      "accounting_period": null,
+      "contractual_amount": null,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": 9,
+      "revenue_recognized": null,
+      "contract_liability": null,
+      "deal_id": "ubt251/novo/2025-03-24",
+      "event_id": "ubt251/novo/2025-03-24/3/T2D 全球 II 期",
+      "event_type": "T2D 全球 II 期",
+      "announcement_date": "2026-09-24",
+      "currency": "USD",
+      "payment_status": "已收净额",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092402333.pdf",
+      "source_page": "1",
+      "source_excerpt": "扣除丹麦预缴税后到账，未披露税额。",
+      "verification_status": "原件核对 · 摘要译述"
+    },
+    {
+      "event_date": null,
+      "accounting_period": "2026H1",
+      "contractual_amount": null,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": null,
+      "revenue_recognized": 15,
+      "contract_liability": null,
+      "deal_id": "ubt251/novo/2025-03-24",
+      "event_id": "ubt251/novo/2025-03-24/2/许可收入",
+      "event_type": "许可收入",
+      "announcement_date": "2026-09-24",
+      "currency": "USD",
+      "payment_status": "收入确认，非另一次到账",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401919.pdf",
+      "source_page": "37",
+      "source_excerpt": "超重或肥胖全球 II 期，约人民币 101.9 百万元。",
+      "verification_status": "原件核对 · 摘要译述",
+      "reported_cny_million": 101.9,
+      "related_event": "ubt251/novo/2025-03-24/julEN/超重或肥胖全球 II 期"
+    },
+    {
+      "event_date": null,
+      "accounting_period": null,
+      "contractual_amount": 650,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": null,
+      "revenue_recognized": null,
+      "contract_liability": null,
+      "deal_id": "innovent/pfizer/2026-05",
+      "event_id": "innovent/pfizer/2026-05/7/现金首付",
+      "event_type": "现金首付",
+      "announcement_date": "2026-09-29",
+      "currency": "USD",
+      "payment_status": "已收，未拆税",
+      "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0929/2026092900476.pdf",
+      "source_page": "13",
+      "source_excerpt": "已收到组合首付款，未明确银行入账日期。",
+      "verification_status": "原件核对 · 摘要译述",
+      "received_amount": 650
+    },
+    {
+      "event_date": null,
+      "accounting_period": "2026H1",
+      "contractual_amount": 350,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": null,
+      "revenue_recognized": 0,
+      "contract_liability": 350,
+      "deal_id": "innovent/lilly/7",
+      "event_id": "innovent/lilly/7/7/现金首付",
+      "event_type": "现金首付",
+      "announcement_date": "2026-09-29",
+      "currency": "USD",
+      "payment_status": "已收，未拆税",
+      "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0929/2026092900476.pdf",
+      "source_page": "13、32",
+      "source_excerpt": "六月末已收对价列作合同负债，尚无相关收入。",
+      "verification_status": "原件核对 · 摘要译述",
+      "received_amount": 350
+    },
+    {
+      "event_date": null,
+      "accounting_period": "2025FY",
+      "contractual_amount": 1100,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": null,
+      "revenue_recognized": null,
+      "contract_liability": null,
+      "deal_id": "innovent/takeda/2025-10",
+      "event_id": "innovent/takeda/2025-10/ir/现金首付",
+      "event_type": "现金首付",
+      "announcement_date": "2026-04-28",
+      "currency": "USD",
+      "payment_status": "已收，未拆税",
+      "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042805171.pdf",
+      "source_page": "15、36",
+      "source_excerpt": "现金首付，另有股权认购，年末列合同负债。",
+      "verification_status": "原件核对 · 摘要译述",
+      "received_amount": 1100,
+      "liability_status": "年末列合同负债"
+    },
+    {
+      "event_date": null,
+      "accounting_period": null,
+      "contractual_amount": 650,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": null,
+      "revenue_recognized": null,
+      "contract_liability": null,
+      "deal_id": "remegen/abbvie/rc148",
+      "event_id": "remegen/abbvie/rc148/f28/现金首付",
+      "event_type": "现金首付",
+      "announcement_date": "2026-04-15",
+      "currency": "USD",
+      "payment_status": "已收，未拆税",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041500526.pdf",
+      "source_page": "1",
+      "source_excerpt": "公司已收到 AbbVie 首付。",
+      "verification_status": "原件核对 · 摘要译述",
+      "received_amount": 650
+    },
+    {
+      "event_date": null,
+      "accounting_period": null,
+      "contractual_amount": 80,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": null,
+      "revenue_recognized": null,
+      "contract_liability": null,
+      "deal_id": "innovent/roche/ibi3009",
+      "event_id": "innovent/roche/ibi3009/ir/现金首付",
+      "event_type": "现金首付",
+      "announcement_date": "2026-04-28",
+      "currency": "USD",
+      "payment_status": "已收，未拆税",
+      "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042805171.pdf",
+      "source_page": "15",
+      "source_excerpt": "已收到罗氏首付款。",
+      "verification_status": "原件核对 · 摘要译述",
+      "received_amount": 80
+    },
+    {
+      "event_date": null,
+      "accounting_period": "2026H1",
+      "contractual_amount": null,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": null,
+      "revenue_recognized": null,
+      "contract_liability": null,
+      "deal_id": "innovent/takeda/2025-10",
+      "event_id": "innovent/takeda/2025-10/7/部分履约",
+      "event_type": "部分履约",
+      "announcement_date": "2026-09-29",
+      "currency": "USD",
+      "payment_status": "部分确认",
+      "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0929/2026092900476.pdf",
+      "source_page": "32",
+      "source_excerpt": "已确认部分许可收入，未单独披露金额，不能套用集团许可收入。",
+      "verification_status": "原件核对 · 摘要译述"
+    },
+    {
+      "event_date": null,
+      "accounting_period": null,
+      "contractual_amount": 35,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": null,
+      "revenue_recognized": null,
+      "contract_liability": null,
+      "deal_id": "innovent/spero/ibi355",
+      "event_id": "innovent/spero/ibi355/sper/现金首付",
+      "event_type": "现金首付",
+      "announcement_date": null,
+      "currency": "USD",
+      "payment_status": "已付且收款方确认，未拆税",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1701108/000119312526458593/spro-20260930.htm",
+      "source_page": "10-Q · Innovent Agreement / Acquired IPR&D",
+      "source_excerpt": "付款方披露八月已支付，信达中报第13页证实已收。",
+      "verification_status": "原件核对 · 摘要译述",
+      "received_amount": 35,
+      "payment_month": "2026-08"
+    }
+  ]
+}

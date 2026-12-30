@@ -175,6 +175,9 @@ def build(site,today=None,review_tasks=None):
     for name,items in json.loads(overlay.with_name("evidence-rm63.json").read_bytes()).items():
         db[name]=merged(db[name],items)
     src=index(db["sources"])
+    from innovative.deal_review import apply as review_deals
+    review_deals(db)
+    src=index(db['sources'])
     # Preserve legacy foreign keys. Public cross-topic joins use the canonical key.
     disease_keys={'ad':'atopic-dermatitis','alzheimers':'alzheimer-disease',
                   'uc':'ulcerative-colitis','urothelial':'urothelial-carcinoma'}

@@ -10,6 +10,9 @@ def build(repo,site):
     old=snapshot["records"]
     additions=json.loads((repo/"config/operating-rm62.json").read_text())
     additions+=json.loads((repo/"config/operating-rm63.json").read_text())
+    from build.operating_bridges import additions as bridges
+    additions+=json.loads((repo/"config/operating-rm64.json").read_text())
+    additions+=bridges(old+additions)
     known={r["id"]:r for r in old}
     for row in additions:
         if row["id"] in known:

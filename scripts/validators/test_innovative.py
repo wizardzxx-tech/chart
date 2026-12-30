@@ -105,7 +105,11 @@ class InnovativeDataTests(unittest.TestCase):
         self.assertTrue(all(r["period"]>="2026-12-01" and r["date_basis"]=="registry estimated primary completion" for r in future))
         deal=self.rows["licensing_deals"]["ubt251/novo/2025-03-24"]
         self.assertEqual(deal["potential_total_million"],deal["upfront_million"]+deal["combined_milestones_million"])
-        self.assertIsNone(deal["cash_received_million"])
+        if deal.get("payment_events"):
+            self.assertEqual(deal["cash_received_million"],202.5)
+            self.assertEqual(sum(e["net_cash_received"] or 0 for e in deal["payment_events"]),202.5)
+        else:
+            self.assertIsNone(deal["cash_received_million"])
 
     def test_report_selection_evidence_matches_published_rows(self):
         results=self.db["trial_results"]

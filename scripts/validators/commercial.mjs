@@ -89,3 +89,14 @@ if(dest){
 }
 
 import './novo.mjs';
+
+// Only the assembled ledger includes the historical backfills and supersessions.
+const {priceScenarios,reconcile:reconcile64}=await import(pathToFileURL(root+'/procurement/model.js'));
+const sensitivity64=priceScenarios(reconcile64(read('medical-devices/purchases')),{基期:'2025-01 至 2025-11',期间:'2026-01 至 2026-11'});
+assert.deepEqual(sensitivity64.totals.map(r=>r['全品牌L%']?.toFixed(2)),['-21.93','-17.76','-17.52','-16.60','-17.62','-18.69','-15.51',undefined]);
+assert.equal(sensitivity64.totals[5]['GE指数L%'].toFixed(2),'-27.38');
+assert.equal(sensitivity64.totals[7].分母元,null);
+for(const r of sensitivity64.totals){
+ const base64=sensitivity64.items.filter(x=>x.情景===r.情景&&x.日期.startsWith('2025')&&x.匹配==='计入指数');
+ assert(Math.abs(base64.reduce((s,x)=>s+x.金额元,0)-(r.分母元||0))<1e-4);
+}
