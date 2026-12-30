@@ -45,7 +45,10 @@ def apply(db):
             if not all(e.get(basis) is not None for e in amounts):
                 raise ValueError('Mixed receipt bases '+key)
             cash = float(sum(Decimal(str(e[basis])) for e in amounts))
-            if deal.get('cash_received_million') not in (None,cash) and not deal.get('payment_events'):
+            prior = deal.get('prior_receipt_million')
+            if prior is not None and (amounts[0][basis]!=prior or deal['receipt_check_million']!=cash):
+                raise ValueError('Receipt roll-forward '+key)
+            if deal.get('cash_received_million') not in (None,cash,prior):
                 raise ValueError('Unreconciled BD balance '+key)
             deal.update(cash_received_million=cash,cash_basis='扣税后净额' if basis=='net_cash_received' else '已披露收款，未拆税')
         deal['payment_events'] = events

@@ -32,6 +32,8 @@ class Maintenance(unittest.TestCase):
         self.assertEqual([(e['accounting_period'],e['revenue_recognized']) for e in ev if e['revenue_recognized']],[('2026H1',15)])
         self.assertAlmostEqual(u['ex_license_growth_pct'],-.34,2)
         self.assertAlmostEqual(u['license_decline_share_pct'],98.5,1)
+        self.assertEqual(rows['izalontamab-brengitecan/bms']['cash_received_million'],1300)
+        self.assertEqual(rows['zelgen/abbvie/zg006']['cash_received_million'],110)
         sobi=[v for k,v in rows.items() if 'ribo-sobi' in k]
         self.assertEqual(len(sobi),1)
         self.assertIsNone(sobi[0].get('cash_received_million'))

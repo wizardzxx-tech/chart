@@ -134,6 +134,54 @@
         "published": null,
         "kind": "company",
         "title": "Spero三季报"
+      },
+      {
+        "id": "bd64-a65",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN202611171831792311_1.pdf",
+        "published": "2026-11-18",
+        "kind": "company",
+        "title": "百利天恒:四川百利天恒药业股份有限公司自愿披露关于全资子公司SystImmune收到与百时美施贵宝就“伦康依隆妥单抗”(iza-bren)全球战略合作协议的里程碑付款的公告",
+        "sha256": "7edaa54031aa349d13b29474dbcb0e3644bcdb3d9080b8e2aa6915f4c1228420"
+      },
+      {
+        "id": "bd64-a70",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN202511301791250885_1.pdf",
+        "published": "2025-12-01",
+        "kind": "company",
+        "title": "百利天恒:四川百利天恒药业股份有限公司自愿披露关于全资子公司SystImmune收到与百时美施贵宝就iza-bren全球战略合作协议的里程碑付款的公告",
+        "sha256": "402362e27c035fdb0a892683041e9745a7e678a4967d640e3e5467cb224624ba"
+      },
+      {
+        "id": "bd64-a110",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN202610201830723161_1.pdf",
+        "published": "2026-10-21",
+        "kind": "company",
+        "title": "泽璟制药:泽璟制药关于自愿披露与艾伯维就ZG006的全球战略合作与许可选择权协议收到里程碑付款的公告",
+        "sha256": "51aae87ff7d239c531074dd8bb8f9841ce4ec233c19cad6d5cf15c529053d481"
+      },
+      {
+        "id": "bd64-a72",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN202510121760771431_1.pdf",
+        "published": "2025-10-13",
+        "kind": "company",
+        "title": "百利天恒:四川百利天恒药业股份有限公司自愿披露关于全资子公司SystImmune与百时美施贵宝就iza-bren的全球战略合作协议触发里程碑付款条件的公告",
+        "sha256": "17aebbabdbd61a28dca8b05b3e24e191f0be21070c3d8630b4c0b7d67d0c4d2d"
+      },
+      {
+        "id": "bd64-a66",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN202609211829727920_1.pdf",
+        "published": "2026-09-22",
+        "kind": "company",
+        "title": "百利天恒:四川百利天恒药业股份有限公司自愿披露关于全资子公司SystImmune与百时美施贵宝就宜泽康(伦康依隆妥单抗,BL-B01D1/iza-bren)的全球战略合作协议触发里程碑付款条件的公告",
+        "sha256": "248cfda68618d7bd0baa42f91dee50407e3bc6182ac57423477d6928468523e9"
+      },
+      {
+        "id": "bd64-aorigzg",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN202512311812007892_1.pdf",
+        "published": "2026-01-01",
+        "kind": "company",
+        "title": "泽璟与艾伯维 ZG006 许可选择权协议",
+        "sha256": "036a8fd1cf6e0d6ef2a53ff64539811c3de7086b9695db24fc62d08439198c71"
       }
     ],
     "companies": [
@@ -144,6 +192,10 @@
       {
         "id": "abbisko",
         "name": "和誉医药"
+      },
+      {
+        "id": "zelgen",
+        "name": "泽璟制药"
       }
     ],
     "molecules": [
@@ -241,6 +293,20 @@
           "glp1r",
           "gipr"
         ]
+      },
+      {
+        "id": "alveltamig",
+        "name": "Alveltamig",
+        "company_id": "zelgen",
+        "mechanism": "DLL3 靶向三特异性 T 细胞结合剂",
+        "route": null,
+        "aliases": [
+          "ZG006"
+        ],
+        "topic": "licensing",
+        "target_ids": [
+          "dll3"
+        ]
       }
     ],
     "targets": [
@@ -316,6 +382,11 @@
         "id": "hrs1596/gipr",
         "molecule_id": "hrs1596",
         "target_id": "gipr"
+      },
+      {
+        "id": "alveltamig/dll3",
+        "molecule_id": "alveltamig",
+        "target_id": "dll3"
       }
     ],
     "licensing_deals": [
@@ -485,6 +556,30 @@
         "signed": "2026-01-12",
         "effective": "2026-03-10",
         "royalty": "净销售双位数分级"
+      },
+      {
+        "id": "zelgen/abbvie/zg006",
+        "source_id": "bd64-aorigzg",
+        "program_label": "泽璟 × 艾伯维 · ZG006",
+        "asset_ids": [
+          "alveltamig"
+        ],
+        "licensor_id": "zelgen",
+        "licensee_id": "abbvie",
+        "territory": "中国大陆、香港和澳门以外（协议定义）",
+        "topic": "licensing",
+        "period": "2025-12-30",
+        "signed": "2025-12-30",
+        "announced": "2026-01-01",
+        "currency": "USD",
+        "note": "小细胞肺癌及其他 DLL3 表达恶性肿瘤。近期临床里程碑及选择权相关付款合计最高 60，已收临床里程碑 10。另 1075 以行使选择权为前提，不能据到账推定行权。",
+        "upfront_million": 100,
+        "near_term_and_option_cap_million": 60,
+        "post_exercise_milestones_million": 1075,
+        "realized_milestones_million": 10,
+        "deal_type": "许可选择权",
+        "royalty": "地区净销售额高个位数至中双位数阶梯提成",
+        "stage": "临床开发后期"
       }
     ]
   },
@@ -516,6 +611,13 @@
     "ak112/akeso-summit": {
       "cash_component_million": 474.9,
       "share_consideration_million": 25.1
+    },
+    "izalontamab-brengitecan/bms": {
+      "realized_milestones_million": 500,
+      "remaining_ceiling_million": 7100,
+      "prior_receipt_million": 800,
+      "receipt_reconciliation": "两笔近期或有付款均已收到。公司累计披露 1300，银行手续费后净额未披露。",
+      "receipt_check_million": 1300
     }
   },
   "events": [
@@ -751,6 +853,119 @@
       "verification_status": "原件核对 · 摘要译述",
       "received_amount": 35,
       "payment_month": "2026-08"
+    },
+    {
+      "event_date": null,
+      "accounting_period": null,
+      "contractual_amount": 800,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": null,
+      "revenue_recognized": null,
+      "contract_liability": null,
+      "deal_id": "izalontamab-brengitecan/bms",
+      "event_id": "izalontamab-brengitecan/bms/a72/首付",
+      "event_type": "首付",
+      "announcement_date": "2025-10-13",
+      "currency": "USD",
+      "received_amount": 800,
+      "payment_status": "已收，净额未披露",
+      "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202510121760771431_1.pdf",
+      "source_page": "1",
+      "source_excerpt": "截至 2024-03-07 已收，不推定当日入账。原首付计一次。",
+      "verification_status": "原件核对 · 摘要",
+      "source_sha256": "17aebbabdbd61a28dca8b05b3e24e191f0be21070c3d8630b4c0b7d67d0c4d2d",
+      "received_by": "2024-03-07"
+    },
+    {
+      "event_date": null,
+      "accounting_period": null,
+      "contractual_amount": null,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": null,
+      "revenue_recognized": null,
+      "contract_liability": null,
+      "deal_id": "izalontamab-brengitecan/bms",
+      "event_id": "izalontamab-brengitecan/bms/a70/Breast01 近期里程碑",
+      "event_type": "Breast01 近期里程碑",
+      "announcement_date": "2025-12-01",
+      "currency": "USD",
+      "received_amount": 250,
+      "payment_status": "已收，净额未披露",
+      "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202511301791250885_1.pdf",
+      "source_page": "1–2",
+      "source_excerpt": "2025-09-30 达成条件，随后收款，实际净额须扣银行手续费。",
+      "verification_status": "原件核对 · 摘要",
+      "source_sha256": "402362e27c035fdb0a892683041e9745a7e678a4967d640e3e5467cb224624ba",
+      "trigger_date": "2025-09-30"
+    },
+    {
+      "event_date": null,
+      "accounting_period": null,
+      "contractual_amount": null,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": null,
+      "revenue_recognized": null,
+      "contract_liability": null,
+      "deal_id": "izalontamab-brengitecan/bms",
+      "event_id": "izalontamab-brengitecan/bms/a65/Lung02 近期里程碑",
+      "event_type": "Lung02 近期里程碑",
+      "announcement_date": "2026-11-18",
+      "currency": "USD",
+      "received_amount": 250,
+      "payment_status": "已收，净额未披露",
+      "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202611171831792311_1.pdf",
+      "source_page": "1",
+      "source_excerpt": "9 月仅触发，11 月披露已收。协议累计 1300，手续费不详。",
+      "verification_status": "原件核对 · 摘要",
+      "source_sha256": "7edaa54031aa349d13b29474dbcb0e3644bcdb3d9080b8e2aa6915f4c1228420",
+      "trigger_source": "https://pdf.dfcfw.com/pdf/H2_AN202609211829727920_1.pdf"
+    },
+    {
+      "event_date": null,
+      "accounting_period": null,
+      "contractual_amount": 100,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": null,
+      "revenue_recognized": null,
+      "contract_liability": null,
+      "deal_id": "zelgen/abbvie/zg006",
+      "event_id": "zelgen/abbvie/zg006/a110/首付",
+      "event_type": "首付",
+      "announcement_date": "2026-10-21",
+      "currency": "USD",
+      "received_amount": 100,
+      "payment_status": "已收，净额未披露",
+      "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610201830723161_1.pdf",
+      "source_page": "1",
+      "source_excerpt": "公司确认年初已收。没有具体收款日期。",
+      "verification_status": "原件核对 · 摘要",
+      "source_sha256": "51aae87ff7d239c531074dd8bb8f9841ce4ec233c19cad6d5cf15c529053d481"
+    },
+    {
+      "event_date": null,
+      "accounting_period": null,
+      "contractual_amount": null,
+      "gross_amount": null,
+      "withholding_tax": null,
+      "net_cash_received": null,
+      "revenue_recognized": null,
+      "contract_liability": null,
+      "deal_id": "zelgen/abbvie/zg006",
+      "event_id": "zelgen/abbvie/zg006/a110/近期临床里程碑",
+      "event_type": "近期临床里程碑",
+      "announcement_date": "2026-10-21",
+      "currency": "USD",
+      "received_amount": 10,
+      "payment_status": "已收，净额未披露",
+      "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610201830723161_1.pdf",
+      "source_page": "1",
+      "source_excerpt": "已收临床进展付款，不推断许可行权。",
+      "verification_status": "原件核对 · 摘要",
+      "source_sha256": "51aae87ff7d239c531074dd8bb8f9841ce4ec233c19cad6d5cf15c529053d481"
     }
   ]
 }

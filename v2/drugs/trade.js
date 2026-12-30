@@ -127,7 +127,7 @@ export default async function(A){
    section('协议与条款 · 原币百万','项目 双方 区域 首付 扩区 潜在里程碑合计 收款 股权 条款与提成 依据',data.map((x,i)=>[
     box(el('b',x.项目),el('small',x.日期+' · '+x.币种),...unique(list[i].asset_ids||[list[i].molecule_id]).map(A.drug)),
     x.授权方+' → '+x.合作方,x.范围,x.首付百万,x.扩区首付,x.潜在里程碑合计,box(el('span',fmt(x.已收款)),el('small',x.收款口径)),x.股权,
-    box(el('span',[x.说明,x.销售提成,x.asset_scope,x.obligation].filter(Boolean).join(' · ')),raw(list[i])),ref(list[i])]));
+    box(el('span',[x.说明,x.销售提成,x.asset_scope,x.obligation,x.receipt_reconciliation].filter(Boolean).join(' · ')),raw(list[i])),ref(list[i])]));
    section('直接披露权益及报告角色','分子 公司 地区 类型 生效或交割 原文',[...A.L.rights,...K.commercial_rights].map(x=>[A.drug(x.molecule_id),A.company(x.company_id),x.territory||x.region,x.role||x.scope,x.effective_from,ref(x)]));return
   }
   if(kind==='准入与专利'){

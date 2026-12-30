@@ -1,6 +1,7 @@
 import {link,btn,D,F,msg,json,section,note,field,box,raw,exportCsv,bind,tables,records,lookup,unique,all,go} from './core.js';
 import {launches,deals} from './trade.js';
 const tags={
+ alveltamig:['肿瘤','三特异性抗体','临床后期','DLL3','选择权'],
  sr122:['多领域','siRNA','选择权','APOC3 / PCSK9 等','心代谢项目大中华区除外'],
  ibi355:['自免','抗体','II 期准备','CD40L','许可'],
  ibi363:['肿瘤','组合','多阶段','PD-1 / IL-2、CLDN18.2 等','许可、共研与选择权'],
@@ -24,7 +25,7 @@ export default async function(A){
  const rows=deals(K,A).flatMap((x,i)=>{
   const t=u[i],m=t.molecule_id||t.asset_ids?.[0]||t.id;if(!Object.hasOwn(tags,m))return [];
   const [领域,类型,阶段,靶点,性质]=tags[m];
-  return [{...x,年份:x.日期.slice(0,4),领域,类型,阶段,靶点,性质,行权款:t.option_exercise_million,原文:e[t.source_id]?.url,支付凭证:t.payment_events?.find(p=>p.net_cash_received!=null||p.received_amount!=null)?.source_url||e[t.paid_source]?.url||(x.已收款!=null?e[t.source_id]?.url:null)}]
+  return [{...x,年份:x.日期.slice(0,4),领域,类型,阶段,靶点,性质,行权款:t.option_exercise_million,原文:e[t.source_id]?.url,支付凭证:t.payment_events?.slice().reverse().find(p=>p.net_cash_received!=null||p.received_amount!=null)?.source_url||e[t.paid_source]?.url||(x.已收款!=null?e[t.source_id]?.url:null)}]
  });
  const fields=['年份','领域','类型','阶段','合作方'].map((k,i)=>[k,field('c'+i,k,all('全部',unique(rows.map(x=>x[k])).sort()))]);
  const group=field('group','汇总维度',fields.map(x=>x[0]));
