@@ -195,10 +195,15 @@ export async function verifyDashboard(page, base, check) {
     const source = page.getByRole('combobox', {name: '出口数据来源'});
     const product = page.getByRole('combobox', {name: '出口商品'});
     const measure = page.getByRole('combobox', {name: '出口指标'});
-    const saved = ct.records.find((r) => r.code === '90221200' && r.flow === 'X' && r.period === '2026-10-01');
+    const exports = ct.records.filter(r => r.code === '90221200' && r.flow === 'X')
+      .sort((a,b) => b.period.localeCompare(a.period));
+    const saved = exports[0];
+    assert.ok(saved && Number.isFinite(saved.amount) && saved.qty > 0);
+    assert.equal(new Set(exports.map(r=>r.period)).size,exports.length);
+    const month = saved.period.slice(0,7);
     const snapshot = page.locator('#export-snapshot');
     assert.ok((await snapshot.textContent()).includes(formatted(saved.amount) + ' 美元'));
-    assert.match(await snapshot.textContent(), /2026-10/);
+    assert.ok((await snapshot.textContent()).includes(month));
     assert.match(await snapshot.textContent(), /N\/A · 缺少同源同税号/);
     assert.equal(await measure.inputValue(), 'amount');
     await source.selectOption('国贸通公开月报');
@@ -212,10 +217,10 @@ export async function verifyDashboard(page, base, check) {
     assert.match(text, /Tier 3/);
     await page.locator('#export-history summary').click();
     const cells = await page.locator('#export-history tbody tr').first().locator('td').allTextContents();
-    assert.deepEqual(cells.slice(0, 6), ['2026-10', formatted(saved.amount), '—', formatted(saved.qty), '—', formatted(saved.amount / saved.qty)]);
+    assert.deepEqual(cells.slice(0, 6), [month, formatted(saved.amount), '—', formatted(saved.qty), '—', formatted(saved.amount / saved.qty)]);
     assert.equal(cells[7], '—');
     await page.locator('#export-history summary').click();
-    return 'China CT monthly amount, 551 units, ASP and blank comparable periods';
+    return `China CT ${month} amount, ${saved.qty} units, ASP and blank comparable periods`;
   }, true);
 
   if (overview.trade.some((s) => s.origin === 'UN Comtrade 标准 HS6' && s.code === '902212' && s.rows.length > 12)) {

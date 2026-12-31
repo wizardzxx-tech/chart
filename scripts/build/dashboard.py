@@ -1,4 +1,5 @@
 """Generate the overview from accepted research artifacts and existing financial inputs."""
+from build.disclosures import research_companies
 from collections import defaultdict
 from datetime import date
 from hashlib import sha256
@@ -222,19 +223,23 @@ def new_topic_indicators(root, destination=None):
     groups = defaultdict(list)
     records = read(destination / "v2" if destination else root, "update-center/operating-metrics.json", {}).get("records", [])
     for r in records:
-        # Topic-only disclosures may predate coverage by the financial company registry.
-        if r["ticker"] == "300676.SZ" and r.get("extraction") == "rm64-disclosure":
-            continue
         topic_path = "ivd-icl" if r["topic"] in ("ivd", "icl") else r["topic"]
-        if (r.get("extraction") in ("rm62-disclosure","rm63-disclosure","rm63-calculated","rm64-disclosure","rm64-calculated") or r["topic"] not in SECTORS or r["topic"] in ("ivd", "icl")) and (root / topic_path / "index.html").exists():
+        if (r.get("extraction") in ("rm62-disclosure","rm63-disclosure","rm63-calculated","rm64-disclosure","rm64-calculated","rm65-disclosure","rm65-calculated") or r["topic"] not in SECTORS or r["topic"] in ("ivd", "icl")) and (root / topic_path / "index.html").exists():
             identity = (r["topic"], r["ticker"], r["metric"], r["label"], r["unit"], r["period_kind"], r["scope"])
             suffix = {"half": "H1", "annual": "FY"}.get(r["period_kind"])
             period = r["period"][:4] + suffix if suffix else r["period"]
             qualifier = "下限 " if r["metric"] in ("ivd_total_domestic_lower", "ivd_total_overseas_sales") else r.get("qualifier")
-            reported = r["value"] if r["metric"].endswith("_yoy") else None
+            reported = r["value"] if r["metric"].endswith("_yoy") and not qualifier else None
             groups[identity].append(point(period, r["value"], r["source"], updated=r.get("published"),
                                           qualifier=qualifier, yoy=reported, yoy_kind="公司公布同比" if reported is not None else None))
-    names = {r["ticker"]: r["name"] for r in read(root.parent, "config/company_registry.json")["companies"]}
+            if r.get('comparable_prior') is not None:
+                groups[identity][-1].update(yoy=r['period_yoy'],yoy_kind=r['baseline_kind'])
+            if 'available_on' in r:
+                groups[identity][-1]['evidence']={k:r.get(k) for k in (
+                    'id','origin','published','available_on','date_basis','filing_url','indexed_date','point_in_time',
+                    'page','reviewed_at','revised_at','revision','prior_value','input_ids','formula','baseline_source',
+                    'baseline_page','raw_cny','comparable_prior','baseline_kind') if k in r}
+    names = {r["ticker"]: r["name"] for r in research_companies(read(root.parent, "config/company_registry.json")["companies"])}
     return [series(f"operating/{topic}/{ticker}/{metric}/{period}/{sha256((label+scope).encode()).hexdigest()[:8]}", f"{names.get(ticker, ticker)} · {label}", unit,
                    {"half": "上半年", "annual": "年度", "point": "期末", "9m": "前三季度累计", "quarter": "季度"}.get(period, period),
                    scope, topic, points, comparable=not any(p.get("qualifier") for p in points), change_type="percent" if metric.endswith("_yoy") else None,

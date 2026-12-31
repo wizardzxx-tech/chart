@@ -27,6 +27,8 @@ def build(repo,site):
             if (current["metric"]!=previous["metric"] or current["unit"]!=previous["unit"] or
                 current["value"]-previous["value"]!=row["value"]):
                 raise ValueError("Recheck quarterly bridge "+row["id"])
+    from build.disclosures import enrich
+    enrich(old)
     (site/TARGET).write_text(json.dumps(snapshot,ensure_ascii=False,separators=(",",":"))+"\n")
     ledger=json.loads((repo/"logs/review.json").read_text())["tasks"]
     config=schema()

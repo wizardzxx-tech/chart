@@ -571,7 +571,7 @@ function panel(topic, all, names, defaultMetric, preferred = []) {
     const multiplier = !growth && definition.unit === '元' ? 1e8 : 1;
     const unit = growth ? (definition.unit === '天' ? '天' : definition.unit === '%' && !alreadyGrowth ? '百分点' : '%') : multiplier > 1 ? '亿元' : definition.unit;
     const lookup = new Map(rows.map((r) => [r.ticker + '/' + r.period, r]));
-    const compare = (r) => Number.isFinite(r.period_yoy) ? {value:r.period_yoy,reason:r.origin==='Estimated'?'估算同比':'公司披露同比'} :
+    const compare = (r) => Number.isFinite(r.period_yoy) ? {value:r.period_yoy,reason:r.baseline_kind||(r.origin==='Estimated'?'估算同比':'公司披露同比')} :
       r.origin==='Estimated' && alreadyGrowth ? {value:r.value,reason:'估算同比'} : operatingChange(r, lookup.get(r.ticker + '/' + previousYear(r.period)), alreadyGrowth);
     const change = (r) => compare(r).value;
     const textValue = (r) => `${r.qualifier || ''}${display(r.value / multiplier)}`;
@@ -606,7 +606,9 @@ function panel(topic, all, names, defaultMetric, preferred = []) {
     downloadControl(buttons, `${topic}-current.csv`, () => sorted.map((r) => ({ticker:r.ticker,company:names[r.ticker],metric:r.metric,
       period:r.period,period_kind:r.period_kind,value:r.value,unit:r.unit,currency:r.unit === '元' ? 'CNY' : '',
       change:change(r),change_unit:r.unit === '天' ? '天' : r.unit === '%' && !alreadyGrowth ? '百分点' : '%',
-      chart_mode:growth ? 'yoy' : 'absolute',scope:r.scope,comparison:compare(r).reason,published:r.published,source:r.source,source_page:r.page,
+      chart_mode:growth ? 'yoy' : 'absolute',scope:r.scope,comparison:compare(r).reason,published:r.published,available_on:r.available_on,point_in_time:r.point_in_time,
+      reviewed_at:r.reviewed_at,filing_url:r.filing_url,revised_at:r.revised_at,revision:r.revision,prior_value:r.prior_value,
+      raw_cny:r.raw_cny,comparable_prior:r.comparable_prior,baseline_kind:r.baseline_kind,source:r.source,source_page:r.page,
       origin:r.origin,qualifier:r.qualifier,input_ids:r.input_ids?.join("|"),baseline_page:r.baseline_page,formula:r.formula,baseline_source:r.baseline_source,baseline_sha256:r.baseline_sha256,quality:r.origin || r.qualifier || (r.tier ? `Tier ${r.tier}` : '公司财报'),revision:r.approval?.receipt_sha256 || r.approved_revision?.receipt_sha256 || r.pdf_sha256 || '',
     })));
     const chart = $(`${topic}-plot`);
@@ -616,6 +618,8 @@ function panel(topic, all, names, defaultMetric, preferred = []) {
       proof.append(link(r.source + (r.page ? '#page=' + r.page : ''), r.page ? `公告 PDF 第 ${r.page} 页` : '来源'));
       if (r.baseline_source) proof.append(' · ',link(r.baseline_source+'#page='+(r.baseline_page||r.page),'计算依据'));
       if(r.origin==='Calculated') proof.append(el('small',' 计算 · '+r.formula));
+      if(r.baseline_kind)proof.append(el('small',' '+r.baseline_kind+' '+r.comparable_prior+' 元'));
+      if('point_in_time' in r)proof.append(el('small',' 公告 '+(r.published||'待核')+' · 可用 '+(r.available_on||'待核')));
       if (r.excerpt) proof.title = r.excerpt;
       return [names[r.ticker], periodLabel(r.period, r.period_kind), `${r.qualifier || ''}${display(r.value)} ${r.unit}`,
         signed(change(r), definition.unit === '天' ? ' 天' : definition.unit === '%' && !alreadyGrowth ? ' 个百分点' : '%'), compare(r).reason ? `${r.scope} · ${compare(r).reason}` : r.scope, proof];

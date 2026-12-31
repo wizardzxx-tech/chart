@@ -1,4 +1,5 @@
 """Derived search projection. Domain IDs stay in the source tables."""
+from build.disclosures import research_companies
 import json
 from collections import defaultdict,Counter
 from urllib.parse import quote
@@ -20,7 +21,7 @@ def build(root,site,tasks):
         doc=read(data/(name+'.json'))
         return doc['records'] if 'records' in doc else [r for part in doc['parts'] for r in read(data/part)['records']]
     assets=v/'search'
-    companies=read(root/'config/company_registry.json')['companies']
+    companies=research_companies(read(root/'config/company_registry.json')['companies'])
     aliases=read(root/'config/search-aliases.json')
     company_ids={}
     rows=[]

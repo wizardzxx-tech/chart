@@ -320,6 +320,51 @@
       "exclusions": {
         "other_biologics": 13
       }
+    },
+    {
+      "period": "2026-12-27",
+      "start": "2026-12-21",
+      "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612291628022345169.html",
+      "sha256": "dc761545ddc6f37b0230e4ca449ca0466705353ad9bcc251940c375afdc5a39c",
+      "basis": "center-issued certificates",
+      "unit": "批",
+      "agency": "中国药品检定研究院",
+      "national": {
+        "official_index": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+        "index_sha256": "6450b67e3b1a8ce7d6a47dec8f70bfc9774ac2273c8cd0e820a1737dd18db819",
+        "agencies_indexed": 20,
+        "agencies_with_overlapping_links": 9,
+        "agencies": {
+          "中国药品检定研究院": 1,
+          "北京市药品检验研究院": 0,
+          "上海市食品药品检验研究院": 1,
+          "广东省药品检验所": 2,
+          "四川省药品检验研究院(四川省医疗器械检测中心)": 1,
+          "湖北省药品监督检验研究院": 2,
+          "吉林省药品检验研究院": 1,
+          "甘肃省药品检验研究院": 1,
+          "重庆市食品药品检验检测研究院": 1,
+          "山东省食品药品检验研究院": 0,
+          "辽宁省药品检验检测院": 0,
+          "云南省食品药品监督检验研究院": 0,
+          "河北省药品医疗器械检验研究院": 0,
+          "浙江省食品药品检验研究院": 0,
+          "江苏省药品监督检验研究院": 0,
+          "江西省药品检验检测研究院": 0,
+          "河南省药品医疗器械检验院(河南省疫苗批签中心)": 0,
+          "福建省食品药品质量检验研究院": 0,
+          "湖南省药品检验检测研究院": 1,
+          "新疆维吾尔自治区药品检验研究院": 0
+        },
+        "national_reconciled": false
+      },
+      "total": 0,
+      "aggregates": [],
+      "audited_batches": 68,
+      "duplicate_rows": 0,
+      "exclusions": {
+        "other_biologics": 18
+      }
     }
   ]
 }

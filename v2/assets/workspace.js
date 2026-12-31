@@ -3,15 +3,15 @@ export function el(tag,text='',cls=''){const e=document.createElement(tag);e.tex
 export function link(name,url){const a=el('a',name);const u=new URL(url,location.href);if(['http:','https:'].includes(u.protocol))a.href=u;return a}
 export function btn(name,fn,cls=''){const b=el('button',name,cls);b.type='button';b.onclick=fn;return b}
 const cache=new Map();
-export async function readJSON(url){
+export async function readJSON(url,signal){
  for(let attempt=0;attempt<3;attempt++){
   let r;
   try{
-   r=await fetch(url,{cache:attempt?'reload':'default'});
+   r=await fetch(url,{signal,cache:attempt?'reload':'default'});
    if(!r.ok)throw Error('HTTP '+r.status+' '+url);
    return await r.json()
   }catch(e){
-   if(attempt===2||r&&r.status>=400&&r.status<500)throw e;
+   if(signal?.aborted||attempt===2||r&&r.status>=400&&r.status<500)throw e;
    await new Promise(resolve=>setTimeout(resolve,550*(attempt+1)))
   }
  }

@@ -29187,10 +29187,38 @@
       "dataset_id": "blood.lot-release",
       "topic": "blood-products",
       "first_seen": "2026-12-30T03:35:40+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "reviewed_at": "2026-12-31T06:50:59+00:00",
+      "receipt_sha256": "36a0933ae89a3e883103385beba0c33c95c656014ef9a14819634474b85018a5",
+      "source_versions": [
+        {
+          "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612291628022345169.html",
+          "sha256": "dc761545ddc6f37b0230e4ca449ca0466705353ad9bcc251940c375afdc5a39c",
+          "bytes": 167476
+        },
+        {
+          "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+          "sha256": "6450b67e3b1a8ce7d6a47dec8f70bfc9774ac2273c8cd0e820a1737dd18db819",
+          "bytes": 67742
+        }
+      ],
+      "approval": {
+        "task_id": "d59476bd786371b413403cc7",
+        "receipt_sha256": "36a0933ae89a3e883103385beba0c33c95c656014ef9a14819634474b85018a5",
+        "reviewed_at": "2026-12-31T06:50:59+00:00",
+        "reviewed_by": "local-reviewer",
+        "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612291628022345169.html",
+        "source_sha256": [
+          "dc761545ddc6f37b0230e4ca449ca0466705353ad9bcc251940c375afdc5a39c",
+          "6450b67e3b1a8ce7d6a47dec8f70bfc9774ac2273c8cd0e820a1737dd18db819"
+        ]
+      },
+      "write_targets": [
+        "v2/blood-products/center-updates.json"
+      ]
     },
     "24fdf1e52d51edef6b38b5bb": {
       "title": "中检院生物制品批签发信息公示表(签发日期:2026年12月21日至2026年12月27日)",
@@ -29202,10 +29230,38 @@
       "dataset_id": "vax.lot-release",
       "topic": "vaccines",
       "first_seen": "2026-12-30T03:35:40+00:00",
-      "status": "open",
+      "status": "resolved",
       "priority": "P1",
       "classification": "document",
-      "blocker_reason": "待核原件、披露期及提取字段"
+      "blocker_reason": "待核原件、披露期及提取字段",
+      "reviewed_at": "2026-12-31T06:50:57+00:00",
+      "receipt_sha256": "787da6d2232ef8cc47bc34c69321a927cbe2ab4726f554388944f6c764d926a5",
+      "source_versions": [
+        {
+          "url": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612291628022345169.html",
+          "sha256": "dc761545ddc6f37b0230e4ca449ca0466705353ad9bcc251940c375afdc5a39c",
+          "bytes": 167476
+        },
+        {
+          "url": "https://bio.nidc.org.cn/pqf/search.do?formAction=pqfGs",
+          "sha256": "6450b67e3b1a8ce7d6a47dec8f70bfc9774ac2273c8cd0e820a1737dd18db819",
+          "bytes": 67742
+        }
+      ],
+      "approval": {
+        "task_id": "24fdf1e52d51edef6b38b5bb",
+        "receipt_sha256": "787da6d2232ef8cc47bc34c69321a927cbe2ab4726f554388944f6c764d926a5",
+        "reviewed_at": "2026-12-31T06:50:57+00:00",
+        "reviewed_by": "local-reviewer",
+        "source": "https://www.nidc.org.cn/xxgk/ggtzh/jwgk/shwzhppfgg/202612291628022345169.html",
+        "source_sha256": [
+          "dc761545ddc6f37b0230e4ca449ca0466705353ad9bcc251940c375afdc5a39c",
+          "6450b67e3b1a8ce7d6a47dec8f70bfc9774ac2273c8cd0e820a1737dd18db819"
+        ]
+      },
+      "write_targets": [
+        "v2/vaccines/center-updates.json"
+      ]
     }
   }
 }

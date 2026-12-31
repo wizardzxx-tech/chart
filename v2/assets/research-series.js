@@ -12,8 +12,13 @@ export function jsonResource(path) {
 export async function loadSeries(entry) {
   const file = await jsonResource(`catalog/series/${entry.topic}.json`);
   if (!file.series[entry.id]) throw new Error('序列暂不可读');
-  return file.series[entry.id].map(([p,v,change,source,tier,updated,qualifier,quality,revision,change_state,change_basis]) =>
-    ({p,v,change,source:file.sources[source],tier,updated,qualifier,quality,revision,change_state,change_basis}));
+  return file.series[entry.id].map(([p,v,change,source,tier,updated,qualifier,quality,revision,change_state,change_basis,evidence]) =>
+    ({p,v,change,source:file.sources[source],tier,updated,qualifier,quality,revision,change_state,change_basis,evidence}));
+}
+
+export function evidenceFields(p){
+  const e=p?.evidence;
+  return e?{...e,input_ids:e.input_ids?.join('|')}:{};
 }
 
 export function exportRows(entry, points, display = '完整历史') {
@@ -21,7 +26,7 @@ export function exportRows(entry, points, display = '完整历史') {
     metric:entry.title, company:entry.company, ticker:entry.ticker, period:p.p, frequency:entry.frequency,
     value:p.v, unit:entry.unit, currency:entry.currency, change:p.change, change_unit:entry.change_unit,
     displayed_as:display, qualifier:p.qualifier, scope:entry.scope, source:p.source, source_tier:p.tier,
-    source_date:p.updated, quality:p.quality, revision:p.revision, change_status:p.change_state, change_basis:p.change_basis,
+    ...evidenceFields(p),source_date:p.updated, quality:p.quality, revision:p.revision??p.evidence?.revision, change_status:p.change_state, change_basis:p.change_basis,
   }));
 }
 

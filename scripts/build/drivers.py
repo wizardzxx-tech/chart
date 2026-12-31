@@ -1,4 +1,5 @@
 """Read-only projections. A series key includes basis and disclosure scope."""
+from build.disclosures import research_companies
 import csv,json,re,hashlib
 from pathlib import Path
 from collections import defaultdict
@@ -13,7 +14,7 @@ def csvrows(p):
   yield from list(csv.reader(f))[1:]
 def key(s):return hashlib.sha256(s.encode()).hexdigest()[:10]
 def extend(cat,v,dash):
- companies=read(ROOT/'config/company_registry.json')['companies']
+ companies=research_companies(read(ROOT/'config/company_registry.json')['companies'])
  by={r['ticker'].split('.')[0]:r for r in companies}
  names={r['name']:r['ticker'].split('.')[0] for r in companies}
  def points(a):return dict(zip(['p','v','source','quality'],a))
@@ -142,6 +143,8 @@ def registry(cat,v,companies,info):
       status='Calculated';form='同季境内新增装机 + 境外新增装机'
      if id.endswith(('_stock_change','_unexplained')):
       status='Calculated';form='本期新增 − 期末累计净变动（原因待核）' if id.endswith('_unexplained') else '期末累计 − 期初累计'
+     if all(p.get('evidence',{}).get('origin')=='Calculated' for p in pts):
+      status='Calculated';form='公式与输入见逐期明细'
      if id=='icl_filing_fcf':status='Calculated';form='经营现金流 − 资本支出'
     if family=='stores':id='stores_'+('all' if len(parts)==2 else id);kind='stock';b='期末'
     if family=='plasma':

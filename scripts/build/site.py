@@ -109,11 +109,11 @@ def build(destination):
     from build.entities import build as search
     search(ROOT,destination,tasks)
     from build.companies import build as companies
-    companies(destination)
     from build.events import build as events
     events(destination/'v2')
     from build.drugs import build as drug_registry
     drug_registry(destination / "v2")
+    companies(destination)
     # Pages is hosted below /chart/. Avoid origin-root /favicon.ico requests.
     for page in destination.rglob('*.html'):
         markup=page.read_text()

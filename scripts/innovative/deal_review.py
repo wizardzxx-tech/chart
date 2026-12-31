@@ -12,12 +12,34 @@ def unique(rows, key):
     return index
 
 
-def apply(db):
+def adjustment(rows,ubt):
+    rows=rows+[dict(ticker='03933.HK',name='联邦制药',period='2026H1',unit='人民币百万',
+                    revenue=ubt['revenue_2026h1_cny_k']/1000,previous=ubt['revenue_2025h1_cny_k']/1000,
+                    license=ubt['license_2026h1_cny_k']/1000,prior_license=ubt['license_2025h1_cny_k']/1000,
+                    cash=None,source=ubt['note3_url'],page='13',note='扣除许可后为外部销售。7月现金不重复确认。')]
+    for r in rows:
+        total,old,fee,prior=[r[k] for k in ('revenue','previous','license','prior_license')]
+        net=total-fee
+        before=old-prior if prior is not None else None
+        r.update(reported_growth=100*(total/old-1),license_share=fee/total*100,
+                 adjusted=round(net,8),adjusted_previous=round(before,8) if before is not None else None,
+                 adjusted_growth=(net/before-1)*100 if before else None)
+    return rows
+
+
+def apply(db, reorder=None):
     config = Path(__file__).resolve().parents[2]/'config'
     ledger = json.loads((config/'deals-rm64.json').read_bytes())
     links = json.loads((config/'drug_links.json').read_bytes())
+    supplement=json.loads((config/'deals-rm65.json').read_bytes())
+    for name, items in supplement['tables'].items():
+        ledger['tables'][name].extend(items)
+    ledger['events'].extend(supplement['events'])
+    if reorder:
+        reorder(ledger['events'])
     for name, items in ledger['tables'].items():
         unique(items,'id')
+        unique(db[name],'id')
         db[name] = merged(db[name], items)
     deals = unique(db['licensing_deals'] + links['deals'],'id')
     unique(ledger['events'],'event_id')
@@ -26,7 +48,9 @@ def apply(db):
     for event in ledger['events']:
         key = event['deal_id']
         identity = (key,event['event_type'],event['event_date'],event['accounting_period'],event.get('payment_month'))
-        if identity in seen or deals[key]['currency'] != event['currency']:
+        cash_event=event.get('received_amount') is not None or event.get('net_cash_received') is not None
+        if identity in seen or (deals[key]['currency'] != event['currency'] and
+                                (cash_event or event.get('revenue_recognized') is None or event['currency']!='CNY')):
             raise ValueError('Recheck BD receipt '+key)
         seen.add(identity)
         grouped.setdefault(key,[]).append(event)
@@ -41,17 +65,25 @@ def apply(db):
         deal = deals[key]
         amounts = [e for e in events if e.get('received_amount') is not None or e['net_cash_received'] is not None]
         if amounts:
-            basis = 'net_cash_received' if amounts[0]['net_cash_received'] is not None else 'received_amount'
+            basis = 'net_cash_received' if any(e['net_cash_received'] is not None for e in amounts) else 'received_amount'
             if not all(e.get(basis) is not None for e in amounts):
                 raise ValueError('Mixed receipt bases '+key)
             cash = float(sum(Decimal(str(e[basis])) for e in amounts))
             prior = deal.get('prior_receipt_million')
-            if prior is not None and (amounts[0][basis]!=prior or deal['receipt_check_million']!=cash):
+            first=[e[basis] for e in amounts if e['event_type']=='首付']
+            if prior is not None and (first!=[prior] or deal['receipt_check_million']!=cash):
                 raise ValueError('Receipt roll-forward '+key)
             if deal.get('cash_received_million') not in (None,cash,prior):
                 raise ValueError('Unreconciled BD balance '+key)
             deal.update(cash_received_million=cash,cash_basis='扣税后净额' if basis=='net_cash_received' else '已披露收款，未拆税')
-        deal['payment_events'] = events
+        paid = [e for e in events if e.get('payer_paid') is not None]
+        if paid:
+            for e in paid:
+                if (e.get('payer_accrued') is not None or e['currency']!=deal['currency'] or
+                    e.get('received_amount') not in (None,e['payer_paid'])):
+                    raise ValueError('Check payer evidence '+key)
+            deal['payer_paid_million']=float(sum(Decimal(str(e['payer_paid'])) for e in paid))
+        deal['payment_events'] = sorted(events,key=lambda e:(e['event_date'] or e['announcement_date'],e['event_id']))
     for deal in deals.values():
         if not deal.get('note3_url'):
             continue
@@ -69,4 +101,5 @@ def apply(db):
         if not deal.get('program_label') and not deal.get('title'):
             names = [molecules[m]['name'] for m in deal.get('asset_ids') or [deal['molecule_id']]]
             deal['program_label'] = ' / '.join(names)
+    links['license_analysis']=adjustment(supplement['analysis'],deals['ubt251/novo/2025-03-24'])
     return links

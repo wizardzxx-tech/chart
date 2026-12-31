@@ -1,6 +1,8 @@
+import {licenseAnalysis} from '../assets/license-analysis.js';
+import {exportCsv,download} from '../assets/research-export.js';
 import {basket} from '../assets/basket.js';
-import {$,el,btn,link,norm,table,json,fail} from '../assets/workspace.js';
-import {loadSeries,periodKey} from '../assets/research-series.js';
+import {$,el,btn,link,norm,table,json,readJSON,fail} from '../assets/workspace.js';
+import {loadSeries,periodKey,exportRows} from '../assets/research-series.js';
 import {theme,line,plot} from '../assets/chart.js';
 const param=new URLSearchParams(location.search), ticker=param.get('ticker')||'300760.SZ';
 const topics={pharmacy:'零售药房',vaccines:'疫苗','blood-products':'血制品',api:'原料药','medical-devices':'医疗器械',insulin:'胰岛素',biosimilars:'生物类似药',ophthalmology:'眼科',ivd:'体外诊断',icl:'第三方检验'};
@@ -95,20 +97,51 @@ async function start(){
  for(const a of data.notices)news.append(el('p','待审核 · '),link(a.name,a.url));
  for(const n of data.news.slice(0,8)){const p=el('p');p.append(link(n.event+' · '+n.title,'../whats-new/?record='+encodeURIComponent(n.id)));news.append(p)}
  if(!data.news.length&&!data.notices.length)news.append(el('p','暂无已关联动态或待审公告。'));
+ licenseAnalysis($('business'),data.analysis);
+ if(data.analysis?.length)$('links').append(link('许可及回款','../drugs/?view=trade&kind=交易与权益'));
  const rows=data.series.filter(r=>r.kind==='series');
  const business=rows.filter(r=>!r.scope.startsWith('公司合并报表'));
  const host=$('business');
  if(!business.length)host.append(el('p','暂无独立的经营指标序列。'));
  else {
-  const latest=await Promise.all(business.map(async r=>[r,(await loadSeries(r)).at(-1)]));
-  host.append(table(['指标及原图','频率','最新期','最新值','来源','比较'],latest.sort((a,b)=>periodKey(b[1].p).localeCompare(periodKey(a[1].p))).map(([r,x])=>[link(r.title,r.target),r.frequency,x.p,(x.qualifier||'')+fmt(x.v)+' '+r.unit,link('核对 ↗',x.source),basket(r.id)])))
+
+  const series=await Promise.all(business.map(async r=>[r,await loadSeries(r)]));
+  const latest=series.map(([r,pts])=>[r,pts.at(-1)]);
+  const audited=series.filter(([,pts])=>pts.some(x=>x.evidence));
+  if(audited.length){
+   const records=audited.flatMap(([r,pts])=>exportRows(r,pts));
+   host.append(el('p','合同负债包含多类业务，不能视为设备新增订单。严格历史研究仅采用有可用日的记录，公告日不代表盘前可得。'),
+     btn('经营底表 CSV',()=>exportCsv(ticker+'-operating.csv',records)),
+     btn('经营底表 Excel',async()=>{
+      try{const {workbook}=await import('../explorer/book.js');download(ticker+'-operating.xlsx',workbook(records),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}
+      catch(e){fail(e,host)}
+     }));
+   const panel=el('details');
+   panel.id='filings';
+   panel.append(el('summary','逐期披露与计算依据'));
+   panel.addEventListener('toggle',()=>{
+    if(!panel.open||panel.querySelector('table'))return;
+    panel.append(table(['指标','期间','值','类型','公告','可用','页','修订或公式','来源'],records.map(r=>[
+     r.metric,r.period,(r.qualifier||'')+fmt(r.value)+' '+r.unit,r.origin,r.published,r.available_on||'待核',r.page,r.revision||r.formula,
+     link('原表',r.source+'#page='+r.page)])));
+   });
+   host.append(panel);
+  }
+  host.append(table(['指标及原图','频率','最新期','最新值','来源','公告 / 可用日','比较'],latest.sort((a,b)=>periodKey(b[1].p).localeCompare(periodKey(a[1].p))).map(([r,x])=>[link(r.title,r.target),r.frequency,x.p,(x.qualifier||'')+fmt(x.v)+' '+r.unit,link('核对 ↗',x.source),x.evidence?[x.evidence.published||'待核',x.evidence.available_on||'待核'].join(' / '):x.updated,basket(r.id)])))
  }
  const other=$('special'),paths2={ivd:['试剂集采','ivd-icl/#vbp'],icl:['检验收费','ivd-icl/#pricing'],vaccines:['产品竞争格局','vaccines/#lot-competition'],insulin:['集采量价','insulin/#vbp-tracker'],pharmacy:['开关店与加盟结构','pharmacy/#pharmacy-network-quality'],ophthalmology:['门诊、手术与效率','ophthalmology/#company-activity']};
  for(const t of c.topics)if(paths2[t])other.append(link(paths2[t][0]+' ↗','../'+paths2[t][1]),'　');
  if(paths.includes('medical-devices'))other.append(el('p','设备销量、维保和国内外收入未形成完整可比序列。未列出项为暂无覆盖。'));
  if(c.topics.includes('ivd'))other.append(el('p','单机试剂产出仅在明确披露时展示，未用当期装机替代存量。'));
  if(paths.includes('vaccines')){
-  const a=await json('../vaccines/release-doses.json'),r=a.records.filter(x=>x.disclosure_company===c.name);
+  const controller=new AbortController();
+  const abort=()=>controller.abort();
+  window.addEventListener('pagehide',abort,{once:true});
+  let a;
+  try{a=await readJSON('../vaccines/release-doses.json',controller.signal)}
+  catch(e){if(controller.signal.aborted)return;throw e}
+  finally{window.removeEventListener('pagehide',abort)}
+  const r=a.records.filter(x=>x.disclosure_company===c.name);
   if(r.length)disclosure(other,'公司披露的批签发剂数 · '+r.length+' 项',table(['期间','品种','角色','数量','披露'],r.map(x=>[x.year+x.period,x.product,x.commercial_role,fmt(x.release_doses)+x.unit,link('原件',a.sources[x.source].url)])))
  }
  if(paths.includes('insulin')){

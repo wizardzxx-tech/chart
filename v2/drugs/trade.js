@@ -1,3 +1,4 @@
+import {licenseAnalysis} from '../assets/license-analysis.js';
 import {el,link,btn,F,D,field,bind,box,details,raw,note,msg,unique,lookup,records,tables,json,fmt,exportCsv,section,q} from './core.js';
 import {plot,theme,colors} from '../assets/chart.js';
 import {buildIndex,compare,ledger,measures,periods,points,regionOf,scope,select,status,tick} from './trade-model.js';
@@ -22,7 +23,7 @@ export const deals=(K,A)=>agreements(K,A).map(x=>{
   潜在销售:x.sales_milestones_million,已收款:acquisition?null:x.cash_received_million,已实现里程碑:x.realized_milestones_million,
   股权:x.equity_million??x.equity_announced_million,收购:x.acquisition_million,销售提成:x.royalty,说明:x.note,来源ID:x.source_id,
   收款口径:acquisition?'收购单列':x.cash_basis||(x.cash_received_million!=null?'历史披露，见条款':'未核实完整收款'),
-  事件数:payment_events.length, ...Object.fromEntries(Object.entries(terms).map(([k,v])=>[k,Array.isArray(v)?v.join('|'):v]))
+  买方已付:x.payer_paid_million,买方股权公允价值:x.equity_fair_value_million,事件数:payment_events.length, ...Object.fromEntries(Object.entries(terms).map(([k,v])=>[k,Array.isArray(v)?v.join('|'):v]))
  }
 });
 async function revenues(rows,A){
@@ -115,16 +116,21 @@ export default async function(A){
    D.append(note('协议按 ID 计一次，金额均为原币百万。潜在里程碑、扩展上限和首付可能重叠。收购单列，历史收款可能含研发补偿。空白表示未核实。'),
     btn('交易 CSV',()=>exportCsv('deals.csv',data.map(x=>({...x,原文:src[x.来源ID]?.url})))),
     btn('付款事件 CSV',()=>exportCsv('payments.csv',events)));
+   licenseAnalysis(D,A.L.license_analysis);
+   const payer=data.filter(x=>x.payer_paid_million!=null);
+   D.append(note('以下均为百万美元。双方核实同一笔只记一次。卖方确认收款与买方已付分别展示，股权、应计和费用不参与现金加总。'));
+   section('对手方核验','项目 买方已付 卖方已核收款 合同股权 买方股权估值 付款条件 原文',payer.map(x=>[
+    x.项目,x.payer_paid_million,x.cash_received_million,x.equity_million,x.equity_fair_value_million,x.note,link('SEC',x.counterparty_url)]));
    for(const d of data.filter(x=>x.note3_url)){
     D.append(box(el('b','联邦制药 · 2026 上半年收入拆解'),
      el('p',`合并收入同比 ${d.reported_growth_pct.toFixed(1)}%。扣除两期许可费后，对外收入 ${(d.ex_license_current_cny_k/1e5).toFixed(3)} 亿元，上年同期 ${(d.ex_license_prior_cny_k/1e5).toFixed(3)} 亿元，同比 ${d.ex_license_growth_pct.toFixed(2)}%。许可费减少占合并收入降幅的 ${d.license_decline_share_pct.toFixed(1)}%。各业务和利润率仍需分别核查。`),
      el('small','按人民币千元计算，许可费减少额除以合并收入减少额。7 月收款对应上半年已确认收入，不重复计入下半年。'),
      link('中报附注 3 · PDF 第 13 页',d.note3_url)));
    }
-   section('付款与会计处理','项目 事项 日期或期间 币种 现金 许可收入 合同负债 口径 依据',events.map(x=>[
-    x.项目,x.event_type,x.event_date||x.payment_month||x.accounting_period||'日期未披露',x.currency,x.net_cash_received??x.received_amount,
-    x.revenue_recognized,x.contract_liability,box(el('span',x.payment_status),el('small',x.source_excerpt),raw(x)),link('凭证 · '+x.source_page,x.source_url)]));
-   section('协议与条款 · 原币百万','项目 双方 区域 首付 扩区 潜在里程碑合计 收款 股权 条款与提成 依据',data.map((x,i)=>[
+   section('付款与会计处理','项目 事项 日期或期间 币种 卖方收款 买方已付 买方应计 买方IPRD 许可收入 合同负债 口径 依据',events.map(x=>[
+    x.项目,x.event_type,x.event_date||x.payment_month||x.payment_period||x.accounting_period||x.payer_expense_period||x.as_of||(x.paid_by?'截至 '+x.paid_by:x.due_year?'应付 '+x.due_year:'日期未披露'),x.currency,x.net_cash_received??x.received_amount,x.payer_paid,x.payer_accrued,x.payer_iprd,
+    x.revenue_qualifier?x.revenue_qualifier+x.revenue_recognized:x.revenue_recognized,x.contract_liability,box(el('span',x.payment_status),el('small',x.source_excerpt),raw(x)),link('凭证 · '+x.source_page,x.source_url)]));
+   section('协议与条款 · 原币百万','项目 双方 区域 首付（含约定股权） 扩区 潜在里程碑合计 收款 股权 条款与提成 依据',data.map((x,i)=>[
     box(el('b',x.项目),el('small',x.日期+' · '+x.币种),...unique(list[i].asset_ids||[list[i].molecule_id]).map(A.drug)),
     x.授权方+' → '+x.合作方,x.范围,x.首付百万,x.扩区首付,x.潜在里程碑合计,box(el('span',fmt(x.已收款)),el('small',x.收款口径)),x.股权,
     box(el('span',[x.说明,x.销售提成,x.asset_scope,x.obligation,x.receipt_reconciliation].filter(Boolean).join(' · ')),raw(list[i])),ref(list[i])]));

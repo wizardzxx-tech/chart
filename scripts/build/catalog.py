@@ -198,6 +198,8 @@ def display_frequency(row):
 
 def dashboard_series(catalog, dashboard):
     names = {r['ticker']:r['name'] for r in dashboard['companies']}
+    from build.disclosures import research_companies
+    names.update({r['ticker']:r['name'] for r in research_companies(dashboard['companies'])})
     tickers = {ticker.split('.')[0]:ticker for ticker in names}
     for row in dashboard['macro'] + dashboard['operating']:
         key, topic = row['id'], row['topic']
@@ -212,7 +214,7 @@ def dashboard_series(catalog, dashboard):
             title += ' · ' + row['period_type']
         points = [{'p':p['p'],'v':p['v'],'change':p['v'] if row.get('change_type') == 'published' else p.get('yoy'),'source':p.get('source'),'tier':p.get('tier'),
                    'updated':p.get('updated'),'qualifier':p.get('qualifier'),'quality': p.get('note'),
-                   'change_state':p.get('yoy_status'),'change_basis':p.get('yoy_kind')}
+                   'change_state':p.get('yoy_status'),'change_basis':p.get('yoy_kind'),**({'evidence':p['evidence']} if 'evidence' in p else {})}
                   for p in row['points'] if p.get('p') and (p.get('tier') or 4) < 4]
         change_unit = CHANGE_UNITS.get(row.get('change_type'), '%') or unit
         catalog.add(topic, key, title, display_frequency(row), unit, points,row['scope'],
@@ -400,7 +402,7 @@ def compact(series):
     ids = {s: i for i, s in enumerate(sources)}
     return {'sources':sources,'series':{ident:[[
         p['p'], p['v'], p.get('change'), ids.get(p.get('source')), p.get('tier'), p.get('updated'), p.get('qualifier'),
-        p.get('quality'), p.get('revision'), p.get('change_state'), p.get('change_basis'),
+        p.get('quality'), p.get('revision'), p.get('change_state'), p.get('change_basis'), *([p['evidence']] if 'evidence' in p else []),
     ] for p in rows] for ident,rows in series.items()}}
 
 

@@ -1,5 +1,5 @@
 import {el} from '../assets/workspace.js';
-import {periodKey,loadSeries} from '../assets/research-series.js';
+import {periodKey,loadSeries,evidenceFields} from '../assets/research-series.js';
 import {line,plot,theme} from '../assets/chart.js';
 export const label=r=>((r.company&&!r.title.includes(r.company)?r.company+' · ':'')+r.title);
 const unique=a=>[...new Set(a)];
@@ -48,8 +48,8 @@ export async function chartModel(items,{mode,from,to,common,dual,consent,view=lo
    const pt=m.get(p),show=visible.has(p),raw=eligible(m,p)?pt?.[field]:null;
    const v=Number.isFinite(raw)?base?raw/m.get(base).v*100:raw:null;
    rows.push({序列ID:r.id,指标:label(r),公司:r.company,代码:r.ticker,期间:pt?.p||p,频率:freq,范围:range,原值:pt?.v,原单位:r.unit,币种:r.currency,
-    图示值:show?v:null,图示单位:units[i],坐标轴:axes[i]==='y'?'左':'右',口径类型:pt?.qualifier?.includes('估算')?'Estimated':r.origin,可比性:r.compare,计算:method,状态:!pt?'缺记录':!eligible(m,p)?'限定值排除':v===null?'缺可比值':!show?'非共同期排除':'有值',
-    统计口径:r.scope,基期依据:pt?.change_basis,限定:pt?.qualifier,质量:pt?.quality,修订:pt?.revision,同比状态:pt?.change_state,来源:pt?.source,来源日期:pt?.updated,视图:view});
+    图示值:show?v:null,图示单位:units[i],坐标轴:axes[i]==='y'?'左':'右',口径类型:pt?.qualifier?.includes('估算')?'Estimated':pt?.evidence?.origin??r.origin,可比性:r.compare,计算:method,状态:!pt?'缺记录':!eligible(m,p)?'限定值排除':v===null?'缺可比值':!show?'非共同期排除':'有值',
+    统计口径:r.scope,基期依据:pt?.change_basis,限定:pt?.qualifier,质量:pt?.quality,修订:pt?.revision??pt?.evidence?.revision,同比状态:pt?.change_state,来源:pt?.source,来源日期:pt?.updated,视图:view,...evidenceFields(pt)});
    if(show||p>dates[0]&&p<dates.at(-1)){x.push(p);y.push(show?v:null)}
   }
   const trace=line((axes[i]==='y2'?'右 · ':'')+label(r),x,y,i);
