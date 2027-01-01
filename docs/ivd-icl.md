@@ -13,3 +13,17 @@
 使用 `review_data.py` 审核日常财报候选。历史批量回填使用 `approve_ivd_history.py`，参数为已核对候选文件及其 SHA-256。脚本只写入新键并记入审批收执。定期报告的更正或正式取代草案时，保留原始版本和来源哈希。最后用 `scripts/build/site.py` 生成站点并执行常规 Chromium 验收。
 
 以 `[refresh:ivd-icl]` 标记的专题发布提交会定向检查检验政策数据并构建全站。原有周度经营指标和其他专题的定时检查继续运行。
+
+## 医院检验外送合同与结算机制
+
+仅收录响水县人民医院与东台市中医院。人工按公告核验，不定期更新。
+维护 config/icl-outsourcing.json 的 documents 与 events，运行现有 scripts/build/site.py。
+构建生成 public-data/outsourcing.json 和数据目录入口，指向 #outsourcing。无需改写生成文件或添加调度。
+
+文档 ID 是内部键。缺正式编号不猜填。按医院、项目、包号和前序 ID 串联，转载只挂在 reprints。
+新增更正时保留原始公告、日期及包号。中标不等于签约或履约。合同期未证实续签时只列原约定期。
+原始优惠率、支付比例及降幅分别记录，所有 pct 均以百分数存储。仅按原文公式确认支付乘数。
+推断依据是 (100 − 满分报价优惠率) / (100 − 中标优惠率) × 10 与报价得分的勾稽，不能代替新合同。
+按 active_award 筛当前中标，按 current_payment_pct 筛现行确认报价。不同目录和不同年份不自动换算。
+sent 和 total 必须有完全匹配的 hospital、start、end、scope、unit 以及有效 quantity。
+无实量时不得反推渗透率。预算、预计合同金额、中标及实结金额各自独立，空值不代表零。

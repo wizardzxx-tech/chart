@@ -423,6 +423,20 @@ def build(site):
     catalog = Catalog({r['topic']:r['topic_label'] for r in status})
     for row in status:
         catalog.dataset(row)
+    # A document collection, not a numerical time series or scheduled feed.
+    asset = 'ivd-icl/public-data/outsourcing.json'
+    if (v2/asset).exists():
+        events = read(asset)['records']
+        key = 'icl.outsourcing'
+        topic = 'ivd-icl'
+        dates = [e['notice_date'] or e['contract_start'] for e in events]
+        catalog.dataset(dict(dataset_id=key, topic=topic, section='outsourcing',
+                             label='医院检验外送合同与结算机制', data_frequency='不定期',
+                             latest_data_period=max(dates), data_url='../'+asset,
+                             source_url=max(events, key=lambda e:e['notice_date'] or '')['source_url'],
+                             source_name='ICL · 普通检验、病理 · 仅公告和历史合同 · ' +
+                             '、'.join(sorted({e[k] for e in events for k in ('hospital','supplier','project_id') if e[k]}))))
+        catalog.rows[stable_key(topic,key)]['years'] = sorted({int(d[:4]) for d in dates})
     dashboard = read('dashboard/dashboard.json')
     dashboard_series(catalog,dashboard)
     trade_series(catalog,dashboard)

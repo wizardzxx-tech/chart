@@ -695,6 +695,83 @@ function lazyDetails(mount, task) {
 function addMethods(r,records){
   for(const row of records)if(r.methodRows[row.code]&&!row.legacy)row.legacy=r.methodRows[row.code];
 }
+function outsourcing({records, as_of}) {
+  const controls = $('out-filters');
+  controls.replaceChildren();
+  const filters = [
+    ['hospital','医院'], ['category','服务类别'], ['stage','公告阶段'],
+    ['status','项目状态'], ['evidence','价格口径']
+  ].map(([k,label]) => {
+    const values = records.map(r => r[k]);
+    if (k === 'category') values.push('遗传检测');
+    return [k, select(controls, label, [['','全部'], ...choices(values)], '', render)];
+  });
+  const pct = x => x == null ? '—' : display(x)+'%';
+  function sources(r) {
+    const box = el('div');
+    box.append(link(r.source_url, r.locator));
+    for (const s of r.reprints || []) box.append(el('br'),link(s.url,s.date+' 转载'));
+    if (r.termination_url) box.append(el('br'),link(r.termination_url,r.terminated_on+' 终止'));
+    return box;
+  }
+  function render() {
+    const rows = records.filter(r => filters.every(([k,f]) => !f.value || r[k] === f.value));
+    const active = rows.filter(r => r.active_award);
+    const confirmed = active.filter(r => r.current_payment_pct != null);
+    const penetration = rows.filter(r => r.penetration_pct != null);
+    $('out-summary').textContent = '核验至 '+as_of+' · 筛选内 '+rows.length+' 条记录 · 有效中标 '+active.length+' 包 · 可确认现行支付乘数 '+confirmed.length+' 包 · 外送渗透率'+(penetration.length ? '见明细' : '缺失');
+    const quotes = $('out-quotes');
+    quotes.replaceChildren(el('strong', '有效中标 · 仅列公告可确认的支付比例'));
+    for (const r of confirmed) {
+      const bar = el('meter');
+      bar.max = 100;
+      bar.value = r.current_payment_pct;
+      bar.setAttribute('aria-label', r.hospital+r.service+'支付比例');
+      const line = el('p',r.hospital+' · 包'+r.lot+' · '+r.supplier+'　');
+      line.append(bar, ' '+pct(bar.value)+' × '+r.tariff);
+      quotes.append(line);
+    }
+    if (!confirmed.length) quotes.append(el('p','当前筛选没有已确认的有效报价。'));
+    table($('out-table'), ['医院 / 包','服务','阶段 / 状态','供应商法律实体','原始口径','明确支付','明确降幅','推断支付（待核）',
+      '日期 / 合同期','基准与调价','预算 / 中标 / 实结（元）','渗透率','项目及说明','来源与定位'],
+      rows.map(r => [
+        r.hospital+(r.lot ? ' · 包'+r.lot : ''),r.service,r.stage+' · '+r.status,r.supplier,
+        r.rate_label && r.rate_label+' '+pct(r.raw_pct),pct(r.payment_pct),pct(r.reduction_pct),
+        r.inferred_pct == null ? null : pct(r.inferred_pct)+' · 得分 '+(100-r.best_raw_pct)+'/'+r.inferred_pct+' × 10 ≈ '+r.bid_score,
+        r.notice_date || r.contract_start+' 至 '+r.contract_end,
+        [r.tariff,r.adjustment].filter(Boolean).join('。') || null,
+        [r.budget_yuan,r.award_yuan,r.settlement_yuan].map(display).join(' / '),
+        pct(r.penetration_pct),[r.project_id,r.note].filter(Boolean).join(' · '),sources(r)
+      ]));
+    downloadControl($('out-export'),'icl-outsourcing.csv',()=>rows.map(r=>({
+      as_of,...Object.fromEntries(Object.entries(r).map(([k,v])=>[k,v && typeof v==='object'?JSON.stringify(v):v]))
+    })));
+  }
+  render();
+  const scenario = $('out-scenario');
+  scenario.replaceChildren();
+  const contracts = records.filter(r=>r.stage==='合同' && r.payment_pct>0);
+  const pick = select(scenario,'合同示例',contracts.map(r=>[r.id,r.hospital+' · '+pct(r.payment_pct)]),
+    contracts.find(r=>r.id==='xs25-all')?.id, calculate);
+  function amount(label, value) {
+    const host = el('label',label,'field');
+    const input = el('input');
+    input.type='number'; input.min='0.01'; input.step='0.01'; input.value=value;
+    input.addEventListener('input',calculate);
+    host.append(input); scenario.append(host);
+    return input;
+  }
+  const before=amount('原收费（元）',100), after=amount('假设收费（元）',90);
+  function calculate() {
+    const a=before.valueAsNumber, b=after.valueAsNumber;
+    const rate=contracts.find(r=>r.id===pick.value)?.payment_pct;
+    $('out-result').textContent = a>0 && b>0 && before.validity.valid && after.validity.valid && rate>0
+      ? '每项结算 '+display(a*rate/100)+' → '+display(b*rate/100)+' 元（'+signed((b/a-1)*100)+'） · 收入持平所需业务量变化 '+signed((a/b-1)*100)
+      : '请选择有明确比例的合同，并输入正数金额，最多两位小数。';
+  }
+  calculate();
+}
+
 function start() {
   const sections = new Map();
   const io = new IntersectionObserver((entries) => {
@@ -719,6 +796,28 @@ function start() {
     }else io.observe($(id));
     if (location.hash === '#'+id) run();
   }
+  // Earlier lazy panels grow after a Catalog jump. Stop aligning on the first
+  // user gesture so background layout changes cannot steal scroll position.
+  function alignOutsourcing() {
+    if (location.hash !== '#outsourcing') return;
+    const target = $('outsourcing');
+    const controller = new AbortController();
+    const observer = new ResizeObserver(() => {
+      if (location.hash === '#outsourcing') target.scrollIntoView({behavior:'instant'});
+    });
+    function stop() {
+      observer.disconnect();
+      controller.abort();
+    }
+    for (let prev=target.previousElementSibling; prev; prev=prev.previousElementSibling) observer.observe(prev);
+    for (const type of ['wheel','touchstart','keydown','pointerdown','hashchange']) {
+      window.addEventListener(type,stop,{passive:true,signal:controller.signal});
+    }
+    setTimeout(stop,8000);
+  }
+  alignOutsourcing();
+  window.addEventListener('hashchange',alignOutsourcing);
+  section('outsourcing','out-summary', async () => outsourcing(await json('public-data/outsourcing.json')));
   const prices = () => json('public-data/tariff-index.json');
   section('pricing','price-summary', async () => {
     try {

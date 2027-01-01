@@ -145,4 +145,25 @@ export async function verifyIVD(page, url, check) {
     await page.setViewportSize({width: 1440, height: 900});
     return 'Verified Snibe installations, same-period YoY and productivity proxy, DIAN ex-COVID revenue and KingMed receivables';
   }, true);
+  await check('ivd-icl/outsourcing', async () => {
+    const base = url('ivd-icl/');
+    base.hash = 'outsourcing';
+    await page.goto(base.href, {waitUntil:'domcontentloaded'});
+    await page.waitForSelector('#out-quotes meter');
+    const filter = page.locator('#out-filters select');
+    await filter.nth(0).selectOption('响水县人民医院');
+    await filter.nth(3).selectOption('有效中标');
+    assert.equal(await page.locator('#out-table tbody tr').count(),1);
+    assert.match(await page.locator('#out-quotes').textContent(), /南京华银.*17%/);
+    await filter.nth(3).selectOption('已终止');
+    assert.match(await page.locator('#out-table').textContent(), /南京金域.*20%/s);
+    assert.equal(await page.locator('#out-quotes meter').count(),0);
+    await filter.nth(3).selectOption('');
+    await filter.nth(0).selectOption('东台市中医院');
+    await filter.nth(4).selectOption('评分推断');
+    assert.equal(await page.locator('#out-table tbody tr').count(),2);
+    assert.equal(await page.locator('#out-quotes meter').count(),0);
+    assert.match(await page.locator('#out-result').textContent(),/17 → 15.3.*11.11%/);
+    return 'Hospital lots, termination, inferred rates and fixed-rate scenario separated';
+  }, true);
 }

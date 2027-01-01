@@ -15,6 +15,8 @@ def build(site):
 
     from build.tariff_views import build as tariffs
     tariffs(target)
+    from build.icl_outsourcing import build as outsourcing
+    write('outsourcing', outsourcing())
     all_operating = read('update-center/operating-metrics.json')['records']
     from build.snibe import snibe_records
     # Keep estimates in the IVD research view, outside the approved financial ledger.

@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "as_of": "2026-12-29",
+  "documents": {
+    "xs25": {
+      "hospital": "响水县人民医院",
+      "region": "江苏省盐城市响水县",
+      "project_id": "XSXYZB2025021",
+      "stage": "合同",
+      "notice_date": null,
+      "source_url": "https://czj.yancheng.gov.cn/ycczjzfcg/tempfile/83596e8783de4896bbeaa5848628cd83.pdf",
+      "locator": "PDF 第1页 §1.4、2.1，第2页 §2.3",
+      "collected": "2026-12-29",
+      "contract_start": "2025-12-20",
+      "contract_end": "2026-12-01",
+      "tariff": "江苏省医疗服务收费目录",
+      "adjustment": "政策性收费下调时结算价等比例下调，目录外按医院价格标准同比例下浮。"
+    },
+    "dt24": {
+      "hospital": "东台市中医院",
+      "region": "江苏省盐城市东台市",
+      "project_id": null,
+      "stage": "合同",
+      "notice_date": null,
+      "source_url": "https://czj.yancheng.gov.cn/ycczjzfcg/tempfile/3b68c5ed5db9473e870b57067705362a.pdf",
+      "locator": "PDF 第1页 §1.4、§1.8.1–2、第6页 §4.3–4.4",
+      "collected": "2026-12-29",
+      "contract_start": "2024-11-27",
+      "contract_end": "2025-11-26",
+      "tariff": "江苏省现行收费标准",
+      "adjustment": "政府定价变更不改变支付比例，按现行单价、固定比例及实际验收数量按季结算。"
+    },
+    "xs26t": {
+      "hospital": "响水县人民医院",
+      "region": "江苏省盐城市响水县",
+      "project_id": "JSZC-320921-HWZX-G2026-0681",
+      "stage": "招标",
+      "notice_date": "2026-11-13",
+      "source_url": "https://czj.yancheng.gov.cn/art/2026/11/13/art_20174_35050.html",
+      "locator": "一、预算、最高限价及采购需求",
+      "collected": "2026-12-29",
+      "tariff": "江苏省盐城市物价手册收费目录",
+      "service_months": 12
+    },
+    "xs26a": {
+      "hospital": "响水县人民医院",
+      "region": "江苏省盐城市响水县",
+      "project_id": "JSZC-320921-HWZX-G2026-0681",
+      "stage": "中标",
+      "notice_date": "2026-12-14",
+      "source_url": "https://czj.yancheng.gov.cn/art/2026/12/14/art_20180_34719.html",
+      "locator": "三、四、八第2项，按目录标准 × 中标优惠率 × 业务量",
+      "collected": "2026-12-29",
+      "tariff": "江苏省盐城市物价手册收费目录",
+      "service_months": 12,
+      "reprints": [
+        {
+          "date": "2026-12-18",
+          "url": "https://www.xiangshui.gov.cn/art/2026/12/18/art_34043_4476875.html"
+        }
+      ]
+    },
+    "xs26z": {
+      "hospital": "响水县人民医院",
+      "region": "江苏省盐城市响水县",
+      "project_id": "JSZC-320921-HWZX-G2026-0681",
+      "stage": "终止",
+      "notice_date": "2026-12-23",
+      "source_url": "https://czj.yancheng.gov.cn/art/2026/12/23/art_20183_25672.html",
+      "locator": "二、更正信息，仅采购包2",
+      "collected": "2026-12-29"
+    },
+    "dt26": {
+      "hospital": "东台市中医院",
+      "region": "江苏省盐城市东台市",
+      "project_id": null,
+      "stage": "中标",
+      "notice_date": "2026-12-22",
+      "source_url": "https://www.dongtai.gov.cn/art/2026/12/22/art_7629_4477521.html",
+      "locator": "二、中标信息及七、各投标人评审情况表",
+      "collected": "2026-12-29"
+    }
+  },
+  "events": [
+    {
+      "id": "dt24-all",
+      "document": "dt24",
+      "lot": null,
+      "category": "混合服务",
+      "service": "检验、病理检测",
+      "supplier": "南京迪安医学检验所有限公司",
+      "rate_label": "成交优惠率",
+      "raw_pct": 76,
+      "payment_pct": 24,
+      "reduction_pct": 76,
+      "contract_estimate_yuan": 2400000,
+      "note": "预计金额，按验收数量结算。原约定期已过，续期或延长未核。"
+    },
+    {
+      "id": "xs25-all",
+      "document": "xs25",
+      "lot": null,
+      "category": "普通检验",
+      "service": "第三方检验、检测",
+      "supplier": "南京华银医学检验所有限公司",
+      "rate_label": "投标优惠率",
+      "raw_pct": 83,
+      "payment_pct": 17,
+      "reduction_pct": 83,
+      "note": "履行期按原文日期。新标收费目录名称不同，不能推定绝对价格不变。"
+    },
+    {
+      "id": "xs26t-1",
+      "document": "xs26t",
+      "lot": 1,
+      "category": "普通检验",
+      "service": "第三方检验检测外送",
+      "rate_label": "最高限价比例",
+      "raw_pct": 25,
+      "ceiling_pct": 25,
+      "budget_yuan": 960000
+    },
+    {
+      "id": "xs26a-1",
+      "document": "xs26a",
+      "lot": 1,
+      "category": "普通检验",
+      "service": "第三方检验检测外送",
+      "supplier": "南京华银医学检验所有限公司",
+      "rate_label": "中标/成交优惠率",
+      "raw_pct": 17,
+      "payment_pct": 17,
+      "previous": "xs26t-1",
+      "note": "公告公式中为支付乘数，未确认合同或履约。"
+    },
+    {
+      "id": "xs26t-2",
+      "document": "xs26t",
+      "lot": 2,
+      "category": "病理",
+      "service": "病理外送",
+      "rate_label": "最高限价比例",
+      "raw_pct": 35,
+      "ceiling_pct": 35,
+      "budget_yuan": 560000
+    },
+    {
+      "id": "xs26a-2",
+      "document": "xs26a",
+      "lot": 2,
+      "category": "病理",
+      "service": "病理外送",
+      "supplier": "南京金域医学检验所有限公司",
+      "rate_label": "中标/成交优惠率",
+      "raw_pct": 20,
+      "payment_pct": 20,
+      "previous": "xs26t-2",
+      "note": "公告公式中为支付乘数，未确认合同或履约。"
+    },
+    {
+      "id": "xs26z-2",
+      "document": "xs26z",
+      "lot": 2,
+      "category": "病理",
+      "service": "病理外送",
+      "previous": "xs26a-2",
+      "note": "采购需求变更，原任务取消。不能推断自检或确认供应商收入。"
+    },
+    {
+      "id": "dt26-1",
+      "document": "dt26",
+      "lot": 1,
+      "category": "类别待核",
+      "service": "检验、病理检测项目，标段范围待原招标书确认",
+      "supplier": "南京迪安医学检验所有限公司",
+      "rate_label": "中标优惠率",
+      "raw_pct": 82,
+      "best_raw_pct": 85,
+      "bid_score": 8.33,
+      "note": "按优惠率的补数可复算报价得分，未取得本期结算公式。"
+    },
+    {
+      "id": "dt26-2",
+      "document": "dt26",
+      "lot": 2,
+      "category": "类别待核",
+      "service": "检验、病理检测项目，标段范围待原招标书确认",
+      "supplier": "杭州迪安医学检验中心有限公司",
+      "rate_label": "中标优惠率",
+      "raw_pct": 67,
+      "best_raw_pct": 75,
+      "bid_score": 7.58,
+      "note": "按优惠率的补数可复算报价得分，未取得本期结算公式。"
+    }
+  ]
+}

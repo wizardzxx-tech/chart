@@ -15,7 +15,7 @@ files=["procurement/model.js","drugs/sales-calcs.js","ivd-icl/public-data/method
        "dashboard/dashboard.json", "index.html", "dashboard/index.html", "dashboard/dashboard.js", "dashboard/dashboard.css", "assets/chart-reading.js",
        "medical-services/activity.json", "medical-services/index.html", "medical-services/service-activity.csv",
        "innovative-drugs/components.js",
-       "ivd-icl/index.html", "ivd-icl/research.js", "ivd-icl/research.css", "ivd-icl/comparability.js",
+       "ivd-icl/public-data/outsourcing.json", "ivd-icl/index.html", "ivd-icl/research.js", "ivd-icl/research.css", "ivd-icl/comparability.js",
        "assets/research-export.js", "catalog/index.html", "catalog/data.json", "catalog/catalog.js", "update-center/trade-review.json","update-center/trade-integrity.json"]
 files.extend(str(x.relative_to(site/"v2")) for x in (site/"v2").glob("*/public-data/*.json"))
 if (site/"v2/catalog/snapshots.json").exists():

@@ -23,3 +23,13 @@
 .snapshot-card p{font-size:.78rem;color:var(--muted);margin:5px 0}.research-section-label{font-weight:650;color:var(--muted);font-size:.8rem;margin:18px 0 6px}
 .export-controls{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.export-controls:empty{display:none}
 .research-group .field{min-width:0}.research-group select{max-width:100%}
+
+#out-quotes{padding:12px;background:#eef6f3;border-radius:6px;font-size:.88rem}
+#out-quotes p{margin:6px 0 0}
+#out-quotes meter{width:min(140px,42vw);vertical-align:middle}
+#out-table{max-height:32rem;overflow:auto}
+#out-table :is(td,th){min-width:7rem;max-width:18rem;white-space:normal;overflow-wrap:anywhere}
+#out-table :is(td,th):first-child{position:sticky;left:0;background:#eef6f3}
+#out-table td:nth-child(10),#out-table td:nth-child(13){min-width:14rem}
+#out-scenario input{max-width:8rem;font:inherit;padding:6px;border:1px solid var(--line);border-radius:4px}
+#out-result{font-weight:650;font-variant-numeric:tabular-nums}

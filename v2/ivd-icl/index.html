@@ -21,7 +21,7 @@
   </nav>
   <main id="top">
     <header class="dashboard-heading"><div><p class="dashboard-english">IVD &amp; ICL</p><h1>体外诊断与第三方医学检验</h1><p><a href="../recovery/?sector=ivd">IVD 恢复追踪 →</a>　<a href="../recovery/?sector=icl">ICL 恢复追踪 →</a></p></div></header>
-    <nav class="dashboard-sections" aria-label="专题目录"><a href="#snapshot">行业快照</a><a href="#pricing">检验收费</a><a href="#vbp">试剂集采</a><a href="#ivd">IVD 装机与经营</a><a href="#icl">ICL 经营</a><a href="#industry">行业需求与供给</a><a href="#registration">产品注册</a><a href="#raw-data">原始数据与来源</a><a href="../catalog/">数据目录</a></nav>
+    <nav class="dashboard-sections" aria-label="专题目录"><a href="#snapshot">行业快照</a><a href="#pricing">检验收费</a><a href="#vbp">试剂集采</a><a href="#ivd">IVD 装机与经营</a><a href="#icl">ICL 经营</a><a href="#outsourcing">检验外送</a><a href="#industry">行业需求与供给</a><a href="#registration">产品注册</a><a href="#raw-data">原始数据与来源</a><a href="../catalog/">数据目录</a></nav>
     <section class="research-group" id="snapshot">
       <header><div><p class="dashboard-english">Industry Snapshot</p><h2>行业快照</h2></div></header>
       <div class="snapshot-grid" id="snapshot-grid"><p id="research-status" role="status">正在读取行业快照…</p></div>
@@ -87,6 +87,23 @@
       <div class="chart-card"><div class="series-legend" id="icl-summary"></div><div class="export-controls" id="icl-download"></div><div class="plot tall" id="icl-plot"></div><p class="chart-note" id="icl-scope"></p></div>
       <details class="data-caption"><summary>原值、同比和原文</summary><div class="scroll-table" id="icl-table"></div><div class="table-nav" id="icl-pages"></div></details>
       <details class="data-caption"><summary>公司及历史报告期覆盖</summary><div class="scroll-table" id="icl-coverage"></div></details>
+    </section>
+    <section class="research-group" id="outsourcing">
+      <header><div><h2>医院检验外送合同与结算机制</h2>
+        <p>江苏盐城 · 响水县人民医院、东台市中医院 · 2024–2026 年，不定期核验。仅为两院样本，中标不代表签约或收入。</p>
+      </div></header>
+      <div class="controls chart-options" id="out-filters"></div>
+      <p class="section-note" id="out-summary" role="status">正在读取外送公告与合同…</p>
+      <div id="out-quotes"></div>
+      <div class="export-controls" id="out-export"></div>
+      <div class="scroll-table" id="out-table"></div>
+      <p class="section-note">按包追踪，转载不重复计数。响水病理包已终止，不能推断转为自检。历史合同与本次中标不自动衔接。外送渗透率须有同院、同期、同范围及同单位的外送量和总检验量。</p>
+      <div class="chart-card">
+        <h3>固定比例情景 · 每项结算与持平业务量</h3>
+        <div class="controls chart-options" id="out-scenario"></div>
+        <p id="out-result" aria-live="polite"></p>
+        <p class="chart-note">独立情景仅用历史合同明示比例。假定同一收费基准、项目结构及支付比例，先固定数量，再反算持平量。江苏 2026 年 12 月 15 日<a href="?tariff=js-202612#pricing">公示稿</a>未作为执行价。结果不代表实际降价或渗透率预测。</p>
+      </div>
     </section>
     <section class="research-group" id="industry">
       <header><div><h2>全国需求与实验室网络</h2><p>分列公司转引的历史 ICL 数量与卫健委医疗服务代理指标。</p></div></header>
