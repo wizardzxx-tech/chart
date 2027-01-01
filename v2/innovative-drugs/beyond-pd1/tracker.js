@@ -464,6 +464,8 @@ function renderRaw(data){
   el('raw-tables').innerHTML='<h3>监管节点</h3>'+rowTable(['日期','区域','产品或申请','类型','范围','依据'],[...data.regulatory_events].sort((a,b)=>b.period.localeCompare(a.period)).map(r=>[
     escape(r.date_basis?`${r.period} · ${r.date_basis}`:r.period),escape(r.region),escape(data.product.get(r.product_id)?.name||r.brand||r.application),
     escape(regulatoryLabels[r.action_kind]||r.action_kind),escape(r.scope),link(data,r.source_id,'监管或披露原件')]))+
+    (data.reimbursement.length?'<h3>中国医保支付范围 · 历史版本</h3>'+rowTable(['版本','产品','范围','生效至协议期末','来源'],data.reimbursement.map(r=>[
+      r.version,escape(r.drug_name),escape(r.original_text),escape(r.effective_from+' 至 '+r.agreement_end),link(data,r.source_id,'第'+r.item_number+'项')])):'')+
     '<h3 class="section-title">专利及监管独占</h3>'+rowTable(['产品','地区','保护类型','到期年','来源'],data.patent_exclusivity.map(r=>[
       escape(data.product.get(r.product_id)?.name),escape(r.region),escape(r.type),fmt(r.expiry_year),link(data,r.source_id,'原件')]))+
     '<h3 class="section-title">标准治疗及地区标签</h3>'+rowTable(['治疗场景','生效','地区','方案','证据'],data.standard_of_care.map(r=>[
@@ -488,7 +490,8 @@ function byTumor(raw,tumor){
     risk_tables:raw.risk_tables.filter(r=>curveIds.has(r.curve_id)),
     curve_audit:raw.curve_audit.filter(r=>analysisIds.has(r.analysis_id)),
     survival_lab:raw.survival_lab.filter(r=>analysisIds.has(r.analysis_id)),
-    regulatory_events:raw.regulatory_events.filter(r=>settingIds.has(r.setting_id)||(!r.setting_id&&(r.indication_id===tumor||tumor==='nsclc'))),
+    reimbursement:raw.reimbursement.filter(r=>r.indication_id===tumor),
+    regulatory_events:raw.regulatory_events.filter(r=>settingIds.has(r.setting_id)||(!r.setting_id&&(r.indication_id===tumor||(!r.indication_id&&tumor==='nsclc')))),
     standard_of_care:raw.standard_of_care.filter(r=>settingIds.has(r.setting_id)),
     catalysts:raw.catalysts.filter(r=>trialIds.has(r.trial_id))};
 }

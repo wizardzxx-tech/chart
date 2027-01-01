@@ -408,6 +408,14 @@ export async function verifyOncology(page,url,check){
     assert.equal(await detail.locator('a[href*="2026073000762.pdf"]').count(),2);
     await page.locator('#readout-region').selectOption('全球');
     assert.equal(await page.locator('#readout-content [data-comparison="NCT06279364/main"]').count(),0);
+    const dato=page.locator('#readout-content .readout-row[data-comparison="NCT05374512/main"]');
+    assert.match(await dato.innerText(),/中国 · 适应症扩展获批/);
+    const toggle=dato.locator('.readout-toggle');
+    await toggle.click();
+    const label=await page.locator('#'+await toggle.getAttribute('aria-controls')).innerText();
+    assert.match(label,/2026-09-29[\s\S]*2026-10-08[\s\S]*标签未限定线次/);
+    assert.match(label,/一线 TNBC 未列入支付范围/);
+    assert.doesNotMatch(label,/CPS <10|HR\+\/HER2/);
     return 'One China first-line comparison, prespecified interim PFS, immature OS and separate CDE milestones';
   },true);
 }

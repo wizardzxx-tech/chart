@@ -26,7 +26,8 @@ if innovative:
     files.extend("innovative-drugs/"+p for p in ("summary.json","index.html","glp1/index.html","glp1/tracker.js",
                                                 "clinical-benchmark.js","clinical-report-layout.js","clinical-research.js","clinical-gap.js",
                                                 "data/clinical_china_evidence.json","data/clinical_report_selection.json",
-                                                "data/product_sales.json","data/trial_results.json"))
+                                                "data/product_sales.json","data/trial_results.json","data/regulatory_events.json",
+                                                "data/commercial_events.json","data/reimbursement.json"))
     files.extend(str(p.relative_to(site/"v2")) for p in (site/"v2/innovative-drugs/data").glob("*-[0-9].json"))
 oncology=(site/"v2/innovative-drugs/beyond-pd1/research.json").exists()
 if oncology:

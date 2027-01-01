@@ -6,6 +6,7 @@ import re
 import unicodedata
 from innovative.immunology import IMMUNOLOGY_TABLES, evidence as immunology_evidence, merged, validate_immunology
 from innovative.alzheimers import TABLES as ALZHEIMER_TABLES, evidence as alzheimer_evidence
+from innovative.cn_access import integrate, validate_access
 from innovative.oncology import ONCOLOGY_TABLES, validate_oncology
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,6 +23,8 @@ TABLES = {
     "trial_arms": {"trial_id": "trials", "molecule_id": "molecules"},
     "trial_results": {"arm_id": "trial_arms", "comparator_arm_id": "trial_arms"},
     "regulatory_events": {"product_id": "products", "indication_id": "indications"},
+    "commercial_events": {"product_id": "products", "indication_id": "indications"},
+    "reimbursement": {"product_id": "products", "indication_id": "indications", "notice_source_id": "sources"},
     "product_sales": {"product_id": "products", "company_id": "companies"},
     "utilization_pricing": {"product_id": "products"},
     "licensing_deals": {"molecule_id": "molecules", "licensor_id": "companies", "licensee_id": "companies"},
@@ -64,7 +67,7 @@ def read(name):
     payload = json.loads(path.read_text()) if path.is_file() else {"records": []}
     records = ([r for part in payload["parts"] for r in json.loads(path.with_name(part).read_text())["records"]]
                if "parts" in payload else payload["records"])
-    return merged(records, evidence(DATA).get(name, ()))
+    return integrate(name, merged(records, evidence(DATA).get(name, ())))
 
 
 def write(name, rows):
@@ -102,7 +105,7 @@ def validate(db):
                 if val is not None and val not in by_id[table]:
                     raise ValueError(f"Broken {name}.{field} for {row['id']}")
             if name in {"trials", "trial_results", "product_sales", "regulatory_events", "licensing_deals",
-                        "patent_exclusivity", "utilization_pricing", "catalysts", "commercial_rights"} and not row.get("source_id"):
+                        "commercial_events", "reimbursement", "patent_exclusivity", "utilization_pricing", "catalysts", "commercial_rights"} and not row.get("source_id"):
                 raise ValueError(f"Missing source for {row['id']}")
             if name == "trials":
                 refs = set(row["registry_ids"])
@@ -126,6 +129,7 @@ def validate(db):
                     raise ValueError(f"Invalid confidence interval for {row['id']}")
                 if row["origin"] == "digitized" and (not row.get("locator") or row.get("error_pp") is None):
                     raise ValueError(f"Digitized point is missing figure coordinates or error for {row['id']}")
+    validate_access(by_id)
     validate_oncology(by_id)
     validate_immunology(by_id)
     return by_id

@@ -29,8 +29,10 @@ def oncology_view(ids, now, review_tasks=None):
         "trial_arms": select("trial_arms", lambda r: r.get("topic") == "oncology"),
         "trial_results": select("trial_results", lambda r: r.get("topic") == "oncology"),
         "product_sales": select("product_sales", lambda r: r["product_id"] in prod_ids),
-        "regulatory_events": select("regulatory_events", lambda r: r.get("product_id") in prod_ids or
-                                   bool(molecule_ids & set(r.get("molecule_ids", [])))),
+        "reimbursement": select("reimbursement", lambda r: r["product_id"] in prod_ids and r["indication_id"] in TUMORS),
+        "regulatory_events": select("regulatory_events", lambda r: (r.get("product_id") in prod_ids or
+                                   bool(molecule_ids & set(r.get("molecule_ids", [])))) and
+                                   (not r.get("indication_id") or r["indication_id"] in TUMORS)),
         "patent_exclusivity": select("patent_exclusivity", lambda r: r["product_id"] in prod_ids),
         "catalysts": select("catalysts", lambda r: r["trial_id"] in trial_ids and r["molecule_id"] in molecule_ids),
     })
@@ -38,6 +40,8 @@ def oncology_view(ids, now, review_tasks=None):
         values.sort(key=lambda r:r["id"])
     used = {r[field] for rows in tables.values() for r in rows
             for field in ("source_id", "status_source_id", "baseline_source_id", "landmark_source_id") if r.get(field)}
+    used.update(r["notice_source_id"] for r in tables["reimbursement"])
+    used.update(s for r in tables["regulatory_events"] for s in r.get("support_ids", []))
     used.update(s for r in tables["trial_comparisons"] for s in r.get("context_source_ids", ()))
     tables["sources"] = [ids["sources"][i] for i in sorted(used)]
     tables["companies"] = [ids["companies"][i] for i in sorted(

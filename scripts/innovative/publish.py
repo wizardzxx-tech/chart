@@ -123,6 +123,8 @@ def build(site,today=None,review_tasks=None):
     data=folder/"data"
     seeds=evidence(data)
     db={name:merged(rows(data/f"{name}.json"),seeds.get(name,())) for name in TABLES}
+    from innovative.cn_access import integrate
+    db = {name: integrate(name, records) for name, records in db.items()}
     from innovative.readouts import add_readouts
     add_readouts(db)
     updates=folder/"public-data"

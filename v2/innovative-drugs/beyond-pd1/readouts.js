@@ -87,7 +87,8 @@ function mainRow(data,row,ui,i){
   const {n,split}=sample(data,row);
   const {fraction}=maturity(os);
   const detail=`readout-detail-${i}`;
-  const values=[emphasis(names)+tag(companies),
+  const decisions=cnEvents(data,c);
+  const values=[emphasis(names)+tag(companies)+(decisions.length?tag('中国 · '+decisions.map(x=>regulatoryLabels[x.action_kind]||x.action_kind).join(' / ')):''),
     `<span class="readout-route">${escape(ui.labelFor(c))}</span>`,
     `<button class="readout-toggle" type="button" aria-expanded="false" aria-controls="${detail}">${escape(ui.title(data,c))}</button>`+tag([phasesLabel,interim].filter(Boolean).join(' · ')),
     emphasis(setting.name)+tag([c.region,(pfs||os).population].filter(Boolean).join(' · ')),
@@ -101,6 +102,10 @@ function mainRow(data,row,ui,i){
     <tr class="readout-detail" role="row" id="${detail}" hidden><td role="cell" colspan="${headings.length}"></td></tr>`;
 }
 
+function cnEvents(data,c){
+  return data.regulatory_events.filter(r=>r.region==='CN'&&r.trial_id===c.trial_id&&r.setting_id===c.setting_id);
+}
+
 function detail(data,row,ui){
   const {comparison:c,versions}=row, trial=data.trial.get(c.trial_id), setting=data.setting.get(c.setting_id);
   const other=(data.resultsByComparison.get(c.id)||[]).filter(r=>r.subgroup_id);
@@ -112,7 +117,10 @@ function detail(data,row,ui){
   const regimen=[c.experimental_arm_id,c.control_arm_id].filter(Boolean).map(id=>ui.armName(data,id));
   const source=ui.link(data,trial.source_id,trial.registry_ids.join('／'));
   const contextLinks=(c.context_source_ids||[]).map(id=>ui.link(data,id)).join(' · ');
-  const milestones=data.regulatory_events.filter(r=>r.trial_id===c.trial_id);
+  const milestones=cnEvents(data,c);
+  const approved=milestones.find(r=>['approval','initial','indication_expansion'].includes(r.action_kind));
+  const cnTnbc=milestones.length&&c.setting_id==='tnbc-io-ineligible';
+  const hasCoverage=data.reimbursement.some(x=>x.version===2026&&x.scope_id===c.setting_id&&x.product_id===milestones[0]?.product_id);
   return `<div class="readout-detail-body"><div class="readout-detail-header"><div>
     <p><b>实验组</b> ${escape(regimen[0])}</p><p><b>对照组</b> ${escape(regimen[1]||'单臂')}</p>
     <p>${escape([trial.sponsor,c.region,setting.stage,setting.drivers,setting.prior_therapy].filter(Boolean).join(' · '))} ${source}</p>
@@ -121,7 +129,10 @@ function detail(data,row,ui){
     ${c.interpretation?`<p>${escape(c.interpretation)}</p>`:''}
     ${contextLinks?`<p>${contextLinks}</p>`:''}
     ${milestones.length?`<p><b>中国审评</b> ${milestones.map(r=>
-      `${escape(r.period)}（${escape(r.date_basis)}） ${ui.link(data,r.source_id,regulatoryLabels[r.action_kind]||r.action_kind)}`).join(' · ')}</p>`:''}</div>
+      `${escape(r.period)}（${escape(r.date_basis)}） ${ui.link(data,r.source_id,regulatoryLabels[r.action_kind]||r.action_kind)}`).join(' · ')}</p>`:''}
+    ${cnTnbc?`<p><b>${approved?'中国标签':'申请范围'}</b> ${escape((approved||milestones[0]).scope)}
+      ${approved?'企业公告 '+escape(approved.announcement_date)+'。一线为试验入组条件，标签未限定线次。':'审评中。'}
+      </p><p><b>2026 版基本医保</b> ${hasCoverage?'见目录限定':'一线 TNBC 未列入支付范围'} · <a href="../../drugs/?view=drug&m=${escape(data.product.get(milestones[0].product_id).molecule_id)}">查看中国时间线及医保原文</a></p>`:''}</div>
     ${availableCurves.length?`<div class="readout-curve-links">${availableCurves.map(r=>
       `<a href="#km" data-km-analysis="${escape(r.id)}">查看 ${escape(r.endpoint)} KM${r.cutoff?` · ${escape(r.cutoff)}`:''}</a>`).join('')}</div>`:
       '<small>本分析集暂无公开 KM 曲线。</small>'}</div>

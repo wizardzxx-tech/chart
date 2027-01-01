@@ -28,6 +28,8 @@ def build(v):
     data={p.stem:load(p.stem) for p in sorted((home/'data').glob('*.json')) if '-' not in p.stem}
     from innovative.deal_review import apply as review_deals
     extra=review_deals(data)
+    extra['cn_access_products']=sorted({r['product_id'] for k in ('commercial_events','reimbursement')
+                                        for r in data.get(k, []) if r['region']=='CN'})
     write('links',extra)
     companies=read(v/'search/companies.json')
     co={}

@@ -1,0 +1,422 @@
+{
+  "sources": [
+    {
+      "id": "af002069a626884a8f0b",
+      "url": "https://www.daiichisankyo.com.cn/Portals/0/340_0_%E6%B3%A8%E5%B0%84%E7%94%A8%E5%BE%B7%E8%BE%BE%E5%8D%9A%E5%A6%A5%E5%8D%95%E6%8A%97.pdf",
+      "title": "第一三共 · 注射用德达博妥单抗说明书",
+      "kind": "primary",
+      "locator": "第1页 · 核准日期、修订日期及适应症",
+      "revised_dates": [
+        "2026-04-01",
+        "2026-09-29"
+      ]
+    },
+    {
+      "id": "6c932bb20ad213b55a9c",
+      "url": "https://www.astrazeneca.com.cn/zh/media/press-releases/2025/08-22-01.html",
+      "title": "阿斯利康 · 达卓优中国首次获批",
+      "published": "2025-08-22",
+      "kind": "primary",
+      "locator": "首段，TROPION-Breast01"
+    },
+    {
+      "id": "157318c5dc4be94e9aa7",
+      "url": "https://www.astrazeneca.com.cn/zh/media/press-releases/2026/04-22-01.html",
+      "title": "阿斯利康 · 达卓优中国商业到货",
+      "published": "2026-04-22",
+      "kind": "primary",
+      "locator": "首段，商业到货"
+    },
+    {
+      "id": "3aa6d828e538f2896ad0",
+      "url": "https://www.astrazeneca.com.cn/zh/media/press-releases/2026/10-08-01.html",
+      "title": "阿斯利康 · 中国 TNBC 适应症获批",
+      "published": "2026-10-08",
+      "kind": "primary",
+      "locator": "首段及 TROPION-Breast02 研究设计"
+    },
+    {
+      "id": "aafba52dc3f48e592a11",
+      "url": "https://www.kelun-biotech.com/productIndex.aspx?id=1043",
+      "title": "科伦博泰 · 佳泰莱",
+      "kind": "primary",
+      "locator": "产品介绍，四项 NMPA 批准日期"
+    },
+    {
+      "id": "07dce94724c0c73cd61f",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-10/1225717650.PDF",
+      "title": "科伦药业 · OptiTROP-Breast03",
+      "sha256": "e15445dab2510c38497dd655ba4b14c0412cce90fa35bb58964e8d0f4ddc20f1",
+      "published": "2026-12-10",
+      "kind": "primary",
+      "locator": "第4页，新增适应症受理第2项"
+    },
+    {
+      "id": "d16b889e07f76c0aef41",
+      "url": "https://www.nhsa.gov.cn/attach/Ypsn2026/YPSW202600120/YPSW202600120.pdf",
+      "title": "国家医保局公示 · YPSW202600120",
+      "sha256": "5b9e33d07c1280b275d7510d9ecd6fa2c1d761bdd4cbff697286b1e21c2b9e10",
+      "published": "2026-06-29",
+      "kind": "primary",
+      "locator": "第3页，首批月份、批准文号及适应症"
+    },
+    {
+      "id": "834965a4fa3ee5f36681",
+      "url": "https://www.nhsa.gov.cn/module/download/downfile.jsp?classid=0&filename=a32f9f2f3fc046afaf08471f87456ce3.pdf",
+      "title": "国家医保局 · 2025 年基本医保目录",
+      "sha256": "82b249771d25f42b372093ab6be76192754ceb67a0b7309f5da0d5e284842dc3",
+      "published": "2025-12-07",
+      "kind": "primary",
+      "locator": "协议期内谈判药品部分，乙类"
+    },
+    {
+      "id": "448094ac0ed554d64756",
+      "url": "https://www.nhsa.gov.cn/art/2025/12/7/art_104_18970.html",
+      "title": "国家医保局 · 2025 年目录实施通知",
+      "sha256": "647e281e8c7cf9210e3587424f22d0feab6491051d8274f14c45b4d9efc77e37",
+      "published": "2025-12-07",
+      "kind": "primary",
+      "locator": "执行时间"
+    },
+    {
+      "id": "861ba7605fc417d6185a",
+      "url": "https://www.nhsa.gov.cn/module/download/downfile.jsp?classid=0&filename=95cee7b0c6544c0390fd4263456b5afd.pdf",
+      "title": "国家医保局 · 2026 年基本医保目录",
+      "sha256": "cb0ae8d4f437481643a8955518a85a3a045b0ad34561788d05bb88110bb94e88",
+      "published": "2026-11-14",
+      "kind": "primary",
+      "locator": "协议期内谈判药品部分，乙类"
+    },
+    {
+      "id": "d5d4b481929db6a3795b",
+      "url": "https://www.nhsa.gov.cn/art/2026/11/14/art_104_23384.html",
+      "title": "国家医保局 · 2026 年目录实施通知",
+      "sha256": "b08e920cdb5ceb3ca80d502bf3ca556f2571f4a5e0f7541a1ced4a85e1387442",
+      "published": "2026-11-14",
+      "kind": "primary",
+      "locator": "执行时间"
+    }
+  ],
+  "indications": [
+    {
+      "id": "hr-positive-her2-negative-bc",
+      "name": "HR+/HER2− 乳腺癌"
+    }
+  ],
+  "regulatory_events": [
+    {
+      "id": "CN/datroway/hr-endocrine-chemo/2025-08-19/initial",
+      "region": "CN",
+      "product_id": "datroway",
+      "indication_id": "hr-positive-her2-negative-bc",
+      "scope_id": "hr-endocrine-chemo",
+      "period": "2025-08-19",
+      "scope": "HR+/HER2−（IHC 0、1+ 或 2+/ISH−）不可切除或转移性乳腺癌成人，既往内分泌治疗且晚期至少一线化疗。",
+      "source_id": "af002069a626884a8f0b",
+      "action_kind": "initial",
+      "application": "国药准字SJ20250021",
+      "molecule_ids": [
+        "dato-dxd"
+      ],
+      "date_basis": "说明书核准日",
+      "announcement_date": "2025-08-22",
+      "support_ids": [
+        "6c932bb20ad213b55a9c",
+        "d16b889e07f76c0aef41"
+      ],
+      "study": "TROPION-Breast01"
+    },
+    {
+      "id": "CN/datroway/tnbc-io-ineligible/2026-09-29/indication_expansion",
+      "region": "CN",
+      "product_id": "datroway",
+      "indication_id": "tnbc",
+      "scope_id": "tnbc-io-ineligible",
+      "period": "2026-09-29",
+      "scope": "不适合接受 PD-1/PD-L1 抑制剂治疗的不可切除或转移性三阴性乳腺癌成人患者。不适合用药的定义见说明书临床试验部分。",
+      "source_id": "3aa6d828e538f2896ad0",
+      "action_kind": "indication_expansion",
+      "application": null,
+      "molecule_ids": [
+        "dato-dxd"
+      ],
+      "date_basis": "NMPA 批准日（企业披露）",
+      "setting_id": "tnbc-io-ineligible",
+      "trial_id": "NCT05374512",
+      "study": "TROPION-Breast02",
+      "announcement_date": "2026-10-08",
+      "support_ids": [
+        "af002069a626884a8f0b"
+      ]
+    },
+    {
+      "id": "CN/sac-tmt-cn/tnbc-pretreated/2024-11-22/initial",
+      "region": "CN",
+      "product_id": "sac-tmt-cn",
+      "indication_id": "tnbc",
+      "scope_id": "tnbc-pretreated",
+      "period": "2024-11-22",
+      "scope": "不可切除局部晚期或转移性 TNBC 成人，既往至少两种系统治疗，其中至少一种针对晚期或转移阶段。",
+      "source_id": "aafba52dc3f48e592a11",
+      "action_kind": "initial",
+      "application": null,
+      "molecule_ids": [
+        "sac-tmt"
+      ],
+      "date_basis": "NMPA 批准日（企业披露）",
+      "setting_id": "tnbc-pretreated"
+    },
+    {
+      "id": "CN/sac-tmt-cn/egfr-platinum/2025-03-04/indication_expansion",
+      "region": "CN",
+      "product_id": "sac-tmt-cn",
+      "indication_id": "nsclc",
+      "scope_id": "egfr-platinum",
+      "period": "2025-03-04",
+      "scope": "EGFR 突变阳性局部晚期或转移性非鳞 NSCLC 成人，经 EGFR-TKI 和含铂化疗后进展。",
+      "source_id": "aafba52dc3f48e592a11",
+      "action_kind": "indication_expansion",
+      "application": null,
+      "molecule_ids": [
+        "sac-tmt"
+      ],
+      "date_basis": "NMPA 批准日（企业披露）",
+      "setting_id": "egfr-platinum"
+    },
+    {
+      "id": "sac-tmt-cn/egfr-tki/2025-09",
+      "region": "CN",
+      "product_id": "sac-tmt-cn",
+      "indication_id": "nsclc",
+      "scope_id": "egfr-tki",
+      "period": "2025-09-30",
+      "scope": "EGFR 突变阳性局部晚期或转移性非鳞 NSCLC 成人，经 EGFR-TKI 后进展。",
+      "source_id": "aafba52dc3f48e592a11",
+      "action_kind": "indication_expansion",
+      "application": null,
+      "molecule_ids": [
+        "sac-tmt"
+      ],
+      "date_basis": "NMPA 批准日（企业披露）",
+      "setting_id": "egfr",
+      "support_ids": [
+        "dc3498b40b270782c8ff"
+      ],
+      "previous_period": "2025-09"
+    },
+    {
+      "id": "CN/sac-tmt-cn/hr-endocrine-chemo/2026-02-02/indication_expansion",
+      "region": "CN",
+      "product_id": "sac-tmt-cn",
+      "indication_id": "hr-positive-her2-negative-bc",
+      "scope_id": "hr-endocrine-chemo",
+      "period": "2026-02-02",
+      "scope": "HR+/HER2−（IHC 0、1+ 或 2+/ISH−）不可切除或转移性乳腺癌成人，既往内分泌治疗且晚期至少一线化疗。",
+      "source_id": "aafba52dc3f48e592a11",
+      "action_kind": "indication_expansion",
+      "application": null,
+      "molecule_ids": [
+        "sac-tmt"
+      ],
+      "date_basis": "NMPA 批准日（企业披露）"
+    }
+  ],
+  "commercial_events": [
+    {
+      "id": "CN/datroway/first-arrival/2026-04-22",
+      "region": "CN",
+      "product_id": "datroway",
+      "indication_id": "hr-positive-her2-negative-bc",
+      "scope_id": "hr-endocrine-chemo",
+      "action_kind": "first_commercial_arrival",
+      "period": "2026-04-22",
+      "source_id": "157318c5dc4be94e9aa7",
+      "scope": "中国首次商业到货，未据此确认首销季度或销售金额。",
+      "announcement_date": "2026-04-22"
+    }
+  ],
+  "reimbursement": [
+    {
+      "id": "CN/sac-tmt-cn/tnbc-pretreated/2025",
+      "region": "CN",
+      "product_id": "sac-tmt-cn",
+      "indication_id": "tnbc",
+      "scope_id": "tnbc-pretreated",
+      "version": 2025,
+      "drug_name": "注射用芦康沙妥珠单抗",
+      "category": "乙类 · 协议期内谈判药品",
+      "inclusion_type": "新增药品",
+      "item_number": 252,
+      "clause": 1,
+      "original_text": "既往至少接受过2种系统治疗 (其中至少1种治疗针对晚期或转移性阶段)的不可切除的局部晚期或转移性三阴性乳腺癌成人患者",
+      "standard_marker": "*",
+      "payment_standard": null,
+      "announcement_date": "2025-12-07",
+      "effective_from": "2026-01-01",
+      "agreement_end": "2027-12-31",
+      "source_id": "834965a4fa3ee5f36681",
+      "notice_source_id": "448094ac0ed554d64756",
+      "pdf_page": 163,
+      "printed_page": 162,
+      "locator": "PDF 第163页 · 第252项 · 第1款",
+      "inclusion_basis": "目录版本逐款对照"
+    },
+    {
+      "id": "CN/sac-tmt-cn/egfr-platinum/2025",
+      "region": "CN",
+      "product_id": "sac-tmt-cn",
+      "indication_id": "nsclc",
+      "scope_id": "egfr-platinum",
+      "version": 2025,
+      "drug_name": "注射用芦康沙妥珠单抗",
+      "category": "乙类 · 协议期内谈判药品",
+      "inclusion_type": "新增药品",
+      "item_number": 252,
+      "clause": 2,
+      "original_text": "经表皮生长因子受体(EGFR)酪氨酸激酶抑制剂(TKI)和含铂化疗治疗后进展的EGFR基因突变阳性的局部晚期或转移性非鳞状非小细胞肺癌(NSCLC)成人患者。",
+      "standard_marker": "*",
+      "payment_standard": null,
+      "announcement_date": "2025-12-07",
+      "effective_from": "2026-01-01",
+      "agreement_end": "2027-12-31",
+      "source_id": "834965a4fa3ee5f36681",
+      "notice_source_id": "448094ac0ed554d64756",
+      "pdf_page": 163,
+      "printed_page": 162,
+      "locator": "PDF 第163页 · 第252项 · 第2款",
+      "inclusion_basis": "目录版本逐款对照"
+    },
+    {
+      "id": "CN/sac-tmt-cn/tnbc-pretreated/2026",
+      "region": "CN",
+      "product_id": "sac-tmt-cn",
+      "indication_id": "tnbc",
+      "scope_id": "tnbc-pretreated",
+      "version": 2026,
+      "drug_name": "注射用芦康沙妥珠单抗",
+      "category": "乙类 · 协议期内谈判药品",
+      "inclusion_type": "延续支付",
+      "item_number": 284,
+      "clause": 1,
+      "original_text": "既往至少接受过2种系统治疗(其中至少1种治疗针对晚期或转移性阶段)的不可切除的局部晚期或转移性三阴性乳腺癌成人患者",
+      "standard_marker": "*",
+      "payment_standard": null,
+      "announcement_date": "2026-11-14",
+      "effective_from": "2027-01-01",
+      "agreement_end": "2027-12-31",
+      "source_id": "861ba7605fc417d6185a",
+      "notice_source_id": "d5d4b481929db6a3795b",
+      "pdf_page": 147,
+      "printed_page": 146,
+      "locator": "PDF 第147页 · 第284项 · 第1款",
+      "inclusion_basis": "目录版本逐款对照"
+    },
+    {
+      "id": "CN/sac-tmt-cn/hr-endocrine-chemo/2026",
+      "region": "CN",
+      "product_id": "sac-tmt-cn",
+      "indication_id": "hr-positive-her2-negative-bc",
+      "scope_id": "hr-endocrine-chemo",
+      "version": 2026,
+      "drug_name": "注射用芦康沙妥珠单抗",
+      "category": "乙类 · 协议期内谈判药品",
+      "inclusion_type": "扩大支付范围",
+      "item_number": 284,
+      "clause": 2,
+      "original_text": "本品用于治疗既往接受过内分泌治疗且在晚期疾病阶段接受过至少一线化疗的不可切除或转移性的激素受体(HR)阳性、人类表皮生长因子受体2(HER2)阴性(IHC 0、IHC 1+或IHC 2+/ISH-)乳腺癌成人患者",
+      "standard_marker": "*",
+      "payment_standard": null,
+      "announcement_date": "2026-11-14",
+      "effective_from": "2027-01-01",
+      "agreement_end": "2027-12-31",
+      "source_id": "861ba7605fc417d6185a",
+      "notice_source_id": "d5d4b481929db6a3795b",
+      "pdf_page": 147,
+      "printed_page": 146,
+      "locator": "PDF 第147页 · 第284项 · 第2款",
+      "inclusion_basis": "目录版本逐款对照"
+    },
+    {
+      "id": "CN/sac-tmt-cn/egfr-platinum/2026",
+      "region": "CN",
+      "product_id": "sac-tmt-cn",
+      "indication_id": "nsclc",
+      "scope_id": "egfr-platinum",
+      "version": 2026,
+      "drug_name": "注射用芦康沙妥珠单抗",
+      "category": "乙类 · 协议期内谈判药品",
+      "inclusion_type": "延续支付",
+      "item_number": 284,
+      "clause": 3,
+      "original_text": "经表皮生长因子受体(EGFR)酪氨酸激酶抑制剂(TKI)和含铂化疗治疗后进展的EGFR基因突变阳性的局部晚期或转移性非鳞状非小细胞肺癌(NSCLC)成人患者",
+      "standard_marker": "*",
+      "payment_standard": null,
+      "announcement_date": "2026-11-14",
+      "effective_from": "2027-01-01",
+      "agreement_end": "2027-12-31",
+      "source_id": "861ba7605fc417d6185a",
+      "notice_source_id": "d5d4b481929db6a3795b",
+      "pdf_page": 147,
+      "printed_page": 146,
+      "locator": "PDF 第147页 · 第284项 · 第3款",
+      "inclusion_basis": "目录版本逐款对照"
+    },
+    {
+      "id": "CN/sac-tmt-cn/egfr-tki/2026",
+      "region": "CN",
+      "product_id": "sac-tmt-cn",
+      "indication_id": "nsclc",
+      "scope_id": "egfr-tki",
+      "version": 2026,
+      "drug_name": "注射用芦康沙妥珠单抗",
+      "category": "乙类 · 协议期内谈判药品",
+      "inclusion_type": "扩大支付范围",
+      "item_number": 284,
+      "clause": 4,
+      "original_text": "经表皮生长因子受体(EGFR)酪氨酸激酶抑制剂(TKI)治疗后进展的EGFR基因突变阳性的局部晚期或转移性非鳞状非小细胞肺癌(NSCLC)成人患者的治疗。",
+      "standard_marker": "*",
+      "payment_standard": null,
+      "announcement_date": "2026-11-14",
+      "effective_from": "2027-01-01",
+      "agreement_end": "2027-12-31",
+      "source_id": "861ba7605fc417d6185a",
+      "notice_source_id": "d5d4b481929db6a3795b",
+      "pdf_page": 147,
+      "printed_page": 146,
+      "locator": "PDF 第147页 · 第284项 · 第4款",
+      "inclusion_basis": "目录版本逐款对照"
+    },
+    {
+      "id": "CN/datroway/hr-endocrine-chemo/2026",
+      "region": "CN",
+      "product_id": "datroway",
+      "indication_id": "hr-positive-her2-negative-bc",
+      "scope_id": "hr-endocrine-chemo",
+      "version": 2026,
+      "drug_name": "注射用德达博妥单抗",
+      "category": "乙类 · 协议期内谈判药品",
+      "inclusion_type": "新增药品",
+      "item_number": 288,
+      "clause": 1,
+      "original_text": "既往接受过内分泌治疗且在晚期疾病阶段接受过至少一线化疗的不可切除或转移性的激素受体(HR)阳性、人类表皮生长因子受体2(HER2)阴性(IHC 0、IHC 1+或IHC 2+/ISH-)乳腺癌成人患者。",
+      "standard_marker": "*",
+      "payment_standard": null,
+      "announcement_date": "2026-11-14",
+      "effective_from": "2027-01-01",
+      "agreement_end": "2028-12-31",
+      "source_id": "861ba7605fc417d6185a",
+      "notice_source_id": "d5d4b481929db6a3795b",
+      "pdf_page": 148,
+      "printed_page": 147,
+      "locator": "PDF 第148页 · 第288项 · 第1款",
+      "inclusion_basis": "目录版本逐款对照"
+    }
+  ],
+  "aliases": {
+    "dato-dxd": [
+      "达卓优",
+      "德达博妥单抗"
+    ]
+  },
+  "review_source_id": "07dce94724c0c73cd61f"
+}

@@ -17,6 +17,46 @@ class OncologyContracts(unittest.TestCase):
         cls.db = validate(cls.tables)
         cls.view = oncology_view(cls.db, date(2026, 12, 2))
 
+    def test_cn_adc_timeline(self):
+        from innovative.cn_access import integrate
+        for name, rows in self.tables.items():
+            self.assertEqual(rows, integrate(name, rows))
+        reg = list(self.db['regulatory_events'].values())
+        cn = [r for r in reg if r['region']=='CN' and r.get('product_id') in ('datroway','sac-tmt-cn')]
+        self.assertEqual(len(cn), 8)
+        approved = {(r['product_id'], r['period']) for r in cn
+                    if r['action_kind'] in ('initial','indication_expansion')}
+        self.assertEqual(approved, {('datroway','2025-08-19'), ('datroway','2026-09-29'),
+                                   ('sac-tmt-cn','2024-11-22'), ('sac-tmt-cn','2025-03-04'),
+                                   ('sac-tmt-cn','2025-09-30'), ('sac-tmt-cn','2026-02-02')})
+        self.assertEqual(self.db['commercial_events']['CN/datroway/first-arrival/2026-04-22']['period'],'2026-04-22')
+        self.assertTrue(any(r.get('product_id')=='datroway' and r['region']=='US' and r['period']=='2026-05-22' for r in reg))
+        first = [r for r in self.view['regulatory_events'] if r.get('setting_id')=='tnbc-io-ineligible' and r['region']=='CN']
+        self.assertEqual({(r['trial_id'],r['action_kind']) for r in first},
+                         {('NCT05374512','indication_expansion'),('NCT06279364','priority_review'),
+                          ('NCT06279364','application_accepted')})
+        self.assertFalse(any(r.get('scope_id')=='hr-endocrine-chemo' for r in self.view['regulatory_events']))
+        bad=deepcopy(self.tables)
+        bad['regulatory_events'].append(dict(cn[0],id='duplicate'))
+        with self.assertRaisesRegex(ValueError,'Duplicate CN event'):
+            validate(bad)
+
+    def test_cn_directory_versions(self):
+        rows=list(self.db['reimbursement'].values())
+        current=[r for r in rows if r['version']==2026]
+        self.assertEqual(Counter(r['item_number'] for r in rows),{284:4,288:1,252:2})
+        self.assertTrue(all(r['payment_standard'] is None and r['standard_marker']=='*' for r in rows))
+        self.assertTrue(all(r['effective_from']=='2027-01-01' and r['agreement_end']==
+                        ('2027-12-31' if r['product_id']=='sac-tmt-cn' else '2028-12-31') for r in current))
+        self.assertEqual({r['scope_id'] for r in rows if r['indication_id']=='tnbc'},{'tnbc-pretreated'})
+        hr=[r['original_text'].removeprefix('本品用于治疗').rstrip('。') for r in current if r['scope_id']=='hr-endocrine-chemo']
+        self.assertEqual(len(hr),2)
+        self.assertEqual(hr[0],hr[1])
+        bad=deepcopy(self.tables)
+        bad['reimbursement'][0]['payment_standard']=0
+        with self.assertRaisesRegex(ValueError,'Invalid reimbursement'):
+            validate(bad)
+
     def test_result_and_regimen_grain(self):
         analysis = self.db["survival_analyses"]
         g = next(r for r in self.view["trial_comparisons"] if r["trial_id"] == "NCT06396065")
