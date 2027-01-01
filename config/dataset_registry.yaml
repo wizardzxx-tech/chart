@@ -2392,6 +2392,8 @@ datasets:
   - v2/innovative-drugs/data/product_sales.json
   - v2/innovative-drugs/data/products.json
   - v2/innovative-drugs/data/regulatory_events.json
+  - v2/innovative-drugs/data/commercial_events.json
+  - v2/innovative-drugs/data/reimbursement.json
   - v2/innovative-drugs/data/sources.json
   - v2/innovative-drugs/data/targets.json
   - v2/innovative-drugs/data/trial_arms.json

@@ -17,6 +17,7 @@ function clean(s){
 function validate(t){
  if(!t||t.version!==1||!Array.isArray(t.charts)||!t.charts.length||t.charts.length>12)throw Error('请选择 1–12 张图，配置版本应为 1');
  return {version:1,name:clean(t.name),from:month(t.from),to:month(t.to),charts:t.charts.map(c=>{
+  if(Array.isArray(c.ids)&&new Set(c.ids).size===c.ids.length)c.ids=[...new Set(c.ids.map(id=>catalog.get(id)?.id||id))];
   if(!Array.isArray(c.ids)||!c.ids.length||c.ids.length>8||new Set(c.ids).size!==c.ids.length||c.ids.some(id=>typeof id!=='string'||!catalog.has(id)))throw Error('存在重复、缺失或不可用的固定序列，未替换样本。');
   if(!['value','change','index'].includes(c.mode)||!['all','common'].includes(c.missing)||!['one','two'].includes(c.axes))throw Error('不支持的图表选项');
   return {title:clean(c.title),ids:c.ids.slice(),mode:c.mode,missing:c.missing,axes:c.axes,from:month(c.from),to:month(c.to)}
@@ -146,6 +147,7 @@ async function batch(){
 async function start(){
  const [list,map]=await Promise.all(['../catalog/data.json','../metrics/map.json'].map(json));
  catalog=new Map(list.filter(x=>x.kind==='series').map(r=>[r.id,r]));defs=map;
+ for(const r of list)for(const id of r.aliases||[])catalog.set(id,r);
  const saved=read('health63.charts');
  $('single').replaceChildren(...saved.map((c,i)=>new Option(c.name,i)));$('append').disabled=!saved.length;if(!saved.length)$('single').add(new Option('尚无已保存图表',''));
  $('append').onclick=protect(()=>{const r=saved[+$('single').value];return change([...active.charts,fromQuery(r.query,r.name)])});

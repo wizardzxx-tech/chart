@@ -110,21 +110,28 @@ async function start(){
   const audited=series.filter(([,pts])=>pts.some(x=>x.evidence));
   if(audited.length){
    const records=audited.flatMap(([r,pts])=>exportRows(r,pts));
-   host.append(el('p','合同负债包含多类业务，不能视为设备新增订单。严格历史研究仅采用有可用日的记录，公告日不代表盘前可得。'),
-     btn('经营底表 CSV',()=>exportCsv(ticker+'-operating.csv',records)),
-     btn('经营底表 Excel',async()=>{
-      try{const {workbook}=await import('../explorer/book.js');download(ticker+'-operating.xlsx',workbook(records),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}
+   const cutoff=el('input'),label=el('label','严格历史底表 · 研究日开盘前 '),count=el('span');
+   cutoff.type='date';cutoff.id='asof';label.append(cutoff);
+   const visible=()=>cutoff.value?records.filter(r=>r.point_in_time&&r.available_on&&r.available_on<cutoff.value&&
+    (!r.revised_at||r.revised_at<cutoff.value)).map(r=>({...r,change:null,change_status:'历史导出仅含当时可用观测，未重算同比',change_basis:null})):records;
+   host.append(el('p','合同负债包含多类业务，不代表设备新增订单。日期仅筛选下方披露明细和经营导出。只保留研究日前已公开且修订已可用的记录，公告当日不纳入。请选实际交易日。'),
+    label,btn('全部期间',()=>{cutoff.value='';render()}),count,
+    btn('经营底表 CSV',()=>exportCsv(ticker+'-operating.csv',visible())),
+    btn('经营底表 Excel',async()=>{
+      try{const {workbook}=await import('../explorer/book.js');download(ticker+'-operating.xlsx',workbook(visible()),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}
       catch(e){fail(e,host)}
-     }));
+    }));
    const panel=el('details');
    panel.id='filings';
    panel.append(el('summary','逐期披露与计算依据'));
-   panel.addEventListener('toggle',()=>{
-    if(!panel.open||panel.querySelector('table'))return;
-    panel.append(table(['指标','期间','值','类型','公告','可用','页','修订或公式','来源'],records.map(r=>[
+   function render(){
+    const rows=visible();count.textContent=' '+rows.length+' 条 ';
+    panel.querySelector('.scroll')?.remove();
+    if(panel.open)panel.append(table(['指标','期间','值','类型','公告','可用','页','修订或公式','来源'],rows.map(r=>[
      r.metric,r.period,(r.qualifier||'')+fmt(r.value)+' '+r.unit,r.origin,r.published,r.available_on||'待核',r.page,r.revision||r.formula,
      link('原表',r.source+'#page='+r.page)])));
-   });
+   }
+   panel.ontoggle=render;cutoff.onchange=render;render();
    host.append(panel);
   }
   host.append(table(['指标及原图','频率','最新期','最新值','来源','公告 / 可用日','比较'],latest.sort((a,b)=>periodKey(b[1].p).localeCompare(periodKey(a[1].p))).map(([r,x])=>[link(r.title,r.target),r.frequency,x.p,(x.qualifier||'')+fmt(x.v)+' '+r.unit,link('核对 ↗',x.source),x.evidence?[x.evidence.published||'待核',x.evidence.available_on||'待核'].join(' / '):x.updated,basket(r.id)])))

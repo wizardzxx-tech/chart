@@ -224,7 +224,7 @@ def new_topic_indicators(root, destination=None):
     records = read(destination / "v2" if destination else root, "update-center/operating-metrics.json", {}).get("records", [])
     for r in records:
         topic_path = "ivd-icl" if r["topic"] in ("ivd", "icl") else r["topic"]
-        if (r.get("extraction") in ("rm62-disclosure","rm63-disclosure","rm63-calculated","rm64-disclosure","rm64-calculated","rm65-disclosure","rm65-calculated") or r["topic"] not in SECTORS or r["topic"] in ("ivd", "icl")) and (root / topic_path / "index.html").exists():
+        if (r.get("extraction") in ("rm62-disclosure","rm63-disclosure","rm63-calculated","rm64-disclosure","rm64-calculated","rm65-disclosure","rm65-calculated","rm66-disclosure","rm66-calculated") or r["topic"] not in SECTORS or r["topic"] in ("ivd", "icl")) and (root / topic_path / "index.html").exists():
             identity = (r["topic"], r["ticker"], r["metric"], r["label"], r["unit"], r["period_kind"], r["scope"])
             suffix = {"half": "H1", "annual": "FY"}.get(r["period_kind"])
             period = r["period"][:4] + suffix if suffix else r["period"]
@@ -238,7 +238,7 @@ def new_topic_indicators(root, destination=None):
                 groups[identity][-1]['evidence']={k:r.get(k) for k in (
                     'id','origin','published','available_on','date_basis','filing_url','indexed_date','point_in_time',
                     'page','reviewed_at','revised_at','revision','prior_value','input_ids','formula','baseline_source',
-                    'baseline_page','raw_cny','comparable_prior','baseline_kind') if k in r}
+                    'baseline_page','raw_cny','comparable_prior','baseline_kind','alternate_id','alternate_source','alternate_page','classification','comparison','pdf_sha256') if k in r}
     names = {r["ticker"]: r["name"] for r in research_companies(read(root.parent, "config/company_registry.json")["companies"])}
     return [series(f"operating/{topic}/{ticker}/{metric}/{period}/{sha256((label+scope).encode()).hexdigest()[:8]}", f"{names.get(ticker, ticker)} · {label}", unit,
                    {"half": "上半年", "annual": "年度", "point": "期末", "9m": "前三季度累计", "quarter": "季度"}.get(period, period),

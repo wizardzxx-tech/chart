@@ -246,7 +246,7 @@ class Report:
                           geography+r'主营业务收入[^。]{0,170}?化学发光业务实现营业收入\s*('+NUM+r')\s*万元',1e4)
             self.products('ivd_own_reagent','自产试剂','亚辉龙自产试剂全平台；与单纯化学发光试剂区分。',r'自产试剂')
         if self.name.startswith('maccura'):
-            self.scan('ivd_maccura_immune_dispatch','国内免疫平台仪器出库','台','迈克国内免疫平台出库。',
+            self.scan('ivd_maccura_immune_dispatch','免疫平台仪器出库','台','迈克免疫平台出库，地域未拆分。',
                       r'(?:其中[，,]?|其中)\s*免疫(?:平台)?\s*('+INT+r')\s*台')
         if self.name.startswith('pumen') and '电化学发光' in text:
             self.scan('ivd_pumen_menu','全球配套化学发光试剂菜单','项','普门全球化学发光配套项目。',

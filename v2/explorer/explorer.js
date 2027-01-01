@@ -75,7 +75,7 @@ async function draw(ticket){
 }
 async function start(){
  catalog=(await json('../catalog/data.json')).filter(x=>x.kind==='series');
- for(const r of catalog)r.words=norm([r.title,r.company,r.ticker,r.source,r.scope,r.sector,r.id].join(' '));
+ for(const r of catalog)r.words=norm([r.title,r.company,r.ticker,r.source,r.scope,r.sector,r.id,...(r.aliases||[])].join(' '));
  for(const [id,key]of [['freq','frequency'],['sector','topic']]){
   $(id).add(new Option('全部',''));
   for(const [v,name]of new Map(catalog.map(x=>[x[key],id==='sector'?x.sector:x.frequency])))$(id).add(new Option(name,v));
@@ -87,8 +87,11 @@ async function start(){
   if(controls.includes(id))$(id).onchange=()=>{consent=false;refresh()}
  }
  const ids=params.has('ids')?unique(params.get('ids').split(',').filter(Boolean)):selected();
- picked=ids.map(id=>catalog.find(r=>r.id===id)).filter(Boolean).slice(0,8);
- $('note').textContent=ids.length!==picked.length?'部分序列不存在或超过上限。':'从数据目录、公司和专题图表加入比较，共享同一组选择。';
+ picked=[...new Set(ids.map(id=>catalog.find(r=>r.id===id||r.aliases?.includes(id))).filter(Boolean))].slice(0,8);
+ if(!params.has('ids')&&picked.length&&picked.length<=ids.length&&ids.some(id=>picked.some(r=>r.aliases?.includes(id)))){
+  try{localStorage.setItem(storeKey,JSON.stringify(picked.map(r=>r.id)))}catch{}
+ }
+ $('note').textContent=ids.some(id=>!picked.some(r=>r.id===id||r.aliases?.includes(id)))?'部分序列不存在或超过上限。':'从数据目录、公司和专题图表加入比较，共享同一组选择。';
  $('picker').open=!picked.length||(!params.has('ids')&&params.has('query'));
  $('clear').onclick=()=>change([]);
  saved();

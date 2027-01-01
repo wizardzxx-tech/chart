@@ -29,7 +29,7 @@ async function start() {
     const selected = scope.filter((r) => (!company.value || r.company === company.value) &&
       (!frequency.value || r.frequency === frequency.value) && (!kind.value || r.kind===kind.value) &&
       (!year.value || r.years.includes(Number(year.value))) &&
-      words.every((word) => [r.title,r.company,r.ticker,r.sector,r.scope].join(' ').toLowerCase().includes(word)));
+      words.every((word) => [r.title,r.company,r.ticker,r.sector,r.scope,r.id,...(r.aliases||[])].join(' ').toLowerCase().includes(word)));
     const max = Math.max(1,Math.ceil(selected.length/22));
     byId('count').textContent = `${selected.length.toLocaleString('zh-CN')} 项 · ${page+1} / ${max} 页。覆盖首末期之间可能有缺口；年份按实际观测筛选。`;
     const makeRow = (row) => {

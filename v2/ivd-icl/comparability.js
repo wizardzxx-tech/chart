@@ -15,6 +15,7 @@ export function scopeKey(row) {
 }
 
 export function operatingChange(current, prior, reported = false) {
+  if ([current,prior].some(r=>r?.qualifier==='原报，待核重列'||r?.comparison==='比较基准待核'))return {value:null,reason:'重列或比较基准待核'};
   if (!Number.isFinite(current.value)) return {value: null, reason: '缺少披露值'};
   if (reported) return {value: current.value, reason: '公司披露同比'};
   if (!prior || !Number.isFinite(prior.value)) return {value: null, reason: '无上年同期'};

@@ -26,12 +26,21 @@ def build(site):
     issuers = read('ivd-icl/companies.json')
     ledger = read('pharmacy/public-data/financials.standard.json')['records']
     ivd = [r for r in all_operating if r['topic'] == 'ivd'] + context['derived']
-    icl = [r for r in all_operating if r['topic'] == 'icl']
+    # Preserve the H1/FY disclosure filters without duplicating an ageing balance.
+    icl = []
+    for r in all_operating:
+        if r['topic']!='icl':
+            continue
+        if (r['period_kind']=='point' and r['metric'] in ('icl_ar_lt1','icl_ar_1_2','icl_ar_2_3','icl_ar_gt3')
+                and r['period'][5:] in ('06-30','12-31')):
+            r=dict(r,measure='期末余额',period_kind='half' if r['period'].endswith('06-30') else 'annual')
+        icl.append(r)
     financial = [dict(ticker=r['ticker'], period=r['period'], source=r['source'],
                       filing={k:r['filing'].get(k) for k in ('announced','document_url')},
                       quarter={k:r['quarter'].get(k) for k in ('operating_cash_flow','capex')},
                       ttm={'dso':r['ttm'].get('dso')}, approved_revision=r.get('approved_revision'))
                  for r in ledger if r['ticker'] in issuers['icl']]
+    issuers['ivd'].update({'300396.SZ':'迪瑞医疗','002022.SZ':'科华生物'})
     write('ivd-analytics', {'companies': issuers['ivd'], 'records': ivd})
     write('icl-analytics', {'companies': issuers['icl'], 'records': icl, 'financial': financial})
     records = []

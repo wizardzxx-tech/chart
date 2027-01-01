@@ -29,6 +29,8 @@ def build(repo,site):
                 raise ValueError("Recheck quarterly bridge "+row["id"])
     from build.disclosures import enrich
     enrich(old)
+    from build.operating_quality import project
+    project(snapshot)
     (site/TARGET).write_text(json.dumps(snapshot,ensure_ascii=False,separators=(",",":"))+"\n")
     ledger=json.loads((repo/"logs/review.json").read_text())["tasks"]
     config=schema()

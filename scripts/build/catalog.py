@@ -473,6 +473,12 @@ def build(site):
         preferred = next((ident for ident in candidates if any(finite(p.get('change')) for p in catalog.series[topic][ident])),None)
         snapshots[topic] = {'default':preferred or next(iter(selected),None),
                             'entries':[{**catalog.rows[ident], 'point':catalog.series[topic][ident][-1]} for ident in selected]}
+    aliases=read('update-center/operating-metrics.json').get('series_aliases',{})
+    for old,canonical in aliases.items():
+        if old in catalog.rows:
+            raise ValueError('Alias still indexed '+old)
+        catalog.rows[canonical].setdefault('aliases',[]).append(old)
+    write('catalog/aliases.json',aliases)
     for topic,series in catalog.series.items():
         write(f'catalog/series/{topic}.json',compact(series))
         write(f'catalog/series/{topic}-index.json',[row for row in catalog.rows.values() if row['topic']==topic and row['kind']=='series'])

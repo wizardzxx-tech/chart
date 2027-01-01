@@ -118,7 +118,14 @@ async function mountAnalytics(section, topic, suggested) {
   const scope = section.querySelector('[data-research-scope]');
   const details = section.querySelector('.research-observations');
   const byId = new Map(items.map((r) => [r.id,r]));
-  const seeded = byId.get(params.get('series')) || byId.get(suggested) || items[0];
+  const requested=params.get('series');
+  for(const r of items)for(const id of r.aliases||[])byId.set(id,r);
+  if(requested&&!byId.has(requested)){
+    const all=await jsonResource('catalog/data.json');
+    const to=all.find(r=>r.aliases?.includes(requested));
+    if(to){location.replace(to.target);return}
+  }
+  const seeded = byId.get(requested) || byId.get(suggested) || items[0];
   const firms = [...new Map(items.filter((r) => r.ticker).map((r) => [r.ticker,r.company]))];
   options(company,[['','全部公司及行业'],...firms.sort((a,b) => a[1].localeCompare(b[1],'zh'))],seeded.ticker);
   options(mode,[['change','同比变化'],['absolute','绝对值']],params.get('mode')||'change');

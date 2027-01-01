@@ -1,4 +1,5 @@
 """Apply verified consolidated columns without changing the archived filing ledger."""
+from functools import lru_cache
 from decimal import Decimal
 import json
 import re
@@ -10,24 +11,70 @@ BALANCE = 'consolidated_contract_liabilities'
 
 def research_companies(companies):
     # These projections must not change the monitored universe or sector samples.
-    extra = [('300676.SZ','华大基因','ivd'),('688506.SH','百利天恒','innovative-drugs')]
+    extra = [('300396.SZ','迪瑞医疗','ivd'),('002022.SZ','科华生物','ivd'),('688331.SH','荣昌生物','innovative-drugs'),('300676.SZ','华大基因','ivd'),('688506.SH','百利天恒','innovative-drugs')]
+    for r in json.loads((ROOT/'config/deals-rm66.json').read_bytes())['analysis']:
+        if r['ticker'].endswith('.HK') and r['ticker'] not in {t for t,_,_ in extra}:
+            extra.append((r['ticker'],r['name'],'innovative-drugs'))
     return companies + [dict(ticker=t,name=n,topics=[s],market=t[-2:],
-                             disclosure_url='https://www.cninfo.com.cn/new/disclosure/stock?stockCode='+t[:6])
+                             disclosure_url=('https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=zh' if t.endswith('.HK')
+                                             else 'https://www.cninfo.com.cn/new/disclosure/stock?stockCode='+t[:6]))
                         for t,n,s in extra if not any(c['ticker']==t for c in companies)]
 
 
+def column_value(asof, columns, cells, section='流动负债', label='合同负债'):
+    """Use measured PDF coordinates, never ordinal position of a numeric token."""
+    if section != '流动负债' or label != '合同负债' or len(columns)!=2:
+        raise ValueError('待核表区或列数')
+    (x,left),(y,right)=columns
+    if y-x<60:
+        raise ValueError('列定位不清')
+    year,month,day=map(int,asof.split('-'))
+    def role(s):
+        if s=='期末余额' or re.fullmatch(f'{year}年0?{month}月0?{day}日',s):
+            return 'end'
+        if s in ('期初余额','年初余额') or re.fullmatch(f'{year-1}年12月31日|{year}年0?1月0?1日',s):
+            return 'start'
+        raise ValueError('待核报告期 '+s)
+    roles=list(map(role,[left,right]))
+    if len(set(roles))!=2:
+        raise ValueError('待核列头')
+    values={}
+    boundary=(x+y)/2
+    for lo,hi,s in cells:
+        if hi<x-(y-x)*.55 and re.fullmatch(r'(七[、（])?\d{1,2}）?',s):
+            continue
+        if lo>=hi or lo<x-(y-x)*.55 or hi>y+(y-x)*.72 or lo<boundary-15 and hi>boundary+15:
+            raise ValueError('疑似附注拼接或列错位')
+        mid=(lo+hi)/2
+        field=roles[int(mid>boundary)]
+        if field in values or abs(mid-boundary)<8:
+            raise ValueError('金额重叠')
+        negative=s.startswith('(') and s.endswith(')')
+        token=s[1:-1] if negative else s
+        if not re.fullmatch(r'-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?',token) or negative and token.startswith('-'):
+            raise ValueError('金额格式')
+        values[field]=float(Decimal(token.replace(',',''))*(-1 if negative else 1))
+    return values.get('end')
+
+
 def current(doc):
-    header = doc['header']
-    if ('合并资产负债表' not in header or '元' not in header or
-        re.search('母公司|年初调整|调整数|万元|千元|变动原因',header)
-        or not doc['row'].startswith('合同负债 ')):
-        raise ValueError(header)
-    # Do not concatenate note numbers, current and previous balances.
-    amounts = re.findall(r'(?<!\S)\d{1,3}(?:,\d{3})+(?:\.\d{2})?(?!\S)',doc['row'])
-    value = float(amounts[0].replace(',','')) if amounts else None
-    if value != doc['value']:
+    from hashlib import sha256
+    proof=geometry().get(doc.get('pdf_sha256'))
+    header=doc['header']
+    digest=sha256('|'.join(str(doc.get(k,'')) for k in ('header','row','page','header_page')).encode()).hexdigest()
+    if (not proof or digest!=proof[1] or '合并资产负债表' not in header or '元' not in header
+            or re.search('母公司|年初调整|调整数|万元|千元|变动原因',header)
+            or not doc['row'].startswith('合同负债 ')):
+        raise ValueError('待复核合并报表及列坐标')
+    value=column_value(proof[0],proof[2],proof[3])
+    if value!=doc['value']:
         raise ValueError(doc['row'])
     return value
+
+
+@lru_cache(maxsize=1)
+def geometry():
+    return json.loads((ROOT/'config/balance-columns.json').read_bytes())
 
 
 def enrich(records):
@@ -39,6 +86,9 @@ def enrich(records):
     template={r['ticker']:r for r in records if r['metric']==BALANCE}
     for key,doc in reports.items():
         t,d=key[:9],key[9:]
+        proof=geometry().get(doc.get('pdf_sha256'))
+        if not proof or proof[0]!=d:
+            raise ValueError('待复核财报日期 '+key)
         value=current(doc)
         uid=f'{t}/{d}/{BALANCE}/point'
         if value is None:

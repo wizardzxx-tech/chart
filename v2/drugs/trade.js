@@ -118,7 +118,7 @@ export default async function(A){
     btn('付款事件 CSV',()=>exportCsv('payments.csv',events)));
    licenseAnalysis(D,A.L.license_analysis);
    const payer=data.filter(x=>x.payer_paid_million!=null);
-   D.append(note('以下均为百万美元。双方核实同一笔只记一次。卖方确认收款与买方已付分别展示，股权、应计和费用不参与现金加总。'));
+   D.append(note('以下均为百万美元。双方核实同一笔只记一次。买方列仅含明确支付凭据，可能只覆盖部分事件。IDEAYA 的 2 为里程碑，卖方列的 75 为首付，均为百万美元。卖方确认收款与买方已付分别展示，股权、应计和费用不参与现金加总。'));
    section('对手方核验','项目 买方已付 卖方已核收款 合同股权 买方股权估值 付款条件 原文',payer.map(x=>[
     x.项目,x.payer_paid_million,x.cash_received_million,x.equity_million,x.equity_fair_value_million,x.note,link('SEC',x.counterparty_url)]));
    for(const d of data.filter(x=>x.note3_url)){
