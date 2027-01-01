@@ -33,3 +33,19 @@
 #out-table td:nth-child(10),#out-table td:nth-child(13){min-width:14rem}
 #out-scenario input{max-width:8rem;font:inherit;padding:6px;border:1px solid var(--line);border-radius:4px}
 #out-result{font-weight:650;font-variant-numeric:tabular-nums}
+
+#quantity-filters .field{flex:1 1 9em}
+#quantity-filters select{width:100%}
+#quantity-summary[hidden]{display:none}
+#quantity-table td:not(:last-child){white-space:nowrap}
+#quantity-table td:last-child{min-width:16em}
+@media(max-width:640px){
+  #quantity-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #quantity-summary table,#quantity-summary tbody{display:block}
+  #quantity-summary thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #quantity-summary tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px;border-bottom:1px solid #dce6e5}
+  #quantity-summary tr td{min-width:0;border:0;padding:3px 2px;font-weight:600;text-align:left}
+  #quantity-summary td:first-child{grid-column:span 2;color:#55736e;font-weight:400}
+  #quantity-summary td:nth-child(4){grid-column:span 2;color:#55736e;font-weight:400}
+  #quantity-summary td:nth-child(n+5)::before{display:block;content:attr(data-label);font-size:.75rem;font-weight:400;color:#516b67}
+}

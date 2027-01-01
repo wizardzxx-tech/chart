@@ -533,15 +533,15 @@ function volumePrice(data) {
     .map(r=>({...r,area:/海外|境外|国际/.test(r.label)?'境外':/国内|境内/.test(r.label)?'境内':/全球/.test(r.label)?'全球':'未拆分',
       group:r.platform&&r.platform!=='整体'?r.platform.replace('海外',''):r.label.match(/流水线|智慧化实验室|免疫|临检|生化|化学发光|试剂|仪器/)?.[0]||'整体'}))
     .sort((a,b)=>b.period.localeCompare(a.period)||a.group.localeCompare(b.group,'zh'));
-  const firm=select(host,'量价公司',peers.map(t=>[t,data.companies[t]]),peers[0],reset);
+  const firm=select(host,'量价公司',peers.map(t=>[t,data.companies[t]]),peers[0],()=>reset(''));
   const platform=select(host,'量价平台',[],'',render);
   const area=select(host,'量价地区',[],'',render);
   const kind=select(host,'量价期间',[['','全部期间'],...Object.entries(periods)],'9m',render);
-  function reset(){
+  function reset(initial){
     const rows=dataRows.filter(r=>r.ticker===firm.value);
     options(platform,[['','全部平台'],...choices(rows.map(r=>r.group))],'');
     options(area,[['','全部地区'],...choices(rows.map(r=>r.area))],'');
-    kind.value='';render();
+    kind.value=initial;render();
   }
   function render(){
     const rows=dataRows.filter(r=>r.ticker===firm.value&&(!area.value||area.value===r.area)&&
@@ -555,6 +555,10 @@ function volumePrice(data) {
     }
     $('quantity-summary').hidden=!summary.length;
     table($('quantity-summary'),['截止','期间','平台','基准','试剂收入变化','测试量变化','隐含单位测试收入变化'],summary);
+    for(const row of $('quantity-summary').querySelectorAll('tbody tr')){
+      const labels=['截止','期间','平台','基准','收入变化','测试量变化','隐含单位变化'];
+      [...row.cells].forEach((cell,i)=>cell.dataset.label=labels[i]);
+    }
     table($('quantity-table'),['截止','期间','地区','平台','指标','数值','性质','范围与证据'],rows.map(r=>[
       r.period,periods[r.period_kind],r.area,r.group,r.label,(r.qualifier||'')+' '+display(r.value)+' '+r.unit,r.origin||'未分类',
       link(r.source+(r.page?'#page='+r.page:''),r.scope+(r.page?' · p'+r.page:''))]));
@@ -563,7 +567,7 @@ function volumePrice(data) {
       限定:r.qualifier,性质:r.origin,基准:r.comparison,范围:r.scope,公式:r.formula,输入:r.input_ids?.join('|'),ID:r.id,可用:r.available_on,原文:r.source,页:r.page})));
     $('quantity-lab').hidden=firm.value!=='300463.SZ';
   }
-  render();
+  reset('9m');
 }
 
 function panel(topic, all, names, defaultMetric, preferred = []) {

@@ -106,6 +106,16 @@ export async function verifyIVD(page, url, check) {
     await page.locator('body[data-ready=true]').waitFor();
     await page.locator('#ivd').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('#ivd-plot').data?.length);
+    const platform=page.getByLabel('量价平台',{exact:true});
+    const area=page.getByLabel('量价地区',{exact:true});
+    assert.ok(await platform.locator('option').count()>1);
+    assert.ok(await area.locator('option').count()>1);
+    await platform.selectOption('免疫');
+    assert.match(await page.locator('#quantity-summary').innerText(), /-8\.41%/);
+    await area.selectOption('境外');
+    assert.match(await page.locator('#quantity-table').innerText(), /822/);
+    await area.selectOption('');
+    await platform.selectOption('');
     await page.locator('#icl').scrollIntoViewIfNeeded();
     await page.locator('#icl[data-loaded=true]').waitFor();
     await page.locator('#ivd summary').first().click();
